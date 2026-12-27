@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>December development update — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><a href="../#development">← Download &amp; help</a><a href="../#project">Project home</a><a href="development-updates-2026-12-28.md" download>Download text ↓</a></header><main id="reference" class="reference" tabindex="-1"><p class="reference-note">Development notes · <a href="../#features">Released features</a> · <a href="../#development">Download &amp; help</a></p><h1 id="december-development-update">December development update</h1>
+<p>28 December 2026</p>
+<p>The work below is implemented in development builds. <strong>The public Windows download is still v0.8.0 Beta 1, released 22 October 2026, and does not contain these additions.</strong> This website update does not publish a new game build. Some development code has not yet been published to GitHub.</p>
+<h2 id="deathmatch-and-co-op">Deathmatch and co-op</h2>
+<ul>
+<li>Host now offers a Deathmatch / Co-op choice. Separate map lists replace cycling through maps or selecting a campaign ZIP.</li>
+<li>Co-op supports all twelve original Serious Sam Advance campaign levels, grouped together, plus loaded custom campaigns. The host chooses the starting map, difficulty, player limits and gameplay rules, including friendly fire. Co-op can also be hosted alone.</li>
+<li>Lobby countdowns lead into gameplay. Deathmatch and co-op have their own scoreboards, with player ping, and share pause-menu and weapon-selection behavior.</li>
+<li>GBA, Software and Vulkan remain available in multiplayer. Each player chooses their renderer and visual enhancements in Options → Graphics.</li>
+<li>Music and effects run locally. Co-op audio timing has been corrected without synchronizing audio between peers.</li>
+</ul>
+<h2 id="controls-and-menus">Controls and menus</h2>
+<p>Options → Controls brings keyboard, mouse and controller configuration together. Rebind actions and adjust mouse sensitivity, stick sensitivity, dead zone, inversion and controller button labels.</p>
+<p>Menu rows now share layout and input behavior. Percentage settings use range bars, toggles use yellow checkboxes, and right-click cycles choices backward. Map, campaign, mod and achievement lists scroll with a bar that disappears when it is unnecessary. Locked base-campaign levels stay hidden; custom campaigns can show their complete level lists.</p>
+<h2 id="classic-gameplay-and-weapons">Classic gameplay and weapons</h2>
+<p>Extras separates <strong>Weapons: Original / Enhanced</strong> from <strong>Gameplay: Original / Classic</strong>. Classic gameplay takes its difficulty behavior from the first Serious Engine games, including changes to enemy behavior, damage and player health regeneration. Mental becomes available after completing the campaign on Serious. Gameplay mode is independent of the HUD style.</p>
+<p>Classic explosions and werebull attacks apply horizontal knockback according to target size. Shotguns push small enemies more gently and do not push large enemies. Kamikaze chain reactions have been adjusted, and dying kamikazes keep their explosion animation in place. Bosses can be infected with Prion in Classic gameplay.</p>
+<p>Weapon checks cover firing intervals, a shared projectile muzzle offset, sprite-sized projectile collision bounds and the player cannonball fuse. Ordinary blood-spray sprites are now twice as wide and high in Classic gameplay; chainsaw blood retains its original size. Keep corpses preserves enemy remains, while multiplayer player corpses are removed on respawn.</p>
+<h2 id="achievements">Achievements</h2>
+<p>The Extras menu includes <strong>22 achievements</strong>, with individual pixel-art icons. <strong>Eight are hidden</strong> behind a shared grey icon and concealed text until unlocked. Challenges include campaign and boss milestones, weapon feats and secret discoveries. Eligible kill totals count your own co-op kills.</p>
+<p>Achievement notifications use the game's menu artwork and appear one at a time, both in menus and during play. The Extras popup toggle hides notifications without stopping progress tracking. <strong>Clear Data in Settings also clears achievements.</strong></p>
+<h2 id="rendering-loading-and-audio">Rendering, loading and audio</h2>
+<ul>
+<li>Singleplayer rendering improvements also apply to multiplayer. Work includes Vulkan postprocessing, CPU HUD caching and clearer ownership of completed frames. Simulation remains at 60 Hz, independently of presentation.</li>
+<li>Fade transitions no longer impose a separate rendering limit. Pausing ends an active transition, and returning from a session restores the menu correctly.</li>
+<li>Mod loading reports the current phase and more detailed progress for images, graphics and compilation. Cache handling avoids unnecessary rebuilding of unchanged content.</li>
+<li>Floor and ceiling stains use more varied placement, smaller patches and rounded tile contours, with matching edge artwork.</li>
+<li>Music options include XM when available. MIDI and SoundFont percussion mappings have been checked against the original instruments.</li>
+<li>The end-of-level completion message can be dismissed without waiting for its song to finish. Classic HUD NETRICSA entry counts have also been aligned more closely with their frame.</li>
+</ul>
+<p>Performance varies with the renderer, scene, resolution, effects and hardware. These changes are not a promise of a particular frame rate. Automated checks cover the affected gameplay, menus, rendering and multiplayer paths; broader hands-on playtesting remains valuable.</p>
+<h2 id="the-website">The website</h2>
+<p>The Hallmark redesign is now the main layout, keeping the original logo, game lettering and animated green menu background. The map explorer, graphics gallery, downloads and older reference pages remain available. Reduced-motion preferences keep the background still.</p>
+<p>For the contents of the available download, read the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.1">Beta 1 release notes</a>.</p>
+</main></body></html>

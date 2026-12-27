@@ -1,12 +1,17 @@
+/* Hallmark · shape: game manual · genre: playful · theme: brand · redesign: full
+ * paper: #101611 · accent: #c0ef78 · display: Serious Advance White · body: Segoe UI
+ * hero: Counter · nav: slab · footer: colophon · signature: full original gameplay capture
+ * axes: dark/pixel/chromatic-green · posture: Quiet · job: try · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S5 R4 V4 · weakest: E, consolidated legacy styles and enlarged tool controls */
 @font-face{font-family:'Serious Advance White';src:url('assets/fonts/serious-advance-white.woff?v=2') format('woff');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:'Serious Advance Green';src:url('assets/fonts/serious-advance-green.woff?v=2') format('woff');font-style:normal;font-weight:400;font-display:swap}
-/* Original 16px glyphs at integer scales; normal text retains the UI typeface. */
-.hero h1,.content-page>h1,.tool-heading h1,.wiki-heading h1,.section-heading h2,.wiki-entry-heading h2{font-family:'Serious Advance White',Segoe UI,sans-serif;font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1.25;overflow-wrap:anywhere}
+
+.hero h1,.content-page>h1,.tool-heading h1,.wiki-heading h1,.section-heading h2,.wiki-entry-heading h2{font-family:var(--font-display);font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1.25;overflow-wrap:break-word}
 .hero h1{font-size:48px}.content-page>h1{font-size:48px}.tool-heading h1,.wiki-heading h1,.section-heading h2,.wiki-entry-heading h2{font-size:32px}
-.hero h1 em,.content-page>h1 em{font-family:'Serious Advance Green',Segoe UI,sans-serif}
-.wiki-heading h1 span{font-family:Inter,Segoe UI,Arial,sans-serif;letter-spacing:-.03em}
+.hero h1 em,.content-page>h1 em{font-family:var(--font-green)}
+.wiki-heading h1 span{font-family:var(--font-display);color:inherit;letter-spacing:0}
 .wiki-entry-heading>div{min-width:0}
-.section-heading .eyebrow,.tool-heading .eyebrow,.wiki-heading .eyebrow{font-family:'Serious Advance Green',Segoe UI,sans-serif;font-size:16px;font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1.5}
+.section-heading .context-label,.tool-heading .context-label,.wiki-heading .context-label{font-family:var(--font-green);font-size:16px;font-weight:400;font-synthesis:none;letter-spacing:0;line-height:1.5}
 @media(min-width:1450px){.hero h1{font-size:64px}}
 @media(max-width:900px){.hero h1,.content-page>h1{font-size:32px}.wiki-entry-heading{flex-wrap:wrap}.wiki-entry-heading>div{flex-basis:240px}}
-@media(max-width:650px){.wiki-entry-heading h2{font-size:32px}.wiki-entry-sprite{width:96px;height:96px}.tool-heading .eyebrow,.wiki-heading .eyebrow{font-family:Consolas,monospace;font-size:10px;letter-spacing:.1em}}
+@media(max-width:650px){.wiki-entry-heading h2{font-size:32px}.wiki-entry-sprite{width:96px;height:96px}.tool-heading .context-label,.wiki-heading .context-label{font-family:var(--font-body);font-size:10px;letter-spacing:0}}

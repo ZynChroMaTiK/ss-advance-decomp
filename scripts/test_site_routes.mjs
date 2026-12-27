@@ -59,7 +59,7 @@ location.hash='#levels/8/3d';await missing.render();assert.match(elements.get('v
 location.hash='#levels/8/2d';await missing.render();assert.equal(location.hash,'#levels/8/3d');assert.match(elements.get('view-message').textContent,/could not load/);
 assert.throws(()=>missing.setCatalog([]),/Invalid level catalog/);await missing.setCatalog(catalog);assert.equal(selects[0].disabled,false);assert.equal(selects[0].children.length,16);
 location.hash=`#levels/${supported}/2d`;await missing.render();assert.match(elements.get('level-status').textContent,/available in the PC game/);
-location.hash=`#levels/${supported+1}/2d`;await missing.render();assert.match(elements.get('level-status').textContent,supported<12?/not yet playable/:/Multiplayer map.*not playable yet/);
+location.hash=`#levels/${supported+1}/2d`;await missing.render();assert.match(elements.get('level-status').textContent,supported<12?/not yet playable/:/Multiplayer map.*development builds, not in Beta 1/);
 let graphicsAttempts=0;
 const recovery=createApp(catalog,async()=>viewer,async()=>({open(){}}),async()=>{
  if(++graphicsAttempts===1)throw Error('offline');return {open:id=>openedGraphics.push({id})};
