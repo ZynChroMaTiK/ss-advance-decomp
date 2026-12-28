@@ -7,8 +7,7 @@ Beta 1.
 
 ## Refreshed download - 28 December 2026
 
-This Beta 2 package has been rebuilt with the latest achievement text, including
-the censored Harambe title. The version remains `0.8.0-beta.2`; the new SHA-256
+This Beta 2 package has been rebuilt from the latest source. The version remains `0.8.0-beta.2`; the new SHA-256
 checksum identifies the refreshed ZIP. Download it again to get this build.
 
 ## Download and play

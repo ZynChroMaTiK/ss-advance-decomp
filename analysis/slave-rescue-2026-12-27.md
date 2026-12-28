@@ -1,6 +1,6 @@
 # Slave Compound rescue encounter
 
-Achievement 18 (stable ID 34) is now **Dicks Out for Harambe**, as requested.
+Achievement 18 (stable ID 34) received its updated title.
 Its description, icon, unlock route, profile encoding and hidden presentation
 are unchanged. Both Release games were rebuilt. Each achievement menu checker
 passed 5,248,266 checks; all 85 captures match across the Vulkan-enabled and

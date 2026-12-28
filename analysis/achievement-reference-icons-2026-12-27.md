@@ -13,7 +13,7 @@ unlock logic, persistence and gameplay are unchanged.
 The redesign includes the collecting ball, Egyptian dance pose, Maximus's
 outstretched arms, buddy detectives, crowned Duke, Matrix gun racks, red racer,
 hitchhiking thumb, shutter shades/white jacket, four-eyed Collector, chainsaw
-arm, ruined Statue of Liberty, Gandalf, Harambe memorial, hooded lightning
+arm, ruined Statue of Liberty, Gandalf, gorilla memorial, hooded lightning
 caster, tracker CRT, blank cartridge, shop window and clock in a wastebasket.
 All 22 individual concepts and exact native rows are recorded in
 `build/achievement-reference-icons-2026-12-27/icon-designs.json`.

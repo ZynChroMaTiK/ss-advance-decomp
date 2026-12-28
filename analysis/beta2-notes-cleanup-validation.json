@@ -1,0 +1,26 @@
+{
+  "result": "pass",
+  "version": "0.8.0-beta.2",
+  "changed_notes": [
+    "releases/v0.8.0-beta.2.md",
+    "site/docs/beta2-release.md",
+    "site/docs/beta2-release.html",
+    "analysis/slave-rescue-2026-12-27.md",
+    "analysis/achievement-reference-icons-2026-12-27.md"
+  ],
+  "archive_changed_entries": [
+    "README.md"
+  ],
+  "archive_sha256": "157263c6122dd77837b4ee633351a4bdbfaf76f704a2db0fdb6d9637b8d20cf0",
+  "game_binary_unchanged": true,
+  "original_archive": "build\\beta2-rerelease-2026-12-28\\source\\build\\releases\\ss-advance-v0.8.0-beta.2-windows-x64.zip",
+  "date": "2026-12-28",
+  "source_base_commit": "d108c5b3edcc310e4a087b9955fd352701ad9169",
+  "documentation_checks": [
+    "test_site_documents.py",
+    "test_site_audit.py"
+  ],
+  "markdown_html_mentions": 0,
+  "notes": "Public notes and the packaged README were edited. All other ZIP members are byte-identical; the existing native test results still cover the unchanged executable.",
+  "evidence_directory": "build/beta2-notes-cleanup-2026-12-28"
+}
