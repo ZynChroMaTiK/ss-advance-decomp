@@ -16,7 +16,7 @@
 .hero-scene.has-motion canvas { opacity:1; }
 .hero-shade {
  pointer-events:none;
- background:radial-gradient(ellipse min(46vw,760px) 70% at max(var(--gutter),calc((100% - var(--container))/2 + var(--gutter))) 50%,var(--color-hero-copy),var(--color-hero-mid) 68%,transparent),
+ background:linear-gradient(90deg,var(--color-hero-copy),var(--color-hero-mid) 40%,transparent 70%),
             linear-gradient(0deg,var(--color-hero-bottom),transparent 24%,transparent 82%,var(--color-hero-top));
 }
 .hero-inner {
