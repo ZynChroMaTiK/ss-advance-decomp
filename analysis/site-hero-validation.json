@@ -1,0 +1,346 @@
+{
+  "status": "PASS",
+  "date": "2026-12-28",
+  "base_commit": "c9bbb32aed6a281307578bae2f0beda04572c80f",
+  "method": "Silent native Vulkan orbit captures with synchronized per-frame depth and browser mouse parallax; no browser game simulation",
+  "captures": [
+    {
+      "scene": "herkat",
+      "frames": 240,
+      "tick": 135,
+      "checksum": 392920513,
+      "graphics_mask": 15,
+      "original_pickups": 11,
+      "log": "build/site-hero-2026-12-28/captures/final/herkat-capture.log"
+    },
+    {
+      "scene": "compound",
+      "frames": 240,
+      "tick": 105,
+      "checksum": 3718022536,
+      "graphics_mask": 15,
+      "original_pickups": 41,
+      "log": "build/site-hero-2026-12-28/captures/final/compound-capture.log"
+    },
+    {
+      "scene": "fort",
+      "frames": 240,
+      "tick": 50,
+      "checksum": 3926047448,
+      "graphics_mask": 15,
+      "original_pickups": 20,
+      "log": "build/site-hero-2026-12-28/captures/final/fort-capture.log"
+    }
+  ],
+  "original_pickups_retained": 72,
+  "video_frames": 720,
+  "website_checks": [
+    "test_site.mjs",
+    "test_site_audit.py",
+    "test_site_documents.py",
+    "test_site_explorer_controls.mjs",
+    "test_site_graphics.mjs",
+    "test_site_graphics.py",
+    "test_site_hero.mjs",
+    "test_site_http.py",
+    "test_site_routes.mjs",
+    "test_site_viewer_loading.mjs",
+    "test_site_wiki.mjs"
+  ],
+  "browser": {
+    "status": "PASS",
+    "results": [
+      {
+        "initial": {
+          "scene": "herkat",
+          "rendering": "depth",
+          "playing": "true",
+          "width": 1920,
+          "height": 940
+        }
+      },
+      {
+        "width": 320,
+        "heroWidth": 320,
+        "overflow": false,
+        "headingTop": 189,
+        "headerBottom": 149,
+        "aligned": true,
+        "controls": [
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 106,
+            "height": 42,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "width": 360,
+        "heroWidth": 360,
+        "overflow": false,
+        "headingTop": 145,
+        "headerBottom": 105,
+        "aligned": true,
+        "controls": [
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 106,
+            "height": 42,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "width": 768,
+        "heroWidth": 768,
+        "overflow": false,
+        "headingTop": 145,
+        "headerBottom": 105,
+        "aligned": true,
+        "controls": [
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 110,
+            "height": 42,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "heroWidth": 1440,
+        "overflow": false,
+        "headingTop": 176,
+        "headerBottom": 80,
+        "aligned": true,
+        "controls": [
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 110,
+            "height": 42,
+            "visible": true
+          }
+        ]
+      },
+      {
+        "width": 1920,
+        "heroWidth": 1920,
+        "overflow": false,
+        "headingTop": 176,
+        "headerBottom": 80,
+        "aligned": true,
+        "controls": [
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 42,
+            "height": 42,
+            "visible": true
+          },
+          {
+            "width": 110,
+            "height": 42,
+            "visible": true
+          }
+        ]
+      }
+    ],
+    "parallax": "pixel change",
+    "lifecycle": "pause, offscreen, route, hidden tab, resume",
+    "fallbacks": "reduced motion, no WebGL"
+  },
+  "fallback_checks": [
+    {
+      "mode": "save-data",
+      "status": "PASS"
+    },
+    {
+      "mode": "media-error",
+      "status": "PASS"
+    },
+    {
+      "mode": "autoplay-blocked",
+      "status": "PASS"
+    },
+    {
+      "mode": "no-js",
+      "status": "PASS"
+    },
+    {
+      "mode": "other-route",
+      "status": "PASS"
+    },
+    {
+      "mode": "context-loss",
+      "status": "PASS"
+    },
+    {
+      "mode": "play-race",
+      "status": "PASS"
+    }
+  ],
+  "engine_sources_match_local_build_sources": {
+    "checked": 473,
+    "differences": []
+  },
+  "design_lint": {
+    "fails": 0,
+    "reflex": 2,
+    "warns": 0,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 2,
+    "dismissed": 3,
+    "notes": 1,
+    "files": 8,
+    "render": "ran"
+  },
+  "design_reflex_notes": "Original game fonts and green headline emphasis are retained by explicit user preference.",
+  "assets": {
+    "site/assets/hero/compound.mp4": {
+      "bytes": 2381963,
+      "sha256": "a03c28ff59c40dc9c3364d248e9b992a8141d8ab2874e683715d9ae9f750def1"
+    },
+    "site/assets/hero/compound.webp": {
+      "bytes": 207488,
+      "sha256": "ee59922c9b15a91c63869b36c7b95f14990523b4fd1b2ff0856a8fecadad848a"
+    },
+    "site/assets/hero/fort.mp4": {
+      "bytes": 1388598,
+      "sha256": "044e7ace6cd8887deb660054c6bab33849e9fd0bbea59c18be73cc6227e52bd4"
+    },
+    "site/assets/hero/fort.webp": {
+      "bytes": 129300,
+      "sha256": "2c3380200556cb6e080e9d0b135347ca79d92cb69b0c149ea103df7a38d2b620"
+    },
+    "site/assets/hero/herkat.mp4": {
+      "bytes": 1604988,
+      "sha256": "6e07645ecee1c3238f76bb99f182e90367a56cec1be021bc6bb70735dcdc5041"
+    },
+    "site/assets/hero/herkat.webp": {
+      "bytes": 146468,
+      "sha256": "5e7a91814ea62edb8e7e83ec1e2ac7186e09ae2eb10af545abfb6fd7fb3e9861"
+    }
+  },
+  "video_bytes": 5375549,
+  "limitations": [
+    "Controlled local Chrome/Puppeteer checks; no physical-input or cross-browser claim.",
+    "Native graphics mask 15 includes real-time motion blur; camera captures are not cross-run exact image oracles.",
+    "No new game FPS, campaign, LAN, audio listening or engine sanitizer claim."
+  ]
+}

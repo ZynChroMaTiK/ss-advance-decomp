@@ -12,7 +12,7 @@ The palette comes from the existing site: dark green `#101611`, raised surface `
 
 Reading pages use a centred 1440px container. The levels, graphics and field-guide tools use the full window width. Desktop gutters are 48px, with 24px and 16px mobile steps. The fixed appbar spans the window, with its contents aligned to the active page's container. Its measured height reserves space above the page and offsets sticky controls and anchor targets. These widths follow the user's 28 December 2026 revision.
 
-The homepage leads with the product name, a short description and download action, followed by the complete gameplay capture. Feature links are wide rows. Release information is grouped separately. Use direct headings and short descriptions; omit repeated subtitles, generic encouragement and instructions already obvious from control labels.
+The homepage has a full-width frozen-combat hero. Native-rendered camera orbits cycle through Herkat, Slave Compound and Praetorian Fort; synchronized depth gives subtle mouse parallax. Keep the actual game graphics and effects. Copy, download actions and scene controls align with the appbar's 1440px container; reading content below retains that width. Feature links are wide rows. Release information is grouped separately. Use direct headings and short descriptions; omit repeated subtitles, generic encouragement and instructions already obvious from control labels.
 
 The features and download routes use the same identity with readable paragraphs and clear section divisions. The graphics gallery and map viewer retain their established controls, selections and application state. Application controls use the body face rather than display lettering.
 
@@ -23,6 +23,8 @@ Use one lime primary action per visible page. Secondary actions are quieter outl
 Preserve route IDs, link destinations, input IDs, values, defaults, names, application scripts and assets. `index.html` is hand-authored; generated documentation and exported data remain owned by their existing generators.
 
 Styles load in the established order. `styles.css` imports `tokens.css` and `base.css`; `wiki.css`, `graphics.css`, `gba-font.css` and `accessibility.css` apply their specific rules. The final shared responsive rules are in `accessibility.css`.
+
+`hero.css` follows the shared styles and owns only the full-bleed hero. Never let it change the map, graphics or reference tools. Hero motion is silent, pausable and suspended offscreen, on other routes and in hidden tabs. Reduced motion and Save-Data start with stills. Retain the poster fallback and keyboard scene controls; never require WebGL or autoplay to reach the download. See `tools/site_hero/README.md` for native capture provenance and rebuilding.
 
 ## Verification
 

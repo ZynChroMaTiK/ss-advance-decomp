@@ -22,6 +22,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
             entry = next(e for e in graphics['entries'] if e['category']==category['id'])
             paths += [image['path'] for image in entry['images']]
         paths += ['flight_controls.js','viewer_objects.js','reference.js']
+        paths += ['hero.js','hero-scenes.js','hero.css']
+        paths += [str(p.relative_to(SITE)).replace('\\','/') for p in (SITE/'assets/hero').iterdir() if p.suffix in ('.mp4','.webp')]
         paths += ['gba-font.css','accessibility.css','reference.css','assets/fonts/serious-advance-white.woff','assets/fonts/serious-advance-green.woff']
         paths += [str(p.relative_to(SITE)) for p in (SITE/'assets/netricsa').glob('*.png')]
         for path in paths:
