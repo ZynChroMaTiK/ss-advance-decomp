@@ -3,7 +3,7 @@
 .landing-content { max-width:var(--container);padding-inline:var(--gutter);margin-inline:auto; }
 .combat-hero.hero {
  position:relative;isolation:isolate;overflow:hidden;display:block;
- height:clamp(760px,110svh,1200px);
+ height:clamp(640px,85svh,900px);
  min-height:0;padding:0;background:var(--color-hero-deep);color:var(--ink);
 }
 .hero-scenes,.hero-shade { position:absolute;inset:0; }
@@ -42,7 +42,7 @@
 .landing-content .subtle { margin:0;font-size:14px;color:var(--muted); }
 .landing-content .subtle strong { font-weight:400;color:var(--ink); }
 @media(max-width:900px) {
- .combat-hero.hero { height:max(900px,100svh);max-height:none; }
+ .combat-hero.hero { height:760px;max-height:none; }
  .hero-inner { display:flex;flex-direction:column;justify-content:space-between;padding-top:var(--space-xl); }
  .combat-hero .mast-copy { width:100%;max-width:640px;align-self:flex-start; }
  .combat-hero h1 { font-size:40px; }
@@ -51,6 +51,7 @@
  .hero-controls { align-self:center;align-items:center; }
 }
 @media(max-width:520px) {
+ .combat-hero.hero { height:780px; }
  .combat-hero h1 { font-size:32px; }
  .combat-hero .hero-summary { margin-top:var(--space-md); }
  .combat-hero .intro { font-size:16px;max-width:29ch; }
