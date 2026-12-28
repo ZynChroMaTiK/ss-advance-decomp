@@ -18,7 +18,7 @@ static const SsaAchievementDefinition definitions[SSA_ACH_COUNT]={
     {"Groovy!","Kill a boss with the chainsaw.","Singleplayer",SSA_ACH_CHAINSAW_BOSS,1,-1,0,0},
     {"Planet of the Apes","Kill 10 Gunrillas with the cannon.","Singleplayer",SSA_ACH_CANNON_GUNRILLAS,10,-6,0,0},
     {"You Shall Not Pass!","Jump the unopened barrier in Herkat Lower.","Base campaign / Co-op",SSA_ACH_BARRIER,1,-1,1,0},
-    {"Dicks Out for Harambe","Jump the secret-button ledge in Slave Compound. Great shortcut, Sam.","Base campaign / Co-op",SSA_ACH_SOFTLOCK,1,-1,1,0},
+    {"D***s Out for Harambe","Jump the secret-button ledge in Slave Compound. Great shortcut, Sam.","Base campaign / Co-op",SSA_ACH_SOFTLOCK,1,-1,1,0},
     {"Unlimited Power!","Infect a boss with Prion in Classic gameplay mode. Because it needed the help.","Classic gameplay / Campaign / Co-op",SSA_ACH_BOSS_PRION,1,-1,1,0},
     {"Back on Track","Switch the music to XM. A salute to 4mat.","Options",SSA_ACH_XM,1,-1,1,0},
     {"Shooting Blanks","Fire Time Strike without a target 10 times.","All modes",SSA_ACH_BLANK,10,-5,1,0},
