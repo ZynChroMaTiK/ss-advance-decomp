@@ -5,6 +5,7 @@ import {HERO_SCENES, HERO_FORMAT, HeroPlayback} from '../site/hero-scenes.js';
 
 const site = new URL('../site/', import.meta.url);
 const html = readFileSync(new URL('index.html', site), 'utf8');
+assert(html.includes('data-hero-prev') && html.includes('data-hero-next'));
 const state = new HeroPlayback(HERO_SCENES.length);
 const run = milliseconds => { let changes=0; for(let t=0;t<milliseconds;t+=100) if(state.advance(100))changes++; return changes; };
 assert.equal(run(20000),0,'hidden pages cannot cycle');
@@ -46,7 +47,6 @@ for(const spec of HERO_SCENES) {
   }
   const animations=[36,32,33,34,37,35,41,39,40,38];
   if(spec.level!==10)assert(originals.some(m=>m.animation===animations[spec.weapon-1]));
-  assert(html.includes(`data-hero-scene="${spec.id}"`));
   assets.add(spec.world);assets.add(spec.poster);world.atlases.forEach(a=>assets.add(a));
   Object.values(world.images).forEach(i=>{
     if(i.path)assets.add(i.path);

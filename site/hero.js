@@ -5,7 +5,7 @@ export function createCombatHero(root) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const state = new HeroPlayback(HERO_SCENES.length, motion.matches || !!navigator.connection?.saveData);
   const name = root.querySelector('[data-hero-name]');
-  const choices = [...root.querySelectorAll('[data-hero-scene]')], live = root.querySelector('[data-hero-status]');
+  const live = root.querySelector('[data-hero-status]');
   let layers = [], current, raf = 0, lastTime = 0, disposed = false;
   const target = {x:0,y:0}, point = {x:0,y:0};
   function fit(layer) {
@@ -23,10 +23,6 @@ export function createCombatHero(root) {
   function destroy(layer) { layer.disposed = true; clearTimeout(layer.timer); layer.player?.dispose(); layer.element.remove(); }
   function controls() {
     name.textContent = HERO_SCENES[state.index].name;
-    choices.forEach((button, index) => {
-      if (index === state.index) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
-    });
     root.dataset.playing = String(state.playing);
   }
   async function ensurePlayer() {
@@ -97,7 +93,6 @@ export function createCombatHero(root) {
     }
   }
   function choose(index) { state.select(index); changeScene(true); }
-  choices.forEach((button, index) => button.onclick = () => choose(index));
   root.querySelector('[data-hero-prev]').onclick = () => choose(state.index-1);
   root.querySelector('[data-hero-next]').onclick = () => choose(state.index+1);
   function route() { state.onPage = !page.hidden; sync(); }
