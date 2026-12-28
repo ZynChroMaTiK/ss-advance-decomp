@@ -1,64 +1,73 @@
 # Homepage combat scenes
 
-The homepage uses silent native-rendered orbit loops with synchronized depth
-for subtle mouse parallax. It does **not** run the game simulation or a complete
-3D level mesh in the browser. This keeps the native lighting, water reflections,
-sprite shadows, decals and Vulkan postprocessing intact.
+The homepage renders real Three.js worlds using the existing vendored r180.
+It loads complete wall, floor and ceiling geometry, directional actor sprites,
+and original item placements. No videos or depth photographs are used. Native
+simulation runs only in the offline export tool; browser actors and effects
+stay frozen while the camera moves.
 
-Three original encounters are photographed in Herkat Upper, Slave Compound and
-Praetorian Fort. Herkat and the Fort use first person with the native Colt and
-cannon sprites; the Compound uses third person with the rocket launcher. Enemies
-are actual map actors or original encounter-script spawns, never hand-placed
-substitutes. Herkat queues its original first-courtyard line-trigger script.
-The other two scenes use the original guards in their original rooms.
+Herkat uses the Colt in first person. Slave Compound shows Sam with the rocket
+launcher in third person against its original Cyclops encounter. Praetorian
+Fort uses the cannon in first person against its original Gunrilla. Enemies
+are original map actors or original encounter-script spawns. Equipped weapons
+must be authored pickups or part of the original level-start loadout. All
+11 / 41 / 20 pickups retain their animation identities and X/Y placements.
 
-Equipped weapons must occur in the map or its original level-start loadout.
-The Colt and rocket launcher have authored pickups; the Fort's original loadout
-includes the cannon. The capture doesn't consume or relocate any pickup: all
-11 / 41 / 20 original item actors retain their identities and X/Y coordinates.
-Enemies and particles advance through ordinary native simulation for 135 / 105 /
-50 ticks, then freeze. Explosions, muzzle flashes and projectiles come from that
-simulation. Every camera frame checks the frozen tick and arena checksum.
-The helper never opens an audio device or reads/writes player settings, profiles
-or saves. HUD counters are suppressed; first-person weapon sprites use the native
-OAM compositor. Their depth mask keeps them attached to the camera during mouse
-parallax. The first-person camera sweep is smaller than the third-person orbit.
+The encounters advance for 135 / 105 / 25 ticks, respectively. The isolated
+export checks the tick and world checksum before and after extracting artwork.
+It never opens an audio device or reads/writes profiles, settings or saves.
+Transient hurt-palette flashes are omitted from the long freezes: world assets
+use the same original level palette as the wall archive.
 
-All native graphics switches are enabled, including AA, AF, AO and motion blur
-(mask 15). Classic gameplay, enhanced weapons, third-person, jump and corpse
-retention are enabled. These are base-game scenes, without third-party mods.
-As with the normal renderer, individual effects need suitable geometry: water
-reflections are visible in the Compound scene.
+`export.inc` reads live map heights and side textures, frozen actor frames and
+directions, shadow masks, native surface stains and edge stains, water glints
+and sky artwork. First-person weapons come from the native OAM compositor.
+`export.py` builds complete directed wall spans and uses the existing validated
+convex floor loops. It packs images with extruded borders and checks every
+packed image against its native RGBA bytes. No ROM, executable or raw map is
+placed in the website.
+
+The browser shares `geometry.js` with the level viewer. Textures retain nearest
+magnification, mipmaps and anisotropic filtering. It adds depth-tested sprites,
+native shadow footprints, mirrored-camera water reflections, MSAA, screen-space
+ambient occlusion, sky light shafts and subtle camera motion blur. These are
+browser implementations of the enhancements, not pixel-identical Vulkan output.
+Surface detail and ripple phase are baked at the frozen tick; water reflections
+update with the camera. The weapon overlay is drawn after world postprocessing.
+
+`hero-camera.js` fixes first-person position to the exported native view origin.
+Time and pointer input change yaw/pitch only: no orbit, translation or bob.
+Third person keeps its slow orbit. Portrait screens widen vertical FOV instead
+of pulling the camera backwards. Desktop off-axis framing and the view weapon
+share the same projection center.
 
 ## Rebuild on Windows
 
-Use your own European ROM, a Vulkan-capable GPU, MSVC, Python, Pillow and FFmpeg
-with the libx264 encoder. First build `ssa_native_vulkan_check` in the repository's
-normal CMake Release build. The helper links that build's static libraries;
-they must match the capture source revision. No engine source needs changing.
+Use your own European ROM, MSVC, Python and Pillow. Build the native
+`ssa_native_vulkan_check` Release target first. The export links those engine
+libraries but never invokes Vulkan or a native renderer. Libraries and headers
+must belong to the same source revision. No engine code is modified.
 
 ```powershell
-python tools/site_hero/build.py --build build/native-windows --output build/site-hero-capture
-python tools/site_hero/encode.py --capture build/site-hero-capture/capture.exe --rom orig/SSA.gba --ffmpeg C:/Tools/ffmpeg.exe --output site/assets/hero --evidence build/site-hero-capture/evidence
+python tools/site_hero/build.py --build build/native-windows --output build/site-hero-three/exporter --export
+python tools/site_hero/export.py --exporter build/site-hero-three/exporter/export.exe --rom orig/SSA.gba --evidence build/site-hero-three/export
 ```
 
-`build.py` uses `vswhere`; `--visual-studio` can select an installation explicitly.
-Never put the ROM, executable or raw capture files in `site/`.
+Serve `site/` locally to review all three scenes. Posters are 1536 by 864 WebP
+captures from this Three.js renderer at time zero. `capture.c` retains the older
+offline photography entry point and `encode.py` for historical native-renderer
+evidence; neither is used by this website pipeline.
 
-Each 10-second, 24 FPS H.264 file is 1920×864: the left 1536×864 contains RGB;
-the upper-right 384×216 contains averaged inverse depth (64 / view depth).
-The remaining right-hand area is black. Color and depth share one decoder and
-cannot drift apart. Videos contain no audio track. Posters are WebP.
+Only the selected scene loads. At most two layers exist during a dissolve.
+Disposed layers abort fetches and release textures, image bitmaps, geometry,
+targets and contexts. Render size is bounded at 1600 by 1000 pixels and DPR 1.5;
+reflections are bounded at 768 pixels wide. Pause, offscreen, hidden-tab and
+route changes stop drawing. Paused resize repaints once. Reduced motion and
+Save-Data initially request only a still; Play explicitly enables 3D. Failed
+assets, unavailable WebGL2 and lost contexts retain the poster and controls.
 
-The browser uses a small WebGL pass, limited to 1920×1080 drawing pixels, and
-uploads video textures only for new decoded frames. At most two scene layers
-exist during a dissolve. Old decoders, textures and contexts are released.
-Pause, offscreen, hidden-tab and route changes suspend decoding and drawing.
-Reduced motion and Save-Data start with stills and no video downloads; visitors
-can explicitly start playback. Missing WebGL, failed media or lost contexts
-leave the still image and scene controls usable.
-
-Run `node scripts/test_site_hero.mjs` and the existing site checks. Browser checks
-also cover camera cycling, parallax, responsive framing, paused resizing,
-resource cleanup and the fallback paths. Capture provenance and local browser
-evidence for this version are recorded in `analysis/site-hero-2026-12-28.md`.
+Run `node scripts/test_site_hero.mjs` and the other ten site checks. Browser
+evidence covers GPU draw suspension, actual camera origins, natural cycling,
+six viewport sizes, rapid selection/disposal and fallback paths. See
+`analysis/site-hero-three-2026-12-28.md`. Earlier photography evidence remains
+historical in `analysis/site-hero-2026-12-28.md` and its dated build directory.

@@ -21,7 +21,7 @@ typedef struct Scene {unsigned level,weapon,first_person,ticks;double x,y,headin
 static const Scene scenes[]={
     {0,2,1,130,-3700,2048,16384,112,"herkat"},
     {3,6,0,100,-2100,768,49152,210,"compound"},
-    {10,10,1,45,-192,-3220,32768,112,"fort"}
+    {10,10,1,20,-192,-3220,32768,112,"fort"}
 };
 static void weapon_only(SsaNativeGame *g,uint8_t mask[38400]){
     SsaSpriteDispatch dispatch=g->sprites;SsaWeaponObject objects[84];
@@ -35,11 +35,20 @@ static void weapon_only(SsaNativeGame *g,uint8_t mask[38400]){
     unsigned visible=0;for(unsigned i=0;i<38400;++i){mask[i]=(uint8_t)(a[i]==b[i]);visible+=mask[i];}
     REQUIRE(visible>100);fprintf(stderr,"native first-person weapon %u: %u opaque source pixels\n",g->gameplay.weapon.current,visible);
 }
+#ifdef SSA_HERO_EXPORT
+#include "export.inc"
+#endif
 int main(int argc,char **argv){
+#ifdef SSA_HERO_EXPORT
+    REQUIRE(argc==5);
+    unsigned scene=(unsigned)atoi(argv[2]),frames=1,width=320,height=180;
+    double amplitude=0;REQUIRE(scene<3);
+#else
     REQUIRE(argc==7);
     unsigned scene=(unsigned)atoi(argv[2]),frames=(unsigned)atoi(argv[3]);
     unsigned width=(unsigned)atoi(argv[4]),height=(unsigned)atoi(argv[5]);
     double amplitude=atof(argv[6]);REQUIRE(scene<3&&frames>0&&width>=320&&height>=180&&width%8==0&&height%8==0);
+#endif
     FILE *file=fopen(argv[1],"rb");uint8_t *rom=malloc(0x800000);SsaNativeGame *g=calloc(1,sizeof *g);
     REQUIRE(file&&rom&&g&&fread(rom,1,0x800000,file)==0x800000);fclose(file);
     const Scene *s=&scenes[scene];SsaNativeCarry carry={0};
@@ -94,6 +103,10 @@ int main(int argc,char **argv){
         if(a->owned && a->entity.type>=0xcd && a->entity.type<=0xd8)fprintf(stderr,"authored enemy %x room %d at %d %d state %u\n",a->entity.type,a->entity.sector,a->entity.body.x/65536,a->entity.body.y/65536,a->activation.state);
     }
     fprintf(stderr,"PASS %u original pickup placements retained\n",pickup_count);
+#ifdef SSA_HERO_EXPORT
+    export_scene(g,s,argv[3],argv[4],pickup_count);
+    ssa_native_game_free(g);free(g);free(rom);return 0;
+#endif
     uint8_t weapon_mask[38400]={0};if(s->first_person)weapon_only(g,weapon_mask);
     SsaVulkanRenderer *vk=ssa_vulkan_open();REQUIRE(vk);SsaPcRenderer renderer={0};renderer.hardware=ssa_vulkan_backend(vk);
     REQUIRE(ssa_pc_renderer_resize(&renderer,width,height)==1);

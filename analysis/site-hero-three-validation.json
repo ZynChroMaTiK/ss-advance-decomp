@@ -1,0 +1,422 @@
+{
+  "status": "PASS",
+  "base_commit": "5f98174cc8d616f592d1e2d3ee16eec3590f4a1e",
+  "scenes": [
+    {
+      "scene": "herkat",
+      "tick": 135,
+      "checksum": 392920513,
+      "actors": 19,
+      "pickups": 11,
+      "surfaces": 92,
+      "walls": 469,
+      "atlases": 4,
+      "json_sha256": "6e203f879930a28c8b74e31688dda4d4aadc631c200f0ca2935afc72f6cd01f0"
+    },
+    {
+      "scene": "compound",
+      "tick": 105,
+      "checksum": 3718022536,
+      "actors": 61,
+      "pickups": 41,
+      "surfaces": 178,
+      "walls": 677,
+      "atlases": 7,
+      "json_sha256": "76251254e851ea3d52883d25b1d8196905742f760c1bd04efcab65e6cc9a7853"
+    },
+    {
+      "scene": "fort",
+      "tick": 25,
+      "checksum": 1440977239,
+      "actors": 45,
+      "pickups": 20,
+      "surfaces": 189,
+      "walls": 788,
+      "atlases": 7,
+      "json_sha256": "294c5c90562ff4838747e95676cd95bfd4d60622beb1f883f7fa80f1bad184ee"
+    }
+  ],
+  "browser_camera": {
+    "status": "PASS",
+    "results": [
+      {
+        "id": "herkat",
+        "initial": {
+          "ready": true,
+          "loaded": true,
+          "level": 0,
+          "actors": 19,
+          "pickups": 11,
+          "firstPerson": true,
+          "eye": [
+            -57.8125,
+            1.5,
+            -32
+          ],
+          "quaternion": [
+            -0.008838604588641436,
+            -0.7070515391885698,
+            -0.008838604588641434,
+            0.7070515391885699
+          ],
+          "viewOrigin": [
+            -3700,
+            2048,
+            96
+          ],
+          "seconds": 0,
+          "geometries": 78,
+          "textures": 53,
+          "water": 2
+        },
+        "moved": {
+          "loaded": true,
+          "level": 0,
+          "actors": 19,
+          "pickups": 11,
+          "firstPerson": true,
+          "eye": [
+            -57.8125,
+            1.5,
+            -32
+          ],
+          "quaternion": [
+            -0.00303635126136898,
+            -0.7290190042641865,
+            -0.0032339304901964935,
+            0.6844790819932016
+          ],
+          "viewOrigin": [
+            -3700,
+            2048,
+            96
+          ],
+          "seconds": 4,
+          "geometries": 80,
+          "textures": 55,
+          "water": 2
+        }
+      },
+      {
+        "id": "compound",
+        "initial": {
+          "ready": true,
+          "loaded": true,
+          "level": 3,
+          "actors": 61,
+          "pickups": 41,
+          "firstPerson": false,
+          "eye": [
+            -29.45646453125,
+            4.78125,
+            -8.292757515625
+          ],
+          "quaternion": [
+            -0.13908882443502754,
+            0.5227192458961406,
+            0.0869066968596953,
+            0.8365800110736505
+          ],
+          "viewOrigin": [
+            -1799.21373,
+            730.736481,
+            256
+          ],
+          "seconds": 0,
+          "geometries": 96,
+          "textures": 34,
+          "water": 1
+        },
+        "moved": {
+          "loaded": true,
+          "level": 3,
+          "actors": 61,
+          "pickups": 41,
+          "firstPerson": false,
+          "eye": [
+            -28.97235747644045,
+            4.90625,
+            -9.593300412885588
+          ],
+          "quaternion": [
+            -0.13606780864982798,
+            0.6008746641943998,
+            0.10472831716982034,
+            0.7806837829500998
+          ],
+          "viewOrigin": [
+            -1799.21373,
+            730.736481,
+            256
+          ],
+          "seconds": 4,
+          "geometries": 98,
+          "textures": 35,
+          "water": 1
+        }
+      },
+      {
+        "id": "fort",
+        "initial": {
+          "ready": true,
+          "loaded": true,
+          "level": 10,
+          "actors": 45,
+          "pickups": 20,
+          "firstPerson": true,
+          "eye": [
+            -3,
+            3.5,
+            50.25
+          ],
+          "quaternion": [
+            -7.653843172204872e-19,
+            -0.9999218760172474,
+            -0.012499674481709789,
+            6.122755624309693e-17
+          ],
+          "viewOrigin": [
+            -192,
+            -3216,
+            224
+          ],
+          "seconds": 0,
+          "geometries": 76,
+          "textures": 31,
+          "water": 0
+        },
+        "moved": {
+          "loaded": true,
+          "level": 10,
+          "actors": 45,
+          "pickups": 20,
+          "firstPerson": true,
+          "eye": [
+            -3,
+            3.5,
+            50.25
+          ],
+          "quaternion": [
+            0.00013970961252554373,
+            -0.9994940819868067,
+            -0.004433758746482209,
+            -0.03149448107133519
+          ],
+          "viewOrigin": [
+            -192,
+            -3216,
+            224
+          ],
+          "seconds": 4,
+          "geometries": 76,
+          "textures": 31,
+          "water": 0
+        }
+      }
+    ],
+    "errors": []
+  },
+  "browser_lifecycle": {
+    "status": "PASS",
+    "results": [
+      "real Three.js; no video elements or film requests",
+      "automatic active-time scene cycle",
+      "pause stops GPU draws",
+      "paused resize 1440 stays paused",
+      "paused resize 1024 stays paused",
+      "paused resize 768 stays paused",
+      "paused resize 390 stays paused",
+      "paused resize 320 stays paused",
+      "offscreen stops draws",
+      "other route stops draws",
+      "hidden tab stops draws",
+      "rapid switch disposes old worlds",
+      "reduced starts with still",
+      "reduced keeps scene controls/download usable",
+      "explicit Play enables reduced-motion 3D",
+      "save-data starts with still",
+      "save-data keeps scene controls/download usable",
+      "no-webgl keeps scene controls/download usable",
+      "failed-world keeps scene controls/download usable",
+      "context-lost keeps scene controls/download usable",
+      "no-js keeps scene controls/download usable"
+    ],
+    "errors": []
+  },
+  "site_checks": [
+    "test_site.mjs",
+    "test_site_audit.py",
+    "test_site_documents.py",
+    "test_site_explorer_controls.mjs",
+    "test_site_graphics.mjs",
+    "test_site_graphics.py",
+    "test_site_hero.mjs",
+    "test_site_http.py",
+    "test_site_routes.mjs",
+    "test_site_viewer_loading.mjs",
+    "test_site_wiki.mjs"
+  ],
+  "design_lint": {
+    "fails": 0,
+    "reflex": 2,
+    "warns": 0,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 2,
+    "dismissed": 3,
+    "notes": 1,
+    "files": 8,
+    "render": "ran"
+  },
+  "design_preferences_retained": [
+    "Original game fonts",
+    "Original green heading emphasis"
+  ],
+  "engine_preservation": {
+    "status": "PASS",
+    "engine_files_compared": 473,
+    "changed": [],
+    "normalization": "CRLF to LF",
+    "source_commit": "5f98174cc8d616f592d1e2d3ee16eec3590f4a1e"
+  },
+  "assets": {
+    "site/assets/hero/compound-actors-0.png": {
+      "bytes": 81631,
+      "sha256": "5d67b249c727799ba62bebeda0b9d335da50567794f7d089270d6db38918ad97"
+    },
+    "site/assets/hero/compound-actors-sky.png": {
+      "bytes": 10764,
+      "sha256": "03141b1b720a85bb8bc8a3cbb900a4fa5881c6c3e18a9a60a264884f80ada83b"
+    },
+    "site/assets/hero/compound-surfaces-0.png": {
+      "bytes": 296823,
+      "sha256": "d0f12ea59607e398c3c86d493f135354207ed09a90d7f3adc95f180ce8d91700"
+    },
+    "site/assets/hero/compound-surfaces-1.png": {
+      "bytes": 248196,
+      "sha256": "9d6e2cb5f608879c0d46ca08e347e181b6411d38f6afcd5b58ef1343a810d134"
+    },
+    "site/assets/hero/compound-surfaces-2.png": {
+      "bytes": 198109,
+      "sha256": "f2c2725517af71e1c1dd411a3afe0b0ca3df8e67e7b8a9ef83cfb8d203fc5b51"
+    },
+    "site/assets/hero/compound-surfaces-3.png": {
+      "bytes": 171244,
+      "sha256": "57041a816cdb98c5e45ffee58f436f18cddd90c975b19e3b4efae6336d5e7021"
+    },
+    "site/assets/hero/compound-surfaces-4.png": {
+      "bytes": 317545,
+      "sha256": "67deeccea47764991386d719901ab40747122bf8962e4b490f983938c44be1ed"
+    },
+    "site/assets/hero/compound-surfaces-5.png": {
+      "bytes": 186439,
+      "sha256": "d5118f0bcb094e38b66885976e4a56f2db977dcb6cbfd8c3f2ca3362f915b5fa"
+    },
+    "site/assets/hero/compound.json": {
+      "bytes": 210831,
+      "sha256": "76251254e851ea3d52883d25b1d8196905742f760c1bd04efcab65e6cc9a7853"
+    },
+    "site/assets/hero/compound.webp": {
+      "bytes": 174610,
+      "sha256": "33379eb5d95b04d3b1841637f6a3ea9cda608e4572c1701ad0fa00c0b3c09c25"
+    },
+    "site/assets/hero/fort-actors-0.png": {
+      "bytes": 116128,
+      "sha256": "ac4cf5b8d927efb12b97c942e7fb46ae020e511b17216c49a50ecd78b7472365"
+    },
+    "site/assets/hero/fort-actors-sky.png": {
+      "bytes": 29838,
+      "sha256": "5fc5b2002288253d8e9c8e47de0d139d60f174ed3b3fe3141ac7d71581e55ef6"
+    },
+    "site/assets/hero/fort-actors-weapon.png": {
+      "bytes": 3454,
+      "sha256": "b9b1318c0c78f79b35ab8907954e136e4337142818b5e10f9439ad434906301f"
+    },
+    "site/assets/hero/fort-surfaces-0.png": {
+      "bytes": 320588,
+      "sha256": "5975ff5faa8241839f7a06ef3d8331df7b05fd855c0b761072ef418bacb1a3aa"
+    },
+    "site/assets/hero/fort-surfaces-1.png": {
+      "bytes": 211334,
+      "sha256": "65d23777c950d565135e9d13fa5e3bc81fb382df11cbbcaabf8cd051c887eea8"
+    },
+    "site/assets/hero/fort-surfaces-2.png": {
+      "bytes": 337522,
+      "sha256": "d6f0d0baf816ab67f431f5945fbf8b2dbcbacba533110bbfc3899fd7263f76e9"
+    },
+    "site/assets/hero/fort-surfaces-3.png": {
+      "bytes": 275099,
+      "sha256": "d61cf6fd9d788d79c755e0c072daccdcf357507894238bfeaed1c7532d67ebc7"
+    },
+    "site/assets/hero/fort-surfaces-4.png": {
+      "bytes": 342105,
+      "sha256": "90b689ef7ebee96046a9e05adf68f9058544d5e526dbba03b22b2c6b8e7f4953"
+    },
+    "site/assets/hero/fort-surfaces-5.png": {
+      "bytes": 118042,
+      "sha256": "c064fe880318a75f63bc868c65625fcfa66eff46dccab33f1495f071acacf2a4"
+    },
+    "site/assets/hero/fort.json": {
+      "bytes": 234543,
+      "sha256": "294c5c90562ff4838747e95676cd95bfd4d60622beb1f883f7fa80f1bad184ee"
+    },
+    "site/assets/hero/fort.webp": {
+      "bytes": 132470,
+      "sha256": "de9219d8609d53b3c6ebc1a2a9a6046ab283c2f70e829442c102ddce9b04d331"
+    },
+    "site/assets/hero/herkat-actors-0.png": {
+      "bytes": 43509,
+      "sha256": "259dbdcc88d5461c8c18e05269d952e9654504a1846f5b5a1b9fcf9837d25299"
+    },
+    "site/assets/hero/herkat-actors-sky.png": {
+      "bytes": 10764,
+      "sha256": "03141b1b720a85bb8bc8a3cbb900a4fa5881c6c3e18a9a60a264884f80ada83b"
+    },
+    "site/assets/hero/herkat-actors-weapon.png": {
+      "bytes": 2638,
+      "sha256": "29397a737c90e86cb6628ab9b8621b4171c5f85844e69c10450adf5ebc25454b"
+    },
+    "site/assets/hero/herkat-surfaces-0.png": {
+      "bytes": 324590,
+      "sha256": "a15258af2613bdc0c4f6861adaca4f45a23fe65caa545f0ad441ea2228115294"
+    },
+    "site/assets/hero/herkat-surfaces-1.png": {
+      "bytes": 327784,
+      "sha256": "1be9e9e6db05597ae80d879d4676a7c6e96d9e8fb584529a6f27b732e0aff6b8"
+    },
+    "site/assets/hero/herkat-surfaces-2.png": {
+      "bytes": 278383,
+      "sha256": "4663beaef348fa8868509bf5e9fd458b437413098b03b468767d5225b3ae9c0a"
+    },
+    "site/assets/hero/herkat.json": {
+      "bytes": 138287,
+      "sha256": "6e203f879930a28c8b74e31688dda4d4aadc631c200f0ca2935afc72f6cd01f0"
+    },
+    "site/assets/hero/herkat.webp": {
+      "bytes": 106826,
+      "sha256": "db5c2282812a150092fc201ceaae12b8af9a9feb33a6c89e6837fb107f29af8d"
+    },
+    "site/hero.js": {
+      "sha256": "6f9caa38d8bb7ec12f8ea85c5f82e4b78e61c6f0cff15471542cdf4e38b7f11b",
+      "normalization": "LF"
+    },
+    "site/hero-world.js": {
+      "sha256": "c4e6003f1d2d1c2b80f184fa9a38044fed8bed2d1b7304007c150e63ca9c84c4",
+      "normalization": "LF"
+    },
+    "site/hero-camera.js": {
+      "sha256": "c848b1c4d564f6034d779f126db61ec4ec97b463643373e364283e48d80eb0df",
+      "normalization": "LF"
+    },
+    "site/hero-scenes.js": {
+      "sha256": "db2205ad8683784a3c3848d75ec408968621200663c606791490cb616e56d79b",
+      "normalization": "LF"
+    }
+  },
+  "limitations": [
+    "Three.js effects are browser equivalents, not pixel-identical Vulkan output.",
+    "Surface stains and water ripple phase are baked at the frozen native tick; reflections are rendered live.",
+    "Headless Chrome/SwiftShader checks do not establish physical-device FPS or mobile hardware performance."
+  ],
+  "evidence_directory": "build/site-hero-three-2026-12-28"
+}

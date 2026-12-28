@@ -13,6 +13,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--build', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--export', action='store_true', help='Export frozen world geometry and artwork instead of a camera film')
     parser.add_argument('--visual-studio', type=Path, help='Installation directory; otherwise locate with vswhere')
     args = parser.parse_args()
     build, output = args.build.resolve(), args.output.resolve()
@@ -30,10 +31,12 @@ def main():
     project = ET.parse(build / 'ssa_native_vulkan_check.vcxproj')
     dependencies = next(e.text for e in project.findall('.//m:AdditionalDependencies', ns) if e.text.startswith('Release'))
     libraries = [str(build / path) if '\\' in path else path for path in dependencies.split(';') if path and not path.startswith('%(')]
+    name = 'export' if args.export else 'capture'
     arguments = ['/nologo', '/O2', '/MD', '/std:c11', '/D_CRT_SECURE_NO_WARNINGS',
                  '/I'+str(source / 'include'), '/I'+str(source / 'platform/win32'),
-                 str(source / 'tools/site_hero/capture.c'), '/Fo'+str(output / 'capture.obj'),
-                 '/Fe'+str(output / 'capture.exe'), '/link', *libraries]
+                 *(['/DSSA_HERO_EXPORT'] if args.export else []),
+                 str(source / 'tools/site_hero/capture.c'), '/Fo'+str(output / (name+'.obj')),
+                 '/Fe'+str(output / (name+'.exe')), '/link', *libraries]
     response = output / 'capture.rsp'
     response.write_text('\n'.join('"'+arg+'"' for arg in arguments), encoding='utf-8')
     command = output / 'compile.cmd'

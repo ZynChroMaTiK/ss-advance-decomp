@@ -1,113 +1,5 @@
 import {HERO_SCENES, HERO_FORMAT, HeroPlayback} from './hero-scenes.js';
 
-// Two native-camera layers overlap only during a scene dissolve. Each layer
-// owns its decoder/context, and releases both when it leaves. The small depth
-// warp adds mouse parallax; it does not simulate the game or invent geometry.
-function createDepthPlayer(canvas, scene, failed) {
-  const gl = canvas.getContext('webgl', {alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'low-power'});
-  if (!gl) return null;
-  const vertex = `attribute vec2 p; varying vec2 uv;
-    void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
-  const fragment = `precision mediump float;
-    uniform sampler2D frame; uniform vec2 crop, pointer; uniform float anchor; varying vec2 uv;
-    float depthAt(vec2 p){
-      return texture2D(frame,vec2(.8+p.x*.2,.75+p.y*.25)).r;
-    }
-    void main(){
-      vec2 base=(uv-.5)*crop*.97+vec2(.5+(1.-crop.x)*(anchor-.5),.5);
-      vec2 shift=pointer*vec2(.035,.022);
-      vec2 p=base+shift*depthAt(base);
-      p=clamp(base+shift*depthAt(p),vec2(.002),vec2(.998));
-      gl_FragColor=vec4(texture2D(frame,vec2(p.x*.8,p.y)).rgb,1.);
-    }`;
-  const shaders = [];
-  function compile(type, source) {
-    const shader = gl.createShader(type); shaders.push(shader);
-    gl.shaderSource(shader, source); gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error('Hero shader unavailable');
-    return shader;
-  }
-  let program, buffer, texture, disposed = false, ready = false, broken = false;
-  const video = document.createElement('video');
-  video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
-  video.preload = 'auto'; video.disablePictureInPicture = true;
-  const release = () => {
-    if (disposed) return;
-    disposed = true; video.pause(); video.removeAttribute('src'); video.load();
-    gl.deleteTexture(texture); gl.deleteBuffer(buffer); gl.deleteProgram(program);
-    shaders.forEach(shader => gl.deleteShader(shader));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-  };
-  try {
-    program = gl.createProgram();
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error('Hero program unavailable');
-    gl.useProgram(program);
-    gl.uniform1f(gl.getUniformLocation(program, 'anchor'), scene.focus);
-    buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
-    const p = gl.getAttribLocation(program, 'p');
-    gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
-    texture = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-  } catch { release(); return null; }
-  const crop = gl.getUniformLocation(program, 'crop'), pointer = gl.getUniformLocation(program, 'pointer');
-  let lastFrame = -1, lastX = NaN, lastY = NaN, resized = true, starting = false, wanted = false;
-  const fail = () => {
-    if (!disposed && !broken) {
-      broken = true; video.pause(); video.removeAttribute('src'); video.load();
-      failed();
-    }
-  };
-  video.addEventListener('error', fail);
-  canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); fail(); });
-  video.src = scene.video;
-  function start() {
-    if (disposed || broken || starting || !wanted || !video.paused) return;
-    starting = true;
-    video.play().catch(error => {
-      // pause()/unload() may interrupt a pending play on a route change.
-      if (error.name !== 'AbortError') fail();
-    }).finally(() => {
-      starting = false;
-      // A fast hide/show can request play before the aborted promise settles.
-      // Reapply the latest intent, never the intent that started that promise.
-      if (wanted && video.paused && !broken && !disposed) start();
-    });
-  }
-  return {
-    video,
-    play() { wanted = true; start(); },
-    pause() { wanted = false; video.pause(); },
-    resize(width, height) {
-      const scale = Math.min(devicePixelRatio || 1, 1.5, 1920 / width, 1080 / height);
-      canvas.width = Math.max(1, Math.round(width * scale)); canvas.height = Math.max(1, Math.round(height * scale));
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      const ratio = width / height / (HERO_FORMAT.width / HERO_FORMAT.height);
-      gl.uniform2f(crop, Math.min(1, ratio), Math.min(1, 1 / ratio)); resized = true;
-    },
-    draw(x, y) {
-      if (disposed || broken || video.readyState < 2) return false;
-      if (video.videoWidth !== HERO_FORMAT.packedWidth || video.videoHeight !== HERO_FORMAT.height) { fail(); return false; }
-      const frame = video.getVideoPlaybackQuality?.().totalVideoFrames ?? Math.floor(video.currentTime * HERO_FORMAT.fps);
-      if (frame !== lastFrame || !ready) {
-        try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); }
-        catch { fail(); return false; }
-      } else if (!resized && Math.abs(lastX-x) < .0001 && Math.abs(lastY-y) < .0001) return ready;
-      gl.uniform2f(pointer, x, y); gl.drawArrays(gl.TRIANGLES, 0, 6);
-      lastFrame = frame; lastX = x; lastY = y; resized = false; ready = true;
-      return true;
-    },
-    dispose:release
-  };
-}
-
 export function createCombatHero(root) {
   const stage = root.querySelector('.hero-scenes'), page = root.closest('.page');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -121,11 +13,14 @@ export function createCombatHero(root) {
     if (width && height && layer.player) {
       layer.player.resize(width, height);
       // Resizing clears a WebGL drawing buffer, even with playback paused.
-      // Repaint the retained frame once; do not resume a decoder or RAF loop.
-      layer.player.draw(point.x, point.y);
+      // Repaint the retained camera pose once; do not resume the RAF loop.
+      if (layer.player.draw(point.x, point.y, state.elapsed/1000)) {
+        layer.element.classList.add('has-motion');
+        if (layer === current) root.dataset.rendering = 'three';
+      }
     }
   }
-  function destroy(layer) { clearTimeout(layer.timer); layer.player?.dispose(); layer.element.remove(); }
+  function destroy(layer) { layer.disposed = true; clearTimeout(layer.timer); layer.player?.dispose(); layer.element.remove(); }
   function controls() {
     name.textContent = HERO_SCENES[state.index].name;
     choices.forEach((button, index) => {
@@ -136,20 +31,28 @@ export function createCombatHero(root) {
     pause.setAttribute('aria-label', state.paused ? 'Play scene motion and cycling' : 'Pause scene motion and cycling');
     root.dataset.playing = String(state.playing);
   }
-  function ensurePlayer() {
+  async function ensurePlayer() {
     if (!current || current.attempted || !state.playing) return;
-    const layer = current; layer.attempted = true;
-    const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
-    layer.element.append(canvas);
-    layer.player = createDepthPlayer(canvas, HERO_SCENES[state.index], () => {
-      layer.element.classList.remove('has-motion');
+    const layer = current; layer.attempted = true; layer.pending = true;
+    const fallback = () => {
+      layer.pending = false; layer.element.classList.remove('has-motion');
       if (layer === current) root.dataset.rendering = 'poster';
-    });
-    if (!layer.player) { canvas.remove(); root.dataset.rendering = 'poster'; }
-    fit(layer);
+    };
+    try {
+      // Reduced motion / Save-Data do not even download Three.js until Play.
+      const {createWorldPlayer} = await import('./hero-world.js');
+      if (disposed || layer.disposed || layer !== current) return;
+      const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
+      layer.element.append(canvas);
+      layer.player = createWorldPlayer(canvas, layer.scene, fallback);
+      const ready = await layer.player.ready;
+      if (disposed || layer.disposed || layer !== current) return;
+      layer.pending = false;
+      if (ready && state.onPage && state.inView && state.tabVisible) fit(layer);
+    } catch { fallback(); }
   }
   function changeScene(announce = false, initial = false) {
-    // Rapid manual input never leaves a backlog of decoders or delayed fades.
+    // Rapid manual input never leaves a backlog of worlds or delayed fades.
     for (const layer of layers) if (layer !== current) destroy(layer);
     layers = current ? [current] : [];
     const scene = HERO_SCENES[state.index];
@@ -161,8 +64,7 @@ export function createCombatHero(root) {
     }
     const previous = current;
     element.style.setProperty('--hero-focus', `${scene.focus*100}%`);
-    previous?.player?.pause();
-    current = {element, attempted:false, player:null}; layers.push(current);
+    current = {element, scene, attempted:false, pending:false, player:null}; layers.push(current);
     // Only the first still is eager. Other scenes load when actually selected.
     element.getBoundingClientRect(); element.classList.add('is-current');
     if (previous) {
@@ -178,11 +80,11 @@ export function createCombatHero(root) {
     raf = 0;
     if (disposed || !state.playing) return;
     const delta = lastTime ? time-lastTime : 0; lastTime = time;
-    if (state.advance(delta)) changeScene();
+    if (!current.pending && state.advance(delta)) changeScene();
     const ease = 1-Math.exp(-Math.min(delta, 100)/140);
     point.x += (target.x-point.x)*ease; point.y += (target.y-point.y)*ease;
-    if (current.player?.draw(point.x, point.y)) {
-      current.element.classList.add('has-motion'); root.dataset.rendering = 'depth';
+    if (current.player?.draw(point.x, point.y, state.elapsed/1000)) {
+      current.element.classList.add('has-motion'); root.dataset.rendering = 'three';
     }
     if (!raf) raf = requestAnimationFrame(animate);
   }
@@ -190,11 +92,10 @@ export function createCombatHero(root) {
     if (disposed) return;
     controls();
     if (state.playing) {
-      ensurePlayer(); current.player?.play();
+      ensurePlayer();
       if (!raf) raf = requestAnimationFrame(animate);
     } else {
       if (raf) cancelAnimationFrame(raf); raf = 0; lastTime = 0;
-      for (const layer of layers) layer.player?.pause();
     }
   }
   function choose(index) { state.select(index); changeScene(true); }
@@ -227,7 +128,7 @@ export function createCombatHero(root) {
   root.addEventListener('pointermove', pointer); root.addEventListener('pointerleave', leave);
   changeScene(false, true); route(); visibility();
   root.querySelector('.hero-controls').hidden = false;
-  return {dispose() {
+  return {inspect() { return current?.player?.inspect() ?? null; },dispose() {
     disposed = true; cancelAnimationFrame(raf); layers.forEach(destroy);
     routeObserver.disconnect(); intersection.disconnect(); resize.disconnect();
     document.removeEventListener('visibilitychange', visibility); motion.removeEventListener('change', preference);
