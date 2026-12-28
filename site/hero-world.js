@@ -4,9 +4,9 @@ import {heroCameraPose,heroActorDirection,toWorld} from './hero-camera.js';
 
 const quadVertex=`varying vec2 uv0;
 void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}`;
-const skyFragment=`uniform sampler2D art;uniform float yaw,pitch,aspect,lensShift;varying vec2 uv0;
+const skyFragment=`uniform sampler2D art;uniform float yaw,pitch,aspect;varying vec2 uv0;
 void main(){
- float u=yaw/6.28318530718+.09375+(uv0.x-.5-lensShift*.5)*aspect*.125;
+ float u=yaw/6.28318530718+.09375+(uv0.x-.5)*aspect*.125;
  float v=.5-((1.-uv0.y)-1.071* tan(pitch))/.75*.5;
  gl_FragColor=texture2D(art,vec2(fract(u),clamp(v,.005,.995)));
  #include <colorspace_fragment>
@@ -66,14 +66,14 @@ export function createWorldPlayer(canvas, specification, failed=()=>{}) {
   const overlay=new T.Scene(),overlayCamera=new T.OrthographicCamera(0,1,1,0,-10,10);
   const background=new T.Scene(),postScene=new T.Scene(),flatCamera=new T.Camera();
   const resources=new Set(),textures=new Map(),actors=[],waterGroups=new Map(),abort=new AbortController();
-  let data,disposed=false,broken=false,loaded=false,width=1,height=1,seconds=0,shift=0,firstFrame=true;
+  let data,disposed=false,broken=false,loaded=false,width=1,height=1,seconds=0,firstFrame=true;
   const own=resource=>{resources.add(resource);return resource;};
   const sceneTarget=own(new T.WebGLRenderTarget(1,1,{samples:Math.min(4,renderer.capabilities.maxSamples),depthBuffer:true}));
   sceneTarget.depthTexture=own(new T.DepthTexture(1,1,T.UnsignedIntType));
   const previous=new T.Matrix4(),viewProjection=new T.Matrix4(),inverseViewProjection=new T.Matrix4();
   const fullscreen=own(new T.PlaneGeometry(2,2));
   const skyMaterial=own(new T.ShaderMaterial({vertexShader:quadVertex,fragmentShader:skyFragment,depthTest:false,depthWrite:false,
-    uniforms:{art:{value:null},yaw:{value:0},pitch:{value:0},aspect:{value:1},lensShift:{value:0}}}));
+    uniforms:{art:{value:null},yaw:{value:0},pitch:{value:0},aspect:{value:1}}}));
   background.add(new T.Mesh(fullscreen,skyMaterial));
   const post=own(new T.ShaderMaterial({vertexShader:quadVertex,fragmentShader:postFragment,depthTest:false,depthWrite:false,
     uniforms:{colorMap:{value:sceneTarget.texture},depthMap:{value:sceneTarget.depthTexture},inverseProjection:{value:camera.projectionMatrixInverse},
@@ -164,7 +164,7 @@ export function createWorldPlayer(canvas, specification, failed=()=>{}) {
         const unit=screen?Math.min(height/160,width/240):actor.unit/64;
         const left=(direction.flip?-(frame.origin[0]+frame.size[0]):frame.origin[0])*unit;
         const bottom=-(frame.origin[1]+frame.size[1])*unit;
-        if(screen){mesh.position.set(width*(.5+shift*.5)+left,80*unit+bottom,0);mesh.quaternion.identity();}
+        if(screen){mesh.position.set(width*.5+left,80*unit+bottom,0);mesh.quaternion.identity();}
         else{mesh.position.fromArray(toWorld(actor.position));mesh.position.addScaledVector(right,left);mesh.position.y+=bottom;
           mesh.rotation.set(0,Math.atan2(-right.z,right.x),0);}
         mesh.scale.set(frame.size[0]*unit,frame.size[1]*unit,1);
@@ -175,7 +175,7 @@ export function createWorldPlayer(canvas, specification, failed=()=>{}) {
     const dir=new T.Vector3();view.getWorldDirection(dir);
     skyMaterial.uniforms.yaw.value=Math.atan2(dir.x,-dir.z);
     skyMaterial.uniforms.pitch.value=Math.asin(T.MathUtils.clamp(dir.y,-1,1));
-    skyMaterial.uniforms.aspect.value=view.aspect;skyMaterial.uniforms.lensShift.value=shift;renderer.render(background,flatCamera);
+    skyMaterial.uniforms.aspect.value=view.aspect;renderer.render(background,flatCamera);
   }
   function fail(){if(!disposed&&!broken){broken=true;abort.abort();failed();release();}}
   function release(){for(const resource of resources){if(resource.isTexture)resource.image?.close?.();resource.dispose();}resources.clear();renderer.dispose();}
@@ -198,14 +198,13 @@ export function createWorldPlayer(canvas, specification, failed=()=>{}) {
       camera.aspect=w/h;
       // Keep enough horizontal field of view on portrait screens without
       // pulling the first-person camera backwards out of the player.
-      camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(25))*Math.max(1,1.35/camera.aspect)));
+      const halfFov=T.MathUtils.degToRad((specification.fov??50)/2);
+      camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(halfFov)*Math.max(1,1.35/camera.aspect)));
       camera.updateProjectionMatrix();
-      // Off-axis framing leaves room for the desktop copy, without moving the
-      // first-person eye away from the player. Gun and flash share this center.
-      shift=w>=1000?.26:0;camera.projectionMatrix.elements[8]=-shift;
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+      // The sight line stays at the viewport center at every width. The native
+      // view weapon and muzzle flash use that same center, without a lens shift.
       overlayCamera.right=w;overlayCamera.top=h;overlayCamera.updateProjectionMatrix();
-      if(weapon){const scale=Math.min(h/160,w/240);weapon.position.set(w*(.5+shift*.5)-120*scale,0,0);weapon.scale.set(240*scale,160*scale,1);}
+      if(weapon){const scale=Math.min(h/160,w/240);weapon.position.set(w*.5-120*scale,0,0);weapon.scale.set(240*scale,160*scale,1);}
       for(const water of waterGroups.values())water.target.setSize(Math.min(768,sceneTarget.width),Math.max(1,Math.round(Math.min(768,sceneTarget.width)/camera.aspect)));
       firstFrame=true;
     },

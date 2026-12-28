@@ -4,7 +4,7 @@ export function createCombatHero(root) {
   const stage = root.querySelector('.hero-scenes'), page = root.closest('.page');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const state = new HeroPlayback(HERO_SCENES.length, motion.matches || !!navigator.connection?.saveData);
-  const pause = root.querySelector('[data-hero-pause]'), name = root.querySelector('[data-hero-name]');
+  const name = root.querySelector('[data-hero-name]');
   const choices = [...root.querySelectorAll('[data-hero-scene]')], live = root.querySelector('[data-hero-status]');
   let layers = [], current, raf = 0, lastTime = 0, disposed = false;
   const target = {x:0,y:0}, point = {x:0,y:0};
@@ -27,8 +27,6 @@ export function createCombatHero(root) {
       if (index === state.index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     });
-    pause.textContent = state.paused ? 'Play scenes' : 'Pause scenes';
-    pause.setAttribute('aria-label', state.paused ? 'Play scene motion and cycling' : 'Pause scene motion and cycling');
     root.dataset.playing = String(state.playing);
   }
   async function ensurePlayer() {
@@ -39,7 +37,7 @@ export function createCombatHero(root) {
       if (layer === current) root.dataset.rendering = 'poster';
     };
     try {
-      // Reduced motion / Save-Data do not even download Three.js until Play.
+      // Reduced motion / Save-Data use stills without downloading Three.js.
       const {createWorldPlayer} = await import('./hero-world.js');
       if (disposed || layer.disposed || layer !== current) return;
       const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
@@ -102,11 +100,10 @@ export function createCombatHero(root) {
   choices.forEach((button, index) => button.onclick = () => choose(index));
   root.querySelector('[data-hero-prev]').onclick = () => choose(state.index-1);
   root.querySelector('[data-hero-next]').onclick = () => choose(state.index+1);
-  pause.onclick = () => { state.paused = !state.paused; sync(); };
   function route() { state.onPage = !page.hidden; sync(); }
   function visibility() { state.tabVisible = !document.hidden; sync(); }
   function preference() {
-    if (motion.matches) state.paused = true;
+    state.paused = motion.matches || !!navigator.connection?.saveData;
     target.x = target.y = 0; sync();
   }
   function pointer(event) {

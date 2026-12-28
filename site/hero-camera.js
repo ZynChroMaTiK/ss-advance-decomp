@@ -13,7 +13,9 @@ export function heroCameraPose(world, seconds, pointer = {x:0,y:0}) {
   }
   const [x,y,z] = world.player, fx=Math.sin(heading), fy=Math.cos(heading);
   const target=[x+fx*240,y+fy*240,z+54];
-  const eye=[x-fx*170-Math.cos(heading)*200,y-fy*170+Math.sin(heading)*200,z+world.eyeHeight];
+  // A modest shoulder offset keeps Sam and the opposing ledge in the same
+  // central composition, including portrait crops and the ends of the orbit.
+  const eye=[x-fx*170-Math.cos(heading)*110,y-fy*170+Math.sin(heading)*110,z+world.eyeHeight];
   const orbit=Math.sin(phase)*.15+pointer.x*.045, dx=eye[0]-target[0], dy=eye[1]-target[1];
   return {position:toWorld([target[0]+dx*Math.cos(orbit)-dy*Math.sin(orbit),
     target[1]+dx*Math.sin(orbit)+dy*Math.cos(orbit),eye[2]+Math.sin(phase)*5+pointer.y*6]),target:toWorld(target)};

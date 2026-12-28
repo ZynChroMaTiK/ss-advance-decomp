@@ -38,8 +38,10 @@ update with the camera. The weapon overlay is drawn after world postprocessing.
 `hero-camera.js` fixes first-person position to the exported native view origin.
 Time and pointer input change yaw/pitch only: no orbit, translation or bob.
 Third person keeps its slow orbit. Portrait screens widen vertical FOV instead
-of pulling the camera backwards. Desktop off-axis framing and the view weapon
-share the same projection center.
+of pulling the camera backwards. The projection, view weapon and muzzle flash
+share the viewport center at every width. The third-person shoulder offset is
+110 native units, with a 58-degree vertical field of view to keep Sam and the
+far ledge inside the central composition. First-person scenes retain 50 degrees.
 
 ## Rebuild on Windows
 
@@ -61,9 +63,10 @@ evidence; neither is used by this website pipeline.
 Only the selected scene loads. At most two layers exist during a dissolve.
 Disposed layers abort fetches and release textures, image bitmaps, geometry,
 targets and contexts. Render size is bounded at 1600 by 1000 pixels and DPR 1.5;
-reflections are bounded at 768 pixels wide. Pause, offscreen, hidden-tab and
-route changes stop drawing. Paused resize repaints once. Reduced motion and
-Save-Data initially request only a still; Play explicitly enables 3D. Failed
+reflections are bounded at 768 pixels wide. Offscreen, hidden-tab and route
+changes stop drawing. Reduced motion and Save-Data use stills without loading
+Three.js, with scene selection available and no Play/Pause button. A motion
+preference change stops or resumes drawing; a stopped resize repaints once. Failed
 assets, unavailable WebGL2 and lost contexts retain the poster and controls.
 
 Run `node scripts/test_site_hero.mjs` and the other ten site checks. Browser
