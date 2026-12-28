@@ -1,0 +1,87 @@
+{
+  "result": "pass",
+  "version": "0.8.0-beta.2",
+  "date": "2026-12-28",
+  "operation": "Rebuild and replace the existing Beta 2 download without changing the version",
+  "source_base_commit": "f608af25226f844062432c2a36677ce84a4f2435",
+  "previous_tag_commit": "a2604919a45e18752b1024ead55e6fe23a0d0b44",
+  "archive_sha256": "a551b454491d93048489132306571ab00aa5920f6bae609d884b4648a6337095",
+  "archive_bytes": 1886044,
+  "archive_entries": 82,
+  "static_msvc_runtime": true,
+  "native_ctests": 53,
+  "site_checks": [
+    "test_site.mjs",
+    "test_site_audit.py",
+    "test_site_documents.py",
+    "test_site_explorer_controls.mjs",
+    "test_site_graphics.mjs",
+    "test_site_graphics.py",
+    "test_site_hero.mjs",
+    "test_site_http.py",
+    "test_site_routes.mjs",
+    "test_site_viewer_loading.mjs",
+    "test_site_wiki.mjs"
+  ],
+  "additional_checks": [
+    {
+      "name": "coop-original",
+      "exit": 0,
+      "seconds": 166.83
+    },
+    {
+      "name": "coop-frontend",
+      "exit": 0,
+      "seconds": 148.07
+    },
+    {
+      "name": "package-missing-rom",
+      "exit": 1,
+      "seconds": 0.34
+    },
+    {
+      "name": "package-renderer-0",
+      "exit": 0,
+      "seconds": 3.48
+    },
+    {
+      "name": "package-renderer-1",
+      "exit": 0,
+      "seconds": 3.52
+    },
+    {
+      "name": "package-renderer-2",
+      "exit": 0,
+      "seconds": 3.84
+    },
+    {
+      "name": "package-mod-tools",
+      "exit": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "mod-cache-progress",
+      "exit": 0,
+      "seconds": 77.69
+    }
+  ],
+  "packaged_renderers": [
+    "Software",
+    "GBA",
+    "Vulkan"
+  ],
+  "frames_per_renderer": 180,
+  "protected_runtime_files_changed": [],
+  "notes": [
+    "Published runtime code already matched the latest workspace; the only game source change since the original Beta 2 package is the censored achievement title.",
+    "The archive and VERSION remain named 0.8.0-beta.2; the new SHA-256 identifies the refreshed download.",
+    "Original release assets and metadata are preserved in the evidence directory.",
+    "The first package audit incorrectly expected a compiled version string. This frontend has none; the packaged VERSION and build report are the actual version sources. The initial diagnostic is preserved.",
+    "The generated native build report hashes the actual isolated checkout, including its checkout line endings."
+  ],
+  "scope_limits": [
+    "Automated hidden-window checks, not physical display/controller or LAN validation",
+    "No new FPS or full manual campaign claim"
+  ],
+  "evidence_directory": "build/beta2-rerelease-2026-12-28"
+}

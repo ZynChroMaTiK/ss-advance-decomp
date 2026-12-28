@@ -1,0 +1,41 @@
+name: Mod decoder sanitizers
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/mod-decoder-sanitizers.yml'
+      - 'scripts/fuzz-modding.py'
+      - 'tests/fuzz_mod_decoders.c'
+      - 'src/**'
+      - 'include/**'
+      - 'third_party/libxmp/**'
+      - 'editors/slade-ssa/backend/**'
+      - 'editors/slade-ssa/tests/**'
+      - 'editors/slade-ssa/examples/modding-showcase/create.py'
+
+permissions:
+  contents: read
+
+jobs:
+  decoders:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Fuzz synthetic mod inputs with ASan and UBSan
+        run: python3 scripts/fuzz-modding.py --cases 5000
+      - name: Retain report and reproducers
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mod-decoder-sanitizers
+          retention-days: 7
+          path: |
+            analysis/mod-decoder-fuzz-validation.json
+            build/mod-fuzz/*.log
+            build/mod-fuzz/last-*
+            build/mod-fuzz/build-signature.json
+            build/mod-fuzz/corpus-*/*.bin

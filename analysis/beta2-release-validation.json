@@ -1,0 +1,74 @@
+{
+  "result": "pass",
+  "version": "0.8.0-beta.2",
+  "date": "2026-12-28",
+  "release": {
+    "id": 500248063,
+    "tag_name": "v0.8.0-beta.2",
+    "target_commitish": "a2604919a45e18752b1024ead55e6fe23a0d0b44",
+    "draft": false,
+    "prerelease": true,
+    "published_at": "2026-12-28T02:18:55Z",
+    "html_url": "https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2",
+    "assets": [
+      {
+        "name": "ss-advance-v0.8.0-beta.2-windows-x64.sha256",
+        "size": 107,
+        "digest": "sha256:1f9b4a45e33b3745966772680981cc76687ac58f0d2b35eb17999ed98b40033c",
+        "browser_download_url": "https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/download/v0.8.0-beta.2/ss-advance-v0.8.0-beta.2-windows-x64.sha256"
+      },
+      {
+        "name": "ss-advance-v0.8.0-beta.2-windows-x64.zip",
+        "size": 1886541,
+        "digest": "sha256:08f4b0d13e4ebe46da130919e63801a0cd72ab76f7b2d713e12255ba4f4d8444",
+        "browser_download_url": "https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/download/v0.8.0-beta.2/ss-advance-v0.8.0-beta.2-windows-x64.zip"
+      }
+    ]
+  },
+  "source_commit": "a2604919a45e18752b1024ead55e6fe23a0d0b44",
+  "archive_sha256": "08f4b0d13e4ebe46da130919e63801a0cd72ab76f7b2d713e12255ba4f4d8444",
+  "archive_entries": 82,
+  "static_msvc_runtime": true,
+  "runtime_dependency": "Bundled SDL2.dll; remaining imports are Windows system DLLs",
+  "native_ctests": 53,
+  "site_checks": 10,
+  "responsive_route_viewports": 21,
+  "mod_cache_loading_tests": 30,
+  "original_coop": {
+    "players": [
+      1,
+      2,
+      4,
+      16
+    ],
+    "maps": 12,
+    "scripts": 116,
+    "results": [
+      {
+        "result": "pass",
+        "checks": 420876
+      }
+    ]
+  },
+  "co_op_frontend": "Passed lobby, host rules, original maps, solo, retry, completion and renderer paths; 84 renderer/140 resident checks",
+  "packaged_renderers": [
+    "Software",
+    "GBA",
+    "Vulkan"
+  ],
+  "packaged_frames_per_renderer": 180,
+  "public_download_sha256_verified": true,
+  "tag_verified": true,
+  "protected_runtime_files_changed": [],
+  "initial_diagnostics": [
+    "Initial configure ran before the source snapshot finished; saved diagnostic; complete snapshot configured and built successfully.",
+    "Initial percussion fixture lacked the optional local SoundFont; supplied only inside the ignored test checkout and reran successfully.",
+    "First multiplayer frontend attempt exceeded its existing transport deadline while checking Vulkan frames; cause not established; logs retained.",
+    "Subsequent test exposed a stale rejection of valid shirtless appearance 16. The fixture now accepts it in both scoreboards and rejects SSA_PLAYER_COLORS. Full 53-test run passes without gameplay or deadline changes."
+  ],
+  "scope_limits": [
+    "Hidden-window automated checks, not physical display/controller or LAN validation",
+    "No new full manual campaign or universal FPS claim"
+  ],
+  "evidence_directory": "build/beta2-release-2026-12-28"
+}
