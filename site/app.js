@@ -1,3 +1,5 @@
+import './appbar.js';
+
 export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js').then(m => m.createViewer()), loadWiki = () => import('./wiki.js').then(m => m.createWiki()), loadGraphics = () => import('./graphics.js').then(m => m.createGraphics())) {
   const $ = id => document.getElementById(id);
   let level = 0, route = 'project', viewer, viewerPromise, revision = 0;
@@ -115,11 +117,10 @@ export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js
 }
 
 if (typeof document !== 'undefined') {
-  // Reserve the actual appbar height, including wrapped navigation and font
-  // resizing. The map also fills the remaining viewport below its own heading.
+  // The map fills the remaining viewport below its own heading. Appbar height
+  // is measured by the shared module used on the reference pages as well.
   if (typeof ResizeObserver !== 'undefined') {
     const sizes = new Map([
-      [document.querySelector('.site-header'), '--appbar-height'],
       [document.querySelector('.tool-heading'), '--level-heading-height']
     ]);
     const observer = new ResizeObserver(entries => {

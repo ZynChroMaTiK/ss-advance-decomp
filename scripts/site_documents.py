@@ -3,6 +3,7 @@ from pathlib import PurePosixPath
 from urllib.parse import urlsplit, unquote, quote
 import html,re,posixpath
 from markdown_it import MarkdownIt
+from site_navigation import shared_appbar
 
 REPO='https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/'
 
@@ -59,4 +60,6 @@ def render_document(text, source_path, available):
     body=parser.renderer.render(tokens,parser.options,{})
     body,history=group_history(body,source_path)
     if history:body+='<script type="module" src="../reference.js"></script>'
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><a href="../#development">← Download &amp; help</a><a href="../#project">Project home</a><a href="{PurePosixPath(source_path).stem}.md" download>Download text ↓</a></header><main id="reference" class="reference" tabindex="-1"><p class="reference-note">Need help getting started? Try the <a href="README.html">player guide</a>. These notes include older work; the <a href="../#features">game overview</a> explains what’s ready now.</p>{body}</main></body></html>'''
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><a href="../#development">← Download &amp; help</a><a href="../#project">Project home</a><a href="{PurePosixPath(source_path).stem}.md" download>Download text ↓</a></header><main id="reference" class="reference" tabindex="-1"><p class="reference-note">Need help getting started? Try the <a href="README.html">player guide</a>. These notes include older work; the <a href="../#features">game overview</a> explains what’s ready now.</p>{body}</main></body></html>'''
+
+    return shared_appbar(page, "../")

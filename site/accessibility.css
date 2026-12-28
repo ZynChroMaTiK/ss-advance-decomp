@@ -294,8 +294,7 @@ footer > a { white-space:nowrap; }
  line-height:1.5;
 }
 
-/* The data tools use the whole window; reading pages retain their text measure.
-   Header contents follow the active page, while its background spans the screen. */
+/* The appbar always uses the whole window. Page content retains its own measure. */
 html:has(.site-header) {
  --appbar-height:80px;
  --level-heading-height:122px;
@@ -312,7 +311,7 @@ body:has(.site-header) { padding-top:var(--appbar-height); }
 }
 .site-header-inner {
  display:flex;align-items:center;justify-content:space-between;gap:var(--space-lg);
- width:100%;max-width:var(--page-container,var(--container));min-height:79px;
+ width:100%;max-width:none;min-height:79px;
  margin-inline:auto;padding-inline:var(--gutter);
 }
 .site-header nav { gap:var(--space-lg); }
