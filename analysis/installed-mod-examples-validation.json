@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-25",
+  "result": "pass",
+  "installed": [
+    {
+      "file": "mods\\original-egypt.ssm",
+      "sha256": "45c762acf8355e76d0b029a42fc8f6ff994edc47028d04914987b32dc2e5f7e1",
+      "files": 248,
+      "writable": true,
+      "format": "ssa.mod"
+    },
+    {
+      "file": "mods\\showcase.ssm",
+      "sha256": "1fb6c1ce283d614ec434ab238c94a5cdd902e85ff670f1e50578d570ebbcba32",
+      "files": 61,
+      "writable": true,
+      "format": "ssa.mod"
+    },
+    {
+      "file": "mods\\examples-reference\\draft-catalogue.ssm",
+      "sha256": "81a2710ee2799a059fc72ce45f9916e35098756b4458391d7e6801fbbb9de413",
+      "files": 89,
+      "writable": true,
+      "format": "ssa.mod"
+    },
+    {
+      "file": "mods\\examples-reference\\showcase-patch.ssm",
+      "sha256": "ac77e747548a32187b385d1753462b40907c4fa411864d0db03030d769bf2843",
+      "files": 52,
+      "writable": true,
+      "format": "ssa.mod"
+    }
+  ],
+  "launches": [
+    {
+      "source": "mods\\showcase.ssm",
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":3,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nMod cache: reused C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\showcase\\2fb19b455e53ee036767009ab8fd48aea58171b2209f383c65d90775e6b1148e\\content.bin\n\nRuntime mod: showcase 0.1.0 (SSA Modding Showcase).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: SSA Modding Showcase; map 1/3 (showcase:map/gallery). Resume uses map-entry checkpoints.\n"
+    },
+    {
+      "source": "mods\\original-egypt.ssm",
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nMod cache: reused C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\showcase-egypt\\c8d91287b3adaf6c2359eb502b8c7d05ba3f36a2cae511438680d266afb056db\\content.bin\n\nRuntime mod: showcase-egypt 0.1.0 (showcase-egypt).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 1 Egypt replacements, level 0. Escape exits; progress is disabled.\n"
+    },
+    {
+      "source": "mods\\examples-reference\\linked.profile.json",
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":3,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nMod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\showcase\\04de42c2f60f37d1f1914162160080ecef767036eb7317ffc50f6ef81e4600f9\\content.bin\n\nRuntime mod: showcase 0.1.0 (SSA Modding Showcase).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: SSA Modding Showcase; map 1/3 (showcase:map/gallery). Resume uses map-entry checkpoints.\n"
+    }
+  ],
+  "editor_archive_roundtrip": "PASS: native SLADE integration fixture; entry and embedded map save/reopen",
+  "rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "startup_discovery": "Two available mods, no errors; references excluded",
+  "original_profiles": "Launches used isolated temporary working directory"
+}

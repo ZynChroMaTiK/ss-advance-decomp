@@ -1,0 +1,28 @@
+{
+  "result": "pass",
+  "release": "0.3.0",
+  "pack_sha256": "0c4e361995545d40f1a5df9cf3b472708acecc9a3212509d45ea72db966b5823",
+  "backup": "build\\doom-shareware\\backups\\before-decor-574fd2f3dac9.gro",
+  "props": 378,
+  "solid": 295,
+  "all_source_decorations_present": true,
+  "gameplay_placements_unchanged": true,
+  "music_geometry_palettes_unchanged": true,
+  "cache_hit_after_install": true,
+  "native_checks": 41530,
+  "malformed_packages": 16,
+  "authoring_tests": 5,
+  "legacy_static_suite": "pass",
+  "frontend": "doom-decor-frontend-validation.json",
+  "roof_samples": 11605,
+  "limitations": [
+    "Static barrel collision only; no barrel explosions or shot blocking",
+    "Decorative flames use one frame"
+  ],
+  "full_playthrough": false,
+  "original_campaign_smoke": {
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n"
+  },
+  "game_editor_compilers_synchronized": true
+}

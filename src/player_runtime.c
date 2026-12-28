@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/player_runtime.h"
 #include <limits.h>
 #include <string.h>
@@ -91,11 +92,11 @@ static int stage(void *context, enum SsaPlayerFrameStage which,
     if (which == SSA_PLAYER_FRAME_MOVEMENT) {
         SsaMotionFrame motion = step->input->motion;
         SsaMotionOptions options = {&r->jump, step->input->jump_down,
-                                    step->input->controls_enabled, 1};
+                                    step->input->controls_enabled, 1, &r->contact_impulse};
         motion.ticks = game->ticks;
         motion.player_count = game->player_count;
         motion.local_player = game->protected_player;
-        if (!motion.player_count || motion.player_count > 4 ||
+        if (!motion.player_count || motion.player_count > SSA_MAX_PLAYERS ||
             motion.local_player >= motion.player_count ||
             motion.slot >= motion.player_count)
             return -1;
@@ -104,7 +105,9 @@ static int stage(void *context, enum SsaPlayerFrameStage which,
     } else if (which == SSA_PLAYER_FRAME_CAMERA) {
         int sound;
         r->camera_frame.counter = step->input->camera_counter;
-        r->camera_frame.is_local = (uint8_t)(p->entity.player_index == game->local_player);
+        /* This camera flag gates only footstep events/history, not projection
+         * or movement. Arena audio observes every player at the same cadence. */
+        r->camera_frame.is_local = (uint8_t)(p->entity.player_index == game->local_player || r->remote_footsteps);
         r->camera_frame.footsteps_muted = step->input->footsteps_muted;
         sound = ssa_camera_step(&p->entity.body, &p->vertical, &r->camera,
                                 &r->camera_frame, r->tables);
@@ -151,7 +154,7 @@ int ssa_player_runtime_step(SsaPlayerRuntime *r, const SsaPlayerRuntimeInput *in
         r->slide->map != r->world->collision.map || !r->tables ||
         r->view_collision.map != r->world->collision.map || !input || !ops ||
         !ops->gameplay || !ops->sector || !ops->animation || !ops->sound ||
-        !input->motion.player_count || input->motion.player_count > 4 ||
+        !input->motion.player_count || input->motion.player_count > SSA_MAX_PLAYERS ||
         input->motion.local_player >= input->motion.player_count ||
         input->local_player >= input->motion.player_count ||
         input->motion.slot >= input->motion.player_count ||
@@ -179,7 +182,8 @@ int ssa_player_runtime_step(SsaPlayerRuntime *r, const SsaPlayerRuntimeInput *in
         if(input->pitch_delta)r->free_aim=1;
     }
     synchronize(r);
-    result = ssa_player_frame_step(&r->frame, &r->game, &frame_ops);
+    result = (r->arena_mode ? ssa_player_frame_step_arena : ssa_player_frame_step)
+        (&r->frame, &r->game, &frame_ops);
     synchronize(r);
     if (!result && !ssa_view_pose_pitch(&r->view, &p->entity.body, &r->camera,
             p->motion.movement.heading,r->pitch,r->tables,&r->view_collision,&r->pose))

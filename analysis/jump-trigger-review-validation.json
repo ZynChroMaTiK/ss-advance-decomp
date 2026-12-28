@@ -1,0 +1,64 @@
+{
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "hidden_gameplay": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_hidden_gameplay_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+          ]
+        }
+      },
+      "tracker_assertions": 4660,
+      "hidden_gameplay_assertions": 99239,
+      "executable_sha256": "0fc8bad6393c94dc02806d1bc01da3bab7ee3ae7745a21ce07778e065bdb1245"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "hidden_gameplay": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_hidden_gameplay_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+          ]
+        }
+      },
+      "tracker_assertions": 4660,
+      "hidden_gameplay_assertions": 99239,
+      "executable_sha256": "1a2b820f9f2fe51802624df122cb3d3975d6f935c6c7c5799ea60952d019d6f8"
+    }
+  },
+  "tracker_sanitizers": {
+    "before": {
+      "returncode": 1,
+      "output": "achievements line 209: HAS(a,SSA_ACH_BARRIER)==!deny\n"
+    },
+    "after": {
+      "returncode": 0,
+      "output": "PASS achievements: 4660 checks; 20 awards, five hidden events, exact par boundaries, exclusions, counters, merge and both profile versions\n"
+    }
+  },
+  "prior_seal_files_unchanged": 955,
+  "movement_cases_per_build": 36,
+  "production_files": [
+    "src/achievements.c"
+  ],
+  "exact_user_route_reproduced": false
+}

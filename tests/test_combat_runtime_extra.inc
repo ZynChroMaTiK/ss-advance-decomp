@@ -60,7 +60,7 @@ static void extra_combat_cases(uint8_t *rom,size_t size,const SsaMathTables *mat
     CHECK(EXTRA_INIT(&invalid,NULL,3,players,2)==-1);++combat_guards;
     CHECK(EXTRA_INIT(&invalid,reserved,3,NULL,2)==-1);++combat_guards;
     CHECK(EXTRA_INIT(&invalid,reserved,3,players,0)==-1);++combat_guards;
-    CHECK(EXTRA_INIT(&invalid,reserved,3,players,5)==-1);++combat_guards;
+    CHECK(EXTRA_INIT(&invalid,reserved,3,players,SSA_MAX_PLAYERS+1)==-1);++combat_guards;
     memcpy(bad_reserved,reserved,sizeof(reserved));bad_reserved[1]=bad_reserved[0];
     CHECK(EXTRA_INIT(&invalid,bad_reserved,3,players,2)==-1);++combat_guards;
     bad_reserved[1]=&foreign;

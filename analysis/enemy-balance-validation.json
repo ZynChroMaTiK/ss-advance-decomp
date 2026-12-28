@@ -1,0 +1,308 @@
+{
+  "result": "pass",
+  "checks": {
+    "build-main-portable": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 120.57493710517883
+    },
+    "build-no-vulkan-portable": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/enemy-balance-2026-12-25/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_menu_multiplayer_check",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "ssa_native_audio_settings_check",
+        "ssa_native_settings_win32_check",
+        "ssa_native_classic_hud_win32_check",
+        "ssa_enemy_balance_check",
+        "ssa_coop_difficulty_check",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 76.24402189254761
+    },
+    "balance-main-portable": {
+      "command": [
+        "build/native-windows/Release/ssa_enemy_balance_check.exe",
+        "orig/SSA.gba",
+        "build/player-access-2026-12-25/fixtures/lifecycle/lifecycle-2.zip",
+        "build/player-access-2026-12-25/fixtures/cd/cd-2.zip",
+        "build/player-access-2026-12-25/fixtures/boss/boss-14-2.zip",
+        "build/player-access-2026-12-25/fixtures/boss/boss-15-2.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 6.202426910400391
+    },
+    "balance-no-vulkan-portable": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_enemy_balance_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-2.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 6.121102571487427
+    },
+    "difficulty-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_difficulty_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 5.194936990737915
+    },
+    "difficulty-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_coop_difficulty_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 5.646108865737915
+    },
+    "settings-main": {
+      "command": [
+        "build/native-windows/Release/ssa_settings_fields_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.05553865432739258
+    },
+    "settings-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_settings_fields_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0474400520324707
+    },
+    "audio-settings-main-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_audio_settings_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\soundfonts\\SC-55.sf2",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\audio-settings-main-final"
+      ],
+      "exit_code": 0,
+      "seconds": 6.4706690311431885
+    },
+    "audio-settings-no-vulkan-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_native_audio_settings_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\soundfonts\\SC-55.sf2",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\audio-settings-no-vulkan-final"
+      ],
+      "exit_code": 0,
+      "seconds": 6.593906402587891
+    },
+    "windows-settings-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_settings_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\soundfonts\\SC-55.sf2",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\windows-settings-main\\settings.dat"
+      ],
+      "exit_code": 0,
+      "seconds": 4.0199971199035645
+    },
+    "windows-settings-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_native_settings_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\soundfonts\\SC-55.sf2",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\windows-settings-no-vulkan\\settings.dat"
+      ],
+      "exit_code": 0,
+      "seconds": 4.652179956436157
+    },
+    "windows-hud-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_classic_hud_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\windows-hud-main"
+      ],
+      "exit_code": 0,
+      "seconds": 1.338304042816162
+    },
+    "windows-hud-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_native_classic_hud_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\windows-hud-no-vulkan"
+      ],
+      "exit_code": 0,
+      "seconds": 1.636030673980713
+    },
+    "menu-main-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_multiplayer_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.23227882385253906
+    },
+    "menu-no-vulkan-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_menu_multiplayer_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3554205894470215
+    },
+    "ctest-main-portable": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "seconds": 82.86645436286926
+    },
+    "frontend-main-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "51925",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\frontend-main-final\\setup.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 211.62688899040222
+    },
+    "frontend-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "58289",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\frontend-no-vulkan\\setup.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 212.5503330230713
+    },
+    "arena-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\enemy-balance-2026-12-25\\no-vulkan\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 17.764439582824707
+    },
+    "sanitizer-final": {
+      "command": [
+        "wsl",
+        "--exec",
+        "python3",
+        "build/enemy-balance-2026-12-25/sanitizer-final.py"
+      ],
+      "exit_code": 0,
+      "seconds": 109.73307514190674
+    }
+  },
+  "sanitizer": {
+    "result": "pass",
+    "compiler_flags": "-O1 -g -include limits.h -Wno-error=misleading-indentation -Wno-error=pedantic -Wno-error=parentheses",
+    "checks": {
+      "enemy_balance": {
+        "code": 0,
+        "seconds": 18.103955268859863,
+        "output": "boss d7 weapon2 difficulty0: damage 135 -> 90, shots 9, hits 9\nboss d7 weapon2 difficulty1: damage 90 -> 90, shots 9, hits 9\nboss d7 weapon2 difficulty2: damage 54 -> 90, shots 9, hits 9\nboss d7 weapon3 difficulty0: damage 240 -> 160, shots 4, hits 12\nboss d7 weapon3 difficulty1: damage 160 -> 160, shots 4, hits 12\nboss d7 weapon3 difficulty2: damage 104 -> 160, shots 4, hits 12\nboss d7 weapon4 difficulty0: damage 1302 -> 672, shots 42, hits 42\nboss d7 weapon4 difficulty1: damage 882 -> 462, shots 42, hits 42\nboss d7 weapon4 difficulty2: damage 588 -> 378, shots 42, hits 42\nboss d7 weapon5 difficulty0: damage 1764 -> 882, shots 42, hits 42\nboss d7 weapon5 difficulty1: damage 1176 -> 588, shots 42, hits 42\nboss d7 weapon5 difficulty2: damage 756 -> 504, shots 42, hits 42\nboss d8 weapon2 difficulty0: damage 135 -> 90, shots 9, hits 9\nboss d8 weapon2 difficulty1: damage 90 -> 90, shots 9, hits 9\nboss d8 weapon2 difficulty2: damage 54 -> 90, shots 9, hits 9\nboss d8 weapon3 difficulty0: damage 240 -> 160, shots 4, hits 12\nboss d8 weapon3 difficulty1: damage 160 -> 160, shots 4, hits 12\nboss d8 weapon3 difficulty2: damage 104 -> 160, shots 4, hits 12\nboss d8 weapon4 difficulty0: damage 1302 -> 672, shots 42, hits 42\nboss d8 weapon4 difficulty1: damage 882 -> 462, shots 42, hits 42\nboss d8 weapon4 difficulty2: damage 588 -> 378, shots 42, hits 42\nboss d8 weapon5 difficulty0: damage 1764 -> 882, shots 42, hits 42\nboss d8 weapon5 difficulty1: damage 1176 -> 588, shots 42, hits 42\nboss d8 weapon5 difficulty2: damage 756 -> 504, shots 42, hits 42\nCD difficulty0 observer0: moved 87 ticks, first contact 88\nCD difficulty0 observer1: moved 87 ticks, first contact 88\nlive difficulty0 boss0: both observers match; first summon 0\nCD difficulty1 observer0: moved 92 ticks, first contact 93\nCD difficulty1 observer1: moved 92 ticks, first contact 93\nlive difficulty1 boss0: both observers match; first summon 0\nCD difficulty2 observer0: moved 108 ticks, first contact 109\nCD difficulty2 observer1: moved 108 ticks, first contact 109\nlive difficulty2 boss0: both observers match; first summon 0\nlive difficulty0 boss1: both observers match; first summon 999\nlive difficulty1 boss1: both observers match; first summon 787\nlive difficulty2 boss1: both observers match; first summon 670\nlive difficulty0 boss1: both observers match; first summon 1194\nlive difficulty1 boss1: both observers match; first summon 947\nlive difficulty2 boss1: both observers match; first summon 783\nPASS alternate enemy balance: 115560 checks; legacy/new descriptors, real hitscan cadence/damage, both bosses/phases/deaths,3 difficulties, observer agreement, host isolation and lifecycle\n",
+        "diagnostics": ""
+      },
+      "coop_difficulty": {
+        "code": 0,
+        "seconds": 13.827826976776123,
+        "output": "PASS co-op difficulty: 2407 checks; all3 choices, identity/legacy/malformed packages, subset/map/rules retention, damage, retry/advance/respawn agreement, all12 ROM loadouts and both observers\n",
+        "diagnostics": ""
+      },
+      "menu_multiplayer": {
+        "code": 0,
+        "seconds": 0.6730492115020752,
+        "output": "PASS scrolling indexes: seven pages, empty/short/full catalogs, row navigation, proportional bar pixels, track clicks, wheel bounds, locks and unchanged committed choices\nPASS multiplayer menu: navigation, text entry, mouse colors, bounds, host-only campaign/level selectors, lobby actions and saved profile validation\n",
+        "diagnostics": ""
+      },
+      "settings_fields": {
+        "code": 0,
+        "seconds": 0.009156465530395508,
+        "output": "{\"result\":\"pass\",\"checks\":411}\n",
+        "diagnostics": ""
+      }
+    }
+  },
+  "preservation": {
+    "result": "pass",
+    "historical_checked": 8134,
+    "historical_changed": [],
+    "protected_checked": 524,
+    "protected_changed": []
+  },
+  "source_sha256": {
+    "AGENTS.md": "7f8bc87b14ac6c9787cd6ceea25e26b067a68416e1a6e1729423b8bcb78c2972",
+    "CMakeLists.txt": "2fbc6cd1b06c46e7c3355861e2bfc1d34c2415826fa1021a9071d1c05a5aac89",
+    "src/combat_damage.c": "6df90b2925febcee820bb53315d04c9a76268f50401fcc041f130c08f8f1d75c",
+    "src/combat_runtime.c": "b625d361e10416ddd4d76c599479e0052032306898b19291be7ac6817bb55658",
+    "src/coop_catalog_package.inc": "9b2424fe045db8fcbcd8848c99503eebad9a14e18098195655a313c4c1d54c54",
+    "src/coop_cd.c": "c330369fa6f98815c46b0e53e31a917b5f45f34ee8bfed69e992825121e860ee",
+    "src/coop_digest.c": "bf5ef86ca8f07c5c629c20206a370e1d5bb2f424f5c59a34826ad5c972e5309a",
+    "src/coop_original_package.inc": "7923e961d6f344efb3480ea95f9049cd0b2ee50127ef0430aa6e735ff164243e",
+    "src/coop_preview.c": "bb6ca5a0b9d50757a0c4aee24e9d2c86712ad3cc3682389f1cd42013ac13f8fb",
+    "src/coop_session.c": "333d6ccf188fdf2e46325edfc039994ac029d692c2d894a304d8087b8bac3dea",
+    "src/enemy_cd_runtime.c": "1e18dea58ab48ea0b936ec52be124369108a07b4e411c9302f62028ca967d824",
+    "src/enemy_control_runtime.c": "efbd53593cd5fec499b1bb3bce35de126b184908e7f9d637f542fd7e80c6c15f",
+    "src/menu.c": "fe602e14471ae933c21181e5ef73cde27dce7c5f25445ed912e2d60c85add537",
+    "src/menu_multiplayer_rows.inc": "28784335042c1c558cacae234e39011dafcc7628879386ca1ea73ec391483439",
+    "src/native_settings.c": "0719a3c2d26990e2d1791d6104da313327bb0dc7dc4a8cb9b81129216cb5b4a2",
+    "src/settings.c": "c533757e6e53d8e3b3e6a8811c7a29c1f4b04bd810ba401e4c0d6ba5f3536955",
+    "src/weapon_runtime.c": "24cd46fb903e381fc996ba3dd8465f7fde160f5093558e891f5d80659566ab34",
+    "include/ssa/arena_rules.h": "50d758f64869b3132bdb2cbd2d4c66171dc730d7fad0e29d7fc9b0e73eafe9ff",
+    "include/ssa/combat_damage.h": "93e32496fc0eb54db0a44becf0615b3ac5e86d5a34b766afefb2b98c4a678b45",
+    "include/ssa/enemy_cd_runtime.h": "dbdb77e785826c70dc76219353be595ecfadb6f80d86aec796705a05ab212a2c",
+    "include/ssa/settings.h": "17b41a1bd8b7e86956c0b6411c3329597a4207c18d49521e6d794b2f94a757a4",
+    "platform/win32/game_coop_catalog.inc": "92503acec6adad13b49fc61e122855956b414ae8ddfc0d9d559de4d7e32d6fa0",
+    "tests/test_audio_settings.c": "a88b08016b7d44417789a2af25ea9786723dfe655c87b1d78bf04c2721a11c9e",
+    "tests/test_classic_hud.c": "b641eecb81c0a9fa291b43427abcee25c246d8dfc10359fabe3d8d94607476f9",
+    "tests/test_classic_hud_win32.c": "aa2b7137869301190b98b9eaab2326243e34ca7a387fbd7b818517ce6f3a8886",
+    "tests/test_coop_difficulty.c": "2b59df761e1b1969c8c4656650a72588da9eee238f79ac8132195beb991c472c",
+    "tests/test_coop_frontend.c": "3a7da4b5879f5e947528ac828bc108a1372792f2cbb4432ca570fa6ce08311bc",
+    "tests/test_menu_multiplayer.c": "73d4b2722c9d1858bcc11a5bd6b72424bea1f0eef09e626771a7f177df107629",
+    "tests/test_settings_fields.c": "513034e93b67d2477aa5f6a032d78c4e6c409a1c7be82ae94b7533498d37bf0f",
+    "tests/test_settings_win32.c": "e020b08b648ca412cea0af848f48c275fad78cae5869756a4d65efa0d457da40",
+    "tests/test_xm_music.c": "11864dd92857f0449f6563ace904f563b2b189119a04563c832353d104d9c8a6",
+    "include/ssa/enemy_balance.h": "783d0546e6ead2cce6e6694e164769f47b40734628fb51a7771ff2f7145c6cd6",
+    "tests/test_enemy_balance.c": "976a50ae0c7fa1d35e027f2646ce8ad4c5817aa7af060458305e7f61dd1cc8b2"
+  },
+  "binaries": {
+    "build/native-windows/Release/ssa_native_game.exe": "413703571c33b9e97d01bd94784937deb631117eec0770d796a351235937898b",
+    "build/enemy-balance-2026-12-25/no-vulkan/Release/ssa_native_game.exe": "3110feca820648174c3b2a17c592ffb6c621a1ae8153b04813bca73b1ab0ebe3"
+  },
+  "scope": "Controlled gameplay/frontend/component checks; no full input-only campaign, physical device/LAN/listening, FPS or full-engine sanitizer claim."
+}

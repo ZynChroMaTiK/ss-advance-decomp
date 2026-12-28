@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry17 partial: private shared traversal; 17 of18 delivered",
+  "native": "PASS co-op traversal: 44 observer/map views, 26400 agreed steps, 2/4/16 players, BSP/convex/wide, wall/scenery collision, peer push, jumping, pause/batch rejection, Original/Software/Vulkan and campaign isolation",
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "agreed_steps": 26400,
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_motion_check.exe": "d0613e498a20359e4f02ac42eb98c4e7f1b2115068c28d3c8f9ebd5ffdf023ec",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Private movement-only probe for dry maps without gameplay actors/controls. Ordinary ticks, carry/checkpoints, exits and reload stay blocked. No co-op combat/encounters/progression/death/retry, network mode, editor/launch UI, playable campaign or showcase."
+}

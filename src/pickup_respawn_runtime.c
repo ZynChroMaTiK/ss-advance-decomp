@@ -1,14 +1,16 @@
+#include "ssa/player_limits.h"
 #include "ssa/pickup_respawn_runtime.h"
 #include <string.h>
 static int idle(const SsaPickupRespawnRuntime *r) {
     SsaCombatRuntime *c=r?r->combat:NULL;SsaScriptSpawn *s=c?c->spawn:NULL;unsigned i;
     if(!r || !c || !s || !s->world || !s->level || !r->plan || !r->data || !r->data->loaded ||
+       (r->arena_schedule && (!c->arena_authority || r->arena_schedule<12 || r->arena_schedule>15 || !r->plan->teleport_count)) ||
        r->updating || r->state.updating || c->updating || !c->damage || c->damage->updating ||
        c->explosion.updating || s->updating || s->world->query_active || s->level->updating ||
        s->level->script.updating || s->level->movers.updating || s->level->switches.updating ||
        r->plan->map!=s->world->collision.map || r->plan->map!=s->level->map ||
-       !c->player_count || c->player_count>4 || c->reserved_count!=s->reserved || s->reserved>100 ||
-       s->pool.active_count>100 || s->pool.active_count!=s->world->entity_count) return 0;
+       !c->player_count || c->player_count>SSA_MAX_PLAYERS || c->reserved_count!=s->reserved || s->reserved>100 ||
+       s->pool.active_count>100 || s->pool.active_count+s->scenery_count!=s->world->entity_count) return 0;
     for(i=0;i<c->player_count;++i)if(!c->players[i] || c->players[i]->updating) return 0;
     return 1;
 }
@@ -79,7 +81,7 @@ int ssa_pickup_respawn_runtime_step(SsaPickupRespawnRuntime *r,unsigned ticks,in
     if(!idle(r) || ticks>255 || !ops || !ops->particle)return -1;
     combat=r->combat;r->updating=1;r->pending_slot=100;combat->updating=1;combat->spawn->updating=1;
     for(i=0;i<combat->player_count;++i)combat->players[i]->updating=1;
-    result=ssa_pickup_respawn_step(&r->state,r->data,combat->player_count,combat->spawn->level->level,ticks,
+    result=ssa_pickup_respawn_step(&r->state,r->data,combat->arena_authority && combat->player_count==1?2:combat->player_count,r->arena_schedule?r->arena_schedule:combat->spawn->level->level,ticks,
         r->plan->teleport_starts,r->plan->teleport_count,fallback,&adapters);
     for(i=0;i<combat->player_count;++i)combat->players[i]->updating=0;
     combat->spawn->updating=0;combat->updating=0;r->updating=0;return result;

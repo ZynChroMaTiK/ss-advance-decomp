@@ -1,0 +1,50 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: private authored sound events and emitters; 17 of18 delivered",
+  "native": "PASS co-op sounds: 46 observer/map cases, 3680 frontend-policy PCM comparisons, 230 cancellations, 7 late attachments; 64 sounds/events, 16 emitters, observer spatialization, caps, pause/rejection, retry/advance/completion and Original/Software/Vulkan",
+  "observer_cases": 46,
+  "frontend_policy_pcm_comparisons": 3680,
+  "cancellations": 230,
+  "late_attachments": 7,
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "sample_rates": [
+    8000,
+    44100,
+    48000
+  ],
+  "maximum_custom_sounds": 64,
+  "maximum_events": 64,
+  "maximum_emitters": 16,
+  "concurrent_event_music": true,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_music.inc": "13d6fb61691df3e2fa7c2795a91747f6c2af4cf8822bb5b65883c2ae7b9b3521",
+    "src/coop_sounds.inc": "9f068fd69dbc0f761b6f652cb1c2571baf0fd697108c3207e5de9b56b3c8bf9c",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/audio.c": "020f3e1a17bb76e683af25e8bc56ef149abb4b2d204e03b5a6a6a68ff810f599",
+    "platform/win32/game_campaign_sounds.inc": "d9dcd43fd199257a15e93dd0807ce2e2d8a9fb629d9cfec156a0c4a134308452",
+    "tests/test_coop_music.c": "f81a11407b392e6162bcb61cee89c3b781f12772754049d27dd792783f134788",
+    "tests/coop_audio_oracle.inc": "2d8a11d33763b844cb85fc350e6d2bedfcdd6c41873bc428dd2631cd266ab518",
+    "tests/test_coop_sounds.c": "03efa008f3df330c3e34f5824cfa679f13e3ae5988648ff330c027dd1fc260b2",
+    "scripts/test-coop-sounds.py": "0d6bc0000201201d3897686c96ec65621f6861d24d35c6fbaeac159677882a3e"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_sounds_check.exe": "cbc28460fc3139e23ec36c828eabf386024b5b04c88e8a6063af9a8aff0a91e6",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_graphics_frontend_win32_check.exe": "195d4e77d09ad69146b9280049121ad841a44641299657e41336d8c3ce1a39eb"
+  },
+  "limitations": "Private synchronous PCM only. Actual frontend sound policy runs against a projected observer snapshot, not an uninterrupted single-player/team playthrough. Controlled placement and void-floor hazards. No native gameplay SFX, device/worker, listening test, network or launch integration. Full Linux sanitizer build remains blocked by existing portability errors."
+}

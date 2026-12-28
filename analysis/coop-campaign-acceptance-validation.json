@@ -1,0 +1,1234 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "scope": "Twelve consecutive original levels; one/two players; Friendly fire off; host rules 7; headless checked sessions",
+  "production_changes": 0,
+  "campaigns": {
+    "solo-10": {
+      "levels": 12,
+      "ticks": 171021,
+      "wipes": 2,
+      "respawns": 0,
+      "outcomes": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5409,
+          "score": 24000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            94
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9316,
+          "score": 108000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 11388,
+          "score": 234000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            95
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14737,
+          "score": 406000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 13960,
+          "score": 614000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            87
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14807,
+          "score": 822000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            74
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 11761,
+          "score": 998000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            92
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 15681,
+          "score": 1168000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            32
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 15535,
+          "score": 1274000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            93
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 11167,
+          "score": 1334000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            60
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 10,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14180,
+          "score": 1464000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 16071,
+          "score": 1476000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            18
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 11,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 3055,
+          "score": 1518000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 13954,
+          "score": 1676000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            66
+          ]
+        }
+      ]
+    },
+    "team-10": {
+      "levels": 12,
+      "ticks": 182965,
+      "wipes": 3,
+      "respawns": 19,
+      "outcomes": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 4355,
+          "score": 22000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            32,
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9542,
+          "score": 112000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            94,
+            57
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9971,
+          "score": 242000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            84,
+            100
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 8507,
+          "score": 330000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12839,
+          "score": 402000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            39
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13167,
+          "score": 606000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            97,
+            90
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13299,
+          "score": 814000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            92,
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 10615,
+          "score": 992000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            83,
+            82
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 19124,
+          "score": 1160000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            75,
+            12
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 8,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7775,
+          "score": 1202000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 14525,
+          "score": 1270000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            50,
+            10
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9145,
+          "score": 1336000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            74,
+            52
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 20820,
+          "score": 1480000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            37,
+            66
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 11,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12854,
+          "score": 1646000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 16427,
+          "score": 1662000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            28,
+            94
+          ]
+        }
+      ]
+    },
+    "no-vulkan-solo": {
+      "levels": 12,
+      "ticks": 171021,
+      "wipes": 2,
+      "respawns": 0,
+      "outcomes": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5409,
+          "score": 24000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            94
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9316,
+          "score": 108000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 11388,
+          "score": 234000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            95
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14737,
+          "score": 406000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 13960,
+          "score": 614000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            87
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14807,
+          "score": 822000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            74
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 11761,
+          "score": 998000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            92
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 15681,
+          "score": 1168000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            32
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 15535,
+          "score": 1274000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            93
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 11167,
+          "score": 1334000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            60
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 10,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14180,
+          "score": 1464000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 16071,
+          "score": 1476000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            18
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 11,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 3055,
+          "score": 1518000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 13954,
+          "score": 1676000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            66
+          ]
+        }
+      ]
+    },
+    "no-vulkan-team": {
+      "levels": 12,
+      "ticks": 182965,
+      "wipes": 3,
+      "respawns": 19,
+      "outcomes": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 4355,
+          "score": 22000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            32,
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9542,
+          "score": 112000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            94,
+            57
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9971,
+          "score": 242000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            84,
+            100
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 8507,
+          "score": 330000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12839,
+          "score": 402000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            39
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13167,
+          "score": 606000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            97,
+            90
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13299,
+          "score": 814000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            92,
+            100
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 10615,
+          "score": 992000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            83,
+            82
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 19124,
+          "score": 1160000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            75,
+            12
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 8,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7775,
+          "score": 1202000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 14525,
+          "score": 1270000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            50,
+            10
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9145,
+          "score": 1336000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            74,
+            52
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 20820,
+          "score": 1480000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            37,
+            66
+          ]
+        },
+        {
+          "result": "wipe",
+          "level": 11,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12854,
+          "score": 1646000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ]
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 16427,
+          "score": 1662000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            28,
+            94
+          ]
+        }
+      ]
+    }
+  },
+  "checks": {
+    "solo-10": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\probe-10\\ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 130.84336260000418
+    },
+    "team-10": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\probe-10\\ssa_coop_campaign_play_check.exe",
+        "2",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 345.63502779999544
+    },
+    "solo-final-10": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-10/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "11",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 8.52619379999669
+    },
+    "team-final-10": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-10/ssa_coop_campaign_play_check.exe",
+        "2",
+        "11",
+        "11",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 31.151287599997886
+    },
+    "main-build-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "4"
+      ],
+      "code": 0,
+      "seconds": 17.84347130000242
+    },
+    "main-final-solo": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "11",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 8.588909900005092
+    },
+    "main-final-team": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_campaign_play_check.exe",
+        "2",
+        "11",
+        "11",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 32.556633600004716
+    },
+    "no-vulkan-configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\no-vulkan",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF"
+      ],
+      "code": 0,
+      "seconds": 11.469995100000233
+    },
+    "no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "4"
+      ],
+      "code": 0,
+      "seconds": 25.317785100000037
+    },
+    "no-vulkan-solo": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\no-vulkan\\Release\\ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 132.68891830000211
+    },
+    "no-vulkan-team": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\no-vulkan\\Release\\ssa_coop_campaign_play_check.exe",
+        "2",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 338.7583323999934
+    },
+    "sanitizer-launch": {
+      "command": [
+        "wsl.exe",
+        "--cd",
+        "/mnt/c/SeriousEngine/Coding/ss-advance-decomp",
+        ".venv-linux/bin/python",
+        "build/coop-campaign-acceptance-2026-12-24/sanitizer.py"
+      ],
+      "code": 0,
+      "seconds": 215.84776950000378
+    }
+  },
+  "cross_build": {
+    "result": "pass",
+    "exact_outcomes": [
+      [
+        "solo-10",
+        "no-vulkan-solo"
+      ],
+      [
+        "team-10",
+        "no-vulkan-team"
+      ],
+      [
+        "solo-final-10",
+        "main-final-solo"
+      ],
+      [
+        "team-final-10",
+        "main-final-team"
+      ]
+    ]
+  },
+  "sanitizer": {
+    "result": "pass",
+    "scope": "Standalone final-level headless campaign driver; not full campaign or full-engine sanitizer acceptance",
+    "flags": "-O1 -g -include limits.h -Wno-error=misleading-indentation -Wno-error=pedantic -Wno-error=parentheses",
+    "checks": {
+      "solo-final": {
+        "code": 0,
+        "seconds": 28.720388814000003
+      },
+      "team-final": {
+        "code": 0,
+        "seconds": 116.52836535800002
+      }
+    },
+    "source_hashes": {
+      "CMakeLists.txt": "7bd271ac6c55b4874a9f8a499c8fd13c4406f11de019a8f60b9fc8104907488b",
+      "tests/test_coop_campaign_play.c": "65b6a1367304e186ded29560839467d3c3cccffb9485646d6d6fef3e03c16edb",
+      "tests/coop_campaign_input.inc": "66393c7e218548cf0aac7aa13b7fa4884247f52731cc3cbcdf6040d1c4b995f8",
+      "tests/coop_campaign_navigation.inc": "8df722af35267039f4107259e78bcb2670c11153f97e01d29715ba1eb86fdf72"
+    }
+  },
+  "preservation": {
+    "result": "pass",
+    "prior_sealed_files": 6062,
+    "unchanged": 6057,
+    "intentional_changes": [
+      "AGENTS.md",
+      "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+      "tests/coop_campaign_input.inc",
+      "tests/coop_campaign_navigation.inc",
+      "tests/test_coop_campaign_play.c"
+    ],
+    "protected_unchanged": 524,
+    "verified_before_files": 6
+  },
+  "source_hashes": {
+    "CMakeLists.txt": "7bd271ac6c55b4874a9f8a499c8fd13c4406f11de019a8f60b9fc8104907488b",
+    "src/coop_session.c": "b9c264ece6c1ff1787ae9771514b6b2973abf968ecb917075a8b8520bc478278",
+    "src/coop_respawn.inc": "e9b49fb4e60ca3855949b706602c973b9475ebc849ea370b0628f81ec0db686d",
+    "src/coop_original_respawn.inc": "a8e160bca3633273af7ed7019d5d1122a6da3ea7a8e6d3bce4b9b72f851b4be4",
+    "include/ssa/coop_session.h": "e6ba88cbcf6af02af6b3fc453fa0fee71ea1b67bae687dbcb4f2047e1cae1412",
+    "tests/test_coop_campaign_play.c": "65b6a1367304e186ded29560839467d3c3cccffb9485646d6d6fef3e03c16edb",
+    "tests/coop_campaign_input.inc": "66393c7e218548cf0aac7aa13b7fa4884247f52731cc3cbcdf6040d1c4b995f8",
+    "tests/coop_campaign_navigation.inc": "8df722af35267039f4107259e78bcb2670c11153f97e01d29715ba1eb86fdf72"
+  },
+  "archived_failed_or_not_run": {
+    "build-06.json": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "4",
+        "--",
+        "/p:OutDir=C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-campaign-acceptance-2026-12-24\\candidate-03\\"
+      ],
+      "code": 1,
+      "seconds": 8.119188399999985
+    },
+    "solo-01.json": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11"
+      ],
+      "code": 1,
+      "seconds": 173.62063049999415
+    },
+    "solo-02.json": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11"
+      ],
+      "code": 1,
+      "seconds": 177.77252900000167
+    },
+    "solo-04.json": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-04/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11"
+      ],
+      "code": 1,
+      "seconds": 181.28118790000008
+    },
+    "solo-07.json": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-07/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 1,
+      "seconds": 165.6377227999983
+    },
+    "solo-08.json": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-08/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 1,
+      "seconds": 137.95579500000167
+    },
+    "solo-diagnostic.json": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11"
+      ],
+      "code": 1,
+      "seconds": 162.7221689999933
+    },
+    "solo-final-diagnostic.json": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-09/ssa_coop_campaign_play_check.exe",
+        "1",
+        "11",
+        "11",
+        "0"
+      ],
+      "code": 1,
+      "seconds": 4.814266600005794
+    },
+    "team-01.json": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+        "2",
+        "11"
+      ],
+      "code": 1,
+      "seconds": 228.51997899999697
+    },
+    "team-02.json": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+        "2",
+        "11"
+      ],
+      "code": 1,
+      "seconds": 275.14633940000203
+    },
+    "team-04.json": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-04/ssa_coop_campaign_play_check.exe",
+        "2",
+        "11"
+      ],
+      "code": null,
+      "status": "not run",
+      "reason": "Superseded before starting. Probe-04 only changes levels eleven/twelve relative to the team-02 input policy, so its level-ten failure would repeat. The next probe includes planning a real jump onto the raised level-ten lift. This skip is not acceptance evidence."
+    },
+    "team-05.json": {
+      "command": [
+        "build/coop-campaign-acceptance-2026-12-24/probe-05/ssa_coop_campaign_play_check.exe",
+        "2",
+        "11",
+        "0",
+        "0"
+      ],
+      "code": 1,
+      "seconds": 502.7572710000022
+    },
+    "team-diagnostic.json": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_campaign_play_check.exe",
+        "2",
+        "7"
+      ],
+      "code": 1,
+      "seconds": 223.4723176999978
+    }
+  },
+  "limitations": [
+    "No complete original 4/16-player or Friendly-fire-on campaign acceptance",
+    "No new renderer/FPS, physical display/LAN/listening or broad CTest gate",
+    "Sanitizer coverage is standalone final-level headless cases only"
+  ]
+}

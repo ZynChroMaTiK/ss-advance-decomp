@@ -1,0 +1,51 @@
+{
+  "result": "pass",
+  "engine_only": true,
+  "custom_palette_checks": 27448,
+  "custom_maps": 6,
+  "coverage": [
+    "exact original Egypt/Rome palettes and countdowns for four effect families",
+    "non-original authored palette flash and exact restoration",
+    "no cumulative tint drift",
+    "invalid request atomicity",
+    "real combat damage",
+    "real UMT selection and firing",
+    "automap palette/counter restoration",
+    "legacy room/map previews"
+  ],
+  "rom_comparisons": {
+    "result": "pass",
+    "rom_calls": 7936,
+    "palette_entries_compared": 2031616,
+    "maps": 16,
+    "guards": 6,
+    "scope": "Whole original0750C call; compare background palette/request/counter. Blend-register callback and hardware DMA are controlled. No native ROM execution.",
+    "source_sha256": {
+      "src/palette_effect.c": "8a578b4cfc52ca7fad128f69ca0af3e729f2a87ecd8cb0539abc7b149b5022c2",
+      "include/ssa/palette_effect.h": "a5aab137818a0364a88fe02fc37c613f66bd8e64e48069f7fcce260a067d76f1",
+      "tests/test_palette_effect_rom.py": "b5e912da97b6c171f2be7b8462c8bb8924fce10835eb110e5dda752ce26f7910"
+    }
+  },
+  "frontend_checks": 18442,
+  "renderers": [
+    "Vulkan",
+    "Software",
+    "GBA indexed display"
+  ],
+  "visual_review": [
+    "build/asterion-validation/palette0-hurt-vulkan.bmp",
+    "build/asterion-validation/palette3-umt-gba.bmp",
+    "build/asterion-validation/palette3-special-software.bmp"
+  ],
+  "installed_mod_unchanged_sha256": "f4e5fb96f552975e08d7c0bbb977738a9605b02bc9c269e1b495da3a8e8b56b3",
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "full_playthrough": false,
+  "source_sha256": {
+    "src/palette_effect.c": "8a578b4cfc52ca7fad128f69ca0af3e729f2a87ecd8cb0539abc7b149b5022c2",
+    "include/ssa/palette_effect.h": "a5aab137818a0364a88fe02fc37c613f66bd8e64e48069f7fcce260a067d76f1",
+    "include/ssa/native_game.h": "0bc799208cec898efca61770242d44e4745e20f4de550af51fea670f3a0f4ffd",
+    "src/native_game.c": "79542a04064ac1c15d4390ec77a8061a1b0dec546eb82453205cf8db2d3c2648",
+    "tests/test_custom_palette.c": "93c24c0ff8bf3c2d9f46dc59f8b4a7a36ede4bcee6844cafac74df2dcef2a47c",
+    "tests/test_mod_presentation_win32.c": "1bbc8951428c10602162355dd63c791cf6e17206fc93911d8d9455b4a664c4fa"
+  }
+}

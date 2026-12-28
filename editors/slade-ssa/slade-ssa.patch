@@ -1,0 +1,2018 @@
+diff --git a/dist/res/config/archive_formats.cfg b/dist/res/config/archive_formats.cfg
+index 44afd31..8c24924 100644
+--- a/dist/res/config/archive_formats.cfg
++++ b/dist/res/config/archive_formats.cfg
+@@ -1,255 +1,15 @@
+-
+ archive_formats
+ {
+-	wad
+-	{
+-		name = "Doom WAD";
+-		supports_dirs = false;
+-		names_extensions = false;
+-		max_name_length = 8;
+-		entry_format = "archive_wad";
+-		prefer_uppercase = true;
+-		create = true;
+-
+-		extensions
+-		{
+-			wad = "WAD";
+-			iwad = "IWAD";
+-			dta = "SRB2 DTA";
+-			gwa = "GL-Nodes WAD";
+-			hwa = "EDGE HWA";
+-		}
+-	}
+-
+-	zip
+-	{
+-		name = "Zip";
+-		supports_dirs = true;
+-		names_extensions = true;
+-		entry_format = "archive_zip";
+-		create = true;
+-		allow_duplicate_names = false;
+-
+-		extensions
+-		{
+-			zip = "Zip";
+-			pk3 = "PK3";
+-			pke = "Eternity PKE";
+-			ipk3 = "IPK3";
+-			epk = "EDGE EPK";
+-			kpf = "Kex KPF";
+-			pk4 = "PK4";
+-			iwd = "IWD";
+-		}
+-	}
+-
+-	adat
+-	{
+-		name = "Anachronox DAT";
+-		supports_dirs = true;
+-		max_name_length = 128;
+-		entry_format = "archive_adat";
+-		extensions { dat = "Anachronox DAT"; }
+-	}
+-
+-	bsp
+-	{
+-		name = "Quake BSP";
+-		entry_format = "archive_bsp";
+-		extensions { bsp = "BSP"; }
+-	}
+-
+-	bz2
+-	{
+-		name = "BZip2";
+-		supports_dirs = true;
+-		names_extensions = true;
+-		entry_format = "archive_bz2";
+-		extensions { bz2 = "BZip2"; }
+-	}
+-
+-	chasm_bin
+-	{
+-		name = "Chasm BIN";
+-		max_name_length = 13;
+-		entry_format = "archive_chasm_bin";
+-		extensions { bin = "Chasm BIN"; }
+-	}
+-
+-	dat
+-	{
+-		name = "Raven Data";
+-		supports_dirs = false;
+-		entry_format = "archive_dat";
+-
+-		extensions
+-		{
+-			dat = "Raven DAT";
+-			cd = "Raven CD";
+-			hd = "Raven HD";
+-		}
+-	}
+-
+-	disk
+-	{
+-		name = "Nerve DISK";
+-		max_name_length = 64;
+-		names_extensions = true;
+-		supports_dirs = true;
+-		entry_format = "archive_disk";
+-		extensions { disk = "Nerve DISK"; }
+-	}
+-
+-	gob
+-	{
+-		name = "Dark Forces GOB";
+-		max_name_length = 12;
+-		names_extensions = false;
+-		supports_dirs = false;
+-		entry_format = "archive_gob";
+-		extensions { gob = "Dark Forces GOB"; }
+-	}
+-
+-	grp
+-	{
+-		name = "Duke3D GRP";
+-		max_name_length = 12;
+-		names_extensions = true;
+-		supports_dirs = false;
+-		entry_format = "archive_grp";
+-		create = true;
+-		extensions { grp = "Duke3D GRP"; }
+-	}
+-
+-	gzip
+-	{
+-		name = "GZip";
+-		names_extensions = true;
+-		supports_dirs = true;
+-		entry_format = "archive_gz";
+-		extensions { gz = "GZip"; }
+-	}
+-
+-	hog
+-	{
+-		name = "Descent HOG";
+-		max_name_length = 13;
+-		names_extensions = false;
+-		supports_dirs = false;
+-		entry_format = "archive_hog";
+-		extensions { hog = "Descent HOG"; }
+-	}
+-
+-	lfd
+-	{
+-		name = "Dark Forces LFD";
+-		max_name_length = 8;
+-		names_extensions = false;
+-		supports_dirs = false;
+-		entry_format = "archive_lfd";
+-		extensions { lfd = "Dark Forces LFD"; }
+-	}
+-
+-	lib
+-	{
+-		name = "Shadowcaster LIB";
+-		max_name_length = 12;
+-		names_extensions = false;
+-		supports_dirs = false;
+-		entry_format = "archive_lib";
+-		extensions { lib = "Shadowcaster LIB"; }
+-	}
+-
+-	pak
+-	{
+-		name = "Quake PAK";
+-		max_name_length = 56;
+-		supports_dirs = true;
+-		entry_format = "archive_pak";
+-		create = true;
+-		extensions { pak = "Quake PAK"; }
+-	}
+-
+-	pod
+-	{
+-		name = "Terminal Velocity POD";
+-		entry_format = "archive_pod";
+-		supports_dirs = true;
+-		extensions { pod = "Terminal Velocity POD"; }
+-	}
+-
+-	res
+-	{
+-		name = "Amulets & Armor RES";
+-		supports_dirs = true;
+-		entry_format = "archive_res";
+-		extensions { res = "Amulets & Armor RES"; }
+-	}
+-
+-	rff
+-	{
+-		name = "Blood RFF";
+-		supports_dirs = false;
+-		entry_format = "archive_rff";
+-		extensions { rff = "Blood RFF"; }
+-	}
+-
+-	tar
+-	{
+-		name = "Tar";
+-		supports_dirs = true;
+-		names_extensions = true;
+-		entry_format = "archive_tar";
+-		extensions { tar = "Tar"; }
+-	}
+-
+-	wad2
+-	{
+-		name = "Quake WAD2";
+-		supports_dirs = false;
+-		max_name_length = 16;
+-		names_extensions = false;
+-		entry_format = "archive_wad2";
+-		extensions { wad = "WAD2"; }
+-	}
+-
+-	wadj
+-	{
+-		name = "Jaguar Doom WAD";
+-		supports_dirs = false;
+-		names_extensions = false;
+-		max_name_length = 8;
+-		entry_format = "archive_wadj";
+-		prefer_uppercase = true;
+-		extensions { wad = "WAD"; }
+-	}
+-
+-	wolf
+-	{
+-		name = "Wolf3D Data";
+-		supports_dirs = false;
+-		entry_format = "archive_wolf";
+-		prefer_uppercase = true;
+-
+-		extensions
+-		{
+-			wl1 = "Wolf3D WL1";
+-			wl6 = "Wolf3D WL6";
+-			sod = "Wolf3D SOD";
+-			sd1 = "Wolf3D SD1";
+-			sd2 = "Wolf3D SD2";
+-			sd3 = "Wolf3D SD3";
+-			rip = "Wolf3D RIP";
+-			eod = "Wolf3D EOD";
+-		}
+-	}
+-
+-	sin
+-	{
+-		name = "SiN File";
+-		max_name_length = 120;
+-		supports_dirs = true;
+-		entry_format = "archive_sin";
+-		extensions { sin = "SiN"; }
+-	}
++    zip
++    {
++        name = "SSA ZIP";
++        supports_dirs = true;
++        names_extensions = true;
++        entry_format = "archive_zip";
++        create = true;
++        allow_duplicate_names = false;
++        extensions { gro = "SSA Mod"; ssm = "Legacy SSA Mod"; ssaproj = "Legacy SSA Source"; ssamod = "Legacy SSA Runtime"; zip = "SSA ZIP"; }
++    }
++    folder { name = "SSA Mod Folder"; supports_dirs = true; names_extensions = true; }
++    wad { name = "Internal map buffer"; supports_dirs = false; names_extensions = false; max_name_length = 8; prefer_uppercase = true; }
+ }
+diff --git a/dist/res/html/startpage_basic.htm b/dist/res/html/startpage_basic.htm
+index ad32547..f715a61 100644
+--- a/dist/res/html/startpage_basic.htm
++++ b/dist/res/html/startpage_basic.htm
+@@ -1,124 +1,31 @@
+-<html>
+-<head>
+-<title>SLADE - It's a Doom Editor</title>
+-<style type="text/css">
+-A, A:link, A:visited, A:hover, A:active {
+-	font-weight: 600;
+-	text-decoration: none;
+-	font-size: inherit;
+-	background-color: inherit;
+-}
+-
+-A:link, A:visited {
+-	color: #0055cc;
+-	background-color: inherit;
+-	transition: all .1s ease-in;
+-}
+-
+-A:hover, A:active {
+-	color: #99a4ff;
+-	background-color: inherit;
+-	transition: all .06s ease-out;
+-}
+-</style>
+-</head>
+-<body bgcolor="#e0eeff">
+-<center>
+-
+-<img src="logo.png"/>
+-
+-<!-- wheeee tables within tables -->
+-<table width="800" cellspacing="2" bgcolor="#e0eeff">
+-<tr><td width="25%" valign="top">
+-
+-<table bgcolor="#ADBFD8" cellpadding="0" cellspacing=1 width="100%"><tr><td>
+-<table cellspacing="0" width="100%" cellpadding="2" bgcolor="#f0faff">
+-<tr>
+-<th bgcolor="#7488AF" align="left"><font color="#F2F6FF" face="'Segoe UI', 'Nimbus Sans L', ubuntu, sans-serif" SIZE="+1">&nbsp;Get Started</font></th>
+-</tr>
+-<tr>
+-<td>
+-<table cellpadding=4><tr><td>
+-<font face="'Segoe UI', 'Nimbus Sans L',ubuntu,sans-serif">
+-<a href="action://open">Open Archive</a><br/>
+-<a href="action://opendir">Open Directory</a><br/>
+-<a href="action://newarchive">Create New Archive</a><br/>
+-<a href="action://newmap">Create New Map</a>
+-</font>
+-</td></tr></table>
+-</td>
+-</tr>
+-<tr><td bgcolor="#ADBFD8"></td></tr>
+-</table>
+-</td></tr></table>
+-
+-</td><td width="25%" valign="top">
+-
+-<table bgcolor="#ADBFD8" cellpadding="0" cellspacing=1 width="100%"><tr><td>
+-<table cellspacing="0" width="100%" cellpadding="2" bgcolor="#f0faff">
+-<tr>
+-<th bgcolor="#7488AF" align="left"><font color="#F2F6FF" face="'Segoe UI', 'Nimbus Sans L', ubuntu, sans-serif" size="+1">&nbsp;Links</font></th>
+-</tr>
+-<tr>
+-<td>
+-<table cellpadding=4><tr><td>
+-<font face="'Segoe UI', 'Nimbus Sans L',ubuntu,sans-serif">
+-<a href="http://slade.mancubus.net">SLADE Homepage</a><br/>
+-<a href="http://slade.mancubus.net/index.php?page=downloads">SLADE Downloads</a><br/>
+-<a href="http://mancubus.net/forums/index.php?board=40.0">SLADE Forums</a><br/>
+-<a href="http://slade.mancubus.net/index.php?page=wiki">SLADE Wiki</a>
+-</font>
+-</td></tr></table>
+-</td>
+-</tr>
+-<tr><td bgcolor="#ADBFD8"></td></tr>
+-</table>
+-</td></tr></table>
+-
+-</td><td width="50%" valign="top">
+-
+-<table bgcolor="#ADBFD8" cellpadding="0" cellspacing=1 width="100%"><tr><td>
+-<table cellspacing="0" width="100%" cellpadding="2" bgcolor="#f0faff">
+-<tr>
+-<th bgcolor="#7488AF" align="left"><font color="#F2F6FF" face="'Segoe UI', 'Nimbus Sans L', ubuntu, sans-serif" size="+1">&nbsp;Tip of the Day</font> <a href="action://reloadstartpage">+</a></th>
+-</tr>
+-<tr>
+-<td>
+-<table cellpadding=4><tr><td>
+-<font face="'Segoe UI', 'Nimbus Sans L',ubuntu,sans-serif">
+-#totd#
+-</font>
+-</td></tr></table>
+-</td>
+-</tr>
+-<tr><td bgcolor="#ADBFD8"></td></tr>
+-</table>
+-</td></tr></table>
+-
+-</td></tr>
+-<tr><td valign="top" colspan="3">
+-
+-<table bgcolor="#ADBFD8" cellpadding="0" cellspacing=1 width="100%"><tr><td>
+-<table cellspacing="0" width="100%" cellpadding="2" bgcolor="#f0faff">
+-<tr>
+-<th bgcolor="#7488AF" align="left"><font color="#F2F6FF" face="'Segoe UI', 'Nimbus Sans L', ubuntu, sans-serif" size="+1">&nbsp;Recent Files</font></th>
+-</tr>
+-<tr>
+-<td>
+-<table cellpadding=4><tr><td>
+-<font face="'Segoe UI', 'Nimbus Sans L',ubuntu,sans-serif">
+-#recent#
+-</font>
+-</td></tr></table>
+-</td>
+-</tr>
+-<tr><td bgcolor="#ADBFD8"></td></tr>
+-</table>
+-</td></tr></table>
+-
+-</td></tr>
+-</table>
+-</center>
+-</body>
+-</html>
+-
++<html><head><title>SLADE SSA</title></head>
++<body bgcolor="#eef0ee"><font face="Segoe UI, sans-serif" color="#26342d">
++<table width="92%" align="center" cellpadding="18"><tr><td>
++<h1>SLADE SSA</h1>
++<p>Serious Sam Advance authoring workspace &middot; 0.2 development</p>
++<p><b>Start with the SSA menu:</b> New Mod, Open Mod Folder or Open Mod File.</p>
++<table width="100%" cellspacing="10" cellpadding="16"><tr>
++<td width="50%" valign="top" bgcolor="#ffffff">
++<h3>Build your world</h3>
++<p>New Map creates a starter room. Open its ZIP and choose the
++<b>Serious Sam Advance (SSA draft)</b> game configuration.</p>
++<p>Use one texture family per map. Refresh Map Resources after changing materials.</p>
++<h3>Draw your assets</h3>
++<p>New Indexed Image creates artwork with your shared 256-color palette.
++Choose opaque textures or index-0 transparency for sprites and fences.</p>
++<p>Edit the shared palette in <b>palettes/main.pal</b>, then use
++<b>Apply Edited Shared Palette</b> to preserve indices throughout the mod.</p>
++</td><td width="50%" valign="top" bgcolor="#ffffff">
++<h3>Define your campaign</h3>
++<p>New Definition provides campaign, object, animation, cutscene, NETRICSA,
++music, sound and gameplay templates. Edit their JSON in this workspace.</p>
++<p>Compose XM music with OpenMPT and prepare PCM WAV sounds with Audacity.</p>
++<h3>Check and share</h3>
++<p>Save your work, then use <b>Validate Mod</b> and <b>Save Mod Archive</b>.</p>
++<p><b>Editable mods:</b> save a .gro archive or play your mod folder directly in the game.
++See SSA &gt; Support Status for current coverage.</p>
++</td></tr></table>
++<h3>Recent SSA mods</h3>#recent#
++<p>Based on <a href="https://slade.mancubus.net">SLADE</a>, by Simon Judd and contributors.
++<a href="https://slade.mancubus.net/index.php?page=wiki">SLADE editing reference</a></p>
++</td></tr></table></font></body></html>
+diff --git a/src/Application/App.cpp b/src/Application/App.cpp
+index 35173f8..22c86f5 100644
+--- a/src/Application/App.cpp
++++ b/src/Application/App.cpp
+@@ -48,6 +48,7 @@
+ #include "Graphics/Palette/PaletteManager.h"
+ #include "Graphics/SImage/SIFormat.h"
+ #include "MainEditor/MainEditor.h"
++#include "MainEditor/SSA/SSAIntegration.h"
+ #include "MapEditor/NodeBuilders.h"
+ #include "OpenGL/Drawing.h"
+ #include "OpenGL/GLTexture.h"
+@@ -108,7 +109,7 @@ ResourceManager resource_manager;
+ 
+ CVAR(Int, temp_location, 0, CVar::Flag::Save)
+ CVAR(String, temp_location_custom, "", CVar::Flag::Save)
+-CVAR(Bool, setup_wizard_run, false, CVar::Flag::Save)
++CVAR(Bool, setup_wizard_run, true, CVar::Flag::Save)
+ CVAR(Int, win_darkmode, 1, CVar::Flag::Save)
+ 
+ 
+@@ -563,7 +564,7 @@ bool app::init(const vector<string>& args, double ui_scale)
+ 
+ 	// Open any archives from the command line
+ 	for (auto& path : paths_to_open)
+-		archive_manager.openArchive(path);
++		if (!ssa::openProjectPath(wxString::FromUTF8(path))) archive_manager.openArchive(path);
+ 
+ 	// Hide splash screen
+ 	ui::hideSplash();
+diff --git a/src/Application/SLADEWxApp.cpp b/src/Application/SLADEWxApp.cpp
+index 72d5601..e5b546e 100644
+--- a/src/Application/SLADEWxApp.cpp
++++ b/src/Application/SLADEWxApp.cpp
+@@ -31,6 +31,8 @@
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
+ #include "SLADEWxApp.h"
++#include "MainEditor/SSA/SSAIntegration.h"
++#include <wx/filename.h>
+ #include "App.h"
+ #include "Archive/ArchiveManager.h"
+ #include "General/Console.h"
+@@ -89,7 +91,7 @@ const string update_check_url{
+ } // namespace
+ 
+ CVAR(String, dir_last, "", CVar::Flag::Save)
+-CVAR(Bool, update_check, true, CVar::Flag::Save)
++CVAR(Bool, update_check, false, CVar::Flag::Save)
+ CVAR(Bool, update_check_beta, false, CVar::Flag::Save)
+ 
+ 
+@@ -498,10 +500,10 @@ public:
+ 			wxGetEnv(wxS("TMPDIR"), &server);
+ 		if (server.IsEmpty())
+ 			server = wxS("/tmp");
+-		server += wxS("/SLADE_MAFL");
++		server += wxS("/SLADE_SSA_MAFL");
+ 		return server;
+ #else
+-		return wxS("SLADE_MAFL");
++		return wxS("SLADE_SSA_MAFL");
+ #endif
+ 	}
+ };
+@@ -537,7 +539,7 @@ bool SLADEWxApp::singleInstanceCheck()
+ 		wxMkdir(data_dir);
+ 
+ 	single_instance_checker_ = new wxSingleInstanceChecker;
+-	single_instance_checker_->Create(WX_FMT("SLADE-{}", app::version().toString()), data_dir);
++	single_instance_checker_->Create(WX_FMT("SLADE-SSA-{}", app::version().toString()), data_dir);
+ 
+ 	if (argc == 1)
+ 		return true;
+@@ -589,9 +591,9 @@ bool SLADEWxApp::OnInit()
+ 
+ 	// Set application name (for wx directory stuff)
+ #ifdef __WINDOWS__
+-	wxApp::SetAppName(wxS("SLADE3"));
++	wxApp::SetAppName(wxS("SLADE-SSA"));
+ #else
+-	wxApp::SetAppName(wxS("slade3"));
++	wxApp::SetAppName(wxS("slade-ssa"));
+ #endif
+ 
+ 	// Handle exceptions using wxDebug stuff, but only in release mode
+@@ -629,6 +631,12 @@ bool SLADEWxApp::OnInit()
+ 	for (int a = 1; a < argc; a++)
+ 		args.push_back(argv[a].utf8_string());
+ 
++	if (std::find(args.begin(), args.end(), "--ssa-self-test") != args.end())
++	{
++		const wxString directory = wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath() + wxS("/ssa-selftest");
++		std::exit(ssa::selfTest(directory) ? 0 : 1);
++	}
++
+ 	// Init application
+ 	try
+ 	{
+@@ -641,6 +649,12 @@ bool SLADEWxApp::OnInit()
+ 		throw;
+ 	}
+ 
++	if (std::find(args.begin(), args.end(), "--ssa-integration-test") != args.end())
++	{
++		const wxString directory = wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath() + wxS("/ssa-selftest");
++		std::exit(ssa::integrationTest(directory) ? 0 : 1);
++	}
++
+ 	// Init crash dialog
+ 	// Do it now rather than after a crash happens, since it may fail depending on the type of crash
+ #if wxUSE_STACKWALKER
+diff --git a/src/Archive/ArchiveManager.cpp b/src/Archive/ArchiveManager.cpp
+index 50a23e7..2ca9119 100644
+--- a/src/Archive/ArchiveManager.cpp
++++ b/src/Archive/ArchiveManager.cpp
+@@ -133,30 +133,30 @@ bool ArchiveManager::init()
+ 	}
+ 
+ 	// Find slade3.pk3 directory
+-	auto dir_slade_pk3 = app::path("slade.pk3", app::Dir::Resources);
++	auto dir_slade_pk3 = app::path("ssa-editor.zip", app::Dir::Resources);
+ 	if (!fileutil::fileExists(dir_slade_pk3))
+-		dir_slade_pk3 = app::path("slade.pk3", app::Dir::Data);
++		dir_slade_pk3 = app::path("ssa-editor.zip", app::Dir::Data);
+ 	if (!fileutil::fileExists(dir_slade_pk3))
+-		dir_slade_pk3 = app::path("slade.pk3", app::Dir::Executable);
++		dir_slade_pk3 = app::path("ssa-editor.zip", app::Dir::Executable);
+ 	if (!fileutil::fileExists(dir_slade_pk3))
+-		dir_slade_pk3 = app::path("slade.pk3", app::Dir::User);
++		dir_slade_pk3 = app::path("ssa-editor.zip", app::Dir::User);
+ 	if (!fileutil::fileExists(dir_slade_pk3))
+-		dir_slade_pk3 = "slade.pk3";
++		dir_slade_pk3 = "ssa-editor.zip";
+ 
+-	// If still not found, try $APPDIR/usr/share/slade3/slade.pk3
++	// If still not found, try $APPDIR/usr/share/slade3/ssa-editor.zip
+ 	// (will be here if we're running an AppImage)
+ 	if (!fileutil::fileExists(dir_slade_pk3))
+ 	{
+ 		wxString appdir;
+ 		wxGetEnv(wxS("APPDIR"), &appdir);
+ 		if (!appdir.empty())
+-			dir_slade_pk3 = appdir.utf8_string() + "/usr/share/slade3/slade.pk3";
++			dir_slade_pk3 = appdir.utf8_string() + "/usr/share/slade3/ssa-editor.zip";
+ 	}
+ 
+-	// Open slade.pk3
++	// Open ssa-editor.zip
+ 	if (!program_resource_archive_->open(dir_slade_pk3))
+ 	{
+-		log::error("Unable to find slade.pk3!");
++		log::error("Unable to find ssa-editor.zip!");
+ 		res_archive_open_ = false;
+ 	}
+ 	else
+@@ -301,52 +301,8 @@ shared_ptr<Archive> ArchiveManager::openArchive(string_view filename, bool manag
+ 
+ 	// Determine file format
+ 	string std_fn{ filename };
+-	if (WadArchive::isWadArchive(std_fn))
+-		new_archive = std::make_shared<WadArchive>();
+-	else if (ZipArchive::isZipArchive(std_fn))
++	if (ZipArchive::isZipArchive(std_fn))
+ 		new_archive = std::make_shared<ZipArchive>();
+-	else if (ResArchive::isResArchive(std_fn))
+-		new_archive = std::make_shared<ResArchive>();
+-	else if (DatArchive::isDatArchive(std_fn))
+-		new_archive = std::make_shared<DatArchive>();
+-	else if (LibArchive::isLibArchive(std_fn))
+-		new_archive = std::make_shared<LibArchive>();
+-	else if (PakArchive::isPakArchive(std_fn))
+-		new_archive = std::make_shared<PakArchive>();
+-	else if (BSPArchive::isBSPArchive(std_fn))
+-		new_archive = std::make_shared<BSPArchive>();
+-	else if (GrpArchive::isGrpArchive(std_fn))
+-		new_archive = std::make_shared<GrpArchive>();
+-	else if (RffArchive::isRffArchive(std_fn))
+-		new_archive = std::make_shared<RffArchive>();
+-	else if (GobArchive::isGobArchive(std_fn))
+-		new_archive = std::make_shared<GobArchive>();
+-	else if (LfdArchive::isLfdArchive(std_fn))
+-		new_archive = std::make_shared<LfdArchive>();
+-	else if (HogArchive::isHogArchive(std_fn))
+-		new_archive = std::make_shared<HogArchive>();
+-	else if (ADatArchive::isADatArchive(std_fn))
+-		new_archive = std::make_shared<ADatArchive>();
+-	else if (Wad2Archive::isWad2Archive(std_fn))
+-		new_archive = std::make_shared<Wad2Archive>();
+-	else if (WadJArchive::isWadJArchive(std_fn))
+-		new_archive = std::make_shared<WadJArchive>();
+-	else if (WolfArchive::isWolfArchive(std_fn))
+-		new_archive = std::make_shared<WolfArchive>();
+-	else if (GZipArchive::isGZipArchive(std_fn))
+-		new_archive = std::make_shared<GZipArchive>();
+-	else if (BZip2Archive::isBZip2Archive(std_fn))
+-		new_archive = std::make_shared<BZip2Archive>();
+-	else if (TarArchive::isTarArchive(std_fn))
+-		new_archive = std::make_shared<TarArchive>();
+-	else if (DiskArchive::isDiskArchive(std_fn))
+-		new_archive = std::make_shared<DiskArchive>();
+-	else if (PodArchive::isPodArchive(std_fn))
+-		new_archive = std::make_shared<PodArchive>();
+-	else if (ChasmBinArchive::isChasmBinArchive(std_fn))
+-		new_archive = std::make_shared<ChasmBinArchive>();
+-	else if (SiNArchive::isSiNArchive(std_fn))
+-		new_archive = std::make_shared<SiNArchive>();
+ 	else
+ 	{
+ 		// Unsupported format
+@@ -406,52 +362,8 @@ shared_ptr<Archive> ArchiveManager::openArchive(ArchiveEntry* entry, bool manage
+ 
+ 	// Check entry type
+ 	shared_ptr<Archive> new_archive;
+-	if (WadArchive::isWadArchive(entry->data()))
+-		new_archive = std::make_shared<WadArchive>();
+-	else if (ZipArchive::isZipArchive(entry->data()))
++	if (ZipArchive::isZipArchive(entry->data()))
+ 		new_archive = std::make_shared<ZipArchive>();
+-	else if (ResArchive::isResArchive(entry->data()))
+-		new_archive = std::make_shared<ResArchive>();
+-	else if (LibArchive::isLibArchive(entry->data()))
+-		new_archive = std::make_shared<LibArchive>();
+-	else if (DatArchive::isDatArchive(entry->data()))
+-		new_archive = std::make_shared<DatArchive>();
+-	else if (PakArchive::isPakArchive(entry->data()))
+-		new_archive = std::make_shared<PakArchive>();
+-	else if (BSPArchive::isBSPArchive(entry->data()))
+-		new_archive = std::make_shared<BSPArchive>();
+-	else if (GrpArchive::isGrpArchive(entry->data()))
+-		new_archive = std::make_shared<GrpArchive>();
+-	else if (RffArchive::isRffArchive(entry->data()))
+-		new_archive = std::make_shared<RffArchive>();
+-	else if (GobArchive::isGobArchive(entry->data()))
+-		new_archive = std::make_shared<GobArchive>();
+-	else if (LfdArchive::isLfdArchive(entry->data()))
+-		new_archive = std::make_shared<LfdArchive>();
+-	else if (HogArchive::isHogArchive(entry->data()))
+-		new_archive = std::make_shared<HogArchive>();
+-	else if (ADatArchive::isADatArchive(entry->data()))
+-		new_archive = std::make_shared<ADatArchive>();
+-	else if (Wad2Archive::isWad2Archive(entry->data()))
+-		new_archive = std::make_shared<Wad2Archive>();
+-	else if (WadJArchive::isWadJArchive(entry->data()))
+-		new_archive = std::make_shared<WadJArchive>();
+-	else if (WolfArchive::isWolfArchive(entry->data()))
+-		new_archive = std::make_shared<WolfArchive>();
+-	else if (GZipArchive::isGZipArchive(entry->data()))
+-		new_archive = std::make_shared<GZipArchive>();
+-	else if (BZip2Archive::isBZip2Archive(entry->data()))
+-		new_archive = std::make_shared<BZip2Archive>();
+-	else if (TarArchive::isTarArchive(entry->data()))
+-		new_archive = std::make_shared<TarArchive>();
+-	else if (DiskArchive::isDiskArchive(entry->data()))
+-		new_archive = std::make_shared<DiskArchive>();
+-	else if (strutil::endsWithCI(entry->name(), ".pod") && PodArchive::isPodArchive(entry->data()))
+-		new_archive = std::make_shared<PodArchive>();
+-	else if (ChasmBinArchive::isChasmBinArchive(entry->data()))
+-		new_archive = std::make_shared<ChasmBinArchive>();
+-	else if (SiNArchive::isSiNArchive(entry->data()))
+-		new_archive = std::make_shared<SiNArchive>();
+ 	else
+ 	{
+ 		// Unsupported format
+@@ -551,14 +463,8 @@ shared_ptr<Archive> ArchiveManager::newArchive(string_view format)
+ {
+ 	// Create a new archive depending on the type specified
+ 	shared_ptr<Archive> new_archive;
+-	if (format == "wad")
+-		new_archive = std::make_shared<WadArchive>();
+-	else if (format == "zip")
++	if (format == "zip")
+ 		new_archive = std::make_shared<ZipArchive>();
+-	else if (format == "grp")
+-		new_archive = std::make_shared<GrpArchive>();
+-	else if (format == "pak")
+-		new_archive = std::make_shared<PakArchive>();
+ 	else
+ 	{
+ 		global::error = fmt::format("Can not create archive of format: {}", format);
+@@ -927,9 +833,8 @@ bool ArchiveManager::openBaseResource(int index)
+ 
+ 	// Create archive based on file type
+ 	auto filename = base_resource_paths_[index];
+-	if (WadArchive::isWadArchive(filename))
+-		base_resource_archive_ = std::make_unique<WadArchive>();
+-	else if (ZipArchive::isZipArchive(filename))
++	// SSA resources use ZIP, including persisted base-resource configuration.
++	if (ZipArchive::isZipArchive(filename))
+ 		base_resource_archive_ = std::make_unique<ZipArchive>();
+ 	else
+ 		return false;
+diff --git a/src/Game/Game.cpp b/src/Game/Game.cpp
+index 8f25da8..d66b56b 100644
+--- a/src/Game/Game.cpp
++++ b/src/Game/Game.cpp
+@@ -63,7 +63,7 @@ zscript::Definitions      zscript_base;
+ zscript::Definitions      zscript_custom;
+ unique_ptr<std::thread>   zscript_parse_thread;
+ } // namespace slade::game
+-CVAR(String, game_configuration, "", CVar::Flag::Save)
++CVAR(String, game_configuration, "ssa", CVar::Flag::Save)
+ CVAR(String, port_configuration, "", CVar::Flag::Save)
+ CVAR(String, zdoom_pk3_path, "", CVar::Flag::Save)
+ 
+@@ -404,6 +404,12 @@ void game::init()
+ 		}
+ 	}
+ 
++    for (auto it = game_defs.begin(); it != game_defs.end();)
++        if (it->first != "ssa") it = game_defs.erase(it); else ++it;
++    port_defs.clear();
++    game_configuration = "ssa";
++    port_configuration = "";
++
+ 	// Load last configuration if any
+ 	if (!game_configuration.value.empty())
+ 		config_current.openConfig(game_configuration, port_configuration);
+diff --git a/src/General/SAction.cpp b/src/General/SAction.cpp
+index 18842ed..76dbf42 100644
+--- a/src/General/SAction.cpp
++++ b/src/General/SAction.cpp
+@@ -32,6 +32,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFeatures.h"
+ #include "General/SAction.h"
+ #include "App.h"
+ #include "Archive/ArchiveManager.h"
+@@ -164,6 +165,7 @@ bool SAction::addToMenu(
+ 	string_view icon_override,
+ 	int         wx_id_offset)
+ {
++	if (!ssa::usefulAction(id_)) return false;
+ 	// Can't add to nonexistant menu
+ 	if (!menu)
+ 		return false;
+@@ -462,6 +464,7 @@ SActionHandler::~SActionHandler()
+ // -----------------------------------------------------------------------------
+ bool SActionHandler::doAction(string_view id)
+ {
++	if (!ssa::usefulAction(id)) return true;
+ 	bool handled = false;
+ 
+ 	// Toggle action if necessary
+diff --git a/src/MainEditor/UI/EntryPanel/GfxEntryPanel.cpp b/src/MainEditor/UI/EntryPanel/GfxEntryPanel.cpp
+index bc411da..985b327 100644
+--- a/src/MainEditor/UI/EntryPanel/GfxEntryPanel.cpp
++++ b/src/MainEditor/UI/EntryPanel/GfxEntryPanel.cpp
+@@ -31,6 +31,8 @@
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
+ #include "GfxEntryPanel.h"
++#include "MainEditor/SSA/SSAIntegration.h"
++#include "MainEditor/SSA/SSAFeatures.h"
+ #include "App.h"
+ #include "Archive/Archive.h"
+ #include "General/Misc.h"
+@@ -88,7 +90,7 @@ GfxEntryPanel::GfxEntryPanel(wxWindow* parent) : EntryPanel(parent, "gfx", true)
+ 	gfx_canvas_ = new GfxCanvas(this, -1);
+ 	sizer_main_->Add(gfx_canvas_, 1, wxEXPAND, 0);
+ 	gfx_canvas_->setViewType(GfxCanvas::View::Default);
+-	gfx_canvas_->allowDrag(true);
++	gfx_canvas_->allowDrag(false); // SSA pivots belong to definitions, never PNG offsets.
+ 	gfx_canvas_->allowScroll(true);
+ 	gfx_canvas_->setPalette(maineditor::currentPalette());
+ 	gfx_canvas_->setTranslation(&edit_translation_);
+@@ -117,20 +119,26 @@ GfxEntryPanel::GfxEntryPanel(wxWindow* parent) : EntryPanel(parent, "gfx", true)
+ 		0);
+ 	spin_xoffset_->SetMinSize(spinsize);
+ 	spin_yoffset_->SetMinSize(spinsize);
+-	sizer_bottom_->Add(new wxStaticText(this, -1, wxS("Offsets:")), 0, wxALIGN_CENTER_VERTICAL, 0);
+-	sizer_bottom_->Add(spin_xoffset_, 0, wxALIGN_CENTER_VERTICAL | wxLEFT | wxRIGHT, ui::pad());
+-	sizer_bottom_->Add(spin_yoffset_, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, ui::pad());
++	// Upstream offset controls remain private storage only; no SSA editing surface.
+ 
+ 	// Gfx (offset) type
+ 	vector<string> offset_types = { "Auto", "Graphic", "Sprite", "HUD" };
+ 	choice_offset_type_         = new wxChoice(
+         this, -1, wxDefaultPosition, wxDefaultSize, wxutil::arrayStringStd(offset_types));
+-	choice_offset_type_->SetSelection(0);
+-	sizer_bottom_->Add(choice_offset_type_, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, ui::pad());
++	choice_offset_type_->SetSelection(1);
+ 
+ 	// Auto offset
+ 	btn_auto_offset_ = new SIconButton(this, "offset", "Modify Offsets...");
+-	sizer_bottom_->Add(btn_auto_offset_, 0, wxALIGN_CENTER_VERTICAL);
++	spin_xoffset_->SetName("ssa-disabled-xoffset");
++	spin_yoffset_->SetName("ssa-disabled-yoffset");
++	choice_offset_type_->SetName("ssa-disabled-offset-type");
++	btn_auto_offset_->SetName("ssa-disabled-auto-offset");
++	for (wxWindow* control : { static_cast<wxWindow*>(spin_xoffset_), static_cast<wxWindow*>(spin_yoffset_),
++	                          static_cast<wxWindow*>(choice_offset_type_), static_cast<wxWindow*>(btn_auto_offset_) })
++	{
++		control->Hide();
++		control->Disable();
++	}
+ 
+ 	sizer_bottom_->AddStretchSpacer();
+ 
+@@ -181,16 +189,9 @@ GfxEntryPanel::GfxEntryPanel(wxWindow* parent) : EntryPanel(parent, "gfx", true)
+ 
+ 	// Bind Events
+ 	cb_colour_->Bind(wxEVT_COLOURBOX_CHANGED, &GfxEntryPanel::onPaintColourChanged, this);
+-	spin_xoffset_->Bind(wxEVT_SPINCTRL, &GfxEntryPanel::onXOffsetChanged, this);
+-	spin_yoffset_->Bind(wxEVT_SPINCTRL, &GfxEntryPanel::onYOffsetChanged, this);
+-	spin_xoffset_->Bind(wxEVT_TEXT_ENTER, &GfxEntryPanel::onXOffsetChanged, this);
+-	spin_yoffset_->Bind(wxEVT_TEXT_ENTER, &GfxEntryPanel::onYOffsetChanged, this);
+-	choice_offset_type_->Bind(wxEVT_CHOICE, &GfxEntryPanel::onOffsetTypeChanged, this);
+-	Bind(wxEVT_GFXCANVAS_OFFSET_CHANGED, &GfxEntryPanel::onGfxOffsetChanged, this, gfx_canvas_->GetId());
+ 	Bind(wxEVT_GFXCANVAS_PIXELS_CHANGED, &GfxEntryPanel::onGfxPixelsChanged, this, gfx_canvas_->GetId());
+ 	Bind(wxEVT_GFXCANVAS_COLOUR_PICKED, &GfxEntryPanel::onColourPicked, this, gfx_canvas_->GetId());
+ 	spin_curimg_->Bind(wxEVT_SPINCTRL, &GfxEntryPanel::onCurImgChanged, this);
+-	btn_auto_offset_->Bind(wxEVT_BUTTON, &GfxEntryPanel::onBtnAutoOffset, this);
+ 
+ 	// Apply layout
+ 	wxWindowBase::Layout();
+@@ -253,6 +254,9 @@ bool GfxEntryPanel::writeEntry(ArchiveEntry& entry)
+ 	image->setXOffset(spin_xoffset_->GetValue());
+ 	image->setYOffset(spin_yoffset_->GetValue());
+ 
++	if (ssa::isProjectImage(entry))
++		return ssa::saveProjectImage(entry, *image);
++
+ 	// Write new image data if modified
+ 	bool ok = true;
+ 	if (image_data_modified_)
+@@ -716,6 +720,7 @@ void GfxEntryPanel::applyViewType(ArchiveEntry* entry) const
+ // ----------------------------------------------------------------------------
+ bool GfxEntryPanel::handleEntryPanelAction(string_view id)
+ {
++	if (!ssa::usefulAction(id)) return false;
+ 	// We're only interested in "pgfx_" actions
+ 	if (!strutil::startsWith(id, "pgfx_"))
+ 		return false;
+@@ -899,23 +904,8 @@ bool GfxEntryPanel::handleEntryPanelAction(string_view id)
+ 		// Show crop dialog
+ 		if (gcd.ShowModal() == wxID_OK)
+ 		{
+-			// Prompt to adjust offsets
++			// SSA PNG offsets remain zero; frame rectangles/pivots are definition data.
+ 			const auto crop = gcd.cropRect();
+-			if (crop.tl.x > 0 || crop.tl.y > 0)
+-			{
+-				if (wxMessageBox(
+-						wxS("Do you want to adjust the offsets? This will keep the graphic in the same relative "
+-							"position it was before cropping."),
+-						wxS("Adjust Offsets?"),
+-						wxYES_NO)
+-					== wxYES)
+-				{
+-					spin_xoffset_->SetValue(image->offset().x - crop.tl.x);
+-					spin_yoffset_->SetValue(image->offset().y - crop.tl.y);
+-					image->setXOffset(image->offset().x - crop.tl.x);
+-					image->setYOffset(image->offset().y - crop.tl.y);
+-				}
+-			}
+ 
+ 			// Crop image
+ 			image->crop(crop.x1(), crop.y1(), crop.x2(), crop.y2());
+@@ -1088,7 +1078,7 @@ void GfxEntryPanel::toolbarButtonClick(const string& action_id)
+ 	else if (action_id == "toggle_tile")
+ 	{
+ 		btn_tile_->setChecked(!btn_tile_->isChecked());
+-		choice_offset_type_->Enable(!btn_tile_->isChecked());
++		// SSA offset controls remain disabled in tiled view too.
+ 		applyViewType(entry_.lock().get());
+ 	}
+ }
+diff --git a/src/MainEditor/UI/MainWindow.cpp b/src/MainEditor/UI/MainWindow.cpp
+index 71d0155..0adf62d 100644
+--- a/src/MainEditor/UI/MainWindow.cpp
++++ b/src/MainEditor/UI/MainWindow.cpp
+@@ -31,6 +31,7 @@
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
+ #include "MainWindow.h"
++#include "MainEditor/SSA/SSAIntegration.h"
+ #include "App.h"
+ #include "Archive/Archive.h"
+ #include "Archive/ArchiveManager.h"
+@@ -112,7 +113,7 @@ public:
+ // -----------------------------------------------------------------------------
+ // MainWindow class constructor
+ // -----------------------------------------------------------------------------
+-MainWindow::MainWindow() : STopWindow("SLADE", "main")
++MainWindow::MainWindow() : STopWindow("SLADE SSA 0.1 - Authoring draft", "main")
+ {
+ 	custom_menus_begin_ = 2;
+ 
+@@ -282,7 +283,7 @@ void MainWindow::setupLayout()
+ 	SAction::fromId("aman_newarchive")->addToMenu(file_new_menu, true, "&Archive");
+ 	SAction::fromId("aman_newmap")->addToMenu(file_new_menu, true, "&Map");
+ 	auto file_menu = new wxMenu();
+-	file_menu->AppendSubMenu(file_new_menu, wxS("&New"));
++	delete file_new_menu;
+ 	SAction::fromId("aman_open")->addToMenu(file_menu);
+ 	SAction::fromId("aman_opendir")->addToMenu(file_menu);
+ 	file_menu->AppendSubMenu(panel_archivemanager_->recentFilesMenu(), wxS("&Recent Files"));
+@@ -319,17 +320,18 @@ void MainWindow::setupLayout()
+ 	// Tools menu
+ 	auto tools_menu = new wxMenu();
+ 	SAction::fromId("main_runscript")->addToMenu(tools_menu);
+-	menu->Append(tools_menu, wxS("&Tools"));
++	delete tools_menu;
+ 
+ 	// Help menu
+ 	auto help_menu = new wxMenu();
+ 	SAction::fromId("main_onlinedocs")->addToMenu(help_menu);
+ 	SAction::fromId("main_about")->addToMenu(help_menu);
+ #ifdef __WXMSW__
+-	SAction::fromId("main_updatecheck")->addToMenu(help_menu);
++	// Upstream update installs must not replace the SSA variant.
+ #endif
+ 	menu->Append(help_menu, wxS("&Help"));
+ 
++	ssa::installMenu(this, menu);
+ 	// Set the menu
+ 	SetMenuBar(menu);
+ 
+@@ -368,13 +370,6 @@ void MainWindow::setupLayout()
+ 	b_bookmarks->setMenu(panel_archivemanager_->bookmarksMenu());
+ 	toolbar_->addGroup(tbg_bookmarks);
+ 
+-	// Create Base Resource Archive toolbar
+-	auto tbg_bra = new SToolBarGroup(toolbar_, "_Base Resource", true);
+-	auto brc     = new BaseResourceChooser(tbg_bra);
+-	tbg_bra->addCustomControl(brc);
+-	tbg_bra->addActionButton("main_setbra", "settings");
+-	toolbar_->addGroup(tbg_bra, true);
+-
+ 	// Create Palette Chooser toolbar
+ 	auto tbg_palette = new SToolBarGroup(toolbar_, "_Palette", true);
+ 	palette_chooser_ = new PaletteChooser(tbg_palette, -1);
+@@ -662,7 +657,7 @@ bool MainWindow::handleAction(string_view id)
+ 	if (id == "main_about")
+ 	{
+ 		wxAboutDialogInfo info;
+-		info.SetName(wxS("SLADE"));
++		info.SetName(wxS("SLADE SSA 0.1 (based on SLADE)"));
+ 		string version = "v" + app::version().toString();
+ 		if (!global::sc_rev.empty())
+ 			version = version + " (Git Rev " + global::sc_rev + ")";
+diff --git a/src/UI/Dialogs/Preferences/PreferencesDialog.cpp b/src/UI/Dialogs/Preferences/PreferencesDialog.cpp
+index bdd42e5..a0b19aa 100644
+--- a/src/UI/Dialogs/Preferences/PreferencesDialog.cpp
++++ b/src/UI/Dialogs/Preferences/PreferencesDialog.cpp
+@@ -139,22 +139,14 @@ PreferencesDialog::PreferencesDialog(wxWindow* parent) : SDialog(parent, "SLADE
+ 	addPrefsPage<ColourPrefsPanel>("Colours & Theme", true);
+ 	addPrefsPage<InputPrefsPanel>("Keyboard Shortcuts");
+ 	addPrefsPage<EditingPrefsPanel>("Editing");
+-	addPrefsPage<BaseResourceArchivesPanel>("Base Resource Archive", true);
+ 	addPrefsPage<TextEditorPrefsPanel>("Text Editor");
+ 	addPrefsPage<TextStylePrefsPanel>("Fonts & Colours", true);
+ 	addPrefsPage<GraphicsPrefsPanel>("Graphics");
+-	addPrefsPage<PNGPrefsPanel>("PNG", true);
+ 	addPrefsPage<ColorimetryPrefsPanel>("Colorimetry", true);
+-	addPrefsPage<HudOffsetsPrefsPanel>("HUD Offsets View", true);
+ 	addPrefsPage<AudioPrefsPanel>("Audio");
+-	tree_prefs_->AddPage(new wxPanel(tree_prefs_, -1), wxS("Scripting"));
+-	addPrefsPage<ACSPrefsPanel>("ACS", true);
+-	addPrefsPage<DECOHackPrefsPanel>("DECOHack", true);
+ 	addPrefsPage<MapEditorPrefsPanel>("Map Editor");
+ 	addPrefsPage<MapDisplayPrefsPanel>("Display", true);
+ 	addPrefsPage<Map3DPrefsPanel>("3D Mode", true);
+-	addPrefsPage<NodesPrefsPanel>("Node Builder", true);
+-	tree_prefs_->AddPage(setupAdvancedPanel(), wxS("Advanced"));
+ 
+ 	// Expand all tree nodes (so it gets sized properly)
+ 	for (unsigned page = 0; page < tree_prefs_->GetPageCount(); page++)
+@@ -306,7 +298,7 @@ void PreferencesDialog::initPages() const
+ 	for (auto& [name, panel] : prefs_pages_)
+ 		if (panel)
+ 			panel->init();
+-	prefs_advanced_->init();
++	if (prefs_advanced_) prefs_advanced_->init();
+ }
+ 
+ // -----------------------------------------------------------------------------
+@@ -317,7 +309,7 @@ void PreferencesDialog::applyPreferences() const
+ 	for (auto& [name, panel] : prefs_pages_)
+ 		if (panel)
+ 			panel->applyPreferences();
+-	prefs_advanced_->applyPreferences();
++	if (prefs_advanced_) prefs_advanced_->applyPreferences();
+ 
+ 	// Write file so changes are not lost
+ 	app::saveConfigFile();
+diff --git a/src/UI/SToolBar/SToolBar.cpp b/src/UI/SToolBar/SToolBar.cpp
+index 50fe548..4108847 100644
+--- a/src/UI/SToolBar/SToolBar.cpp
++++ b/src/UI/SToolBar/SToolBar.cpp
+@@ -32,6 +32,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFeatures.h"
+ #include "SToolBar.h"
+ #include "App.h"
+ #include "General/SAction.h"
+@@ -241,6 +242,7 @@ SToolBarButton* SToolBarGroup::addActionButton(const string& action, const strin
+ 
+ 	// Create button
+ 	auto* button = new SToolBarButton(this, action, icon, show_name);
++	if (!ssa::usefulAction(action)) { button->Hide(); button->Disable(); return button; }
+ 	button->SetBackgroundColour(GetBackgroundColour());
+ 
+ 	// Add it to the group
+@@ -271,6 +273,7 @@ SToolBarButton* SToolBarGroup::addActionButton(
+ 
+ 	// Create button
+ 	auto* button = new SToolBarButton(this, action_id, action_name, icon, help_text, show_name);
++	if (!ssa::usefulAction(action_id)) { button->Hide(); button->Disable(); return button; }
+ 	button->SetBackgroundColour(GetBackgroundColour());
+ 	Bind(wxEVT_STOOLBAR_BUTTON_CLICKED, &SToolBarGroup::onButtonClicked, this, button->GetId());
+ 
+diff --git a/src/Utility/MemChunk.h b/src/Utility/MemChunk.h
+index 73d2e75..446cc71 100644
+--- a/src/Utility/MemChunk.h
++++ b/src/Utility/MemChunk.h
+@@ -29,6 +29,7 @@ public:
+ 	bool     read(void* buffer, unsigned count) override;
+ 	bool     write(const void* buffer, unsigned count) override;
+ 
++	void swap(MemChunk& other) noexcept { std::swap(data_,other.data_);std::swap(cur_ptr_,other.cur_ptr_);std::swap(size_,other.size_); }
+ 	bool hasData() const;
+ 
+ 	bool clear();
+diff --git a/src/Archive/Archive.cpp b/src/Archive/Archive.cpp
+index e1a494d..eb30c15 100644
+--- a/src/Archive/Archive.cpp
++++ b/src/Archive/Archive.cpp
+@@ -30,7 +30,9 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFlatMap.h"
+ #include "Archive.h"
++#include "MainEditor/SSA/SSAZipSafety.h"
+ #include "General/UndoRedo.h"
+ #include "Utility/FileUtils.h"
+ #include "Utility/Parser.h"
+@@ -299,6 +301,7 @@ private:
+ vector<ArchiveEntry*> Archive::MapDesc::entries(const Archive& parent, bool include_head) const
+ {
+ 	vector<ArchiveEntry*> list;
++	if (ssa::flatMap(head.lock().get())) { list.push_back(head.lock().get()); return list; }
+ 
+ 	// Map in zip, no map data entries
+ 	if (archive)
+@@ -674,8 +677,7 @@ bool Archive::save(string_view filename)
+ 				filename_ = filename;
+ 
+ 			// Update variables
+-			on_disk_       = true;
+-			file_modified_ = fileutil::fileModifiedTime(filename_);
++			if(success){on_disk_ = true;file_modified_ = fileutil::fileModifiedTime(filename_);}
+ 		}
+ 		else if (!filename_.empty())
+ 		{
+@@ -687,15 +689,14 @@ bool Archive::save(string_view filename)
+ 				// Copy current file contents to new backup file
+ 				const auto bakfile = filename_ + ".bak";
+ 				log::info("Creating backup {}", bakfile);
+-				wxCopyFile(wxString::FromUTF8(filename_), wxString::FromUTF8(bakfile), true);
++				if(ssa::zip_safety::fail(3) || !wxCopyFile(wxString::FromUTF8(filename_), wxString::FromUTF8(bakfile), true)){global::error="Could not create archive backup; save cancelled";return false;}
+ 			}
+ 
+ 			// Write it to the file
+ 			success = write(filename_);
+ 
+ 			// Update variables
+-			on_disk_       = true;
+-			file_modified_ = fileutil::fileModifiedTime(filename_);
++			if(success){on_disk_ = true;file_modified_ = fileutil::fileModifiedTime(filename_);}
+ 		}
+ 	}
+ 
+diff --git a/src/Archive/Formats/DirArchive.cpp b/src/Archive/Formats/DirArchive.cpp
+index 69462c9..b00d214 100644
+--- a/src/Archive/Formats/DirArchive.cpp
++++ b/src/Archive/Formats/DirArchive.cpp
+@@ -32,6 +32,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFlatMap.h"
+ #include "DirArchive.h"
+ #include "App.h"
+ #include "General/UI.h"
+@@ -151,6 +152,7 @@ bool DirArchive::open(string_view filename)
+ 		ndir->dirEntry()->exProp("filePath") = subdir;
+ 	}
+ 
++	(void)ssa::flatMaps(this);
+ 	// Set all entries/directories to unmodified
+ 	vector<ArchiveEntry*> entry_list;
+ 	putEntryTreeAsList(entry_list);
+@@ -467,6 +469,7 @@ Archive::MapDesc DirArchive::mapDesc(ArchiveEntry* entry)
+ 	if (!checkEntry(entry))
+ 		return map;
+ 
++	if (ssa::flatMap(entry)) { for (const auto& flat : ssa::flatMaps(this)) if (flat.head.lock().get()==entry) return flat; }
+ 	// Check entry type
+ 	if (entry->type()->formatId() != "archive_wad")
+ 		return map;
+@@ -490,7 +493,7 @@ Archive::MapDesc DirArchive::mapDesc(ArchiveEntry* entry)
+ // -----------------------------------------------------------------------------
+ vector<Archive::MapDesc> DirArchive::detectMaps()
+ {
+-	vector<MapDesc> ret;
++	auto ret=ssa::flatMaps(this);
+ 
+ 	// Get the maps directory
+ 	const auto mapdir = dirAtPath("maps");
+diff --git a/src/Archive/Formats/ZipArchive.cpp b/src/Archive/Formats/ZipArchive.cpp
+index 9d7e288..fd65ad6 100644
+--- a/src/Archive/Formats/ZipArchive.cpp
++++ b/src/Archive/Formats/ZipArchive.cpp
+@@ -30,6 +30,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFlatMap.h"
+ #include "ZipArchive.h"
+ #include "App.h"
+ #include "General/Misc.h"
+@@ -38,6 +39,7 @@
+ #include "Utility/FileUtils.h"
+ #include "Utility/StringUtils.h"
+ #include "WadArchive.h"
++#include "MainEditor/SSA/SSAZipSafety.h"
+ #include <fstream>
+ 
+ using namespace slade;
+@@ -97,13 +99,16 @@ bool ZipArchive::open(string_view filename)
+ 		return false;
+ 	}
+ 
+-	// Copy the zip to a temp file (for use when saving)
++	// Bound metadata before copying or decoding. All future lazy reads use this
++	// private snapshot, never a concurrently edited source archive.
++	{ wxFFileInputStream check(wxutil::strFromView(filename));
++	  if(!check.IsOk() || !ssa::zip_safety::preflight(check)){global::error="Unsafe or unsupported ZIP";return false;} }
+ 	generateTempFileName(filename);
+-	fileutil::copyFile(filename, temp_file_);
++	if(!fileutil::copyFile(filename,temp_file_,true)){global::error="Could not snapshot ZIP";return false;}
+ 
+ 	// Open the file
+-	wxFFileInputStream in(wxutil::strFromView(filename));
+-	if (!in.IsOk())
++	wxFFileInputStream in(wxString::FromUTF8(temp_file_));
++	if (!in.IsOk() || !ssa::zip_safety::preflight(in))
+ 	{
+ 		global::error = "Unable to open file";
+ 		return false;
+@@ -122,12 +127,16 @@ bool ZipArchive::open(string_view filename)
+ 
+ 	// Go through all zip entries
+ 	int  entry_index = 0;
+-	auto zip_entry   = zip.GetNextEntry();
++	auto zip_entry   = std::unique_ptr<wxZipEntry>(zip.GetNextEntry());
++	uint64_t expanded=0;
+ 	ui::setSplashProgressMessage("Reading zip data");
+ 	while (zip_entry)
+ 	{
+ 		ui::setSplashProgress(-1.0f);
+-		if (zip_entry->GetMethod() != wxZIP_METHOD_DEFLATE && zip_entry->GetMethod() != wxZIP_METHOD_STORE)
++		if (entry_index>=ssa::zip_safety::entry_limit || zip_entry->GetSize()<0 ||
++			(expanded+=uint64_t(zip_entry->GetSize()))>ssa::zip_safety::total_limit ||
++			!ssa::zip_safety::path_ok(zip_entry->GetName(wxPATH_UNIX)) ||
++			(zip_entry->GetMethod()!=wxZIP_METHOD_DEFLATE && zip_entry->GetMethod()!=wxZIP_METHOD_STORE))
+ 		{
+ 			global::error = "Unsupported zip compression method";
+ 			return false;
+@@ -150,14 +159,12 @@ bool ZipArchive::open(string_view filename)
+ 			auto ndir = createDir(fn.path(true));
+ 			ndir->addEntry(new_entry, true);
+ 
+-			if (const auto ze_size = zip_entry->GetSize(); ze_size < max_entry_size_mb * 1024 * 1024)
++			if (const auto ze_size = zip_entry->GetSize(); ze_size >= 0 && uint64_t(ze_size) <= ssa::zip_safety::file_limit)
+ 			{
+-				if (ze_size > 0)
+-				{
+-					vector<uint8_t> data(ze_size);
+-					zip.Read(data.data(), ze_size); // Note: this is where exceedingly large files cause an exception.
+-					new_entry->importMem(data.data(), static_cast<uint32_t>(ze_size));
+-				}
++				std::vector<uint8_t> data;
++				if(!ssa::zip_safety::read_entry(zip,*zip_entry,data) ||
++				   (!data.empty() && !new_entry->importMem(data.data(),static_cast<uint32_t>(data.size())))){
++					global::error="Truncated or corrupt ZIP entry";return false;}
+ 				new_entry->setLoaded(true);
+ 
+ 				// Determine its type
+@@ -178,15 +185,18 @@ bool ZipArchive::open(string_view filename)
+ 			// Zip entry is a directory, add it to the directory tree
+ 			strutil::Path fn(zip_entry->GetName(wxPATH_UNIX).utf8_string());
+ 			createDir(fn.path(true));
++			std::vector<uint8_t> data;
++			if(!ssa::zip_safety::read_entry(zip,*zip_entry,data) || !data.empty())return false;
+ 		}
+ 
+ 		// Go to next entry in the zip file
+-		delete zip_entry;
+-		zip_entry = zip.GetNextEntry();
++		zip_entry.reset(zip.GetNextEntry());
+ 		entry_index++;
+ 	}
++	if(zip.GetLastError()==wxSTREAM_READ_ERROR)return false;
+ 	ui::updateSplash();
+ 
++	(void)ssa::flatMaps(this);
+ 	// Set all entries/directories to unmodified
+ 	vector<ArchiveEntry*> entry_list;
+ 	putEntryTreeAsList(entry_list);
+@@ -213,17 +223,9 @@ bool ZipArchive::open(string_view filename)
+ // -----------------------------------------------------------------------------
+ bool ZipArchive::open(MemChunk& mc)
+ {
+-	// Write the MemChunk to a temp file
+-	const auto tempfile = app::path("slade-temp-open.zip", app::Dir::Temp);
+-	mc.exportFile(tempfile);
+-
+-	// Load the file
+-	const bool success = open(tempfile);
+-
+-	// Clean up
+-	fileutil::removeFile(tempfile);
+-
+-	return success;
++	ssa::zip_safety::Temp staged(wxFileName::GetTempDir()+"/ssa-open-");
++	if(mc.size()>ssa::zip_safety::container_limit || staged.path.empty() || !mc.exportFile(staged.path.utf8_string()))return false;
++	return open(staged.path.utf8_string());
+ }
+ 
+ // -----------------------------------------------------------------------------
+@@ -232,20 +234,17 @@ bool ZipArchive::open(MemChunk& mc)
+ // -----------------------------------------------------------------------------
+ bool ZipArchive::write(MemChunk& mc, bool update)
+ {
+-	bool success = false;
+-
+-	// Write to a temporary file
+-	const auto tempfile = app::path("slade-temp-write.zip", app::Dir::Temp);
+-	if (write(tempfile, true))
+-	{
+-		// Load file into MemChunk
+-		success = mc.importFile(tempfile);
++	ssa::zip_safety::Temp staged(wxFileName::GetTempDir()+"/ssa-memory-");
++	if(staged.path.empty() || !write(staged.path.utf8_string(),false))return false;
++	MemChunk prepared;if(!prepared.importFile(staged.path.utf8_string()))return false;
++	mc.swap(prepared);
++	if(update){
++		if(!temp_file_.empty())fileutil::removeFile(temp_file_);
++		temp_file_=staged.path.utf8_string();staged.path.clear();
++		std::vector<ArchiveEntry*> entries;putEntryTreeAsList(entries);
++		for(size_t i=0;i<entries.size();++i){entries[i]->setState(ArchiveEntry::State::Unmodified);entries[i]->exProp("ZipIndex")=static_cast<int>(i);}
+ 	}
+-
+-	// Clean up
+-	fileutil::removeFile(tempfile);
+-
+-	return success;
++	return true;
+ }
+ 
+ // -----------------------------------------------------------------------------
+@@ -266,119 +265,66 @@ bool ZipArchive::write(string_view filename, bool update)
+ 		}
+ 	}
+ 
+-	// Open the file
+-	wxFFileOutputStream out(wxutil::strFromView(filename));
+-	if (!out.IsOk())
+-	{
+-		global::error = "Unable to open file for saving. Make sure it isn't in use by another program.";
+-		return false;
+-	}
+-
+-	// Open as zip for writing
+-	wxZipOutputStream zip(out, 9);
+-	if (!zip.IsOk())
+-	{
+-		global::error = "Unable to create zip for saving";
+-		return false;
+-	}
+-
+-	// Open old zip for copying, from the temp file that was copied on opening.
+-	// This is used to copy any entries that have been previously saved/compressed
+-	// and are unmodified, to greatly speed up zip file saving by not having to
+-	// recompress unchanged entries
+-	unique_ptr<wxZipInputStream>   inzip;
+-	unique_ptr<wxFFileInputStream> in;
+-	vector<wxZipEntry*>            c_entries;
+-	if (fileutil::fileExists(temp_file_))
++	using namespace ssa::zip_safety;global::error="Unable to write archive; previous file retained";
++	const auto destination=wxutil::strFromView(filename);
++	Temp staged(destination+".ssa-");
++	Temp backing(wxFileName::GetTempDir()+"/ssa-backing-");
++	if(staged.path.empty() || backing.path.empty()){global::error="Unable to stage ZIP save";return false;}
++	std::vector<ArchiveEntry*> entries;putEntryTreeAsList(entries);
++	if(entries.size()>entry_limit){global::error="ZIP entry limit exceeded";return false;}
++	uint64_t total=0;
++	for(auto* entry:entries)if(entry->size()>file_limit || (total+=entry->size())>total_limit){global::error="ZIP expansion limit exceeded";return false;}
+ 	{
+-		in    = std::make_unique<wxFFileInputStream>(wxString::FromUTF8(temp_file_));
+-		inzip = std::make_unique<wxZipInputStream>(*in);
+-
+-		if (inzip->IsOk())
+-		{
+-			// Get a list of all entries in the old zip
+-			c_entries.resize(inzip->GetTotalEntries(), nullptr);
+-			for (unsigned a = 0; a < c_entries.size(); a++)
+-			{
+-				c_entries[a] = inzip->GetNextEntry();
+-
+-				// Stop if reading the zip failed
+-				if (!c_entries[a])
+-					break;
+-			}
++		wxFFileOutputStream out(staged.path);if(!out.IsOk())return false;
++		wxZipOutputStream zip(out,9);
++		std::unique_ptr<wxFFileInputStream> in;
++		std::unique_ptr<wxZipInputStream> inzip;
++		std::vector<std::unique_ptr<wxZipEntry>> previous;
++		if(!temp_file_.empty()){
++			in=std::make_unique<wxFFileInputStream>(wxString::FromUTF8(temp_file_));
++			if(!in->IsOk() || !preflight(*in)){global::error="ZIP backing snapshot is invalid";return false;}
++			inzip=std::make_unique<wxZipInputStream>(*in);
++			while(auto* entry=inzip->GetNextEntry())previous.emplace_back(entry);
++			if(inzip->GetLastError()==wxSTREAM_READ_ERROR)return false;
+ 			inzip->Reset();
+ 		}
+-		else
+-		{
+-			in    = nullptr;
+-			inzip = nullptr;
++		for(auto* entry:entries){
++			if(fail(1)){global::error="Injected ZIP write failure";return false;}
++			if(entry->type()==EntryType::folderType()){
++				auto directory=wxString::FromUTF8(entry->path(true));if(directory.StartsWith("/"))directory=directory.Mid(1);
++				if(!path_ok(directory) || !zip.PutNextDirEntry(directory))return false;
++				continue;
++			}
++			int index=entry->exProps().contains("ZipIndex")?entry->exProp<int>("ZipIndex"):-1;
++			auto name=wxString::FromUTF8(entry->path()+misc::lumpNameToFileName(entry->name()));
++			if(name.StartsWith("/"))name=name.Mid(1);
++			if(!path_ok(name)){global::error="Unsafe ZIP path";return false;}
++			if(inzip && entry->state()==ArchiveEntry::State::Unmodified && index>=0 &&
++			   size_t(index)<previous.size() && previous[index]){
++				previous[index]->SetName(name);
++				if(fail(5) || !zip.CopyEntry(previous[index].release(),*inzip))return false;
++				inzip->Reset();
++			}else{
++				const auto* data=entry->rawData();
++				if(entry->size() && !data)return false;
++				if(!zip.PutNextEntry(name))return false;
++				if(entry->size() && zip.Write(data,entry->size()).LastWrite()!=entry->size())return false;
++			}
++			if(!zip.CloseEntry() || !zip.IsOk())return false;
+ 		}
++		if(fail(2) || !zip.Close() || !out.GetFile()->Flush() || !out.Close()){global::error="ZIP close/flush failed";return false;}
+ 	}
+-
+-	// Get a linear list of all entries in the archive
+-	vector<ArchiveEntry*> entries;
+-	putEntryTreeAsList(entries);
+-
+-	// Go through all entries
+-	auto n_entries = entries.size();
+-	ui::setSplashProgressMessage("Writing zip entries");
+-	ui::setSplashProgress(0.0f);
+-	ui::updateSplash();
+-	for (size_t a = 0; a < n_entries; a++)
+-	{
+-		ui::setSplashProgress(static_cast<float>(a) / static_cast<float>(n_entries));
+-
+-		if (entries[a]->type() == EntryType::folderType())
+-		{
+-			// If the current entry is a folder, just write a directory entry and continue
+-			zip.PutNextDirEntry(wxString::FromUTF8(entries[a]->path(true)));
+-			if (update)
+-				entries[a]->setState(ArchiveEntry::State::Unmodified);
+-			continue;
+-		}
+-
+-		// Get entry zip index
+-		int index = -1;
+-		if (entries[a]->exProps().contains("ZipIndex"))
+-			index = entries[a]->exProp<int>("ZipIndex");
+-
+-		auto saname = misc::lumpNameToFileName(entries[a]->name());
+-		if (!inzip || entries[a]->state() != ArchiveEntry::State::Unmodified || index < 0
+-			|| index >= inzip->GetTotalEntries() || !c_entries[index])
+-		{
+-			// If the current entry has been changed, or doesn't exist in the old zip,
+-			// (re)compress its data and write it to the zip
+-			const auto zipentry = new wxZipEntry(wxString::FromUTF8(entries[a]->path() + saname));
+-			zip.PutNextEntry(zipentry);
+-			zip.Write(entries[a]->rawData(), entries[a]->size());
+-		}
+-		else
+-		{
+-			// If the entry is unmodified and exists in the old zip, just copy it over
+-			c_entries[index]->SetName(wxString::FromUTF8(entries[a]->path() + saname));
+-			zip.CopyEntry(c_entries[index], *inzip);
+-			inzip->Reset();
+-		}
+-
+-		// Update entry info
+-		if (update)
+-		{
+-			entries[a]->setState(ArchiveEntry::State::Unmodified);
+-			entries[a]->exProp("ZipIndex") = static_cast<int>(a);
+-		}
++	// Validate the complete staged output and prepare private lazy-read backing
++	// before publication. No fallible operation follows publication.
++	if(!flush_file(staged.path) || !validate(staged.path)){global::error="Invalid staged ZIP; previous file retained";return false;}
++	if(!wxCopyFile(staged.path,backing.path,true)){global::error="Could not validate or snapshot saved ZIP";return false;}
++	if(!publish(staged.path,destination)){global::error="Could not publish saved ZIP; previous file retained";return false;}
++	if(update){
++		if(!temp_file_.empty())fileutil::removeFile(temp_file_);
++		temp_file_=backing.path.utf8_string();backing.path.clear();
++		for(size_t i=0;i<entries.size();++i){entries[i]->setState(ArchiveEntry::State::Unmodified);entries[i]->exProp("ZipIndex")=static_cast<int>(i);}
+ 	}
+-
+-	// Clean up
+-	zip.Close();
+-	out.Close();
+-
+-	// Update the temp file
+-	if (temp_file_.empty())
+-		generateTempFileName(filename);
+-	fileutil::copyFile(filename, temp_file_);
+-
+ 	ui::setSplashProgressMessage("");
+-
+ 	return true;
+ }
+ 
+@@ -415,8 +361,8 @@ bool ZipArchive::loadEntryData(ArchiveEntry* entry)
+ 	}
+ 
+ 	// Open the file
+-	wxFFileInputStream in(wxString::FromUTF8(filename_));
+-	if (!in.IsOk())
++	wxFFileInputStream in(wxString::FromUTF8(temp_file_));
++	if (!in.IsOk() || !ssa::zip_safety::preflight(in))
+ 	{
+ 		log::error("ZipArchive::loadEntryData: Unable to open zip file \"{}\"!", filename_);
+ 		return false;
+@@ -430,15 +376,12 @@ bool ZipArchive::loadEntryData(ArchiveEntry* entry)
+ 		return false;
+ 	}
+ 
+-	// Lock entry state
+-	entry->lockState();
+ 
+ 	// Skip to correct entry in zip
+-	auto zentry = zip.GetNextEntry();
+-	for (long a = 0; a < zip_index; a++)
++	auto zentry = std::unique_ptr<wxZipEntry>(zip.GetNextEntry());
++	for (long a = 0; zentry && a < zip_index; a++)
+ 	{
+-		delete zentry;
+-		zentry = zip.GetNextEntry();
++		zentry.reset(zip.GetNextEntry());
+ 	}
+ 
+ 	// Abort if entry doesn't exist in zip (some kind of error)
+@@ -448,17 +391,13 @@ bool ZipArchive::loadEntryData(ArchiveEntry* entry)
+ 		return false;
+ 	}
+ 
+-	// Read the data
+-	vector<uint8_t> data(zentry->GetSize());
+-	zip.Read(data.data(), zentry->GetSize());
+-	entry->importMem(data.data(), static_cast<uint32_t>(zentry->GetSize()));
+-
+-	// Set the entry to loaded
+-	entry->setLoaded();
++	std::vector<uint8_t> data;
++	if(zentry->GetSize()!=entry->size() || !ssa::zip_safety::read_entry(zip,*zentry,data))return false;
++	entry->lockState();
++	bool imported=entry->importMem(data.data(),static_cast<uint32_t>(data.size()));
+ 	entry->unlockState();
+-
+-	// Clean up
+-	delete zentry;
++	if(!imported)return false;
++	entry->setLoaded();
+ 
+ 	return true;
+ }
+@@ -490,76 +429,26 @@ shared_ptr<ArchiveEntry> ZipArchive::addEntry(shared_ptr<ArchiveEntry> entry, st
+ // -----------------------------------------------------------------------------
+ Archive::MapDesc ZipArchive::mapDesc(ArchiveEntry* maphead)
+ {
+-	MapDesc map;
+-
+-	// Check entry
+-	if (!checkEntry(maphead))
+-		return map;
+-
+-	// Check entry type
+-	if (maphead->type()->formatId() != "archive_wad")
+-		return map;
+-
+-	// Check entry directory
+-	if (maphead->parentDir()->parent() != rootDir() || maphead->parentDir()->name() != "maps")
+-		return map;
+-
+-	// Setup map info
+-	map.archive = true;
+-	map.head    = maphead->getShared();
+-	map.end     = maphead->getShared();
+-	map.name    = maphead->upperNameNoExt();
+-
+-	return map;
++    for (const auto& map : detectMaps())
++        if (map.head.lock().get() == maphead) return map;
++    return {};
+ }
+-
+-// -----------------------------------------------------------------------------
+-// Detects all the maps in the archive and returns a vector of information about
+-// them.
+-// -----------------------------------------------------------------------------
+ vector<Archive::MapDesc> ZipArchive::detectMaps()
+ {
+-	vector<MapDesc> ret;
+-
+-	// Get the maps directory
+-	const auto mapdir = dirAtPath("maps");
+-	if (!mapdir)
+-		return ret;
+-
+-	// Go through entries in map dir
+-	for (unsigned a = 0; a < mapdir->numEntries(); a++)
+-	{
+-		auto entry = mapdir->sharedEntryAt(a);
+-
+-		// Maps can only be wad archives
+-		if (entry->type()->formatId() != "archive_wad")
+-			continue;
+-
+-		// Detect map format (probably kinda slow but whatever, no better way to do it really)
+-		auto       format = MapFormat::Unknown;
+-		WadArchive tempwad;
+-		tempwad.open(entry->data());
+-		auto emaps = tempwad.detectMaps();
+-		if (!emaps.empty())
+-			format = emaps[0].format;
+-
+-		// Add map description
+-		MapDesc md;
+-		md.head    = entry;
+-		md.end     = entry;
+-		md.archive = true;
+-		md.name    = entry->upperNameNoExt();
+-		md.format  = format;
+-		ret.push_back(md);
+-	}
+-
+-	return ret;
++    auto maps=ssa::flatMaps(this);
++    if (numEntries() == 3 && entryAt(1)->name() == "TEXTMAP" && entryAt(2)->name() == "ENDMAP")
++    {
++        MapDesc map;
++        map.head = entryAt(0)->getShared();
++        map.end = entryAt(2)->getShared();
++        map.name = entryAt(0)->name();
++        map.format = MapFormat::UDMF;
++        map.archive = false;
++        maps.push_back(map);
++    }
++    return maps;
+ }
+ 
+-// -----------------------------------------------------------------------------
+-// Returns the first entry matching the search criteria in [options], or null if
+-// no matching entry was found
+-// -----------------------------------------------------------------------------
+ ArchiveEntry* ZipArchive::findFirst(SearchOptions& options)
+ {
+ 	// Init search variables
+@@ -661,22 +550,8 @@ vector<ArchiveEntry*> ZipArchive::findAll(SearchOptions& options)
+ // -----------------------------------------------------------------------------
+ void ZipArchive::generateTempFileName(string_view filename)
+ {
+-	const strutil::Path tfn(filename);
+-	temp_file_ = app::path(tfn.fileName(), app::Dir::Temp);
+-	if (fileutil::fileExists(temp_file_))
+-	{
+-		// Make sure we don't overwrite an existing temp file
+-		// (in case there are multiple zips open with the same name)
+-		int n = 1;
+-		while (true)
+-		{
+-			temp_file_ = app::path(fmt::format("{}.{}", tfn.fileName(), n), app::Dir::Temp);
+-			if (!fileutil::fileExists(temp_file_))
+-				break;
+-
+-			n++;
+-		}
+-	}
++	ssa::zip_safety::Temp snapshot(wxFileName::GetTempDir()+"/ssa-zip-");
++	temp_file_=snapshot.path.utf8_string();snapshot.path.clear();
+ }
+ 
+ 
+diff --git a/src/MapEditor/UI/MapEditorWindow.cpp b/src/MapEditor/UI/MapEditorWindow.cpp
+index 892604e..f003ad9 100644
+--- a/src/MapEditor/UI/MapEditorWindow.cpp
++++ b/src/MapEditor/UI/MapEditorWindow.cpp
+@@ -30,10 +30,14 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFlatMap.h"
++#include "MainEditor/SSA/SSAIntegration.h"
++#include "MainEditor/SSA/SSAFeatures.h"
+ #include "MapEditorWindow.h"
+ #include "App.h"
+ #include "Archive/ArchiveManager.h"
+ #include "Archive/Formats/WadArchive.h"
++#include "Archive/Formats/ZipArchive.h"
+ #include "Game/Configuration.h"
+ #include "General/Misc.h"
+ #include "General/UI.h"
+@@ -267,15 +271,7 @@ void MapEditorWindow::setupMenu()
+ 	SAction::fromId("mapw_grid_snap")->addToMenu(menu_grid);
+ 	menu->Append(menu_view, wxS("View"));
+ 
+-	// Tools menu
+-	auto menu_tools = new wxMenu();
+-	menu_scripts_   = new wxMenu();
+-#ifndef NO_LUA
+-	scriptmanager::populateEditorScriptMenu(menu_scripts_, scriptmanager::ScriptType::Map, "mapw_script");
+-#endif
+-	menu_tools->AppendSubMenu(menu_scripts_, wxS("Run Script"));
+-	SAction::fromId("mapw_runscript")->addToMenu(menu_tools);
+-	menu->Append(menu_tools, wxS("&Tools"));
++
+ 
+ 	SetMenuBar(menu);
+ }
+@@ -403,21 +399,6 @@ void MapEditorWindow::setupLayout()
+ 	m_mgr->AddPane(panel_obj_props_, p_inf);
+ 
+ 
+-	// --- Script Editor Panel ---
+-	panel_script_editor_ = new ScriptEditorPanel(this);
+-
+-	// Setup panel info & add panel
+-	p_inf.Float();
+-	p_inf.BestSize(wxutil::scaledSize(300, 300));
+-	p_inf.FloatingSize(wxutil::scaledSize(500, 400));
+-	p_inf.FloatingPosition(150, 150);
+-	p_inf.MinSize(wxutil::scaledSize(300, 300));
+-	p_inf.Show(false);
+-	p_inf.Caption(wxS("Script Editor"));
+-	p_inf.Name(wxS("script_editor"));
+-	m_mgr->AddPane(panel_script_editor_, p_inf);
+-
+-
+ 	// --- Shape Draw Options Panel ---
+ 	auto panel_shapedraw = new ShapeDrawPanel(this);
+ 
+@@ -696,6 +677,7 @@ bool MapEditorWindow::openMap(const Archive::MapDesc& map)
+ // -----------------------------------------------------------------------------
+ void MapEditorWindow::loadMapScripts(const Archive::MapDesc& map)
+ {
++	if (!panel_script_editor_) return;
+ 	// Don't bother if no scripting language specified
+ 	if (game::configuration().scriptLanguage().empty())
+ 	{
+@@ -856,7 +838,7 @@ bool MapEditorWindow::writeMap(WadArchive& wad, const string& name, bool nodes)
+ 	wad.addNewEntry(name);
+ 	// Handle fragglescript and similar content in the map header
+ 	auto head = mdesc_current.head.lock();
+-	if (head && head->size() && !mdesc_current.archive)
++	if (head && head->size() && !mdesc_current.archive && !ssa::flatMap(head.get()))
+ 		wad.entry(name)->importMemChunk(head->data());
+ 	for (auto& entry : new_map_data)
+ 		wad.addEntry(shared_ptr<ArchiveEntry>(entry));
+@@ -874,7 +856,7 @@ bool MapEditorWindow::writeMap(WadArchive& wad, const string& name, bool nodes)
+ 	}
+ 
+ 	// Build nodes
+-	if (nodes)
++	if (nodes && game::configuration().udmfNamespace() != "ssa")
+ 		buildNodes(&wad);
+ 
+ 	// Clear current map data
+@@ -905,6 +887,18 @@ bool MapEditorWindow::saveMap()
+ 	if (!writeMap(wad))
+ 		return false;
+ 
++    if (ssa::flatMap(current_head.get()))
++    {
++        auto* text=wad.entry("TEXTMAP");if(!text)return false;
++        if (!mapeditor::backupManager().writeBackup(map_data_,current_head->topParent()->filename(false),current_head->nameNoExt()))
++            log::warning(1,"Warning: Failed to backup map data");
++        lockMapEntries(false);
++        const bool saved=ssa::saveProjectMap(*current_head,text->data());
++        current_head->setType(EntryType::mapMarkerType());lockMapEntries();
++        if(saved)mapeditor::editContext().map().setOpenedTime();
++        return saved;
++    }
++
+ 	// Check for map archive
+ 	unique_ptr<Archive> tempwad;
+ 	auto                map = mdesc_current;
+@@ -961,85 +955,22 @@ bool MapEditorWindow::saveMap()
+ // -----------------------------------------------------------------------------
+ bool MapEditorWindow::saveMapAs()
+ {
+-	auto& mdesc_current = mapeditor::editContext().mapDesc();
+-	auto  previous_desc = mdesc_current;
+-
+-	// Show dialog
+-	filedialog::FDInfo info;
+-	if (!filedialog::saveFile(info, "Save Map As", "Wad Archives (*.wad)|*.wad", this))
+-		return false;
+-
+-	// Create new, empty wad
+-	WadArchive               wad;
+-	auto                     head = wad.addNewEntry(mdesc_current.name);
+-	shared_ptr<ArchiveEntry> end;
+-	if (mdesc_current.format == MapFormat::UDMF)
+-	{
+-		wad.addNewEntry("TEXTMAP");
+-		end = wad.addNewEntry("ENDMAP");
+-	}
+-	else
+-	{
+-		wad.addNewEntry("THINGS");
+-		wad.addNewEntry("LINEDEFS");
+-		wad.addNewEntry("SIDEDEFS");
+-		wad.addNewEntry("VERTEXES");
+-		end = wad.addNewEntry("SECTORS");
+-	}
+-
+-	// Save map data
+-	mdesc_current.head    = head;
+-	mdesc_current.archive = false;
+-	mdesc_current.end     = end;
+-	if (!saveMap())
+-	{
+-		mdesc_current = previous_desc;
+-		return false;
+-	}
+-
+-	// Write wad to file
+-	if (!wad.save(info.filenames[0]))
+-	{
+-		wxMessageBox(
+-			WX_FMT("Unable to save map to {}: {}", info.filenames[0], global::error),
+-			wxS("Save Map As"),
+-			wxOK | wxICON_ERROR);
+-		mdesc_current = previous_desc;
+-		return false;
+-	}
+-
+-	auto archive = app::archiveManager().openArchive(info.filenames[0], true, true);
+-	if (!archive)
+-	{
+-		wxMessageBox(
+-			WX_FMT("Unable to open saved map {}: {}", info.filenames[0], global::error),
+-			wxS("Save Map As"),
+-			wxOK | wxICON_ERROR);
+-		mdesc_current = previous_desc;
+-		return false;
+-	}
+-	app::archiveManager().addRecentFile(info.filenames[0]);
+-
+-	// Update current map description
+-	auto maps = archive->detectMaps();
+-	if (maps.empty())
+-	{
+-		wxMessageBox(
+-			WX_FMT("Saved archive {} contains no maps", info.filenames[0]),
+-			wxS("Save Map As"),
+-			wxOK | wxICON_ERROR);
+-		mdesc_current = previous_desc;
+-		return false;
+-	}
+-
+-	mdesc_current.head    = maps[0].head;
+-	mdesc_current.archive = false;
+-	mdesc_current.end     = maps[0].end;
+-
+-	// Set window title
+-	SetTitle(wxString::FromUTF8(fmt::format("SLADE - {} of {}", mdesc_current.name, wad.filename(false))));
+-
+-	return true;
++    filedialog::FDInfo info;
++    if (!filedialog::saveFile(info, "Export Map Source", "SSA UDMF (*.udmf)|*.udmf", this))
++        return false;
++    WadArchive data;
++    if (!writeMap(data))return false;
++    auto* source=data.entry("TEXTMAP");
++    if (!source)return false;
++    wxTempFile file(wxString::FromUTF8(info.filenames[0]));
++    if (!file.IsOpened() || !file.Write(source->rawData(),source->size()) || !file.Commit())
++    {
++        wxMessageBox(wxS("Unable to export map source. The current map remains open."),
++                     wxS("Export Map Source"),wxOK | wxICON_ERROR);
++        return false;
++    }
++    // Export a copy; registration and the active mod binding remain unchanged.
++    return true;
+ }
+ 
+ // -----------------------------------------------------------------------------
+@@ -1118,6 +1049,7 @@ bool MapEditorWindow::hasMapOpen(const Archive* archive) const
+ // -----------------------------------------------------------------------------
+ void MapEditorWindow::reloadScriptsMenu() const
+ {
++	if (!menu_scripts_) return;
+ 	while (menu_scripts_->FindItemByPosition(0))
+ 		menu_scripts_->Delete(menu_scripts_->FindItemByPosition(0));
+ 
+@@ -1192,6 +1124,7 @@ void MapEditorWindow::showShapeDrawPanel(bool show)
+ // -----------------------------------------------------------------------------
+ bool MapEditorWindow::handleAction(string_view id)
+ {
++	if (!ssa::usefulAction(id)) return true;
+ 	auto& mdesc_current = mapeditor::editContext().mapDesc();
+ 
+ 	// Don't handle actions if hidden
+diff --git a/src/SLADEMap/MapFormat/UniversalDoomMapFormat.cpp b/src/SLADEMap/MapFormat/UniversalDoomMapFormat.cpp
+index 79dff00..41150ae 100644
+--- a/src/SLADEMap/MapFormat/UniversalDoomMapFormat.cpp
++++ b/src/SLADEMap/MapFormat/UniversalDoomMapFormat.cpp
+@@ -30,6 +30,8 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFlatMap.h"
++#include "MainEditor/SSA/SSAIdentity.h"
+ #include "UniversalDoomMapFormat.h"
+ #include "App.h"
+ #include "Game/Configuration.h"
+@@ -63,7 +65,7 @@ bool UniversalDoomMapFormat::readMap(Archive::MapDesc map, MapObjectCollection&
+ 		return false;
+ 
+ 	// Get TEXTMAP entry (will always be after the 'head' entry)
+-	auto textmap = m_head->nextEntry();
++	auto textmap = ssa::flatMap(m_head.get()) ? m_head.get() : m_head->nextEntry();
+ 	if (!textmap)
+ 		return false;
+ 
+@@ -230,6 +232,16 @@ vector<unique_ptr<ArchiveEntry>> UniversalDoomMapFormat::writeMap(
+ 	vector<unique_ptr<ArchiveEntry>> entries;
+ 	entries.push_back(std::make_unique<ArchiveEntry>("TEXTMAP"));
+ 
++	// Identity changes during copy/merge are ordinary undoable map properties.
++	if (strutil::equalCI(udmf_namespace_, "SSA"))
++	{
++		for (auto* object : map_data.vertices()) ssa::ensureIdentity(object);
++		for (auto* object : map_data.lines()) ssa::ensureIdentity(object);
++		for (auto* object : map_data.sides()) ssa::ensureIdentity(object);
++		for (auto* object : map_data.sectors()) ssa::ensureIdentity(object);
++		for (auto* object : map_data.things()) ssa::ensureIdentity(object);
++	}
++
+ 	// Open temp text file
+ 	SFile tempfile(app::path("sladetemp.txt", app::Dir::Temp), SFile::Mode::Write);
+ 
+diff --git a/src/UI/Canvas/MapPreviewCanvas.cpp b/src/UI/Canvas/MapPreviewCanvas.cpp
+index f135ea6..4e67207 100644
+--- a/src/UI/Canvas/MapPreviewCanvas.cpp
++++ b/src/UI/Canvas/MapPreviewCanvas.cpp
+@@ -31,6 +31,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAFlatMap.h"
+ #include "MapPreviewCanvas.h"
+ #include "App.h"
+ #include "Archive/ArchiveManager.h"
+@@ -133,11 +134,11 @@ bool MapPreviewCanvas::openMap(Archive::MapDesc map)
+ 	// Parse UDMF map
+ 	if (map.format == MapFormat::UDMF)
+ 	{
+-		ArchiveEntry* udmfdata  = nullptr;
++		ArchiveEntry* udmfdata  = ssa::flatMap(m_head.get()) ? m_head.get() : nullptr;
+ 		auto          archive   = m_head->parent();
+ 		auto          index     = archive->entryIndex(m_head.get());
+ 		auto          end_index = archive->entryIndex(map.end.lock().get());
+-		while (index <= end_index)
++		while (!udmfdata && index <= end_index)
+ 		{
+ 			// Check entry type
+ 			auto entry = archive->entryAt(index);
+diff --git a/src/SLADEMap/MapObject/MapObject.cpp b/src/SLADEMap/MapObject/MapObject.cpp
+index f54eacf..c6ac20c 100644
+--- a/src/SLADEMap/MapObject/MapObject.cpp
++++ b/src/SLADEMap/MapObject/MapObject.cpp
+@@ -35,6 +35,7 @@
+ #include "App.h"
+ #include "Game/Configuration.h"
+ #include "SLADEMap/SLADEMap.h"
++#include "MainEditor/SSA/SSAIdentity.h"
+ 
+ using namespace slade;
+ 
+@@ -120,6 +121,9 @@ void MapObject::copy(MapObject* c)
+ 	// Update modified time
+ 	setModified();
+ 
++	const bool ssa_identity=ssa::identityMap(c) || ssa::identityMap(this);
++	const auto saved_id=stringProperty("user_ssa_id");
++	const auto saved_aliases=stringProperty("user_ssa_aliases");
+ 	// Reset properties
+ 	properties_.clear();
+ 
+@@ -130,6 +134,12 @@ void MapObject::copy(MapObject* c)
+ 		parent_map_ = c->parent_map_;
+ 		filtered_   = c->filtered_;
+ 	}
++	if(ssa_identity){
++		setStringProperty("user_ssa_id",saved_id.empty()?ssa::freshIdentity():saved_id);
++		properties_.remove("user_ssa_aliases");
++		if(!saved_aliases.empty())setStringProperty("user_ssa_aliases",saved_aliases);
++	}
++
+ }
+ 
+ // -----------------------------------------------------------------------------
+diff --git a/src/SLADEMap/SLADEMap.cpp b/src/SLADEMap/SLADEMap.cpp
+index 9a3c211..7fe9de4 100644
+--- a/src/SLADEMap/SLADEMap.cpp
++++ b/src/SLADEMap/SLADEMap.cpp
+@@ -30,6 +30,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAIdentity.h"
+ #include "SLADEMap.h"
+ #include "App.h"
+ #include "Archive/Formats/WadArchive.h"
+@@ -907,7 +908,8 @@ int SLADEMap::mergeLine(unsigned index)
+ 		// Check overlap
+ 		if (line->overlaps(other_line))
+ 		{
+-			// Remove line
++			// Preserve authored switch references on the surviving line.
++			ssa::mergeIdentity(line,other_line);
+ 			data_.removeLine(other_line);
+ 			a--;
+ 			merged++;
+@@ -1188,6 +1190,7 @@ MapLine* SLADEMap::mergeOverlappingLines(MapLine* line1, MapLine* line2)
+ 			setLineSector(keep->index_, -1);
+ 	}
+ 
++	ssa::mergeIdentity(keep,remove);
+ 	return remove;
+ }
+ 
+diff --git a/src/MapEditor/Edit/Edit2D.cpp b/src/MapEditor/Edit/Edit2D.cpp
+index e05e32c..07abf57 100644
+--- a/src/MapEditor/Edit/Edit2D.cpp
++++ b/src/MapEditor/Edit/Edit2D.cpp
+@@ -30,6 +30,7 @@
+ //
+ // -----------------------------------------------------------------------------
+ #include "Main.h"
++#include "MainEditor/SSA/SSAIdentity.h"
+ #include "Edit2D.h"
+ #include "App.h"
+ #include "Game/Configuration.h"
+@@ -500,7 +501,8 @@ void Edit2D::joinSectors(bool remove_lines) const
+ 				lines.push_back(side->parentLine());
+ 		}
+ 
+-		// Delete sector
++		// Keep its authored encounter/mover/teleport references on the survivor.
++		ssa::mergeIdentity(target,sector);
+ 		context_.map().removeSector(sector);
+ 	}
+ 

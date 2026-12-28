@@ -1,0 +1,66 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "changes": [
+    "Continuous periodic multi-scale placement, seeded per map and surface; approximately 49% floor/46% ceiling occupancy.",
+    "Curved exposed contours and radial concave corners with exact joining ports; fixed two-color tile sampling retained.",
+    "Bundled defaults and four verified-stock Heritage sheets regenerated through the existing authored-art pipeline."
+  ],
+  "evidence": {
+    "verification-01/validation.json": {
+      "path": "build/surface-layout-2026-12-23/verification-01/validation.json",
+      "sha256": "4c8149cf667ce21e7d902b76c73fb0cefa28efda3b81ae54b6edf2425115f739"
+    },
+    "sanitizer-01/validation.json": {
+      "path": "build/surface-layout-2026-12-23/sanitizer-01/validation.json",
+      "sha256": "a171e0afe8e471403745db98a361e074009b477a68e48ce1b2851793d9682fa1"
+    },
+    "decal-adapter-validation.json": {
+      "path": "build/surface-layout-2026-12-23/decal-adapter-validation.json",
+      "sha256": "9c5c5e48aec3bd886c88a97772206856caffad5c00e78eeebb1093f4538a6273"
+    },
+    "installed-cache-validation.json": {
+      "path": "build/surface-layout-2026-12-23/installed-cache-validation.json",
+      "sha256": "c6ccf5a32dff7fa057b8b4c79adb98a05d5f4256b640b17953394702ed24a5c9"
+    }
+  },
+  "production_changed": [
+    "src/surface_decals.c"
+  ],
+  "production_unchanged": 430,
+  "before_snapshots": 11,
+  "historical_artifacts_preserved": 184,
+  "protected_files_unchanged": 523,
+  "intended_protected_change": [
+    "mods/heritage-graphics.gro"
+  ],
+  "heritage_changed_entries": [
+    "graphics/decal/stains-0.png",
+    "graphics/decal/stains-1.png",
+    "graphics/decal/stains-2.png",
+    "graphics/decal/stains-3.png"
+  ],
+  "heritage_other_entries_unchanged": 3833,
+  "native_surface_checks": 47918171,
+  "native_draws": 61,
+  "ctests": 38,
+  "unchanged_water_and_off_captures": [
+    "off-0.bmp",
+    "off-6.bmp",
+    "dry-edge-tiles-0.bmp",
+    "water-decals-no-reflections-0.bmp",
+    "water-decals-no-reflections-6.bmp",
+    "water-edge-phases-0.bmp",
+    "water-gba-0.bmp",
+    "water-gba-6.bmp",
+    "water-gba-decals-no-reflections-0.bmp",
+    "water-gba-decals-no-reflections-6.bmp",
+    "water-glints-0.bmp",
+    "water-glints-6.bmp",
+    "water-reflections-0.bmp",
+    "water-reflections-6.bmp",
+    "water-ripples-0.bmp",
+    "water-ripples-6.bmp"
+  ],
+  "scope": "Controlled native GBA/Software/Vulkan and no-Vulkan checks; component ASan/UBSan/leak checks. No physical-display/LAN, listening, full-engine sanitizer or FPS claim."
+}

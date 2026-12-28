@@ -25,7 +25,7 @@ class Archive(C.Structure):
 class Family(C.Structure):
  _fields_=[('archives',Archive*3),('mip_indices',C.POINTER(C.c_uint16*3))]
 class Assets(C.Structure):
- _fields_=[('families',Family*2),('loaded',C.c_uint)]
+ _fields_=[('families',Family*2),('loaded',C.c_uint),('animation_count',C.c_uint),('animations',C.c_void_p)]
 class Record(C.Structure):
  _fields_=[('name',C.c_uint8*8),('width',C.c_uint16),('height',C.c_uint16),('texture_index',C.c_int32)]
 class Bindings(C.Structure):

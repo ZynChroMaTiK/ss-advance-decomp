@@ -1,8 +1,8 @@
 /* Exercise the actual frontend message handler on a hidden test window.
  * No physical input injection, mouse capture or cursor confinement. */
-#define wWinMain ssa_game_fixture_entry
+#define wmain ssa_game_fixture_entry
 #include "../platform/win32/game.c"
-#undef wWinMain
+#undef wmain
 static unsigned wheel_checks;
 #define CHECK(x) do{++wheel_checks;if(!(x)){fprintf(stderr,"wheel line%d: %s\n",__LINE__,#x);exit(1);}}while(0)
 static unsigned sync_calls;
@@ -77,7 +77,7 @@ static void selection_priority(const SsaInventoryRules *rules)
 int main(int argc,char **argv)
 {
     vsync_checks();
-    App a={0};WNDCLASSW wc={0};unsigned i;FILE *f;uint32_t flags;
+    static App a;WNDCLASSW wc={0};unsigned i;FILE *f;uint32_t flags;
     CHECK(argc==2);a.rom=malloc(0x800000);a.game=calloc(1,sizeof(*a.game));CHECK(a.rom && a.game);
     f=fopen(argv[1],"rb");CHECK(f);CHECK(fread(a.rom,1,0x800000,f)==0x800000);CHECK(!fclose(f));
     CHECK(ssa_native_game_init(a.game,a.rom,0x800000,0)==1);a.smoke=1;

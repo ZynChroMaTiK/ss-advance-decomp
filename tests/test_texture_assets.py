@@ -13,7 +13,7 @@ class Archive(C.Structure):
 class Family(C.Structure):
     _fields_=[('archives',Archive*3),('mip_indices',C.POINTER(C.c_uint16*3))]
 class Assets(C.Structure):
-    _fields_=[('families',Family*2),('loaded',C.c_uint)]
+    _fields_=[('families',Family*2),('loaded',C.c_uint),('animation_count',C.c_uint),('animations',C.c_void_p)]
 subprocess.run(['gcc','-std=c11','-O2','-Wall','-Wextra','-Werror','-pedantic','-shared','-fPIC','-fsanitize=undefined','-fno-sanitize-recover=all','-I',str(ROOT/'include'),str(ROOT/'src/texture_assets.c'),'-o',str(B/'libssa_texture_assets.so')],check=True)
 lib=C.CDLL(str(B/'libssa_texture_assets.so'))
 lib.ssa_texture_assets_load.argtypes=[C.POINTER(Assets),C.c_void_p,C.c_size_t]

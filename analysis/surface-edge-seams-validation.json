@@ -1,0 +1,138 @@
+{
+  "result": "pass",
+  "scope": "two-dimensional joined edge grain",
+  "main_stain_noise_water_artwork_unchanged": true,
+  "layout_and_bank_tables_unchanged": true,
+  "floor_ceiling_edges_equal": true,
+  "unchanged_heritage_members": 3835,
+  "join_metrics": {
+    "before": {
+      "horizontal_transitions": 2560,
+      "horizontal_pairs": 15360,
+      "transition_rate": 0.16666666666666666,
+      "uniform_join_rows": 122,
+      "join_rows": 1024,
+      "uniform_row_fraction": 0.119140625
+    },
+    "after": {
+      "horizontal_transitions": 4696,
+      "horizontal_pairs": 15360,
+      "transition_rate": 0.30572916666666666,
+      "uniform_join_rows": 24,
+      "join_rows": 1024,
+      "uniform_row_fraction": 0.0234375
+    }
+  },
+  "native_surfaces": {
+    "result": "pass",
+    "checks": 47838614,
+    "draws": 61,
+    "software_changed_pixels": 5687,
+    "renderers": 2,
+    "pitch_views": 3
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 15406761,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5441990,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "no_vulkan_exact_images": 30,
+  "component_sanitizers": {
+    "result": "pass",
+    "checks": {
+      "assets": {
+        "exit_code": 0,
+        "stdout": "Layout bridges phase 0: 7347\nLayout bridges phase 1: 7367\nLayout bridges phase 2: 7430\nLayout bridges phase 3: 7526\nLayout bridges phase 4: 7604\nLayout bridges phase 5: 7557\nLayout bridges phase 6: 7359\nLayout bridges phase 7: 7194\nPASS 9 shared decal sheets and4 legacy aliases: dimensions, inks, empty tiles, sampling and shared-default isolation\n",
+        "stderr": ""
+      },
+      "surfaces": {
+        "exit_code": 0,
+        "stdout": "{\"result\":\"pass\",\"checks\":47838614,\"draws\":61,\"software_changed_pixels\":5687,\"renderers\":2,\"pitch_views\":3}\n",
+        "stderr": ""
+      }
+    },
+    "exact_windows_parity": true,
+    "scope": "surface and decal components only"
+  },
+  "adapter": {
+    "result": "pass",
+    "sheets": 9,
+    "rejectedPackages": 10,
+    "undefinedSourceInkRejected": true,
+    "bundledDefaultsMatchNative": true,
+    "native": "PASS original graphics: 236 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+    "stainTiles": 15,
+    "sharedFloorCeiling": true,
+    "legacySourceAliasPrecedence": true,
+    "legacySourceConvertedWithoutModification": true,
+    "legacyEdgeDepthConverted": true,
+    "legacyNative": "PASS original graphics: 3145912 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+  },
+  "installed_cache": {
+    "heritage": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\heritage-graphics\\02e3fab2475e06d758496c2062e574cf9452a9409e5612918b54cb1860245368\\content.bin",
+      "kind": "graphics",
+      "level": 0,
+      "cacheHit": true,
+      "key": "02e3fab2475e06d758496c2062e574cf9452a9409e5612918b54cb1860245368",
+      "artifacts": {
+        "hits": 0,
+        "misses": 0,
+        "pruned": 0,
+        "mapHits": 0,
+        "mapMisses": 0,
+        "materialHits": 0,
+        "materialMisses": 0,
+        "imageHits": 0,
+        "imageMisses": 0,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 0,
+        "spriteMisses": 0,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "heritage_seconds": 1.656908700009808,
+    "karnak": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\karnak-advance\\50333ff2b520d85c2fa79d33dd71f7aa2990754fcbe951ad34d6572958951b35\\content.bin",
+      "kind": "campaign",
+      "level": 0,
+      "cacheHit": false,
+      "key": "50333ff2b520d85c2fa79d33dd71f7aa2990754fcbe951ad34d6572958951b35",
+      "artifacts": {
+        "hits": 393,
+        "misses": 320,
+        "pruned": 198,
+        "mapHits": 0,
+        "mapMisses": 1,
+        "materialHits": 104,
+        "materialMisses": 52,
+        "imageHits": 197,
+        "imageMisses": 122,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 90,
+        "spriteMisses": 144,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 2,
+        "xmMisses": 1,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "karnak_seconds": 61.35435400001006
+  },
+  "evidence": "build\\surface-edge-seams-2026-12-26",
+  "limitations": "No physical display, whole-engine sanitizer, multiplayer campaign or FPS claim."
+}

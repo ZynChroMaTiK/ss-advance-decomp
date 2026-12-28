@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-28",
+  "scope": "Lava bubbles, three-color inks, reflections and per-material godray tints",
+  "focused_ctest": "7/7 passed: lava_decals, surface_decals, godrays, sprite_shadows, native_lava, native_lava_ce, native_lava_d1",
+  "native_checks": {
+    "ssa_native_lava_decals_check": {
+      "checks": 546360,
+      "animated_samples": 494,
+      "changed_pixels": 6960,
+      "gpu_parity_cases": 64
+    },
+    "ssa_native_vulkan_check": {
+      "result": "pass",
+      "checks": 8842783,
+      "draws": 34,
+      "sprite_order_cases": 18,
+      "matching_pixels": 5442025,
+      "compared_pixels": 5444374,
+      "validation_errors": 0,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  },
+  "render_scope": "Original indexed plane adapter, Software real pools69/75, Vulkan 64 liquid surface parity cases plus8 reflection/toggle combinations",
+  "limitations": [
+    "Not a full campaign playthrough",
+    "Original display compatibility, not original GBA hardware execution",
+    "New lava atlas sheets are built-in; no new mod replacement targets",
+    "Liquid parity isolates pre-existing dry-edge float-rounding differences"
+  ],
+  "game_build": "build/native-windows/Release/ssa_native_game.exe"
+}

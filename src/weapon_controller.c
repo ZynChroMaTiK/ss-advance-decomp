@@ -208,7 +208,7 @@ static int run(SsaWeaponController *s,SsaWeaponGame *g,const SsaWeaponRules *r,
     if((w==1 || w==4 || w==5) && automatic_ticks==0)return 1;
     if(w==1 || w==4 || w==5) {
         unsigned ticks=automatic_ticks>0?(unsigned)automatic_ticks:g->ticks;
-        int32_t damage=g->players==1 ? (int32_t)ticks*(w==1?1:w==4?3:4) : w==1?2:w==4?3:4;
+        int32_t damage=g->players==1 && !g->arena_mode ? (int32_t)ticks*(w==1?1:w==4?3:4) : w==1?2:w==4?3:4;
         if((g->players==1 || local) && hit(o,s,heading,range,slope,damage)<0) return -1;
         if(w==1) {
             if(s->object->animation==10 && s->object->done)

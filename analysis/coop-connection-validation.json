@@ -1,0 +1,75 @@
+{
+  "result": "pass",
+  "date": "2026-12-16",
+  "status": "entry17 partial; owned live world admission only;17/18 delivered",
+  "native": "PASS live co-op binding: 36 teams, 264 owned observer worlds, 264 local guards, 348 cancelled opens, 3894 callback checks, 792 renderer draws, 51 retained close failures, 7 mismatches, 36 rejected opens; frozen tick0, both rules, owned package bytes and UDP admission",
+  "teams": 36,
+  "owned_worlds": 264,
+  "local_guards": 264,
+  "cancelled_opens": 348,
+  "callback_checks": 3894,
+  "renderer_draws": 792,
+  "retained_close_failures": 51,
+  "mismatches": 7,
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "banks": [
+    "ROM",
+    "complete110",
+    "sparse55"
+  ],
+  "maps": [
+    0,
+    1
+  ],
+  "friendly_fire": [
+    false,
+    true
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_sha256": {
+    "include/ssa/coop_connection.h": "bc2c45d46c7a8bdc4acc5ddd5cad6993311e88929d120b7573fd4289e2bd3f1e",
+    "src/coop_connection.c": "c2f4e6cd2a1ff60fab6d8db1d5604548fa390458bb3b44fc910dc11859938a6b",
+    "tests/test_coop_connection.c": "2ca050682fdb3a447a4f5c914d8574b36be670c221949e7d16ad1b1a4e36a1e1",
+    "tests/test_coop_connection_owner.c": "6b6cdf787da90f0342a5956d6c7d4a61efbb4386b8d63d535c5b3c5ac5fc88d6",
+    "tests/test_coop_connection_owner.py": "385476461a24f50ed1c4ec9e590e52efc82ee6bf5dbeead176bb93ae4971528c",
+    "scripts/test-coop-connection.py": "df52fbccaad64cf15f2bff4c049d5de6e6c8f1af506bee0b9e016817d29ba9b5",
+    "include/ssa/coop_agreement.h": "edcc6edc67e872568550ddbd29ba4442fffc6abe5b6e017e29a809ce0fb6b7da",
+    "src/coop_agreement.c": "dc040924c9097c635025361329b8e7c8c61172c0f7a86c1efee682545e873008",
+    "src/coop_agreement_session.c": "07f3c21f1a68f0a3770148bb4b7fec50c5fe4b0c59d21a464649c38eaade4b47",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "include/ssa/load_control.h": "0a804a89b1614afeb85752d30ec0865a62429d92b6549333d70c222d96997a00",
+    "tests/net_test_relay.h": "459e8d40fb7ab2251fe5adae6fc995a83ce53b2a05e3cfc075c8f30abbfffa4a",
+    "tests/test_coop_ranged.c": "432e8d9b701b8108476c192b43be28b635e184077e36e51f5fdee0febda59cbf",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_connection_check.exe": "7509ed5cbc87bc16a19b1116b6014103315cefaf0b0d1b22aef442bffe392508"
+  },
+  "input_sha256": {
+    "build\\coop-audio-device\\output-0-0.zip": "ed6cf978b9551b5f57c58bcfc3c5e05f038ae600a9e161b150372bd7a5f5272f",
+    "build\\coop-audio-device\\output-0-1.zip": "4144c62d411c3e4d289debb34713bd6385bbc63f850ed0ce0da97b89ace2cf7f",
+    "build\\coop-audio-device\\output-0-2.zip": "8af3acb35d36cbb79abb6b82810673ed0cfe90fea3741e88160314379fe641b6",
+    "build\\coop-audio-device\\output-1-0.zip": "90e81cb0ecef2aa1d9afdb8fb137c08637c775da52bc5d58cd54ee9f1abfd52f",
+    "build\\coop-audio-device\\output-1-1.zip": "b7b1f9844ddbd3d2eb3deb78c1870fdddd78907bdd616b3eea1335f76104fccb",
+    "build\\coop-audio-device\\output-1-2.zip": "145bdecfa8c2e231a3970d3ecb45b835f254693b1f9ac3a61b06b3d7715d8ac5",
+    "build\\coop-audio-device\\output-2-0.zip": "8cd8d22cd1ba391216c3fdf5f524afc4f058bb1017621f1f1b8c3db37533ea3a",
+    "build\\coop-audio-device\\output-2-1.zip": "6cb19d661396fbdfc7de7a67d4bb2e712f3314ddaa954f97d5d70cb40e52f501",
+    "build\\coop-audio-device\\output-2-2.zip": "5eee2429f3db3479c8adc1b6d941317effeae931197dfd50d6c12f236506ffd8",
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258"
+  },
+  "limitations": "Private connection owns actual native worlds and transport during loopback admission. No simulation ticks, commands, checksums, transitions or playable frontend. ROM remains borrowed and immutable; package inputs are deliberately overwritten/freed after open. Local drift/close failures use controlled counter, pause, error, finished and query-active edits. Fingerprints cover existing gameplay test fields, not arbitrary memory; presentation drawing is allowed. Cancellation and failure retain older or failed worlds for inspection. Owner sanitizer uses service doubles. No physical LAN/router/internet or uninterrupted campaign validation.",
+  "rejected_opens": 36,
+  "regression_evidence_sha256": {
+    "analysis\\coop-connection-owner-validation.json": "a7e5083161413c67a27fed67955759241e9b892eb94008576885c78ebde5d22f",
+    "analysis\\coop-agreement-validation.json": "6cd06050764075d8846a960960eb3d705a605f855e524d47a0b8d4bef6d3cf13"
+  }
+}

@@ -8,5 +8,5 @@
   "scope": "Whole original 06154 and 05FEC, including nested respawn and actual 05E04 synchronization; projected known native player/body/weapon/game fields and ordered boundary snapshots. Spawn selection, spatial unlink/insert, animation, notices, sound, effects and mode transition controlled. memcpy and BIOS/DMA fill serviced. Unknown player fields are not represented by native state.",
   "rom_comparisons": 10494,
   "projected_fields": 85,
-  "source_sha256": "7f10f6e1a2a448df7b99e7ea825498977b3aa4942264499e57a91706f29a0300"
+  "source_sha256": "714cba70fd13b8d26702afa5b3ef7f16c6901bbf120036c26abe1980a9cfe859"
 }

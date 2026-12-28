@@ -1,0 +1,304 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "player_limits": [
+    1,
+    16
+  ],
+  "defaults": {
+    "min": 1,
+    "max": 2
+  },
+  "ctests": 38,
+  "production_changed": [
+    "src/menu_multiplayer.inc",
+    "platform/win32/game_coop_catalog.inc",
+    "src/coop_lobby.c",
+    "src/coop_catalog_package.inc",
+    "src/coop_agreement.c",
+    "src/coop_agreement_session.c",
+    "src/coop_commands.c",
+    "src/coop_verify.c",
+    "src/coop_damage_sounds.c",
+    "src/coop_damage_sounds.inc",
+    "src/coop_digest.c",
+    "src/coop_motion.c",
+    "src/coop_preview.c",
+    "src/combat_runtime.c",
+    "src/pickup_runtime.c",
+    "src/native_game.c",
+    "src/player_spawn.c",
+    "src/room_preview.c",
+    "include/ssa/combat_runtime.h",
+    "include/ssa/coop_commands.h",
+    "include/ssa/coop_verify.h"
+  ],
+  "native_components": {
+    "commands": {
+      "code": 0,
+      "seconds": 0.691832999997132,
+      "output": "PASS command rounds: 1935 rounds, 17415 canonical batches, 30960 stable resend peeks, 391 rejected messages/commands; all rosters2..16, exact epochs, backpressure, atomic decoding and no tick wrap\n",
+      "diagnostics": ""
+    },
+    "verify": {
+      "code": 0,
+      "seconds": 0.9798795999995491,
+      "output": "PASS digest agreement: 752 rounds, 3289 settled peers, 76419 messages, 6690 malformed rejects, 3840 own-echo bit probes, 26 deadline/clock cases, 214 output/diagnostic guards; opaque digests and in-memory reliable handoff, no native hashing or UDP integration\n",
+      "diagnostics": ""
+    },
+    "lobby": {
+      "code": 0,
+      "seconds": 0.685592000001634,
+      "output": "PASS co-op lobby: 13 teams, 369118 checks; host authority, content, slots, departure/rejoin, waiting and same-port handoff\n",
+      "diagnostics": ""
+    },
+    "menu": {
+      "code": 0,
+      "seconds": 0.38410319999820786,
+      "output": "PASS scrolling indexes: seven pages, empty/short/full catalogs, row navigation, proportional bar pixels, track clicks, wheel bounds, locks and unchanged committed choices\nPASS multiplayer menu: navigation, text entry, mouse colors, bounds, host-only campaign/level selectors, lobby actions and saved profile validation\n",
+      "diagnostics": ""
+    },
+    "catalog": {
+      "code": 0,
+      "seconds": 122.91490329999942,
+      "output": "Loaded campaign roster 1: 1\nLoaded campaign roster 2: 1\nLoaded campaign roster 4: 1\nLoaded campaign roster 8: 1\nLoaded campaign roster 16: 1\nPASS co-op catalogue package: 759 checks, all starting maps/observers, immutable campaign, deterministic spawn and launch bytes\n",
+      "diagnostics": ""
+    }
+  },
+  "solo_frontend_cases_per_build": 4,
+  "frontend_renderer_checks": {
+    "main": 24,
+    "no_vulkan": 16
+  },
+  "campaign_teams": [
+    {
+      "players": 2,
+      "friendly_fire": 0,
+      "lost_then_duplicated": [],
+      "renderers": [
+        "Software",
+        "Original"
+      ],
+      "ticks": 3208,
+      "observations": {
+        "DEAD": [
+          [
+            150,
+            98
+          ]
+        ],
+        "RESTORED": [
+          [
+            457,
+            98
+          ]
+        ],
+        "HIT": [
+          [
+            1,
+            134,
+            199
+          ],
+          [
+            2,
+            182,
+            199
+          ]
+        ],
+        "KILLS": [
+          [
+            1,
+            1032,
+            5
+          ],
+          [
+            2,
+            1073,
+            4
+          ]
+        ]
+      },
+      "boundaries": [
+        {
+          "kind": "WIPE",
+          "map": 0,
+          "generation": 3,
+          "tick": 990,
+          "digest": "038c4a641223fe59d76844cecfca0f8bc1c828cbd8c9cad0cd28fdc0ff6a592b"
+        },
+        {
+          "kind": "EXIT",
+          "map": 0,
+          "generation": 4,
+          "tick": 41,
+          "digest": "c8e230cbffb17492a0b211a7dfd12a3a12c95a85087b1b4668afa852f1006c62"
+        },
+        {
+          "kind": "EXIT",
+          "map": 1,
+          "generation": 5,
+          "tick": 1068,
+          "digest": "f10e9bc567917994b11df7ddd3587b2c36a5a8989e148d531eb74964923d74f5"
+        },
+        {
+          "kind": "EXIT",
+          "map": 2,
+          "generation": 6,
+          "tick": 1109,
+          "digest": "94e3f30ff59d75657af46632c2f531d1f153f23b49857fb12c4d34a81a8df066"
+        },
+        {
+          "kind": "COMPLETE",
+          "map": 2,
+          "generation": 7,
+          "tick": 1109,
+          "digest": "3f836400810955a4a29f1f190a22658e633e63898b3f35191c14b59f86e86169"
+        }
+      ]
+    },
+    {
+      "players": 2,
+      "friendly_fire": 1,
+      "lost_then_duplicated": [
+        "ACK",
+        "HELLO",
+        "checksum",
+        "command",
+        "vote"
+      ],
+      "renderers": [
+        "Vulkan",
+        "Original"
+      ],
+      "ticks": 3208,
+      "observations": {
+        "DEAD": [
+          [
+            150,
+            98
+          ]
+        ],
+        "RESTORED": [
+          [
+            457,
+            98
+          ]
+        ],
+        "HIT": [
+          [
+            1,
+            134,
+            199
+          ],
+          [
+            2,
+            182,
+            199
+          ]
+        ],
+        "KILLS": [
+          [
+            1,
+            1032,
+            5
+          ],
+          [
+            2,
+            1073,
+            4
+          ]
+        ]
+      },
+      "boundaries": [
+        {
+          "kind": "WIPE",
+          "map": 0,
+          "generation": 4,
+          "tick": 990,
+          "digest": "2435ef9d55e5ef1e592ceaaf8a0507ba13b95b556b8f27c5e2d770abffb00122"
+        },
+        {
+          "kind": "EXIT",
+          "map": 0,
+          "generation": 5,
+          "tick": 41,
+          "digest": "a333b781c3ddb457e2341fc8bf5355e9ea8606ff0594d12f07e38e9acc211432"
+        },
+        {
+          "kind": "EXIT",
+          "map": 1,
+          "generation": 6,
+          "tick": 1068,
+          "digest": "ee3599a30ac5136b13b25c396a3d79f8591b82de9d5d3a32f9af903204802296"
+        },
+        {
+          "kind": "EXIT",
+          "map": 2,
+          "generation": 7,
+          "tick": 1109,
+          "digest": "6d2b37f105c1c7b3b76a63233d30e079fc12d9a2fd159cd35ef4a27e23d854d9"
+        },
+        {
+          "kind": "COMPLETE",
+          "map": 2,
+          "generation": 8,
+          "tick": 1109,
+          "digest": "81ec3d931c690415051dfb8b297098bfbc8c3a4e62adc94861bfe1e9d354b4f9"
+        }
+      ]
+    }
+  ],
+  "preserved": {
+    "protected": 524,
+    "before_snapshots": 30,
+    "historical_artifacts": 434
+  },
+  "evidence": {
+    "final-gate-complete.json": {
+      "path": "build/coop-solo-2026-12-23/final-gate-complete.json",
+      "sha256": "9a1baa68ca77ccc0b57fcc0e190db997822210d9c3cf1cfa4901fdc2109c902c"
+    },
+    "ctest.log": {
+      "path": "build/coop-solo-2026-12-23/ctest.log",
+      "sha256": "15a2dbd53901b0af66affdfe4b56ba71d9deb9883804beccca4503f2b7c044cb"
+    },
+    "focused-main-01/validation.json": {
+      "path": "build/coop-solo-2026-12-23/focused-main-01/validation.json",
+      "sha256": "a386bc391403cf72db162b2623f01b2efe2354954d17b2847ce57f5a2c47f220"
+    },
+    "focused-main-complete/validation.json": {
+      "path": "build/coop-solo-2026-12-23/focused-main-complete/validation.json",
+      "sha256": "54804234a3c372b902a79e4d10d646eba0c0d88c0275d43455945967819eded6"
+    },
+    "focused-no-vulkan-pump-02/validation.json": {
+      "path": "build/coop-solo-2026-12-23/focused-no-vulkan-pump-02/validation.json",
+      "sha256": "4cd083b94206b121534f24f66fa76767c14b81fb75529e240116b8779e154525"
+    },
+    "sanitizer-01/validation.json": {
+      "path": "build/coop-solo-2026-12-23/sanitizer-01/validation.json",
+      "sha256": "2545958337ce7fcb503755d8eba4e0e0779e6532fe0552361d3969011efc7014"
+    },
+    "campaigns/validation.json": {
+      "path": "build/coop-solo-2026-12-23/campaigns/validation.json",
+      "sha256": "b7abc0e18f07816da7143f1a20c871afc2f44246e6d3960ccd5bd3e5bc7cddf8"
+    },
+    "production.diff": {
+      "path": "build/coop-solo-2026-12-23/production.diff",
+      "sha256": "d6d700cd9e1e61b5cae56a05b23129fd55c34a7dedd7ef53f8b65b8a60c55e1f"
+    }
+  },
+  "earlier_diagnostics": [
+    "diagnostic-no-vulkan",
+    "diagnostic-no-vulkan-02",
+    "diagnostic-no-vulkan-03",
+    "diagnostic-no-vulkan-04",
+    "focused-main-01",
+    "focused-main-02",
+    "focused-main-03",
+    "focused-main-04",
+    "focused-no-vulkan-01",
+    "focused-no-vulkan-final",
+    "focused-no-vulkan-pump"
+  ],
+  "limits": "Controlled solo frontend fixtures; input-only two-player loopback campaigns; component sanitizers. No physical display/LAN/listening, full-engine sanitizer or FPS claim."
+}

@@ -21,12 +21,21 @@ single-player presentation owner.
 `intermission.c` owns a separate84-slot sprite pool/cache/OAM, borrows frozen
 game assets/math, and renders the original E914/E9D4 localized notice glyphs,
 ECF8 score digits and EE60-compatible bonus spacing in Original HUD mode. Pending digits use Y88/120;
-score remains at Y8. It uses the original30-entry text blend table. The PC layer
-darkens the captured world over30ticks and marks the selected pause row white;
-those composition choices are host adaptations, not pixel-equivalence claims.
+score remains at Y8. It uses the original30-entry text blend table. Completion
+captures now render with the final original dark grayscale background palette:
+02564 requests2000001F, and0750C reaches count2 before the original tally starts.
+The frontend borrows that palette only while rendering its clean snapshot, then
+restores the live palette and hurt/weapon effect state. No second darkening pass
+is applied. Authored palettes use the existing reference-family brightness
+adjustment and remove residual custom hue. Score/bonus/notice OBJ colors remain
+unchanged. Pause retains its colored, half-bright backdrop and selected white row.
+The original pre-tally palette-transition loop is not reproduced here; the
+score screen starts with its completed grayscale backdrop.
 Draws never tick gameplay or the tally. The high-resolution software scene is
 retained; GBA remains240x160. Private OAM copies remove old notices from pause's
-backdrop and remove all old HUD sprites from completion's backdrop.
+backdrop and remove all old HUD sprites from completion's backdrop. Empty OAM
+also suppresses cached wide-screen weapon-bobbing layers, preventing stale
+Original HUD elements from returning outside the3:2 canvas.
 
 Classic HUD uses the same ROM fonts and palettes as the main menu for pause,
 quit confirmation, completion labels, score/bonus values and final greetings.

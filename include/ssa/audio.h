@@ -1,9 +1,12 @@
 #ifndef SSA_AUDIO_H
 #define SSA_AUDIO_H
+#include "ssa/music_replacements.h"
+#include "ssa/sound_bank.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "ssa/xm.h"
 
-enum { SSA_AUDIO_SONGS=136,SSA_AUDIO_ROM_PLAYERS=4,SSA_AUDIO_FOOTSTEP_PLAYER=4,
+enum { SSA_AUDIO_SONGS=136,SSA_AUDIO_XM_STYLE_TRACKS=26,SSA_AUDIO_ROM_PLAYERS=4,SSA_AUDIO_FOOTSTEP_PLAYER=4,
     SSA_AUDIO_EFFECT_PLAYERS=32,SSA_AUDIO_PLAYERS=1+SSA_AUDIO_EFFECT_PLAYERS,
     SSA_AUDIO_TRACKS=16,SSA_AUDIO_MUSIC_VOICES=SSA_AUDIO_TRACKS,
     SSA_AUDIO_EFFECT_VOICES=64,SSA_AUDIO_VOICES=SSA_AUDIO_MUSIC_VOICES+SSA_AUDIO_EFFECT_VOICES };
@@ -25,8 +28,14 @@ typedef struct SsaAudioTrack {
     unsigned volume,pan,bend_range,lfo_speed,lfo_delay,mod_depth,mod_type,lfo_phase,lfo_wait;
     unsigned echo_volume,echo_length,priority;
     int transpose,bend,tune;
+    int modulation; /* Original signed8-bit result, advanced at sequence ticks. */
     unsigned synth_gate,synth_tied,synth_note,synth_on;
 } SsaAudioTrack;
+/* C47CC: pitch modulation is in1/16-semitone units, unlike bend/tune. */
+static inline double ssa_audio_track_pitch(const SsaAudioTrack *t){
+    return t->bend*(double)t->bend_range/64.0+t->tune/64.0+
+        (t->mod_type==0?t->modulation/16.0:0);
+}
 typedef struct SsaAudioPlayer {
     SsaAudioTrack tracks[SSA_AUDIO_TRACKS];
     unsigned song,active,priority,count,tempo;
@@ -36,10 +45,12 @@ typedef struct SsaAudioPlayer {
     unsigned cue_repeats,cue_started;
     uint64_t cue_frames,cue_gap;
     double left,right,target_left,target_right;
+    const SsaPcm *pcm;double pcm_position;unsigned pcm_loop,pcm_radius;
 } SsaAudioPlayer;
 typedef struct SsaAudioVoice {
     uint64_t serial;
-    uint32_t wave,length,loop,lfsr;
+    uint32_t wave,length,loop,lfsr,frequency;
+    unsigned pcm_pitch; /* Cached8.8 pitch; step is its ROM-derived rate. */
     unsigned active,player,track,type,key,note,velocity,gate,tied,looped,priority;
     unsigned attack,decay,sustain,release,stage,duty,psg_round_pitch;
     unsigned envelope_level,envelope_wait,volume_goal;
@@ -74,24 +85,42 @@ typedef struct SsaAudioMusicState {
 typedef struct SsaAudio {
     const uint8_t *rom;size_t rom_size;
     unsigned sample_rate,loaded,muted,music_enabled,frame_samples,psg_clock;
+    unsigned wave_frame_counter; /* CgbSound: one extra envelope step per15 frames. */
     SsaAudioListener listener;unsigned listener_ready;
     SsaAudioPlayer players[SSA_AUDIO_PLAYERS];
     SsaAudioVoice voices[SSA_AUDIO_VOICES];
     SsaAudioMusicState music;
     unsigned music_command,music_level;
     double master_gain,effects_headroom_gain,world_headroom_gain,music_headroom_gain;
-    double ratios[128];
     unsigned music_volume,sound_volume; /* PC bus levels, 0..100. */
     SsaAudioSynth synth;
+    SsaXm *xm; /* Borrowed decoder; independent from ROM channels and effects. */
+    double xm_gain;unsigned custom_music,xm_playing;
     uint64_t frames,notes,loops,clipped,effects_limited_frames;
     uint64_t music_limited_frames;
     uint64_t starts,effect_recycles,voice_recycles,effect_drops,voice_drops;
     unsigned errors,last_error_song,last_error_command;
+    SsaXm *original_tracks[SSA_MUSIC_COUNT],*original_xm; /* Borrowed, predecoded. */
+    unsigned original_gains[SSA_MUSIC_COUNT];
+    SsaXm *xm_style_tracks[SSA_AUDIO_XM_STYLE_TRACKS]; /* Borrowed local default bank, including arenas. */
+    unsigned xm_style_gains[SSA_AUDIO_XM_STYLE_TRACKS]; /* unsigned16.16, at most4. */
+    SsaXm *xm_style_current; /* Advances silently with ROM transport when another style is selected. */
+    uint64_t xm_style_frames;
+    unsigned xm_style_enabled,original_xm_gain;
+    const SsaSoundBank *original_sounds; /* Borrowed immutable bank. */
 } SsaAudio;
 int ssa_audio_init(SsaAudio *,const uint8_t *,size_t,unsigned sample_rate);
 void ssa_audio_reset(SsaAudio *);
 int ssa_audio_set_synth(SsaAudio *,const SsaAudioSynth *); /* NULL: original */
 int ssa_audio_set_volume(SsaAudio *,unsigned music,unsigned sounds);
+void ssa_audio_set_xm(SsaAudio *,SsaXm *,double gain,unsigned custom);
+void ssa_audio_set_original_music(SsaAudio *,SsaXm *const tracks[SSA_MUSIC_COUNT],const unsigned gains[SSA_MUSIC_COUNT]);
+void ssa_audio_set_xm_style_music(SsaAudio *,SsaXm *const tracks[SSA_AUDIO_XM_STYLE_TRACKS],const unsigned gains[SSA_AUDIO_XM_STYLE_TRACKS]);
+void ssa_audio_enable_xm_style(SsaAudio *,unsigned enabled);
+void ssa_audio_set_sound_bank(SsaAudio *,const SsaSoundBank *);
+/* Custom sounds share the existing 32 effect players. source is a stable token.
+ * radius 0 uses normal falloff; nonzero is the audible cutoff (1..32000 units). */
+int ssa_audio_pcm(SsaAudio *,const SsaPcm *,uint64_t source,const SsaAudioPoint *,unsigned radius);
 /* PC concurrency: music owns player0 and one voice per sequence track.
  * Each effect/menu cue gets an independent instance, including repeat sounds
  * and footsteps. Effects never borrow music voices. At capacity only the

@@ -1,5 +1,146 @@
 # Native audio integration
 
+## Wave-envelope driver recovery, 2026-10-23
+
+The32-sample wave channel now follows the envelope state machine at
+`080C49E0..080C4D0C`, separately from pulse/noise hardware envelopes. Its
+attack, decay, sustain and release countdowns run on native sound frames,
+with the original extra countdown step every15 frames. Sustained volume is
+refreshed every seven driver steps; it is no longer refreshed on every64Hz
+hardware-envelope tick. Echo lifetimes still count ordinary sound frames.
+Note setup consumes the initial countdown step, as in CgbSound.
+
+A wave with nonzero sustain and zero volume now stays active, so later volume
+commands can restore it. The previous generic PSG initialization retired that
+note permanently. The corrected driver also holds silent sustain states during
+later volume changes. PCM and pulse/noise envelopes, synth replacement voices,
+user-requested music/effect balance and independent effect ownership are retained.
+
+`tests/test_audio_wave_envelope.py` runs31668 isolated original-driver
+comparisons, including2097 extra-step frames and128 continuous note traces
+through volume changes, decay, sustain, release and echo. The native render
+fixture covers silent-note recovery at six output rates, countdown holding,
+pause/resume and identical output across buffer sizes. These are included in
+`test-audio`. See `audio-wave-envelope-validation.json`.
+
+Validation:716281 native audio checks pass on GCC ASan/UBSan/leaks and Windows
+MSVC, with all131 sequences audible and no decoder errors or clipped output.
+SoundFont/MIDI settings checks, all11 focused CTests and the rebuilt executable's
+180-frame hidden/muted Vulkan resize launch pass. The older bus-gain fixture
+now supplies a settled wave sustain countdown instead of an inconsistent
+zero-sustain state. See `windows-audio-wave-envelope-validation.json`.
+
+This recovers wave driver state and cadence within the existing native sound
+frame scheduler. It does not claim cycle-identical alignment of sequence
+commands, analogue filtering or pulse/noise hardware envelope phase. Physical
+listening remains manual; no new matching-C function is counted.
+
+## Sampled-instrument pitch recovery, 2026-10-23
+
+PCM notes now use original `080C3D84`, with the key table at `083E8D94` and
+fixed-point factors at `083E8E48`. The native implementation interpolates the
+two factors at8-bit fractional precision, then takes the high32 bits of their
+product with the sample header's frequency. This preserves both original
+integer truncations. The earlier equal-tempered floating-point approximation
+also clamped pitch to127; bends/modulation can now reach the driver's upper
+bound of178+255/256. The existing host policy for negative pitches is retained.
+
+Each voice caches its resulting playback step until pitch changes. The unused
+128-double pitch table is removed from the audio object. Original music,
+retained PCM in SoundFont/MIDI music, and sampled effects share the corrected
+path. User-requested gains, channel ownership, spatialization, music policy and
+MIDI synchronization are unchanged. This is frequency recovery, not a claim of
+hardware-identical PCM resampling, filtering or PSG envelope timing.
+
+`tests/test_audio_pcm.py` executes the original routine for14336 frequency/key/
+fraction combinations, including all256 byte keys and unsigned frequency
+boundaries. It then checks1116 real-instrument note starts across62 PCM tone
+records and six output rates, with13387 playback-step/position comparisons,
+including1487 cases above note127. Changing and repeated bend/tune/modulation
+values exercise cache refresh and reuse. UBSan passes. The oracle is included
+in `test-audio`; see `audio-pcm-validation.json`. Physical listening is not
+claimed. No new matching-C function is counted.
+
+The rebuilt Windows executable and GCC ASan/UBSan/leak checks both pass667523
+audio assertions across131 audible sequences (35,640,000 rendered frames),
+with zero decoder errors and zero clipped output samples. SoundFont checks
+pass46220 assertions across26 music sequences; Windows MIDI/settings checks,
+all11 focused CTests and a180-frame hidden/muted Vulkan resize launch pass.
+See `windows-audio-pcm-validation.json`. The source ROM SHA-1 is unchanged.
+
+## Sequence modulation recovery, 2026-10-23
+
+Vibrato, tremolo and pan modulation now follow original `080C3936..080C3988`:
+one update after each active track's sequence tick, including waits. Previously
+the host advanced every sound frame, independent of song tempo. Delay counts
+only while speed and depth are nonzero. Note start (`080C3C4C`) reloads delay;
+only a nonzero delay resets phase/value. Undelayed modulation carries across
+notes. LFOS/MOD commands with zero arguments reset phase/value (`080C3D5C`,
+`080C3D70`). Ended tracks retain their final modulation during release tails.
+
+The signed8-bit modulation value now retains original integer truncation and
+the descending-wave overflow behavior for large speeds. `080C47CC` applies it
+as1/16-semitone pitch,1/128 volume gain, or one unit of signed pan. This corrects
+the former quarter-depth vibrato and doubled tremolo/pan modulation. Original
+PCM/PSG and the SoundFont/MIDI adapters consume the same sequencer state;
+hybrid control delivery also follows sequence ticks. Music/SFX gains, instrument
+mapping, MIDI delay, concurrency and PSG envelope clocks are unchanged.
+
+`tests/test_audio_modulation.py` compares12000 tick states,1024 note resets,
+1792 command cases and8192 pitch/volume/pan results with isolated original ROM
+instructions. `tests/audio_modulation.inc` drives18 sample-rate/tempo combinations
+through actual audio rendering, verifies synth control delivery, buffer-size
+invariance and pause/resume. SoundFont samples and Windows MIDI control values
+also have directed pitch/volume/pan cases. These run through `test-audio` and
+the existing audio-settings suites. See `audio-modulation-validation.json`.
+
+Validation:667523 audio checks on GCC ASan/UBSan/leaks and Windows MSVC,
+131 audible sequences with zero decoder errors/clipped output,46220 SoundFont
+settings checks across26 music sequences, Windows MIDI/input/settings checks,
+all11 focused CTests, and the rebuilt executable's180-frame hidden/muted Vulkan
+resize launch. See `windows-audio-modulation-validation.json` and the refreshed
+audio/settings reports. The initial SoundFont reference fixture retained old
+release tails; it now starts each comparison with a fresh reference synth.
+
+This recovers modulation state and its application, not the GBA's full analogue
+audio output. Hardware sweep, exact PSG envelope/oscillator phase and DAC
+filtering remain outside this change; physical listening is not claimed.
+
+## Noise-channel pitch recovery, 2026-10-23
+
+The native noise oscillator now uses the original `080C4880` channel4 branch
+and its60-entry pitch table at `083E8F2C`. It clamps notes to the original
+range, ignores fractional pitch and bypasses pulse/wave pitch rounding. The
+previous musical-note approximation and one-shift-per-output-sample cap are
+removed. SOUND4CNT_H's divider/shift now clocks all required polynomial steps,
+including multiple steps per sample, with an exact integer-valued remainder.
+The four noise instruments in the effect bank at `083E969C` use this path.
+Pitch changes discard complete old-divider periods before advancing the new
+sample, so a large upward bend cannot replay old elapsed time as a burst of
+fast-noise work. The oscillator advances at most66 times per output sample
+at the minimum supported8kHz output rate.
+
+This changes noise pitch only: the existing host polynomial phase/output,
+envelopes, volume balance, spatialization and independent effect ownership are
+retained. It applies to ROM effects in every music mode. It does not claim
+hardware-identical waveform filtering, envelope timing or oscillator phase.
+
+`tests/test_audio_noise.py` executes the original pitch routine for1280
+note/fraction combinations, then checks2,359,296 host sample states across
+all four instruments, six output rates, pitch controls and both noise widths.
+829,888 samples require multiple polynomial steps. Another15,360 checks cover
+changing pitches and the per-sample work bound. It runs under UBSan and
+is included in `decomp.ps1 test-audio`; see `audio-noise-validation.json`.
+Clock semantics follow [GBATEK SOUND4CNT_H](https://raw.githubusercontent.com/mgba-emu/gbatek/master/gba.md#gbasoundchannel4noise).
+These are register/clock checks, not a physical listening comparison.
+
+The full audio suite passes660,832 checks across131 audible sequences with
+zero decoder errors or clipped output samples, under GCC ASan/UBSan/leak
+checks and Windows MSVC. The Windows Release build and all11 focused CTests
+pass; a muted hidden-window180-frame Vulkan resize launch also passes.
+The Linux audio runner now links libm, required by existing scene sources it
+includes. No campaign playthrough or new matching-C function is claimed.
+
 The fixed mix adjustments below describe Original music mode. SoundFont mode
 now retains every ROM sampled instrument and replaces only PSG music, with
 unity gain before the Music volume slider, sequence fades and overload-only

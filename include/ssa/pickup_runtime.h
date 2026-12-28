@@ -15,6 +15,7 @@ struct SsaPickupRuntime {
     SsaPickupGame game;
     SsaPickupRuntimeOps ops;
     SsaPickup current;
+    uint32_t tommygun_pickups[SSA_MAX_PLAYERS]; /* Successful local pickup telemetry only. */
     unsigned slot,player,loaded,updating,failed;
     unsigned repeat_weapon; /* PC variant pickup policy;0 keeps original behavior. */
     unsigned pc_pickups; /* Store unowned ammo and use duplicate weapons for ammo. */
@@ -37,4 +38,9 @@ int ssa_pickup_runtime_free(SsaPickupRuntime *);
  * the original void-callback dispatcher can retain subsequent inventory effects,
  * but removal/presentation is suppressed after failure. No rollback promised. */
 int ssa_pickup_runtime_execute(void *,const SsaEntity *,SsaEntity *);
+/* Private co-op pickups: authoritative ordered contacts, original campaign
+ * item rules without serial-link REQUEST routing. Only E1 items20..3D except24,
+ * with no script trigger; Ankh remains excluded. No pickup respawn is implied.
+ * The traversal owner preflights weapon queue capacity before contacts. */
+int ssa_pickup_runtime_execute_coop(void *,const SsaEntity *,SsaEntity *);
 #endif

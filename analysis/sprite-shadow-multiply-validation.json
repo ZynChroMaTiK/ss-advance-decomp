@@ -1,0 +1,26 @@
+{
+  "result": "pass",
+  "date": "2026-10-26",
+  "build": "Windows Release game and focused tests",
+  "shadow_checks": 98624,
+  "native_shadow_pixels": 816,
+  "gba_shadow_pixels_across_three_backgrounds": 308,
+  "vulkan_checks": 8842558,
+  "vulkan_draws": 34,
+  "vulkan_validation_errors": 0,
+  "gba_compatibility": "Indexed framebuffer destination lookup; existing original palette, 1 KiB table; no hardware blending requirement",
+  "physical_gba_test": false,
+  "source_sha256": {
+    "src/sprite_shadows.c": "4f67abc8321d102484eb1e69062a27d6d56d461bb41f7dcf0b2a5b6f18d607cd",
+    "include/ssa/sprite_shadows.h": "7be0f99ff0207db63468df442b01bb1cdf9505a76e8d1ac402ff5d88be2f7e7e",
+    "src/pc_scene.c": "039d0a7251d1d3cac12282cce79efc46b60c405b7cdc1e6aa578475c48a5eb9f",
+    "src/pc_renderer_pitch.inc": "0cc36dae2e5e0d5a10303312f6b0ce5166d0ba0a876ed6bc2e0b589d0f2e541b",
+    "include/ssa/pc_hardware.h": "025473f136a55f776f63241508ac965e57665189b7acca22934e121fe4bde86e",
+    "platform/win32/vulkan_renderer.c": "2bfb2551076d51c5d2c06870681ea4ac9f9b1e65b4734872a9fe5850a35c02ab",
+    "platform/vulkan/scene.frag": "668e7d736df464dff555c1dbb7fc7e1aaa3e8c63b4e85746e3e7e2ab11962b1e",
+    "platform/vulkan/scene.vert": "1704f18a15b0258f306b797ae6a6f7c02ea021f5e1b15a788df715e6290cc478",
+    "tests/test_sprite_shadows.c": "a08717d858a84210fed8f7150dcc10d01d27b5dd7728b04655dd5464c965d6a9",
+    "tests/sprite_shadow_fixture.h": "abb065be294fc9934e033de6d7d0e210b28fc45ccddb922e9b8b48f30a800d1f",
+    "tests/test_vulkan_renderer.c": "e2a8c4631de797c3cf231bb9e2303c9ed72edc007552ee7ead711041a040e46f"
+  }
+}

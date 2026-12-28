@@ -1,0 +1,146 @@
+{
+  "result": "pass",
+  "scope": "dry stain border grain and coverage",
+  "noise_edges_water_unchanged": true,
+  "layout_and_bank_tables_unchanged": true,
+  "regenerated_ports_match_all_layouts": true,
+  "unchanged_heritage_members": 3833,
+  "seam_metrics": {
+    "before": {
+      "density_by_edge_distance": {
+        "0-1": 0.6971726190476191,
+        "2-7": 0.697122175141243,
+        "8-15": 0.6215444711538461,
+        "16-31": 0.540087890625,
+        "32-63": 0.52191162109375
+      },
+      "border_density": 0.6971354166666667,
+      "interior_density": 0.52191162109375,
+      "border_contrast": 0.17522379557291667
+    },
+    "after": {
+      "density_by_edge_distance": {
+        "0-1": 0.5952380952380952,
+        "2-7": 0.530808615819209,
+        "8-15": 0.5458984375,
+        "16-31": 0.541845703125,
+        "32-63": 0.52191162109375
+      },
+      "border_density": 0.5477213541666667,
+      "interior_density": 0.52191162109375,
+      "border_contrast": 0.025809733072916674
+    }
+  },
+  "native_surfaces": {
+    "result": "pass",
+    "checks": 47756255,
+    "draws": 61,
+    "software_changed_pixels": 5058,
+    "renderers": 2,
+    "pitch_views": 3
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 15406761,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5441988,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "no_vulkan_exact_images": 30,
+  "component_sanitizers": {
+    "result": "pass",
+    "checks": {
+      "assets": {
+        "exit_code": 0,
+        "stdout": "Layout bridges phase 0: 7347\nLayout bridges phase 1: 7367\nLayout bridges phase 2: 7430\nLayout bridges phase 3: 7526\nLayout bridges phase 4: 7604\nLayout bridges phase 5: 7557\nLayout bridges phase 6: 7359\nLayout bridges phase 7: 7194\nPASS 9 shared decal sheets and4 legacy aliases: dimensions, inks, empty tiles, sampling and shared-default isolation\n",
+        "stderr": ""
+      },
+      "surfaces": {
+        "exit_code": 0,
+        "stdout": "{\"result\":\"pass\",\"checks\":47756255,\"draws\":61,\"software_changed_pixels\":5058,\"renderers\":2,\"pitch_views\":3}\n",
+        "stderr": ""
+      }
+    },
+    "exact_windows_parity": true,
+    "scope": "surface and decal components only"
+  },
+  "adapter": {
+    "result": "pass",
+    "sheets": 9,
+    "rejectedPackages": 10,
+    "undefinedSourceInkRejected": true,
+    "bundledDefaultsMatchNative": true,
+    "native": "PASS original graphics: 224 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+    "stainTiles": 15,
+    "sharedFloorCeiling": true,
+    "legacySourceAliasPrecedence": true,
+    "legacySourceConvertedWithoutModification": true,
+    "legacyEdgeDepthConverted": true,
+    "legacyNative": "PASS original graphics: 3145900 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+  },
+  "installed_cache": {
+    "heritage": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\heritage-graphics\\339ca4a97a3c90b2875dd881f1a383032a8733ca356a3b3f3246c0d7796fb39e\\content.bin",
+      "kind": "graphics",
+      "level": 0,
+      "cacheHit": true,
+      "key": "339ca4a97a3c90b2875dd881f1a383032a8733ca356a3b3f3246c0d7796fb39e",
+      "artifacts": {
+        "hits": 0,
+        "misses": 0,
+        "pruned": 0,
+        "mapHits": 0,
+        "mapMisses": 0,
+        "materialHits": 0,
+        "materialMisses": 0,
+        "imageHits": 0,
+        "imageMisses": 0,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 0,
+        "spriteMisses": 0,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "heritage_seconds": 0.47611119999783114,
+    "karnak": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\karnak-advance\\3f7a94bda8a51f41b5f48b293b4eb1af283f43ccae55ff81da5f3bdbad630e5c\\content.bin",
+      "kind": "campaign",
+      "level": 0,
+      "cacheHit": false,
+      "key": "3f7a94bda8a51f41b5f48b293b4eb1af283f43ccae55ff81da5f3bdbad630e5c",
+      "artifacts": {
+        "hits": 393,
+        "misses": 320,
+        "pruned": 198,
+        "mapHits": 0,
+        "mapMisses": 1,
+        "materialHits": 104,
+        "materialMisses": 52,
+        "imageHits": 197,
+        "imageMisses": 122,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 90,
+        "spriteMisses": 144,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 2,
+        "xmMisses": 1,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "karnak_seconds": 22.591324300010456
+  },
+  "evidence": "build\\surface-seams-2026-12-26",
+  "limitations": "No physical display, whole-engine sanitizer, multiplayer campaign or FPS claim. Finite tiles still repeat at long distances."
+}

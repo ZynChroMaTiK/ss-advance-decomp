@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry16 partial: arena-aware supported asset inspectors delivered",
+  "source_tests": 8,
+  "composed_inspector_edits": 16,
+  "real_slade": {
+    "actor-editor-result.txt": "PASS: scenery/enemy/pickup controls, compiled preview, collision/profile/actor-slot/health rejection, folder/GRO save/reopen and stale rejection\n",
+    "atlas-editor-result.txt": "PASS: atlas selector, invalid image rejection, first-frame preview, folder/GRO/owned-canvas save/reopen and stale rejection\n",
+    "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-18168\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-18168\n\n\nEditable GRO open/save/reopen: PASS\n"
+  },
+  "native": "PASS 7 edited arena exports: native admission, exact starts, 360-tick viewpoint agreement, Original/Software/Vulkan, no campaign controls",
+  "native_exports": 7,
+  "source_geometry_and_original_art_preserved": true,
+  "folder_gro_exports_identical": true,
+  "backend_files": 53,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\slade-ssa\\bin\\Release\\SLADE-SSA.exe": "dfc3b81aaf63da94e623eaa4bd1c9be8131387af81525250fd7cfb79bbde218a",
+    "build\\native-windows\\Release\\ssa_arena_editors_check.exe": "627b675f29758313256c013df01b430dc6d16e9cac46d383bf3f2d58fbf3dda0"
+  },
+  "limitations": "No new controls, gameplay or runtime formats. Real SLADE arena checks cover actor/atlas dialogs; all six inspector modules use their saved request protocols in the composed workflow. Arena settings, integrated Compile/Play, browser discovery and runtime package registration remain pending."
+}

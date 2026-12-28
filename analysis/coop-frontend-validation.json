@@ -1,0 +1,41 @@
+{
+  "result": "pass",
+  "date": "2026-12-19",
+  "native": "PASS co-op launcher selection slots host join mismatch leave respawn veto retry advance complete return",
+  "source_sha256": {
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16",
+    "scripts/test-coop-frontend.py": "13205431e8496a79e95d546d0e93671a7caa5c2c626d65091a5fbcb2dd430b1e",
+    "tests/test_coop_frontend.c": "0d6274d699e1fcdbfd772e86d68594960049e960f682051c45295823a715d0e0",
+    "src/menu.c": "7232b9a111b0f133ad03ceaeb4e37ad902ff4a1d9c2a388c0e92448e790dc497",
+    "src/menu_multiplayer.inc": "0116b85aa7d9b587751e112213f85ac6d046c676215fa73c54f7f9c905f91e1f",
+    "include/ssa/menu.h": "c5a249f820ed85849fa88e42826ff181e6b991ca4a7e0b9e6b7c9a328713dd45",
+    "src/multiplayer_config.c": "8c92d2d819b0266aa7ecc32a1cb57123e6496b2538bf1cbd12219dfa4f103525",
+    "platform/win32/game.c": "2d3acb0f09659d12830a34d8fde620a3f625a0f9613e3d792509dc20784c6c9c",
+    "platform/win32/game_coop.inc": "b21ea343f31fb217dcd95227556598b83be34a8e17aea152ac2cb78634fd6150",
+    "platform/win32/game_multiplayer.inc": "46e39c85337f1b87752dc0778a100eab23d045248ac884bd1bfba12f5f7548a1",
+    "platform/win32/game_screens.inc": "e3ef767ad3899cbddbcaefc81e779b73e382bd3872755d21801012cf7e59a85c",
+    "platform/win32/audio_win32.c": "ec1a82f522424a058a7c8ad6561dd3505862fdb505cc5ccb7fab8a1ae8a4a78b",
+    "include/ssa/coop_checked.h": "58ad2b277835fcc9f7218e2fa926f3fd4510f90cfa14fa354bdaf3c3cc48bb6e",
+    "src/coop_checked.c": "fd233abe950e01273936ba7292db5668dc931616c019f9675f2ed8ed7156a025",
+    "src/coop_checked_audio.inc": "d93680819eb22571535424f016196078dfa514028bb07995daf9c13a69d2ee8c",
+    "src/coop_checked_frame.inc": "7099e14abb52471d8357d584784b2a633b1c23415793893b32b56fc502f2ec29",
+    "src/coop_checked_transition.inc": "0eb587aa710b694d21c0600cea7c99219e6c734ae4fa535d55f94d86b1626e0a",
+    "src/coop_music.inc": "13d6fb61691df3e2fa7c2795a91747f6c2af4cf8822bb5b65883c2ae7b9b3521",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_preview.c": "5d7edbe38da0278d6d278d80686f27a471652aefab39955fb1f28ef5be12c184"
+  },
+  "executable_sha256": {
+    "build/native-windows/Release/ssa_coop_frontend_check.exe": "407d9baed03fc00cb68cf8cff284a573f8366281c1ab5b469e1b4b271ac3f1af",
+    "build/native-windows/Release/ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "input_sha256": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "build/coop-gameplay-music/network-2-1.zip": "e8d48ce40db62257c56c8714accffcc63467a10f322308d4aa66df0b1a3db354",
+    "build/coop-gameplay-music/network-16-0.zip": "70a047526b05824ac8ee13116a78712bb22917ff82bb45264784a20a9ecb5e7b"
+  },
+  "scope": "Two hidden Win32 windows running the real menu, message handlers, checked frame loop, UDP loopback and Original/Software drawing. The common file dialog is substituted. Keyboard messages, 16-slot selection then two players, rejected package, port validation, Friendly fire mismatch, cancelled admission, leave and rejoin, requested respawn, declined vote, retry, advance, completion and menu return. Host uses zero-volume waveOut. Controlled placement, floor, focus, death timer and clock. No physical LAN or uninterrupted campaign.",
+  "regression_evidence_sha256": {
+    "analysis/coop-checked-audio-validation.json": "fdea4782f6f9323e1bd1f091d3aff9c5e5f8460fd4af9c7292daea7196ec2cf3"
+  }
+}

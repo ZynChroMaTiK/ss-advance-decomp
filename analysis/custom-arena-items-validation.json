@@ -1,0 +1,59 @@
+{
+  "result": "pass",
+  "status": "entry16 partial: original arena pickups and item pads delivered in private previews",
+  "source_tests": 14,
+  "native": "PASS BSP/convex original arena pickups; 1/4/16-player local-view agreement; movement collection including slot 15; all four ROM schedules; replenishment while player 0 dead; original hide delay and occupied-pad skip; Original/Software/Vulkan; malformed admission",
+  "native_fixtures": 8,
+  "rejected_native_cases": 16,
+  "gro_roundtrips": 2,
+  "cli_exports_identical": true,
+  "source_files_preserved": true,
+  "separate_process_sessions": [
+    {
+      "name": "two-items",
+      "players": 2,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "four-items",
+      "players": 4,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "schedule-mismatch",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "capability-mismatch",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ]
+    }
+  ],
+  "backend_files": 52,
+  "backend_distributions_identical": true,
+  "no_save_files": true,
+  "executable_sha256": {
+    "ssa_native_game.exe": "3cb673e0faa88c52c04fcb9f06ff14c4d7356a5e881f22e604baecfcb4ff9603",
+    "ssa_custom_arena_items_check.exe": "13db14ae6f2ffb5b5be25bd44700943c05151d50d85c1ed398093aa458891169"
+  },
+  "limitations": "Local UDP only. No custom pickup effects or schedules, enemies, controllers, hazards, loadouts or audio. Runtime package registration, source launch and SLADE Compile/Play Arena remain pending."
+}

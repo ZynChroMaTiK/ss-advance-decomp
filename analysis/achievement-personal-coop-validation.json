@@ -1,0 +1,207 @@
+{
+  "result": "pass",
+  "production_files": [
+    "src/achievements.c",
+    "include/ssa/achievements.h",
+    "include/ssa/combat_runtime.h",
+    "src/combat_runtime.c",
+    "src/projectile_runtime.c",
+    "platform/win32/game_achievements.inc"
+  ],
+  "test_files": [
+    "tests/test_achievements.c",
+    "tests/test_achievement_frontend_win32.c",
+    "tests/achievement_frontend_expansion.inc",
+    "tests/test_achievement_gameplay.c"
+  ],
+  "changes": {
+    "01_02": "Co-op uses local-player kill counters, including owned projectile, Prion and Time Strike kills; team totals ignored. Original singleplayer accounting retained.",
+    "11": "I Am Speed",
+    "12": "Mostly Harmless",
+    "14": "Assuming Direct Control",
+    "16": "Planet of the Apes",
+    "17": "Removed GBA sentence.",
+    "23": "Removed unlock-condition sentence; Mental requirement and swatch unchanged.",
+    "24": "Use Time Strike on a kamikaze; successful nonlethal application now unlocks in singleplayer."
+  },
+  "preserved": [
+    "24 active achievements/eight hidden",
+    "Sparse saved IDs and 64-byte profile formats",
+    "Existing progress, six root profiles, icons and shirtless tile",
+    "Simulation damage, rewards, checked digests and all renderers"
+  ],
+  "validation": {
+    "core_per_build": 18167,
+    "storage_per_build": 62,
+    "native_combat_per_build": 2636,
+    "hidden_gameplay_per_build": 109547,
+    "menu_per_build": 5248266,
+    "frontend_main": 10346293,
+    "frontend_no_vulkan": 5525508,
+    "co_op_damage_comparisons": 2325596,
+    "co_op_blast_evaluations": 790704,
+    "co_op_fixture_rosters": [
+      2,
+      4,
+      16
+    ],
+    "cross_build_exact": 143,
+    "unchanged_gameplay": 22,
+    "unchanged_profiles": 6
+  },
+  "checks": {
+    "native-windows": {
+      "achievement_storage": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "achievement_menu": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\native-windows\\captures"
+        ]
+      },
+      "menu_multiplayer": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_multiplayer_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "achievement_frontend": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "hidden_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_hidden_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+        ]
+      },
+      "coop_damage": {
+        "returncode": 1,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_damage_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures\\damage-2.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures\\damage-4.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures\\damage-16.zip"
+        ]
+      }
+    },
+    "native-windows-final": {
+      "coop_damage": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_damage_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures-current\\damage-2.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures-current\\damage-4.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures-current\\damage-16.zip"
+        ]
+      },
+      "coop_blasts": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_blasts_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures-current\\blasts-2.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures-current\\blasts-4.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\fixtures-current\\blasts-16.zip"
+        ]
+      }
+    },
+    "native-vulkan-disabled-final": {
+      "achievements": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "achievement_menu": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-personal-coop-2026-12-27\\native-vulkan-disabled-final\\captures"
+        ]
+      },
+      "menu_multiplayer": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_menu_multiplayer_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "achievement_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+        ]
+      },
+      "achievement_frontend": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "hidden_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_hidden_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+        ]
+      }
+    }
+  },
+  "initial_diagnostic": "Archived coop-damage package rejected during admission before simulation. Retained package and failure log; regenerated the same fixture geometry/actors with current compiler. Original checker/assertions unchanged; final damage and blast runs pass.",
+  "limitations": [
+    "Controlled fixtures, not physical LAN or manual campaign playthrough.",
+    "No new FPS or full-engine sanitizer claim.",
+    "Co-op damage/blast renderer matrices run on main Vulkan-enabled build; core/native/frontend suites also pass no-Vulkan."
+  ],
+  "sha256": {
+    "src/achievements.c": "015dbc0c9553374045f6aff827394e94645806fffabf5d4616c26091ebd0bd6f",
+    "include/ssa/achievements.h": "1c52164c95d1bdd7f6804c18a2094f54194c853a3e2bd4907b994bc49432c76e",
+    "include/ssa/combat_runtime.h": "6c4a6044b19f29e124f39e2d60016470996a9c7c4564700abe5bdfd5429ba0a8",
+    "src/combat_runtime.c": "4f153b6514be4159cc6e5b5310e0659e9a08f406de76062dddd40919a7eac3f2",
+    "src/projectile_runtime.c": "109d12873f13733ce535b05b337ba519a499ab3f0a29c61f4440f0aaf80ebfbf",
+    "platform/win32/game_achievements.inc": "8144f0b6ca8c417245f9bdc5a321acf19c5d01f6effdc23ee96bb8bd6971bb80",
+    "tests/test_achievements.c": "c107a1e7b4b799b712eadd3583304bffe8fa421d267396e9dfde1865188f3bdf",
+    "tests/test_achievement_frontend_win32.c": "98db4c09bb6e3676d7441f2ab1cd608f743c4db8f849476585ceaa60196889e9",
+    "tests/achievement_frontend_expansion.inc": "e3c3d152968f0e3b9cb27e271454569bcdd264bca7846f65dce6a5e9ca3b57e6",
+    "tests/test_achievement_gameplay.c": "73511a1c2f389d84b9f3d78bcc2fb76230056029d44dc7c6fcec9781b18e5049",
+    "build/native-windows/Release/ssa_native_game.exe": "ba69d325a15296d73797727c39f857469ba1121302b0f8cb659648162893eb52",
+    "build/native-windows/Release/ssa_achievements_check.exe": "0021274c4df5d433cbec16a42287c2e8256ed55a9479868540c58b3322f01aef",
+    "build/native-windows/Release/ssa_achievement_gameplay_check.exe": "843100a611b4b874fb2a5d7e066f6094ad069b0a66e6d70142b0707da0df13fd",
+    "build/native-windows/Release/ssa_achievement_frontend_check.exe": "c40795bcb53224af9e242b32e3e2e1a7744081816f42ecafd65bb2b1c719b4b3",
+    "build/native-windows/Release/ssa_achievement_menu_check.exe": "e7671c7aacbb0c1cfea6db68d4527a58cd028730ecd9c96e3a3d9bf6a55f6fcf",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "aee4b8ff94d9565328fd728255ad5b0a5bf0864c984b2b630d9745b756af975c",
+    "build/native-vulkan-disabled/Release/ssa_achievements_check.exe": "0021274c4df5d433cbec16a42287c2e8256ed55a9479868540c58b3322f01aef",
+    "build/native-vulkan-disabled/Release/ssa_achievement_gameplay_check.exe": "843100a611b4b874fb2a5d7e066f6094ad069b0a66e6d70142b0707da0df13fd",
+    "build/native-vulkan-disabled/Release/ssa_achievement_frontend_check.exe": "dc37ee5e1a6982fbc2ebccaf0ac9ca280d7d8c69fb0a9e3ba1bbc87312e13388",
+    "build/native-vulkan-disabled/Release/ssa_achievement_menu_check.exe": "e7671c7aacbb0c1cfea6db68d4527a58cd028730ecd9c96e3a3d9bf6a55f6fcf"
+  }
+}

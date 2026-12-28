@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/frame.h"
 
 int ssa_frame_step(SsaFrame *f, const SsaFrameOps *ops)
@@ -25,7 +26,7 @@ int ssa_frame_step(SsaFrame *f, const SsaFrameOps *ops)
     }
     STAGE(SSA_FRAME_SPRITE_CONTROLLERS);
     STAGE(SSA_FRAME_SPRITE_ANIMATION);
-    if (f->local_index >= 4 || !f->player_flags[f->local_index]) goto done;
+    if (f->local_index >= SSA_MAX_PLAYERS || !f->player_flags[f->local_index]) goto done;
     if (!(*f->player_flags[f->local_index] & 8u)) {
         STAGE(SSA_FRAME_PREPARE_SPRITES);
         STAGE(SSA_FRAME_BUILD_OAM);

@@ -1,7 +1,7 @@
 #include "ssa/enemy_boss.h"
 #include "ssa/slide.h"
 
-typedef struct Call { SsaEnemyBoss *b;const SsaEnemyBossOps *ops; } Call;
+typedef struct Call { SsaEnemyBoss *b;const SsaEnemyBossOps *ops;const SsaEnemyControlGame *game; } Call;
 static int32_t bits(uint32_t x){return x<=INT32_MAX?(int32_t)x:-1-(int32_t)~x;}
 static int half(uint16_t x){return x<32768?(int)x:(int)x-65536;}
 static int emit(Call *p,SsaEnemyControlEventKind kind,int a,int b,int c,int d)
@@ -40,7 +40,7 @@ static int face(Call *p,const SsaEntity *target,const SsaMathTables *math,unsign
     SsaEnemyControl *c=p->b->control;
     SsaEnemyMotion m={c->activation->entity,c->navigation->speed,c->activation->facing,c->navigation->desired_facing,0};
     if(target && ssa_enemy_face(&m,target,math)<0)return -1;
-    if(ssa_enemy_turn(&m,ticks,delta)<0)return -1;
+    if(ssa_enemy_turn_scaled(&m,ticks,p->game->frame_counter,p->game->turn_percent,delta)<0)return -1;
     c->activation->facing=m.facing;c->navigation->desired_facing=m.desired_facing;return 0;
 }
 static int reaction(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math,unsigned kind)
@@ -93,7 +93,7 @@ static int shoot(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math,unsign
 int ssa_enemy_boss_step(SsaEnemyBoss *b,SsaEnemyControlGame *g,const SsaEnemyBossRules *rules,
     const uint8_t *alive,size_t count,const SsaMathTables *math,unsigned ticks,const SsaEnemyBossOps *ops)
 {
-    Call p={b,ops};SsaEnemyControl *c;SsaEnemyActivation *a;SsaEntity *e;
+    Call p={b,ops,g};SsaEnemyControl *c;SsaEnemyActivation *a;SsaEntity *e;
     SsaEnemyLifecycleOps lifecycle={life,&p};SsaEnemyActivationOps init={activate,&p};
     unsigned kind,state;int result=0;int32_t delta;
     if(!b || !(c=b->control) || !c->activation || !c->navigation || !(a=c->activation)->entity ||

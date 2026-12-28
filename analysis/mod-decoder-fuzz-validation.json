@@ -1,0 +1,86 @@
+{
+  "result": "pass",
+  "seed": 20261029,
+  "mutations_per_target": 100,
+  "targets": {
+    "map": {
+      "executions": 105,
+      "accepted": 11,
+      "rejected": 94,
+      "coverage_sites": 860,
+      "novel_inputs": 7,
+      "retained_corpus": 7
+    },
+    "xm": {
+      "executions": 101,
+      "accepted": 35,
+      "rejected": 66,
+      "coverage_sites": 1104,
+      "novel_inputs": 8,
+      "retained_corpus": 8
+    },
+    "zip": {
+      "executions": 102,
+      "accepted": 4,
+      "rejected": 98,
+      "coverage_sites": 55,
+      "novel_inputs": 3,
+      "retained_corpus": 4
+    },
+    "png": {
+      "executions": 105,
+      "accepted": 7,
+      "rejected": 98,
+      "coverage_sites": 74,
+      "novel_inputs": 7,
+      "retained_corpus": 7
+    }
+  },
+  "coverage": "GCC trace-pc bitmap for native decoders; Python line feedback for ZIP/PNG; corpus capped at 256 per target",
+  "limitations": [
+    "Bounded smoke campaign, not exhaustive fuzzing",
+    "Does not test native SLADE wxWidgets image decoder, complete runtime/campaign packages or gameplay",
+    "Native XM playback limited to 2048 stereo samples per accepted input"
+  ],
+  "compiler": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "sources_sha256": {
+    "src/room_preview.c": "91e1acbf0444a306d31696dc928403e212845d6102fd1433ca446188f9576e53",
+    "src/map_assets.c": "840443da8ee4125c2111169d25a98834528b11a98fd3558cf37c68d96831f9a4",
+    "src/texture_assets.c": "07835a96d4fab270f78491fae8d653ac541633131dd07748523261b08c851fed",
+    "src/geometry.c": "505d98b21ffb79fa807c398337f39ccf2ea6f3496e10eed3056c80f8a11ab11d",
+    "src/audio/xm.c": "35042c42ac52383725a64bb0185fc586079f4c04ce987850dcc999cf25373c10",
+    "third_party/libxmp/src/lite/lite-virtual.c": "65e8fb6a6f38004116a1cff5410b4d47c271c76debfc20706f5a235f30052a0a",
+    "third_party/libxmp/src/lite/lite-format.c": "018bf47a4e73469559ad70e0eeb3b95e3ddc2dd2fef22e26b68d8b8e5de2e57c",
+    "third_party/libxmp/src/lite/lite-period.c": "ecd769da674890437434138a4aab8d3b3e20d8dbe667551df659a618aeaebf5d",
+    "third_party/libxmp/src/lite/lite-player.c": "f7f28f73313b924a7eeb863c0bc6aebbe00e7c963591f87f825dc960e1760382",
+    "third_party/libxmp/src/lite/lite-read_event.c": "5fdff9ab2bc22c3ec6315fe3c73ec5b729ee94f1b2e53069f964994b3359fe8a",
+    "third_party/libxmp/src/lite/lite-misc.c": "78162bd6d1f55b3be0c8d8af78881d10757d6fb7c3077b9608f9a5b3f70db1a5",
+    "third_party/libxmp/src/lite/lite-dataio.c": "305f8cad1d8cff3e48a747897dc67380d57704afb48d6dee6b0307a61e7892df",
+    "third_party/libxmp/src/lite/lite-lfo.c": "dcfc2ec077f76bae6b610846338b11220c79c0b6a048017e70cb4fbe1a37db3d",
+    "third_party/libxmp/src/lite/lite-scan.c": "d1459de50334c9b5721166b6d591200e96c81868bd048b112ab874212309b0bc",
+    "third_party/libxmp/src/lite/lite-control.c": "2c376310381b5dc680b8e1afa3db569c0f3453c1bb34c9f67eda778c675002a6",
+    "third_party/libxmp/src/lite/lite-filter.c": "e8d72743c951bc28bd621a98885ea3f08ecf35a2791f01f731ca2eb1502a90c0",
+    "third_party/libxmp/src/lite/lite-effects.c": "2226145fd848e4dbb6ae4ad8666f4d9f2c80315048b1f62b98d8cde99a964a41",
+    "third_party/libxmp/src/lite/lite-mixer.c": "456f334234e441ecd464dd71dd4952408ddf598373869ca949481d2a1d24ef35",
+    "third_party/libxmp/src/lite/lite-mix_all.c": "e680e4d76772ed8e360603360e26fbb73b48dbd71ecf90fcf24410b5aaf60bce",
+    "third_party/libxmp/src/lite/lite-load_helpers.c": "0af7866694283a76db514b6d8a9c6fb24ff5c33a49ece1c47981ae13a4d79355",
+    "third_party/libxmp/src/lite/lite-load.c": "37ad60896a338734cabac34769fd8a21cd12c5a6cb1f0c3b1a18bf6f5057a810",
+    "third_party/libxmp/src/lite/lite-filetype.c": "5942b8ed5a01b01c542f92cb7fc1f77b05fae1c16d7cba50911edf5dd0ff33b0",
+    "third_party/libxmp/src/lite/lite-hio.c": "9e7bad24cda42a2f073d0537f980ea92cc8f2727f664f350113ed4f7a4447610",
+    "third_party/libxmp/src/lite/lite-smix.c": "3b872b5f99afc3138a68a9e8ca6ce4c3f0f1a60ea3e8d513ef083437357a0032",
+    "third_party/libxmp/src/lite/lite-memio.c": "7764c2bb768a9323c333274aaf30a5819223d673500fb6a608092515e30cabb5",
+    "third_party/libxmp/src/lite/lite-rng.c": "88dad92e0833b7a43aff8db20abfe4fdfd04df6282056d5efda225f809341575",
+    "third_party/libxmp/src/lite/lite-win32.c": "4b13a8bd8caf88fc35e08eb432c3550afb90a5135112b91a9f0bf1b8b870c646",
+    "third_party/libxmp/src/lite/lite-flow.c": "a8750435c4494fb36a3a2882a8c5fb82248021325e2cfc33f420ca17cf999711",
+    "third_party/libxmp/src/lite/lite-common.c": "4bbcb67a35d8e7d04f5d11838f34a7138d6cf86a2a00a0f0dd5fc23ff9109d48",
+    "third_party/libxmp/src/lite/lite-itsex.c": "f8ae4f5390474ede2b8f645f00d7251cd28528a1d228ea45085876796aea5f3d",
+    "third_party/libxmp/src/lite/lite-sample.c": "935e932dc7fc4a3a48b3ca71dd3b4702fffebaba5cd91f7ae13d73c8dfbdd9d0",
+    "third_party/libxmp/src/lite/lite-xm_load.c": "0c0482eb5e8d4e4fae8e9a9552ab3c1bce3b2a51993988099292d34256153938",
+    "third_party/libxmp/src/lite/lite-mod_load.c": "70903886fcb61c8c3c9f9e600e6410247742f717e6fd2ac45ddd6a7f8855ef56",
+    "third_party/libxmp/src/lite/lite-s3m_load.c": "49b69b70041c21375f9cce3d3b539d5842c38ddab25cec0a83d66737995d1f40",
+    "third_party/libxmp/src/lite/lite-it_load.c": "ec1bd06bf71ed11b1e494782514beac28e3a41783c819a5dcc6f806ed2f2504c",
+    "tests/fuzz_mod_decoders.c": "0effa013f255a99c80fa7f485d67f8776b122582f1d1ca1ab41d79f969cabf57",
+    "scripts/fuzz-modding.py": "63b9400b090f7d78d3f9a88834ac51f3c2dc4fd86aa213ed4b65c1c3c66f104a"
+  },
+  "seconds": 226.17362655300002
+}

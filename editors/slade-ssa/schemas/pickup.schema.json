@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA editor draft: pickup",
+  "description": "Authoring shape only; engine support and nested semantics are not certified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "sprite",
+    "inventoryEffect",
+    "amount",
+    "eligibility",
+    "sound",
+    "message",
+    "events"
+  ],
+  "properties": {
+    "baseType": {
+      "type": "integer"
+    },
+    "sprite": {
+      "type": "string"
+    },
+    "inventoryEffect": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "eligibility": {
+      "type": "object"
+    },
+    "sound": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array"
+    },
+    "format": {
+      "const": "ssa.pickup"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9_/-]+$"
+    },
+    "editor": {
+      "type": "object"
+    }
+  }
+}

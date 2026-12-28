@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "exit_code": 0,
+  "stdout": "PASS pool entrance sky and indoor lintel: software, indexed, Windows Vulkan\nPASS map0 775 roof samples\nPASS map1 1595 roof samples\nPASS map2 1585 roof samples\nPASS map3 990 roof samples\nPASS map4 1335 roof samples\nPASS map5 1280 roof samples\nPASS map6 2165 roof samples\nPASS map7 1565 roof samples\nPASS map8 315 roof samples\n11605 roof samples, 0 failures\n",
+  "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n",
+  "pack_sha256": "0c4e361995545d40f1a5df9cf3b472708acecc9a3212509d45ea72db966b5823",
+  "scope": "Five interior roof samples per open solid-ceiling cell across all nine maps; E1M1 pool entrance sky/lintel pixels in Software, Original and Windows Vulkan.",
+  "full_playthrough": false,
+  "runtime_sha256": "e6a2ed1ccd74a4d607a4de5b4e87a541fdba328a2dad6707b6ee3cf6dbc8ef01"
+}

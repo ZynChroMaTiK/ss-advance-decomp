@@ -1,0 +1,233 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "scope": "Multiplayer row/editor metadata and list navigation ownership",
+  "modified_production_files": [
+    "include/ssa/menu.h",
+    "src/menu.c",
+    "src/menu_multiplayer.inc",
+    "src/menu_list_scroll.inc",
+    "src/menu_host_lists.inc",
+    "src/menu_mods.inc",
+    "platform/win32/game_coop.inc"
+  ],
+  "added_production_files": [
+    "src/menu_multiplayer_rows.inc"
+  ],
+  "checks": {
+    "main-build": {
+      "code": 0,
+      "seconds": 27.53741820000141
+    },
+    "no-vulkan-configure": {
+      "code": 0,
+      "seconds": 14.635397700003523
+    },
+    "no-vulkan-build": {
+      "code": 0,
+      "seconds": 35.91858119999961
+    },
+    "main-menu": {
+      "code": 0,
+      "seconds": 0.26668650000647176
+    },
+    "main-native-menu": {
+      "code": 0,
+      "seconds": 1.9185918000002857
+    },
+    "main-arena-menu": {
+      "code": 0,
+      "seconds": 0.06595969999762019
+    },
+    "main-frontend": {
+      "code": 0,
+      "seconds": 14.733605699999316
+    },
+    "main-presentation": {
+      "code": 0,
+      "seconds": 1.5887622000009287
+    },
+    "main-coop": {
+      "code": 0,
+      "seconds": 45.177616499997384
+    },
+    "no-vulkan-menu": {
+      "code": 0,
+      "seconds": 0.19626690000586677
+    },
+    "no-vulkan-native-menu": {
+      "code": 0,
+      "seconds": 1.7639890999998897
+    },
+    "no-vulkan-arena-menu": {
+      "code": 0,
+      "seconds": 0.07973569999739993
+    },
+    "no-vulkan-frontend": {
+      "code": 0,
+      "seconds": 18.169935400001123
+    },
+    "no-vulkan-presentation": {
+      "code": 0,
+      "seconds": 0.25586469999689143
+    },
+    "no-vulkan-coop": {
+      "code": 0,
+      "seconds": 44.99693550000666
+    },
+    "ctest": {
+      "code": 0,
+      "seconds": 39.79317169999558
+    }
+  },
+  "ctests": 38,
+  "captures": {
+    "frames": 565,
+    "pixels": 21696000,
+    "exact_match": true,
+    "before_sha256": "2c88b0f59f6c68ff4338b75efaae69fef1232a95a0db85e7f8173a932357d414",
+    "after_sha256": "2c88b0f59f6c68ff4338b75efaae69fef1232a95a0db85e7f8173a932357d414"
+  },
+  "navigation_draw_mutations": {
+    "before": 6,
+    "after": 0
+  },
+  "sanitizer": {
+    "result": "pass",
+    "scope": "Linux menu components only",
+    "checks": {
+      "ssa_menu_multiplayer_check": {
+        "code": 0,
+        "output": "PASS scrolling indexes: seven pages, empty/short/full catalogs, row navigation, proportional bar pixels, track clicks, wheel bounds, locks and unchanged committed choices\nPASS multiplayer menu: navigation, text entry, mouse colors, bounds, host-only campaign/level selectors, lobby actions and saved profile validation\n",
+        "diagnostics": ""
+      },
+      "ssa_arena_selection_menu_check": {
+        "code": 0,
+        "output": "PASS arena selector keyboard/pointer, paging, disabled-owner filtering, original selection, bounded drawing and fixed custom-map control\n",
+        "diagnostics": ""
+      }
+    }
+  },
+  "preserved": {
+    "baseline_entries_unchanged": 1253,
+    "protected_inputs": 524,
+    "previous_archived_evidence": 35
+  },
+  "limits": [
+    "No renderer or simulation algorithm changes",
+    "Hidden native windows and UDP loopback, no physical display/LAN/listening claim",
+    "Sanitizers cover menu components only",
+    "No FPS or fresh full campaign acceptance claim"
+  ],
+  "evidence": {
+    "build/menu-refactor-2026-12-23/capture-build-after.log": "03f3ffacbf0af3b54bf08243684eb5c2f360cc6077de0a52050ad114d68a944d",
+    "build/menu-refactor-2026-12-23/capture-build-before.log": "f94cc70df799e47947c0790ed59ac17090a27990f3d2ce4e0682b02cb505197f",
+    "build/menu-refactor-2026-12-23/capture-build-final.log": "f87a4be0fcc4a39dfafab34721827df186a50bfe40c861778629e8a16cb627b0",
+    "build/menu-refactor-2026-12-23/capture-build-sealed.log": "ecb35c7266c9f46586cd725e315223ae5f968d74563208b5bb410c907f61888b",
+    "build/menu-refactor-2026-12-23/capture-configure-after.log": "edae827aff884439a13df714a25e8bccb643347fb1dcf6b81246cca8214cb63e",
+    "build/menu-refactor-2026-12-23/capture-configure-before.log": "02dbda1669c82cd5b4a6fda9d95bf2ca38c193ac11d8fd9c3f2520c157fc3572",
+    "build/menu-refactor-2026-12-23/ctest.log": "582ea595137b1448beb87d596c1abad5ddabce0625730bbef6eebb5c1f4e2bd8",
+    "build/menu-refactor-2026-12-23/main-arena-menu.log": "b4a11a757f7b287876bfdc6f2a40c14690956cf2f9a088d55a91fd7ed42bda19",
+    "build/menu-refactor-2026-12-23/main-build.log": "535b2a51ca1b1bb1c1a7557ac66c1a621f87c549b37ec642c9c2c99e3d5c1a96",
+    "build/menu-refactor-2026-12-23/main-coop.log": "c8114afdf089ec5e72be3fda5b94395b98052380554cc08daf6456b78c961101",
+    "build/menu-refactor-2026-12-23/main-frontend.log": "3bf8b754b614ae22c73b95a6a73322e1e82035feb51a2bf1713577aec996a454",
+    "build/menu-refactor-2026-12-23/main-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/menu-refactor-2026-12-23/main-native-menu.log": "39c9486d85856cff4181fd628450b12f1a13a12fa80f6e9e90ce6a524acaa4aa",
+    "build/menu-refactor-2026-12-23/main-presentation.log": "4ecc9a9ba1f4ea00f616f1f6d8079cfa21ca6ea2a6c63ba9f60ffc7aa8231872",
+    "build/menu-refactor-2026-12-23/menu-build-01.log": "bb94c7f0115f9f2d6ec0bedb144da28dcb2d6ef334657e72c7553a712ce16c74",
+    "build/menu-refactor-2026-12-23/menu-build-02.log": "d835f9f73f94e054b6c97fb72e18cdbd13e1a51136b528a1dccc4ccb2a940b11",
+    "build/menu-refactor-2026-12-23/menu-check-02.log": "d1b0935dc1cd9e54bcf2ff9295495509feb25c13920e650ea32f60fc05fb7b8d",
+    "build/menu-refactor-2026-12-23/no-vulkan-arena-menu.log": "b4a11a757f7b287876bfdc6f2a40c14690956cf2f9a088d55a91fd7ed42bda19",
+    "build/menu-refactor-2026-12-23/no-vulkan-build.log": "618486a990676907a9cbc62c715ca292e137a065e9a8225f3133863c278fdfe8",
+    "build/menu-refactor-2026-12-23/no-vulkan-configure.log": "82f55e71e2e3f75f303c0850dc9673dca04dba3245ee43844bc1587dcb12f287",
+    "build/menu-refactor-2026-12-23/no-vulkan-coop.log": "559298804eec6410bf9c341c9213f6bd720eef70d3d5d5d909886b31104bb774",
+    "build/menu-refactor-2026-12-23/no-vulkan-frontend.log": "37566997ec53e5aada5de0d705f921c556695fc44b804e9788b94a46843c14d0",
+    "build/menu-refactor-2026-12-23/no-vulkan-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/menu-refactor-2026-12-23/no-vulkan-native-menu.log": "39c9486d85856cff4181fd628450b12f1a13a12fa80f6e9e90ce6a524acaa4aa",
+    "build/menu-refactor-2026-12-23/no-vulkan-presentation.log": "5a8032764b379910c4c52ab326cb637e82f63e121a096fa89cc74d2bedb1e5e1",
+    "build/menu-refactor-2026-12-23/baseline.json": "60944c089c267f936785f81cef4eb2cf3b24f6ae4598a4c2a2ef84934b62da4b",
+    "build/menu-refactor-2026-12-23/capture-after.json": "6ae8041a4b33f54f355f849a3a5cd7bf821e5377dda12714961b8aea3a98b071",
+    "build/menu-refactor-2026-12-23/capture-before.json": "84de277f2cc0b2c1b7165b0f0444279fad47d005bd9b83546ce464d0b939450a",
+    "build/menu-refactor-2026-12-23/capture-comparison.json": "4bc620786648350eaf580ea0ac25b54eb8885c0d72d5ac313b58007b875d1c31",
+    "build/menu-refactor-2026-12-23/capture-final-comparison.json": "9660c9c91efa6bcc83f1afedf18d2d5d256ce0e20f66dd8a9f6fec47e4cbd1f4",
+    "build/menu-refactor-2026-12-23/capture-final.json": "6ae8041a4b33f54f355f849a3a5cd7bf821e5377dda12714961b8aea3a98b071",
+    "build/menu-refactor-2026-12-23/capture-sealed-comparison.json": "9660c9c91efa6bcc83f1afedf18d2d5d256ce0e20f66dd8a9f6fec47e4cbd1f4",
+    "build/menu-refactor-2026-12-23/capture-sealed.json": "6ae8041a4b33f54f355f849a3a5cd7bf821e5377dda12714961b8aea3a98b071",
+    "build/menu-refactor-2026-12-23/checks.json": "ad813e063b419d63dccffc07c5896121b68c4aff7f263eca16f0401884a53664",
+    "build/menu-refactor-2026-12-23/sanitizer/build.log": "e7b3f2ade40f1a68d70489e8dee67048152fda255df54892c4104709bbc0995e",
+    "build/menu-refactor-2026-12-23/sanitizer/ssa_arena_selection_menu_check.log": "c91062d93ba2cd554800b7632b69a4cfee4e8d20299f4f4697fcbf72df608e05",
+    "build/menu-refactor-2026-12-23/sanitizer/ssa_menu_multiplayer_check.log": "5887d2d0feb14b64601056cb79be2eed5bcbe49a078d9fe50f1af8f46d6ffe07",
+    "build/menu-refactor-2026-12-23/sanitizer/validation.json": "169c8a107c0c419133f161ea0ef341081e41d84176f748df74d1f010e9e64947",
+    "build/menu-refactor-2026-12-23/final/ctest.log": "786d02772155609eb08a862db01c633c1b2f860572ce1dfc3eacf8600f4ff83e",
+    "build/menu-refactor-2026-12-23/final/main-arena-menu.log": "b4a11a757f7b287876bfdc6f2a40c14690956cf2f9a088d55a91fd7ed42bda19",
+    "build/menu-refactor-2026-12-23/final/main-build.log": "01bd582b29021b36aefb2800ea3f10c34ec692e2c7fa015bdacaa215dca53c42",
+    "build/menu-refactor-2026-12-23/final/main-coop.log": "c8114afdf089ec5e72be3fda5b94395b98052380554cc08daf6456b78c961101",
+    "build/menu-refactor-2026-12-23/final/main-frontend.log": "3bf8b754b614ae22c73b95a6a73322e1e82035feb51a2bf1713577aec996a454",
+    "build/menu-refactor-2026-12-23/final/main-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/menu-refactor-2026-12-23/final/main-native-menu.log": "39c9486d85856cff4181fd628450b12f1a13a12fa80f6e9e90ce6a524acaa4aa",
+    "build/menu-refactor-2026-12-23/final/main-presentation.log": "4ecc9a9ba1f4ea00f616f1f6d8079cfa21ca6ea2a6c63ba9f60ffc7aa8231872",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-arena-menu.log": "b4a11a757f7b287876bfdc6f2a40c14690956cf2f9a088d55a91fd7ed42bda19",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-build.log": "4de70f4a8f0e1078812a2cd68f56420abace1d2fbda2d5d57b24259a980119f7",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-configure.log": "2b88a344553769bd37ee43a294dbf4c810580c6c79ad4be000df7d90aa91fc69",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-coop.log": "559298804eec6410bf9c341c9213f6bd720eef70d3d5d5d909886b31104bb774",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-frontend.log": "37566997ec53e5aada5de0d705f921c556695fc44b804e9788b94a46843c14d0",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-native-menu.log": "39c9486d85856cff4181fd628450b12f1a13a12fa80f6e9e90ce6a524acaa4aa",
+    "build/menu-refactor-2026-12-23/final/no-vulkan-presentation.log": "5a8032764b379910c4c52ab326cb637e82f63e121a096fa89cc74d2bedb1e5e1",
+    "build/menu-refactor-2026-12-23/final/checks.json": "90775467feec451534e0126359c4fcbc31e6bd8c69b73e47962c9e880894712f",
+    "build/menu-refactor-2026-12-23/sanitizer-final/build.log": "db5ddf23401f4b36f0938f734fce141a48ccf4377488711e2d26d023f93b6dcf",
+    "build/menu-refactor-2026-12-23/sanitizer-final/ssa_arena_selection_menu_check.log": "c91062d93ba2cd554800b7632b69a4cfee4e8d20299f4f4697fcbf72df608e05",
+    "build/menu-refactor-2026-12-23/sanitizer-final/ssa_menu_multiplayer_check.log": "5887d2d0feb14b64601056cb79be2eed5bcbe49a078d9fe50f1af8f46d6ffe07",
+    "build/menu-refactor-2026-12-23/sanitizer-final/validation.json": "169c8a107c0c419133f161ea0ef341081e41d84176f748df74d1f010e9e64947",
+    "build/menu-refactor-2026-12-23/before/AGENTS.md": "932c27399e3319633e268c9b227a2892263dba87b6563adcf9295ee189c6151d",
+    "build/menu-refactor-2026-12-23/before/src/menu.c": "7ea7fa0933d3a1e1e1fa66ca1f813c5d16ba243a8e072eaa3684132677b7a741",
+    "build/menu-refactor-2026-12-23/before/src/menu_host_lists.inc": "9c0b89327c784995956f913a40d2675a76688965fea019e3095341c010ea3b8c",
+    "build/menu-refactor-2026-12-23/before/src/menu_list_scroll.inc": "2d2a9444bd8b075093ff356553103d256968f1311248e8aca54e05e2d238c9aa",
+    "build/menu-refactor-2026-12-23/before/src/menu_mods.inc": "e7e7e462f729454b8445dea8737fde69e0d18037a4a9c5b344e90f3ae7e56903",
+    "build/menu-refactor-2026-12-23/before/src/menu_multiplayer.inc": "e43eca78839f397d72d7529d6bc144ef4765ade570f4567d6d8ecc14ac9a908a",
+    "build/menu-refactor-2026-12-23/before/tests/test_menu_lists.inc": "bd423a5aba1e7f95ae4d726adc2eae87cf3bad58aa0ead4fc6e19e9ddf6e1748",
+    "build/menu-refactor-2026-12-23/before/tests/test_menu_multiplayer.c": "37a8abb2d0af10ad0a2c16ebf5f657fd2e4bff71a8a34a2930465e258f3bc9ae",
+    "build/menu-refactor-2026-12-23/before/platform/win32/game_coop.inc": "37188c21d63138954a4bcbfdc461b6f0059bb28245c997ac7b6a3bbf918a1db8",
+    "build/menu-refactor-2026-12-23/before/include/ssa/menu.h": "16261bd24ea49ad2d7a2caa7e7a75159f6f850759faddc46f8de498627607703",
+    "build/menu-refactor-2026-12-23/before/build/native-windows/Release/ssa_native_game.exe": "923c84fec711346b8571c3ffb222031b8dd4653a880eaf634bdda0b397d9df5a",
+    "build/menu-refactor-2026-12-23/before.rgb555": "2c88b0f59f6c68ff4338b75efaae69fef1232a95a0db85e7f8173a932357d414",
+    "build/menu-refactor-2026-12-23/after-sealed.rgb555": "2c88b0f59f6c68ff4338b75efaae69fef1232a95a0db85e7f8173a932357d414",
+    "build/menu-refactor-2026-12-23/production.diff": "04efc6f1de5073ea7af30d34bc1bcfb0489a2e9be1fc3dcc469eb48faaa79c0d",
+    "build/menu-refactor-2026-12-23/capture/capture.c": "d15803881023ecb83570022894f13b6fdd6a1eaf6725acc1149b7e9d9d4b6ea2",
+    "build/menu-refactor-2026-12-23/capture/CMakeLists.txt": "3470893656b2a6e3b7f3577d87737b3c85607c10f0183e924893f522f6d62d2d",
+    "build/menu-refactor-2026-12-23/capture-before/Release/menu_refactor_capture.exe": "b4f963915085e17a5003da497a986426989623c354b2b37faa0bc76f4fb7388c",
+    "build/menu-refactor-2026-12-23/capture-after/Release/menu_refactor_capture.exe": "ad5ba44028437c957423e0dbd9093962bf56b2b979509c0749b3454a3a5b91bb",
+    "include/ssa/menu.h": "18a4a787739279f82856f7c3d8081d20108a24a95eade58a7dfc329a1d36c9e2",
+    "src/menu.c": "ebc362acb8ced6fe82f32be28203ed34ff056e9a6955807070a108b8a26438eb",
+    "src/menu_multiplayer.inc": "1a3e286f14f32ca925cd8aaf2d400729f8c3422e7c2ca0359599068986e2ae9e",
+    "src/menu_list_scroll.inc": "9e2979f1aa055a3dae02a5fd28572a01444ede1a50d8b98556da8bb0bc644d23",
+    "src/menu_host_lists.inc": "ba3280be03e0cef2eb053c361fda8f2dbc68004d5a2041fefea9c0c4fd45c627",
+    "src/menu_mods.inc": "5c2191e1d8eb82fc3950baaf62e6e01efb8db79f3d8472545462cd778f29d61a",
+    "platform/win32/game_coop.inc": "de996a3026af848234bcda36b1e5a84d1b31da30b4ab8ab32813eeae1c5f3c62",
+    "src/menu_multiplayer_rows.inc": "e1931c56fa2756d9b8ca9f00b2ee3ebf067af6d87bc1cee306df62c53c3d9e33",
+    "tests/test_menu_multiplayer.c": "633e2c6e83ed891d897fab836fa5fbe31de4527b65776d13f2e3f984ca7de0c0",
+    "tests/test_menu_lists.inc": "6b7f67412914fe021c0cf18eca0768c0c1162fe4b1d7512fc83cd222a069a7a7",
+    "AGENTS.md": "bb675f92e363ca108408a9f3d374cdfeb94f9160b8ba503cf45d6ed06719f11b",
+    "analysis/menu-refactor-2026-12-23.md": "26a5e14bfc9d0d0334059e48b8d298772ef22557b3320345e92f9c90af49168d",
+    "build/native-windows/Release/ssa_native_game.exe": "3f929dc141b6d8c0fa855e2e0f09200a6b685c07c30bf139935eda3a4cbf15c5",
+    "build/native-windows/Release/ssa_menu_multiplayer_check.exe": "72cb0e587cca8e1e3b56be1670f6b470bd7abda5d6e2ccbabff542f9706afe29",
+    "build/native-windows/Release/ssa_native_menu_check.exe": "8f2b3e431f033b736df73c486b69f87674fc90d3538933b636d7383db32ca8f4",
+    "build/native-windows/Release/ssa_arena_selection_menu_check.exe": "7a7284b54e265bf8a4a58864373afe8d6398df6bd1b03e7aee78a8fdf658954a",
+    "build/native-windows/Release/ssa_multiplayer_win32_check.exe": "66fd89232a4b3b5980ff0e73de6a62d3f173e5c41deb363e1ec118463a56919e",
+    "build/native-windows/Release/ssa_menu_presentation_win32_check.exe": "001a6b9676b374abc5a44fc9827714a0c0bcc435e85f78dc3d2d9057a1203ab7",
+    "build/native-windows/Release/ssa_coop_frontend_check.exe": "497dea3ad9438bb66e4e5e2d89d421f1a2e4162a0e9da53370ad5c0c6bb7e544",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_native_game.exe": "647ce0efb4abf1d8315d15c3e5b2cd79ff43d58092b18458c19c49d21b27e00f",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_menu_multiplayer_check.exe": "651aa279046c192630fc9d78db018356311373e5962ab01d8b61dc23eb973e5a",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_native_menu_check.exe": "0f9dbb76649688514eaa56e4ad30e4d1fcf5be33cd1b88fa4a1f304320af7b59",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_arena_selection_menu_check.exe": "171d65b4f06a61d3d83e7b8117bbed5579827e86559128a92b876f00e83f78b9",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_multiplayer_win32_check.exe": "9b6046e9d2778752b725d9447ab20b4093ddded27387bfa14324e6d704ea017d",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_menu_presentation_win32_check.exe": "1b2b7edddaf17f40956afd1386bbae562ad935a8045ec3267d29e2cf8b798b6f",
+    "build/menu-refactor-2026-12-23/no-vulkan/Release/ssa_coop_frontend_check.exe": "0648452ce398bb7305714bed8ab6d2436292366969d855bb845368e15b7b0d3a"
+  },
+  "inputs": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip": "e8d48ce40db62257c56c8714accffcc63467a10f322308d4aa66df0b1a3db354",
+    "build/coop-lobby-2026-12-23/final-checks-04/network-16-0.zip": "0ee6f390840a797fb8129065d9e77567967510afe0d77ef05a48ade769c15768",
+    "build/coop-catalog-2026-12-23/karnak-loaded-before.bin": "65df6c56bb74b4767c8c80ddd6640d81462c60d38b07f37cdf22877863ad547b"
+  }
+}

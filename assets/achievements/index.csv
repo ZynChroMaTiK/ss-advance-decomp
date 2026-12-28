@@ -1,0 +1,23 @@
+number,name,id,symbol,secret,file,sheet_column,sheet_row,previous_number
+1,I See Dead People,2,SSA_ACH_THOUSAND,False,01-i-see-dead-people.png,0,0,1
+2,Gotta Kill 'Em All,3,SSA_ACH_BESTIARY,False,02-gotta-kill-em-all.png,1,0,2
+3,Walk Like an Egyptian,28,SSA_ACH_EGYPT,False,03-walk-like-an-egyptian.png,2,0,3
+4,Are You Not Entertained?,29,SSA_ACH_ROME,False,04-are-you-not-entertained.png,3,0,4
+5,Bad Boys,6,SSA_ACH_COMPANY,False,05-bad-boys.png,4,0,5
+6,Who Wants Some?,7,SSA_ACH_FIRST_FRAG,False,06-who-wants-some.png,5,0,6
+7,You Da Man!,8,SSA_ACH_FIRST_WIN,False,07-you-da-man.png,0,1,7
+8,"Hail to the King, Baby!",9,SSA_ACH_TEN_WINS,False,08-hail-to-the-king-baby.png,1,1,8
+9,"Double the Gun, Double the Fun",14,SSA_ACH_DUAL,False,09-double-the-gun-double-the-fun.png,2,1,9
+10,Guns. Lots of Guns.,15,SSA_ACH_ARSENAL,False,10-guns-lots-of-guns.png,3,1,10
+11,I Am Speed,32,SSA_ACH_PAR_LEVELS,False,11-i-am-speed.png,4,1,11
+12,Assuming Direct Control,38,SSA_ACH_PRION_KILL,False,14-assuming-direct-control.png,5,1,14
+13,Groovy!,39,SSA_ACH_CHAINSAW_BOSS,False,15-groovy.png,0,2,15
+14,Planet of the Apes,40,SSA_ACH_CANNON_GUNRILLAS,False,16-planet-of-the-apes.png,1,2,16
+15,You Shall Not Pass!,33,SSA_ACH_BARRIER,True,17-you-shall-not-pass.png,2,2,17
+16,Dicks Out for Harambe,34,SSA_ACH_SOFTLOCK,True,18-dicks-out-for-harambe.png,3,2,18
+17,Unlimited Power!,35,SSA_ACH_BOSS_PRION,True,19-unlimited-power.png,4,2,19
+18,Back on Track,36,SSA_ACH_XM,True,20-back-on-track.png,5,2,20
+19,Shooting Blanks,37,SSA_ACH_BLANK,True,21-shooting-blanks.png,0,3,21
+20,Window Shopping,41,SSA_ACH_TOMMY_WINDOW,True,22-window-shopping.png,1,3,22
+21,Pencil Erasers,42,SSA_ACH_SHIRTLESS,True,23-pencil-erasers.png,2,3,23
+22,Waste of Time,43,SSA_ACH_WASTE_TIME,True,24-waste-of-time.png,3,3,24

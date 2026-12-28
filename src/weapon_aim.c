@@ -24,6 +24,7 @@ int ssa_weapon_aim_init(SsaWeaponAim *a,SsaWorld *w,const SsaMathTables *math) {
     if (ssa_ray_walls_init(&a->walls,w->collision.map)<0) return -1;
     a->entities=calloc(cap ? cap : 1,sizeof(*a->entities));
     a->traversal.capacity=cap+w->collision.map->line_count;
+    a->traversal.wide_coordinates=w->collision.map->wide_coordinates?2:0;
     a->traversal.intercepts=calloc(a->traversal.capacity ? a->traversal.capacity : 1,sizeof(SsaRayIntercept));
     if (!a->entities || !a->traversal.intercepts) {
         free(a->entities); free(a->traversal.intercepts); ssa_ray_walls_free(&a->walls);
@@ -40,12 +41,15 @@ int ssa_weapon_aim_free(SsaWeaponAim *a) {
 static int collect_entity(SsaWeaponAim *a,SsaRayTraversal *t,SsaEntity *e) {
     int32_t x1=sub(e->body.x,e->radius),x2=add(e->body.x,e->radius),y1,y2,f;
     SsaTraceVector diagonal;
-    if (bits((uint32_t)t->ray.dx^(uint32_t)t->ray.dy)>0) {
+    if(e->type==SSA_ENTITY_STATIC_SPRITE)return 1;
+    if (t->wide_coordinates?((t->wide_dx>0)==(t->wide_dy>0)):bits((uint32_t)t->ray.dx^(uint32_t)t->ray.dy)>0) {
         y1=add(e->body.y,e->radius); y2=sub(e->body.y,e->radius);
     } else { y1=sub(e->body.y,e->radius); y2=add(e->body.y,e->radius); }
+    if(t->wide_coordinates){f=ssa_ray_wide_fraction(t,x1,y1,(int64_t)x2-x1,(int64_t)y2-y1);goto append;}
     if (ssa_trace_side(x1,y1,&t->ray)==ssa_trace_side(x2,y2,&t->ray)) return 1;
     diagonal.x=x1; diagonal.y=y1; diagonal.dx=sub(x2,x1); diagonal.dy=sub(y2,y1);
     f=ssa_trace_intercept(&t->ray,&diagonal);
+append:
     if (f<0) return 1;
     if (t->count>=t->capacity || a->entity_count>=a->entity_capacity) return -1;
     t->intercepts[t->count].fraction=f;
@@ -58,6 +62,13 @@ static int cell(void *context,SsaRayTraversal *t,int32_t x,int32_t y) {
     SsaEntity *e;
     size_t seen=0;
     int result=ssa_ray_walls_cell(&a->walls,t,x,y);
+    if(result==1 && t->wide_coordinates){unsigned sector;
+        for(sector=0;sector<a->walls.map->sector_count;++sector)
+            for(e=a->world->sectors[sector];e;e=e->sector_next){
+                if(++seen>a->world->entity_count || e->owner!=a->world || collect_entity(a,t,e)<0)return -1;
+            }
+        return 1;
+    }
     if (result!=1 || x<0 || y<0 || (unsigned)x>=a->world->width || (unsigned)y>=a->world->height) return result;
     for (e=a->world->cells[(size_t)y*a->world->width+(unsigned)x];e;e=e->block_next) {
         if (++seen>a->world->entity_count || e->owner!=a->world) return -1;

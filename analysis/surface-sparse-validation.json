@@ -1,0 +1,128 @@
+{
+  "result": "pass",
+  "production_files_changed": [
+    "src/surface_decals.c"
+  ],
+  "geometry": "128 weighted Voronoi sites, shared tile corners, sparse targets, bounded saddle repair",
+  "wet_vertex_target_percent": {
+    "floor": 20,
+    "ceiling": 16
+  },
+  "full_tiles": {
+    "before": 42284,
+    "after": 13305
+  },
+  "identical_adjacent_tiles": {
+    "before": 20805,
+    "after": 0
+  },
+  "main_and_no_vulkan_builds": "pass",
+  "native_surface_checks_per_build": 47755946,
+  "native_draws": 61,
+  "vulkan_checks": 15406761,
+  "vulkan_validation_errors": 0,
+  "sanitizers": "surface/decal ASan, UBSan, leaks pass; exact Windows parity",
+  "default_and_heritage_pixel_joins": "all 16 seeds, both surfaces pass",
+  "artwork": "exported sheets byte-identical; installed pack unchanged",
+  "initialization_timings": [
+    {
+      "pair": 0,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 2.010684,
+      "checksum": 1820
+    },
+    {
+      "pair": 0,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 7.269718,
+      "checksum": 1403
+    },
+    {
+      "pair": 1,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 7.362506,
+      "checksum": 1403
+    },
+    {
+      "pair": 1,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 2.647045,
+      "checksum": 1820
+    },
+    {
+      "pair": 2,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 1.895798,
+      "checksum": 1820
+    },
+    {
+      "pair": 2,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 7.253321,
+      "checksum": 1403
+    },
+    {
+      "pair": 3,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 6.481226,
+      "checksum": 1403
+    },
+    {
+      "pair": 3,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 1.889773,
+      "checksum": 1820
+    },
+    {
+      "pair": 4,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 1.660248,
+      "checksum": 1820
+    },
+    {
+      "pair": 4,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 6.156693,
+      "checksum": 1403
+    },
+    {
+      "pair": 5,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 6.58312,
+      "checksum": 1403
+    },
+    {
+      "pair": 5,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 1.685061,
+      "checksum": 1820
+    }
+  ],
+  "source_and_binary_sha256": {
+    "src/surface_decals.c": "24f6c86ee1f063e1200ac577c5ec33d954bc7e2afe557e546ba2babfb4a91f8e",
+    "tests/test_decal_assets.c": "b6c8b80490487988d216db7a31ab8ff91873f4a08b177694e6dcf76c179679fc",
+    "tests/test_surface_decals.c": "f3a38d8c5a3431c9f7a12c7cc6e21a93e0b3a23ad429b97f5606beab6ca4c71a",
+    "AGENTS.md": "70791fac4ed0a253465c23a02dbf13a64d74e396175e9b9047c67a9d2dc396d3",
+    "analysis/surface-sparse-2026-12-26.md": "3ac5820e68959a254638e6fed911e3947ca27f86be144ca58d79842f0d94649e",
+    "build/native-windows/Release/ssa_native_game.exe": "6def556f4b05ca3511b77188d9178274bbbcbd3c47454d7620c65f183cd59442",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "7837fa9e3046ec379575ae00b81e453d915301cec928085d0e8f72600e89031f"
+  },
+  "evidence": "build/surface-sparse-2026-12-26",
+  "limitations": [
+    "finite four-bank artwork and 64x64 layout still wrap",
+    "timings describe local warm decal initialization, not FPS or full loading",
+    "no full-engine sanitizer, full campaign, physical display/LAN/listening claim"
+  ]
+}

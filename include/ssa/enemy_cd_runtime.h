@@ -20,6 +20,9 @@ typedef struct SsaEnemyCdFrame {
     int32_t speed_factor; /* navigation_speeds[0] */
     uint32_t frame_counter;
     uint16_t level_counter;
+    unsigned floor_policy; /* SsaPlayerHazardGame policy, shared with player contacts. */
+    unsigned movement_percent; /* Transient campaign policy;0 means original100%. */
+    unsigned turn_percent; /*0 original,100/125 SE1-style chase rotation. */
 } SsaEnemyCdFrame;
 typedef struct SsaEnemyCdRuntimeOps {
     /* Only visibility/nearest/path are used. Native turn/walk/hazards replace

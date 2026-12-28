@@ -63,7 +63,7 @@ static void pcm_bus_fixture(const uint8_t *rom){
         CHECK(ssa_audio_init(&a,copy,0x800000,24000)==1);p=&a.players[player];
         p->left=p->right=p->target_left=p->target_right=1;p->tracks[0].volume=127;p->tracks[0].pan=64;
         v=&a.voices[slots[slot]];v->active=1;v->player=player;v->velocity=127;
-        v->wave=0x7fdf00;v->length=4;v->looped=1;v->step=1;v->stage=2;v->envelope_level=255;
+        v->wave=0x7fdf00;v->length=4;v->looped=1;v->frequency=24000*1024;v->pcm_pitch=UINT_MAX;v->stage=2;v->envelope_level=255;
         CHECK(ssa_audio_render(&a,out,8)==1);
         for(i=0;i<8;++i)CHECK(out[i*2]==6912 && out[i*2+1]==6976);
         CHECK(!a.clipped && !a.errors);
@@ -73,7 +73,7 @@ static void pcm_bus_fixture(const uint8_t *rom){
     ssa_audio_reset(&a);a.players[0].left=a.players[0].right=a.players[0].target_left=a.players[0].target_right=1;
     a.players[0].tracks[0].volume=127;a.players[0].tracks[0].pan=64;
     for(i=0;i<3;++i){SsaAudioVoice *v=&a.voices[i];v->active=1;v->velocity=127;
-        v->wave=0x7fdf00;v->length=4;v->looped=1;v->step=1;v->stage=2;v->envelope_level=255;}
+        v->wave=0x7fdf00;v->length=4;v->looped=1;v->frequency=24000*1024;v->pcm_pitch=UINT_MAX;v->stage=2;v->envelope_level=255;}
     CHECK(ssa_audio_render(&a,out,1)==1 && out[0]==20736 && out[1]==20928 && !a.clipped);
     free(copy);
 }
@@ -92,8 +92,9 @@ static void effects_bus_fixture(const uint8_t *rom){
         p->song=cases[c].song;p->left=p->right=p->target_left=p->target_right=1;
         p->tracks[0].volume=127;p->tracks[0].pan=64;
         v=&a.voices[0];v->active=1;v->player=player;v->type=type;v->key=60;v->velocity=127;
-        v->wave=type==3?0x7fdf20:0x7fdf00;v->length=4;v->looped=1;v->step=1;
+        v->wave=type==3?0x7fdf20:0x7fdf00;v->length=4;v->looped=1;v->frequency=24000*1024;v->pcm_pitch=UINT_MAX;
         v->stage=2;v->envelope_level=type?15:255;v->duty=2;v->lfsr=0x7fff;
+        if(type==3){v->sustain=15;v->envelope_wait=6;} /* Settled CgbSound sustain. */
         left=type?(type==3?-3840:3840):6912;right=type?left:6976;
         if(cases[c].boosted){left=left*3/2;right=right*3/2;}
         if(cases[c].song>=0x6e){left=left*3/2;right=right*3/2;}
@@ -111,7 +112,7 @@ static void effects_headroom_fixture(const uint8_t *rom){
             p->song=i?0x14:0x73;p->local_priority=i!=0;p->left=p->right=p->target_left=p->target_right=1;
             p->tracks[0].volume=127;p->tracks[0].pan=64;
             v->active=1;v->player=i;v->velocity=127;v->wave=0x7fdf00;v->length=4;
-            v->looped=1;v->step=1;v->stage=2;v->envelope_level=255;
+            v->looped=1;v->frequency=24000*1024;v->pcm_pitch=UINT_MAX;v->stage=2;v->envelope_level=255;
         }
         /* Music10368/10464 plus three effects10368/10464 would overflow.
          * The right side fixes a common FX gain22296/31392, preserving pan. */
@@ -456,8 +457,8 @@ static void game_events(SsaAudio *a,const uint8_t *rom){
 static unsigned jump_events,landing_events;
 typedef struct WalkingAudio {SsaNativeGame *game;SsaAudio *mixer;unsigned steps[2],jumps,landings;} WalkingAudio;
 static void walking_event(WalkingAudio *w,unsigned id){
-    SsaNativeGame *g=w->game;const SsaBody *before=&g->audio_player_before,*body=&g->players[0].entity.body;
-    if(id==14 && !g->audio_jump_held && g->player.jump.was_down && body->z>before->z){
+    SsaNativeGame *g=w->game;const SsaBody *before=&g->audio_player_before[0],*body=&g->players[0].entity.body;
+    if(id==14 && !g->audio_jump_held[0] && g->player.jump.was_down && body->z>before->z){
         CHECK(g->players[0].inventory.health>0 && before->z==(int32_t)before->floor*65536 && body->z>(int32_t)body->floor*65536);
         ++w->jumps;++jump_events;return;
     }
@@ -466,7 +467,7 @@ static void walking_event(WalkingAudio *w,unsigned id){
         if(before->z>(int32_t)before->floor*65536){
             CHECK(id==13 && before->velocity_z<0);++w->landings;++landing_events;
         }else{
-            CHECK(b->x!=w->game->footstep_x || b->y!=w->game->footstep_y);
+            CHECK(b->x!=before->x || b->y!=before->y);
             ++w->steps[id-13];++walking_events;
         }
     }
@@ -701,11 +702,15 @@ static void music_intros(SsaAudio *a){unsigned which;
 #include "audio_concurrency.inc"
 #include "audio_world.inc"
 #include "audio_priority.inc"
+#include "audio_modulation.inc"
+#include "audio_wave_envelope.inc"
 int main(int argc,char **argv){
     uint8_t *rom=malloc(0x800000);SsaAudio *a=calloc(1,sizeof(*a));FILE *f;
     CHECK(argc==2 && rom && a);f=fopen(argv[1],"rb");CHECK(f);
     CHECK(fread(rom,1,0x800000,f)==0x800000);fclose(f);
     CHECK(ssa_audio_init(a,rom,0x800000,24000)==1);
+    modulation_fixture(rom);
+    wave_envelope_fixture(rom);
     audio_priority_fixture(rom);world_distance_fixture(rom);player_door_fixture(rom);source_fixture(rom);world_fixture(rom);concurrency_fixture(rom);pcm_bus_fixture(rom);effects_bus_fixture(rom);effects_headroom_fixture(rom);channel_fixture(rom);music_policy_fixture(rom);music_intros(a);echo_fixture(rom);catalog(a);semantics(a,rom);wave_fixture(rom);psg_fixture(rom);spatial_fixture(rom);game_events(a,rom);footsteps(a,rom);game_scene(a,rom);music_transitions(a,rom);
     printf("{\"jump_events\":%u,\"landing_events\":%u,\"priority_cases\":%u,\"world_audio_cases\":%u,\"concurrency_cases\":%u,\"effect_instances\":%u,\"effect_voice_capacity\":%u,",jump_events,landing_events,priority_cases,world_audio_cases,concurrent_cases,SSA_AUDIO_EFFECT_PLAYERS,SSA_AUDIO_EFFECT_VOICES);
     printf("\"result\":\"pass\",\"checks\":%u,\"songs\":%u,\"audible_songs\":%u,\"catalog_frames\":%llu,\"catalog_peak\":%u,\"catalog_clipped_samples\":%llu,\"pcm_bus_gain\":2,\"effects_bus_gain\":1.5,\"music_bus_gain\":0.5,\"effects_scope_cases\":%u,\"max_pcm_voices\":%u,\"max_psg_voices\":%u,\"play_events\":%u,\"stop_events\":%u,\"walking_events\":%u,\"airborne_frames\":%u,\"blocked_or_idle_frames\":%u,\"intro_returns\":%u,\"decoder_errors\":%u}\n",

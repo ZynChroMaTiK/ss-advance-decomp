@@ -1,4 +1,6 @@
+#include "ssa/player_limits.h"
 #include "ssa/weapon_runtime.h"
+#include "ssa/enemy_balance.h"
 #include "combat_runtime_internal.h"
 #include "projectile_runtime_internal.h"
 #include <limits.h>
@@ -78,12 +80,12 @@ static int starting_object(void *context,unsigned player,SsaWeaponObject **out) 
 int ssa_weapon_runtimes_start(SsaWeaponRuntime *const *runtimes,SsaPlayerGameplay *const *players,
     SsaCombatRuntime *combat,const SsaInventoryRules *inv,const SsaWeaponRules *rules,
     const SsaWeaponAnimations *animations,const SsaWeaponLoadouts *loadouts,unsigned setting,uint8_t god_mode) {
-    SsaWeaponLoadout state={0};SsaWeaponLoadoutPlayer load[4];SsaWeaponControl controls[4];
+    SsaWeaponLoadout state={0};SsaWeaponLoadoutPlayer load[SSA_MAX_PLAYERS];SsaWeaponControl controls[SSA_MAX_PLAYERS];
     SsaWeaponLoadoutOps ops={starting_object,(void *)runtimes};unsigned i,j,count;int loaded;
     if(!runtimes || !players || !combat || !combat->spawn || !combat->spawn->world || combat->updating ||
        combat->spawn->updating || combat->spawn->world->query_active || !inv || !rules ||
        !animations || !animations->loaded || !loadouts || !loadouts->loaded ||
-       setting>SSA_WEAPON_LOADOUT_ROWS || !combat->player_count || combat->player_count>4) return -1;
+       setting>SSA_WEAPON_LOADOUT_ROWS || !combat->player_count || combat->player_count>SSA_MAX_PLAYERS) return -1;
     count=combat->player_count;
     for(i=0;i<count;++i) {
         SsaWeaponRuntime *r=runtimes[i];SsaPlayerGameplay *g=players[i];
@@ -135,8 +137,14 @@ static int32_t attack_range(const SsaWeaponRuntime *r,unsigned weapon,int32_t ra
 }
 static int aim_result(WeaponCall *c,const SsaWeaponController *s,SsaWeaponAimResult *out) {
     if(c->runtime->time_strike_requires_target && s->control->current==9) {
-        int16_t health=0;SsaEntity *e=out->target;
-        if(!e || e->type<0xcd || e->type>0xd8 || (e->body.flags&0x21) ||
+        int16_t health=0;SsaEntity *e=out->target;unsigned i;
+        int eligible=e && e->type>=0xcd && e->type<=0xd8;
+        /* The campaign convenience filter must also admit registered arena
+         * opponents. The recovered controller freezes enemies only. */
+        if(e && e!=s->source && c->runtime->combat->arena_authority)
+            for(i=0;i<c->runtime->combat->player_count;++i)
+                if(e==&c->runtime->combat->players[i]->player->entity)eligible=1;
+        if(!eligible || (e->body.flags&0x21) ||
            ssa_combat_scope_health(c->scope,e,&health)<0 || health<=0) {
             out->target=NULL;out->marker=0x69696969;
         }
@@ -234,7 +242,7 @@ static int shotgun(WeaponCall *c,const SsaWeaponController *s,const SsaWeaponEve
      * hit statistics and the original difficulty/reward/death pipeline. */
     for(i=0;i<count;++i){
         if(r->combat->damage->shot_hit_count)*r->combat->damage->shot_hit_count+=targets[i].count-1;
-        if(ssa_combat_scope_damage(c->scope,targets[i].entity,s->source,NULL,targets[i].count*5)<0)return -1;
+        if(ssa_combat_scope_hitscan(c->scope,targets[i].entity,s->source,3,targets[i].count*5)<0)return -1;
     }
     return 0;
 }
@@ -247,19 +255,48 @@ static int event(void *context,const SsaWeaponController *s,SsaWeaponEvent *e) {
         c->shotgun_done=1;return shotgun(c,s,e);
     }
     if(r->projectiles && e->kind==SSA_WEAPON_PROJECTILE_CREATE){
-        int prion=e->args[0]==0x69 && r->projectiles->ballistic_player_prion;
-        if(prion){
-            e->args[2]=0;
+        int muzzle=(e->args[0]==0x65 && r->projectiles->ballistic_player_rockets) ||
+            (e->args[0]==0x69 && r->projectiles->ballistic_player_prion) ||
+            (e->args[0]==0x67 && r->projectiles->ballistic_player_cannon);
+        if(muzzle){
+            /* Common view-weapon muzzle. Keep the original near-wall
+             * shortening for rockets/cannon; apply the same clearance to Prion. */
+            int32_t distance=0x500000;
+            if(s->aim.fraction<INT32_MAX){
+                int32_t range=attack_range(r,s->control->current,(int32_t)r->rules->range[s->control->current-1]*65536);
+                if(!r->player->runtime->free_aim && (uint16_t)e->args[4]!=s->heading)range/=2;
+                int64_t hit=(int64_t)range*s->aim.fraction/65536;
+                if(hit>=0 && hit<=0x63ffff)distance=(int32_t)(hit-hit/4);
+            }
+            e->args[1]=distance;
+            /* Eight units to the view's right at the normal80-unit launch.
+             * Retract both offsets together when close to an obstacle. */
+            e->args[2]=distance/10;
             /* Original no-target autoaim probes can leave CREATE heading
              * offset by512 even at level pitch. Launch on the actual sight
              * heading, retaining the controller's selected aiming slope. */
             e->args[4]=s->heading;
         }
-        if(r->player->runtime->free_aim || prion){
+        if(r->player->runtime->free_aim || muzzle){
             int32_t sine,cosine;SsaPlayerRuntime *player=r->player->runtime;
             ssa_sincos(player->tables,(uint16_t)player->pitch,&sine,&cosine);
             e->args[1]=(int32_t)((int64_t)e->args[1]*cosine/65536);
             e->args[3]=(int32_t)((int64_t)player->camera.eye_z-s->source->body.z+(int64_t)e->args[1]*e->args[5]/65536);
+            if(muzzle)e->args[3]-=32*65536; /* View weapon below the sight line. */
+            if(muzzle && s->aim.target && r->projectiles->weapon_bounds[0].height){
+                int32_t hs,hc;int64_t distance,slope;
+                /* A sized shot starts below the sight ray. Converge back onto
+                 * that ray at its detected target instead of travelling32 units
+                 * low forever (and clipping the floor before a low target).
+                 * Keep the launch anchor and aim point, including free pitch. */
+                ssa_sincos(player->tables,(uint16_t)e->args[4],&hs,&hc);
+                distance=(((int64_t)s->aim.target->body.x-s->source->body.x)*hs+
+                          ((int64_t)s->aim.target->body.y-s->source->body.y)*hc)/65536-e->args[1];
+                if(distance>=65536){
+                    slope=(int64_t)e->args[5]+INT64_C(32)*65536*65536/distance;
+                    e->args[5]=slope>INT32_MAX?INT32_MAX:slope<INT32_MIN?INT32_MIN:(int32_t)slope;
+                }
+            }
         }
     }
     if(r->projectiles && (e->kind==SSA_WEAPON_PROJECTILE_CREATE ||
@@ -294,7 +331,9 @@ static int event(void *context,const SsaWeaponController *s,SsaWeaponEvent *e) {
             if(!health) return 0;
         }
         if(c->ops->impact(c->ops->context,r,&hit)<0) return -1;
-        return hit.target ? ssa_combat_scope_damage(c->scope,hit.target,s->source,NULL,amount) : 0;
+        if(hit.target)amount=ssa_enemy_balance_boss_hit(r->combat->damage->arena_mode?0:r->combat->damage->alternate_balance,
+            ssa_combat_difficulty(r->combat->damage),hit.target->type,s->control->current,amount);
+        return hit.target ? ssa_combat_scope_hitscan(c->scope,hit.target,s->source,s->control->current,amount) : 0;
     }
     if(e->kind==SSA_WEAPON_EXPLOSION)
         return ssa_combat_scope_explode(c->scope,s->source,s->source,NULL,
@@ -307,6 +346,11 @@ static unsigned automatic_ticks(SsaWeaponRuntime *r,const SsaWeaponGame *g) {
     int chainsaw=w==1 && r->clocked_chainsaw==SSA_CHAINSAW_GBA_CADENCE;
     uint64_t clock=(uint64_t)16777216*(w==5 && r->double_minigun?2u:1u);
     unsigned refreshes=chainsaw?SSA_CHAINSAW_GBA_REFRESHES:r->automatic_period;
+    /* Discrete cadence retains its rational remainder between shots. */
+    if(!clocked){
+        if(w!=r->automatic_weapon){r->automatic_phase=0;r->automatic_weapon=w;}
+        return 0;
+    }
     if(chainsaw)clock*=SSA_CHAINSAW_GBA_INTERVALS;
     if(w!=r->automatic_weapon || !(s->held&1) || !s->source_health ||
        !s->inventory->ammo[w-1] || !(s->control->flags&0x400)){
@@ -339,6 +383,25 @@ static unsigned automatic_ticks(SsaWeaponRuntime *r,const SsaWeaponGame *g) {
     r->automatic_remaining=r->automatic_period;
     return ticks;
 }
+static void discrete_cooldown(SsaWeaponRuntime *r,unsigned weapon) {
+    unsigned animation=r->object.animation,refreshes=r->automatic_period;
+    if(!r->automatic_gba_clock || !refreshes || r->rules->continuous[weapon-1] ||
+       (weapon==2 && (r->double_colt || r->colt_pair || r->alternate_shotgun)) || (weapon==3 && r->alternate_shotgun) ||
+       animation>=SSA_WEAPON_ANIMATION_COUNT)return;
+    /* ROM animation advances by elapsed VBlanks, but its controller can only
+     * observe completion on the next original frame. Quantize the ROM duration
+     * to the measured seven-refresh frame, then retain that extra frame.
+     * Keep animation smooth at60Hz; only admission of the next shot is gated. */
+    unsigned duration=(r->animations->lengths[animation]-1u)*r->rules->period[weapon-1];
+    if(weapon==8 && duration<120)duration=120;
+    unsigned interval=((duration+refreshes-1)/refreshes+1)*refreshes;
+    uint64_t numerator=(uint64_t)interval*280896*60;
+    uint64_t previous=r->automatic_phase;
+    unsigned ticks=(unsigned)((previous+numerator+16777215)/16777216-(previous+16777215)/16777216);
+    r->automatic_phase=(previous+numerator)%16777216;
+    /* Controller starts an animation one tick before committing its attack. */
+    r->controller.cooldown[weapon-1]=(uint16_t)(ticks-1);
+}
 static int run(void *context,SsaCombatScope *scope) {
     WeaponCall *c=context;SsaWeaponRuntime *r=c->runtime;
     SsaWeaponController *s=&r->controller;SsaWeaponControl *w=s->control;
@@ -346,6 +409,10 @@ static int run(void *context,SsaCombatScope *scope) {
     uint8_t *previous_kills=d->credited_kills;
     SsaPlayerSpawn *p=r->player->runtime->player;size_t i;int result=-1;
     unsigned pending,held=s->held,coast=0,button_near=0;uint32_t previous_shots,was_firing;
+    uint8_t players=c->game->players;
+    /* Keep actual team bindings; project only this controller's campaign math
+     * (notably continuous damage) through the original single-player branch. */
+    if(r->combat->coop_campaign)c->game->players=1;
     c->scope=scope;
     d->source=s->source;d->credit_player=s->source->player_index+1;
     d->shot_hit_count=&r->hits[w->current-1];
@@ -400,6 +467,18 @@ static int run(void *context,SsaCombatScope *scope) {
         if(r->fire_inhibited || ((r->switch_blocked || r->double_colt) && w->requested!=w->current))s->held&=(uint16_t)~1u;
         if(r->alternate_shotgun && w->current==3 && w->requested!=3)s->held&=(uint16_t)~1u;
         was_firing=w->flags&0x400;
+        /* Sixteen-player arenas/co-op can exhaust the original shared pool.
+         * Finish this attempted projectile shot as an empty gesture instead
+         * of reaching the recovered constructor's required allocation. Do
+         * not spend ammo, report a shot, or retain a click for delayed fire.
+         * Ordinary recovered/single-player callers keep their contract. */
+        if((r->combat->arena_authority || r->combat->coop_campaign) && r->projectiles && was_firing &&
+           !(w->flags&0x1000) && (w->current==6 || w->current==7 || w->current==10) &&
+           (r->combat->spawn->pool.active_count>=100 ||
+            r->trace.world->entity_count>=r->trace.world->capacity)){
+            w->flags|=0x1000;
+            r->fire_pending_weapon=r->time_strike_empty_pending=0;
+        }
         if(r->finish_fire_before_switch && w->requested!=w->current && (w->flags&0x400)){
             if(r->rules->continuous[w->current-1]){
                 if(!r->switch_wait){
@@ -461,12 +540,11 @@ static int run(void *context,SsaCombatScope *scope) {
     }
     result=0;
 done:
+    c->game->players=players;
     s->held=held;sync(r);d->credit_player=0;d->shot_hit_count=NULL;d->credited_kills=previous_kills;
     return result;
 }
-static int step_once(SsaWeaponRuntime *r,SsaWeaponGame *game,uint16_t held,
-    uint16_t pressed,const SsaWeaponRuntimeOps *ops) {
-    WeaponCall c={r,game,ops,NULL,0,0};int result;
+static int step_valid(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops) {
     if(!idle(r) || r->automatic_period>255 || r->automatic_gba_clock>1 || r->double_minigun>1 ||
        r->clocked_chainsaw>SSA_CHAINSAW_GBA_CADENCE || r->double_chainsaw>1 || r->chainsaw_range>32767 ||
        (r->clocked_chainsaw==SSA_CHAINSAW_GBA_CADENCE && !r->automatic_gba_clock) ||
@@ -477,7 +555,50 @@ static int step_once(SsaWeaponRuntime *r,SsaWeaponGame *game,uint16_t held,
        r->player->weapon.current<1 || r->player->weapon.current>10 ||
        r->object.owner!=r->controller.source->player_index+1 ||
        !r->combat->damage || (!r->credited_kills && game->players>1) ||
-       r->combat->damage->local_player>=r->combat->player_count) return -1;
+       r->combat->damage->local_player>=r->combat->player_count) return 0;
+    return 1;
+}
+static int campaign_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops,unsigned attacks) {
+    if(!step_valid(r,game,ops))return 0;
+    const SsaInventory *v=&r->player->runtime->player->inventory;
+    if(r->player->weapon.requested<1 || r->player->weapon.requested>10 ||
+       (!(attacks&(1u<<(r->player->weapon.current-1))) &&
+        ((r->player->weapon.flags|r->player->runtime->player->motion.movement.weapon_flags)&0x1400)) ||
+       (attacks?((r->controller.held|r->controller.pressed)&~1u):r->controller.held|r->controller.pressed) ||
+       r->fire_pending_weapon>10 || (r->fire_pending_weapon && !(attacks&(1u<<(r->fire_pending_weapon-1)))) || (r->time_strike_empty_pending && !(attacks&0x100)) ||
+       ((!r->combat->coop_campaign || !r->alternate_shotgun) && (r->colt_pair_pending || r->double_colt || r->alternate_shotgun || r->shotgun_animating)) ||
+       r->player->life_game.input_state==3 || v->pending_count>SSA_PENDING_WEAPON_CAPACITY ||
+       r->interaction.map!=r->trace.world->collision.map || !r->interaction.visited || !r->interaction.special_lines ||
+       r->interaction.line_capacity<r->interaction.map->line_count)return 0;
+    for(unsigned i=0;i<v->pending_count;++i)if(v->pending_weapons[i]<1 || v->pending_weapons[i]>10)return 0;
+    SsaWeaponObject object=r->object;
+    return ssa_weapon_animation_step(&object,r->animations,game->flags,game->ticks)>=0;
+}
+int ssa_weapon_runtime_passive_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops) {
+    return campaign_ready(r,game,ops,0);
+}
+int ssa_weapon_runtime_hitscan_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops) {
+    return campaign_ready(r,game,ops,0x1f);
+}
+int ssa_weapon_runtime_rockets_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops) {
+    return campaign_ready(r,game,ops,0x3f);
+}
+int ssa_weapon_runtime_cannon_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops) {
+    return campaign_ready(r,game,ops,0x23f);
+}
+int ssa_weapon_runtime_bomb_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops,unsigned projectiles) {
+    return projectiles<=1 && campaign_ready(r,game,ops,projectiles?0x2bf:0x9f);
+}
+int ssa_weapon_runtime_strike_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops,unsigned projectiles) {
+    return projectiles<=1 && campaign_ready(r,game,ops,projectiles?0x3bf:0x9f);
+}
+int ssa_weapon_runtime_prion_ready(const SsaWeaponRuntime *r,const SsaWeaponGame *game,const SsaWeaponRuntimeOps *ops,unsigned projectiles,unsigned prion) {
+    return projectiles<=1 && prion<=projectiles && campaign_ready(r,game,ops,prion?0x3ff:projectiles?0x3bf:0x9f);
+}
+static int step_once(SsaWeaponRuntime *r,SsaWeaponGame *game,uint16_t held,
+    uint16_t pressed,const SsaWeaponRuntimeOps *ops) {
+    WeaponCall c={r,game,ops,NULL,0,0};int result;uint32_t shots_before[10];unsigned i;
+    if(!step_valid(r,game,ops))return -1;
     /* F150 runs before122AC: paused objects retain visibility; input-state3
      * objects still refresh it. Display-local index differs from motion index. */
     if(game->flags&1){r->fire_pending_weapon=r->time_strike_empty_pending=r->colt_pair_pending=0;return 0;}
@@ -509,7 +630,12 @@ static int step_once(SsaWeaponRuntime *r,SsaWeaponGame *game,uint16_t held,
     }
     r->updating=1;r->player->updating=1;
     r->controller.held=held;r->controller.pressed=pressed;
+    memcpy(shots_before,game->shots,sizeof shots_before);
     result=ssa_combat_scope_run(r->combat,ops->combat,run,&c);
+    for(i=0;i<10;++i){
+        if(result>=0 && game->shots[i]!=shots_before[i])discrete_cooldown(r,i+1);
+        r->shot_serial+=game->shots[i]-shots_before[i];
+    }
     r->player->updating=0;r->updating=0;return result;
 }
 int ssa_weapon_runtime_step(SsaWeaponRuntime *r,SsaWeaponGame *game,uint16_t held,

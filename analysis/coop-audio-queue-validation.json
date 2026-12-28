@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "date": "2026-12-07",
+  "native": "PASS audio queue: 33 cases, 6000 pump cycles, 2356354 compared frames, 24192 rejected reentries; retained buffers, gain, epochs, detach, pause and injected failures",
+  "scope": "Real queue implementation with detached session and sink doubles; not gameplay/device execution.",
+  "source_sha256": {
+    "src/coop_audio_device.c": "e1e25961dbcc9174c8a1ba20664bbc8507f0fbf09ed7684b7ebe97ace63d04b8",
+    "include/ssa/coop_audio_device.h": "9873d5b3d55447ba9a1cc088352288fd0250f31bbc18876e7c869628208e1f89",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "tests/test_coop_audio_queue.c": "8fa317911be112a0ca94f585a8782764bbd7a976ff894b93e0a9baf64bd49ccc",
+    "tests/test_coop_audio_queue.py": "155cc23540b403a7e7da99472805c9d45a3c77cfa1f80c58337fdfe368e2098b"
+  }
+}

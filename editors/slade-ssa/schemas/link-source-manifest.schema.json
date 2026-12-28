@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA static campaign source manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "title",
+    "release",
+    "dependencies",
+    "requiredCapabilities",
+    "assets",
+    "overrides",
+    "editor"
+  ],
+  "properties": {
+    "format": {
+      "const": "ssa.mod"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+      "not": {
+        "const": "base"
+      }
+    },
+    "title": {
+      "type": "string"
+    },
+    "release": {
+      "$ref": "#/$defs/release"
+    },
+    "dependencies": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "release"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,47}$"
+          },
+          "release": {
+            "$ref": "#/$defs/release"
+          }
+        }
+      }
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "indexed-world-v1",
+          "static-maps-v1",
+          "linear-campaign-v1",
+          "static-sprites-v1",
+          "masked-portals-v1",
+          "xm-music-v1",
+          "campaign-presentation-v1",
+          "original-gameplay-v1",
+          "sector-movers-v1",
+          "use-switches-v1",
+          "architecture-v1",
+          "sector-tree-v1",
+          "sector-teleports-v1",
+          "wide-coordinates-v1",
+          "region-events-v1",
+          "decorative-sprites-v1",
+          "event-music-v1",
+          "campaign-sounds-v1",
+          "ambient-emitters-v1"
+        ]
+      }
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "editor": {
+      "type": "object"
+    },
+    "soundtrack": {
+      "type": "object",
+      "maxProperties": 24,
+      "propertyNames": {
+        "pattern": "^music/(11[0-9]|12[0-9]|13[0-3])$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,47}:[a-z0-9_-]+(?:/[a-z0-9_-]+)*$"
+      }
+    }
+  },
+  "$defs": {
+    "release": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}:[a-z0-9_-]+(?:/[a-z0-9_-]+)*$"
+    }
+  }
+}

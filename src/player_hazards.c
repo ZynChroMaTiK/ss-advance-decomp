@@ -37,9 +37,13 @@ int ssa_player_interaction_query_at(SsaMapCollision *c,const SsaEntity *e,int32_
     if (!c || !(m=c->map) || !e || !c->visited || !c->special_lines ||
         m->line_count>c->line_capacity || e->radius<0 || m->size<0x48 ||
         !(blocks=record(m,m->blockmap,0,8))) return -1;
-    /* 0429C computes destination-sector heights, but no caller uses them.
-     * Validate that lookup, while exposing only the contacts as our contract. */
-    if (ssa_map_sector(m,x,y)<0) return -1;
+    /* 0429C computes unused destination heights. BSP leaves cover the whole
+     * plane, but indexed maps contain only their authored interior: the reach
+     * probe can legitimately end behind a wall. Still collect crossed special
+     * lines so boundary switches remain usable. */
+    if (m->sector_tree) {
+        if (!m->sector_bounds || m->node_count+1!=m->leaf_count) return -1;
+    } else if (ssa_map_sector(m,x,y)<0) return -1;
     r=e->radius;
     b.left=sub(x,r); b.right=add(x,r); b.bottom=sub(y,r); b.top=add(y,r);
     if (e->body.x<x) b.left=sub(b.left,sub(x,e->body.x));
@@ -53,6 +57,8 @@ int ssa_player_interaction_query_at(SsaMapCollision *c,const SsaEntity *e,int32_
     ox=(int32_t)s16(blocks)*65536; oy=(int32_t)s16(blocks+2)*65536;
     left=asr(sub(b.left,ox),23); right=asr(sub(b.right,ox),23);
     bottom=asr(sub(b.bottom,oy),23); top=asr(sub(b.top,oy),23);
+    if(m->wide_coordinates){left=ssa_map_wide_block(b.left,ox);right=ssa_map_wide_block(b.right,ox);
+        bottom=ssa_map_wide_block(b.bottom,oy);top=ssa_map_wide_block(b.top,oy);}
     if (left<0) left=0;
     if (bottom<0) bottom=0;
     if (right>=width) right=width-1;
@@ -61,11 +67,13 @@ int ssa_player_interaction_query_at(SsaMapCollision *c,const SsaEntity *e,int32_
     memset(c->visited,0,m->line_count);
     for (bx=left;bx<=right;++bx) for (by=bottom;by<=top;++by) {
         size_t cursor=(size_t)u16(blocks+8+((size_t)by*(unsigned)width+(unsigned)bx)*2)+1;
+        size_t grid=(size_t)by*(unsigned)width+(unsigned)bx;
+        uint32_t local=m->block_offsets?m->block_offsets[grid]:0;
         for (;;) {
             const uint8_t *line,*v;
             uint16_t index;
-            if (cursor>=words) return -1;
-            index=u16(blocks+cursor++*2);
+            if(m->block_offsets){if(local==m->block_offsets[grid+1])break;index=m->block_lines[local++];}
+            else{if (cursor>=words) return -1;index=u16(blocks+cursor++*2);}
             if (index==UINT16_MAX) break;
             if (index>=m->line_count) return -1;
             if (c->visited[index]) continue;
@@ -99,6 +107,7 @@ int ssa_player_hazard_sample(const SsaMapAssets *m,const SsaEntity *e,const SsaP
     x=dx[n]<0 ? sub(e->body.x,r) : dx[n]>0 ? add(e->body.x,r) : e->body.x;
     y=dy[n]<0 ? sub(e->body.y,r) : dy[n]>0 ? add(e->body.y,r) : e->body.y;
     sector=ssa_map_sector(m,x,y);
+    if (sector<0 && m->sector_tree && m->sector_bounds) return 0;
     if (sector<0) return -1;
     for (i=0;i<g->hazard_count;++i) if (g->hazard_sectors[i]==sector) return 1;
     return 0;
@@ -110,7 +119,8 @@ int ssa_player_hazards_apply(SsaPlayerHazards *p,const SsaMapAssets *m,const Ssa
     if (!p || !p->entity || !p->inventory || !valid_game(g) || !m ||
         p->entity->sector<0 || p->entity->sector>=m->sector_count ||
         !(sector=record(m,m->sectors,(size_t)p->entity->sector,20))) return -1;
-    if ((sector[10]==255 || (sector[10]==35 && g->level_counter>5)) &&
+    if (((sector[10]==255 && g->floor_policy!=2) ||
+         (sector[10]==35 && g->level_counter>5 && !g->floor_policy)) &&
         asr(p->entity->body.z,16)==s16(sector)) kill(p->inventory);
     sample=ssa_player_hazard_sample(m,p->entity,g);
     if (sample<0) return -1;

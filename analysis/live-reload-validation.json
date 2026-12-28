@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "scope": "current-map indexed artwork, explicit restart boundary",
+  "native": "PASS atomic rejection; full runtime state and pointers; walls/fences/mips/scenery/sky; animation clocks; three renderers; campaign ownership and retry\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU",
+  "animated_native": "PASS atomic rejection; full runtime state and pointers; walls/fences/mips/scenery/sky; animation clocks; three renderers; campaign ownership and retry\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU",
+  "incompatible_cases": 4,
+  "campaign_metadata_rejections": 3,
+  "invalid_cases": 1,
+  "prepared_generation_leases": true,
+  "browser_source_receipt": true,
+  "frontend": "PASS hidden WM_KEYDOWN F5, explicit preview restart, native source compilation, active audio ownership, SSAMENU3 browser reload and clock reset\nMod reload: Artwork reloaded. Gameplay and animation progress preserved.\nMod reload: Changes require a level restart. Ctrl+F5 reloads and restarts.\nMod reload: Reloaded preview and restarted level.\nMod reload: Reload failed; running level kept. Check compiler diagnostics.\nMod cache: prepared C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\live-reload\\tmp5vx0j5z8\\local\\SeriousSamAdvance\\Cache\\Mods\\.prepared-v2\\reload\\d6dd12e82aa16e51276deea1f0d7333bdf0792ab7e383b5ff984bd484bc89764\\content.bin\n\nMod reload: Original replacements changed. Restart Play Mod or reload the Mods catalogue.\nMod cache: reused C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\live-reload\\tmp5vx0j5z8\\local\\SeriousSamAdvance\\Cache\\Mods\\.prepared-v2\\reload\\d6dd12e82aa16e51276deea1f0d7333bdf0792ab7e383b5ff984bd484bc89764\\content.bin\n\nMod reload: Artwork reloaded. Gameplay and animation progress preserved.\nMod cache: reused C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\live-reload\\tmp5vx0j5z8\\local\\SeriousSamAdvance\\Cache\\Mods\\.prepared-v2\\reload\\d6dd12e82aa16e51276deea1f0d7333bdf0792ab7e383b5ff984bd484bc89764\\content.bin\n\nMod reload: Artwork reloaded. Gameplay and animation progress preserved.",
+  "packed_frontend": "PASS hidden WM_KEYDOWN F5, explicit preview restart, native source compilation, active audio ownership, SSAMENU3 browser reload and clock reset\nMod reload: Artwork reloaded. Gameplay and animation progress preserved.\nMod reload: Changes require a level restart. Ctrl+F5 reloads and restarts.\nMod reload: Reloaded preview and restarted level.\nMod reload: Reload failed; running level kept. Check compiler diagnostics.\nMod cache: reused C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\live-reload\\tmp5vx0j5z8\\local\\SeriousSamAdvance\\Cache\\Mods\\.prepared-v2\\reload\\d6dd12e82aa16e51276deea1f0d7333bdf0792ab7e383b5ff984bd484bc89764\\content.bin\n\nMod reload: Original replacements changed. Restart Play Mod or reload the Mods catalogue.\nMod cache: reused C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\live-reload\\tmp5vx0j5z8\\local\\SeriousSamAdvance\\Cache\\Mods\\.prepared-v2\\reload\\d6dd12e82aa16e51276deea1f0d7333bdf0792ab7e383b5ff984bd484bc89764\\content.bin\n\nMod reload: Artwork reloaded. Gameplay and animation progress preserved.\nMod cache: reused C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\live-reload\\tmp5vx0j5z8\\local\\SeriousSamAdvance\\Cache\\Mods\\.prepared-v2\\reload\\d6dd12e82aa16e51276deea1f0d7333bdf0792ab7e383b5ff984bd484bc89764\\content.bin\n\nMod reload: Artwork reloaded. Gameplay and animation progress preserved.",
+  "roadmap_entry": 13,
+  "entry_status": "complete within documented artwork boundary",
+  "retained_delivered": 15,
+  "backend_files": 54,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "ssa_native_game.exe": "d1f7dcd412ca01462c4a02c1635f7b5f68fbc9b0dbe6dd090e8a8837a434d9a7",
+    "ssa_live_reload_check.exe": "8e8f3c98dd566f0df40c6dcc1591a4e21e085917c5b46ce22025b4d8a1cddef3",
+    "ssa_live_reload_win32_check.exe": "fe3a10642f31c0e3eba5bd9199e6a1f18e8ab0956daf9b30da7a34b441c59d88"
+  }
+}

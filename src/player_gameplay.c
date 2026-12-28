@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/player_gameplay.h"
 #include <string.h>
 
@@ -64,9 +65,9 @@ static int life_event(void *context, SsaPlayerLifecycle *life,
 static int select_spawn(void *context, SsaPlayerLifecycle *life,
                         SsaPlayerLifecycleGame *game, SsaSpawnMarker *out) {
     GameplayStep *s = context;
-    SsaRespawnPosition positions[4];
+    SsaRespawnPosition positions[SSA_MAX_PLAYERS];
     unsigned i;
-    if (!game->player_count || game->player_count > 4 ||
+    if (!game->player_count || game->player_count > SSA_MAX_PLAYERS ||
         game->player_count != s->input->motion.player_count) return -1;
     for (i = 0; i < game->player_count; ++i) {
         const SsaEntity *e;

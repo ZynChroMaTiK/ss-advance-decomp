@@ -1,0 +1,53 @@
+{
+  "result": "pass",
+  "date": "2026-12-16",
+  "status": "entry17 partial; admitted UDP relay;17/18 delivered",
+  "results": {
+    "ssa_coop_relay_check.exe": "PASS co-op relay: 559 cases, 2816 canonical UDP batches, 76 guest-ahead observations, 5153 duplicated reliable packets; roster/epoch binding, bounded lookahead, deadlines, malformed messages and legacy isolation",
+    "ssa_coop_relay_session_check.exe": "PASS native UDP relay: 36 teams, 264 observer worlds, 25344 relayed/direct tick comparisons, 528 pause/rejection guards, 792 renderer draws, 456 guest-ahead observations; caller-owned worlds, no production checksum or lifecycle integration"
+  },
+  "source_sha256": {
+    "include/ssa/coop_relay.h": "7f469d478a64ede891db4f8741f8547d4f5cba74c70516a00f19a348a77def3f",
+    "src/coop_relay.c": "b240b6ef837e37ff445a11ca9d44a8e13c1e00d2950bc39abbbe4590377e28bc",
+    "src/coop_agreement.c": "dc040924c9097c635025361329b8e7c8c61172c0f7a86c1efee682545e873008",
+    "src/coop_agreement_internal.h": "1f2e1ccc225794012c46352d47b0c98f79d5aabb735c0dabce738201e918d193",
+    "src/coop_agreement_session.c": "07f3c21f1a68f0a3770148bb4b7fec50c5fe4b0c59d21a464649c38eaade4b47",
+    "include/ssa/coop_agreement.h": "edcc6edc67e872568550ddbd29ba4442fffc6abe5b6e017e29a809ce0fb6b7da",
+    "src/coop_commands.c": "1dc8af2344b0e09fa5b260b3bac32ac3b08e7a1e069c5e18f520a45ed9a2d134",
+    "src/coop_commands_internal.h": "d736dda1f5aff71564bc4c7b32ecb041523b03b4dda9281f22e7ca70529959fd",
+    "include/ssa/coop_commands.h": "7acb64d3cadce0118aab6eb61c576acdb37e8cb4f933afdab0ece787260b9aed",
+    "src/net.c": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+    "include/ssa/net.h": "4451b2c5799f40b47229d93bfce8b0a520645d4048b922184f539cd0f5090995",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "tests/test_coop_relay.c": "079aec1f7c2ed828292fb453f97ab2f3c673a9b1d899e5b47b53c8790b617f13",
+    "tests/test_coop_relay.py": "6cfecfb463f17125557b6b4e4cfc3d1e849dc689a9e8d1f99195a5302ac9c708",
+    "tests/test_coop_relay_session.c": "71593528b692f06faff6941525d6255a90a33e8bb3ec40735dcb0b535e06e221",
+    "tests/net_test_relay.h": "459e8d40fb7ab2251fe5adae6fc995a83ce53b2a05e3cfc075c8f30abbfffa4a",
+    "tests/test_coop_agreement.c": "b6e18d23cf4d0e5c34f31ccbbf2c158884bc39d47a7bd7b166a218af9ebfa241",
+    "tests/test_coop_ranged.c": "432e8d9b701b8108476c192b43be28b635e184077e36e51f5fdee0febda59cbf",
+    "scripts/test-coop-relay.py": "4dd4241a4e3cb8beafad36369caafa501faf80d73c7a9219e48b5c9fcc960357",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_relay_check.exe": "d6b528da8c06aeb45e6d65c177937759fb7d6cb3a6ddf0955005535c53b7d4a8",
+    "build\\native-windows\\Release\\ssa_coop_relay_session_check.exe": "c4260eef2e36b36847434d89778e90d96438553a4e9e88183f1b16fdc5cfebcc"
+  },
+  "input_sha256": {
+    "build\\coop-audio-device\\output-0-0.zip": "ed6cf978b9551b5f57c58bcfc3c5e05f038ae600a9e161b150372bd7a5f5272f",
+    "build\\coop-audio-device\\output-0-1.zip": "4144c62d411c3e4d289debb34713bd6385bbc63f850ed0ce0da97b89ace2cf7f",
+    "build\\coop-audio-device\\output-0-2.zip": "8af3acb35d36cbb79abb6b82810673ed0cfe90fea3741e88160314379fe641b6",
+    "build\\coop-audio-device\\output-1-0.zip": "90e81cb0ecef2aa1d9afdb8fb137c08637c775da52bc5d58cd54ee9f1abfd52f",
+    "build\\coop-audio-device\\output-1-1.zip": "b7b1f9844ddbd3d2eb3deb78c1870fdddd78907bdd616b3eea1335f76104fccb",
+    "build\\coop-audio-device\\output-1-2.zip": "145bdecfa8c2e231a3970d3ecb45b835f254693b1f9ac3a61b06b3d7715d8ac5",
+    "build\\coop-audio-device\\output-2-0.zip": "8cd8d22cd1ba391216c3fdf5f524afc4f058bb1017621f1f1b8c3db37533ea3a",
+    "build\\coop-audio-device\\output-2-1.zip": "6cb19d661396fbdfc7de7a67d4bb2e712f3314ddaa954f97d5d70cb40e52f501",
+    "build\\coop-audio-device\\output-2-2.zip": "5eee2429f3db3479c8adc1b6d941317effeae931197dfd50d6c12f236506ffd8",
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258"
+  },
+  "limitations": "Private relay owns transport and rounds only; native worlds remain caller-owned. Gate keeps all team worlds and same-observer direct-input references alive through actual loopback UDP admission/exchange; empty-actor movement/event maps, two maps, both FF settings, ROM/full110/sparse55 banks. Synthetic monotonic clocks, controlled pause and host-delay fixtures, dropped DATA/ACK and duplicated reliable packets. Existing partial gameplay fingerprints are test comparisons, not a production cross-peer checksum or independent SP oracle. No automatic live-owner stepping, local input sampler, lifecycle agreement, playable frontend, physical LAN/router/internet or uninterrupted campaign proof. Sanitizers cover portable transport/relay/commands, not full native engine.",
+  "regression_evidence_sha256": {
+    "analysis\\coop-relay-sanitizer-validation.json": "d9f437621addf361c7e5c3c07ba2d08dfa7962fabf4cf7a52bb3475694823a22",
+    "analysis\\coop-commands-validation.json": "eb3764b9139337a0a4702bc5ac2e47e7528345938626f5fcd2073f84d1401c78"
+  }
+}

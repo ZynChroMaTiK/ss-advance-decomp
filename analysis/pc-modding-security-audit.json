@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-27",
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "probes": {
+    "nested-json": {
+      "escaped_exception": "RecursionError",
+      "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+      "catalogue_returned": false
+    },
+    "bad-deflate": {
+      "escaped_exception": "error",
+      "message": "Error -3 while decompressing data: invalid block type",
+      "catalogue_returned": false
+    },
+    "zip-metadata-limit": {
+      "zip_bytes": 2200022,
+      "parsed_entries": [
+        20000
+      ],
+      "peak_python_bytes": 11580047,
+      "rejection": "too many package entries"
+    },
+    "warm-catalogue": {
+      "seconds": 0.16119629994500428,
+      "snapshots": [
+        {
+          "source": "campaign.gro",
+          "files": 50,
+          "bytes": 562860,
+          "seconds": 0.061183700105175376
+        },
+        {
+          "source": "campaign.gro",
+          "files": 50,
+          "bytes": 562860,
+          "seconds": 0.0624381999950856
+        }
+      ]
+    },
+    "installed-snapshot-cost": [
+      {
+        "name": "heritage-graphics.gro",
+        "source_sha256": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d",
+        "files": 3581,
+        "bytes": 7398631,
+        "snapshot_seconds": 6.059069700073451
+      },
+      {
+        "name": "asterion-signal.gro",
+        "source_sha256": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57",
+        "files": 244,
+        "bytes": 9706600,
+        "snapshot_seconds": 0.43358479999005795
+      }
+    ],
+    "filter-zero-png": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mean_seconds": 0.17300443331866214
+    }
+  },
+  "rom_sha256": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+  "source_sha256": {
+    "src/net.c": "3b0fac1012c1082a911a435fb55aa5377ef8678eab423c4d6b153b580cd71a6b",
+    "src/graphics_overrides.c": "42b9422e57152f559dee4b5f776e2f7e835292145fc4d6fbb12f3eadcae35e36",
+    "platform/win32/vulkan_renderer.c": "2bfb2551076d51c5d2c06870681ea4ac9f9b1e65b4734872a9fe5850a35c02ab",
+    "platform/win32/game_mod_browser.inc": "9ca6e38f4c883178b81aa19c31c3c32062c84d244ce658da47779ab25d1b7bef",
+    "editors/slade-ssa/backend/source_mod.py": "23d5ed2e48c3c0bebe632e3480e6123e9c1eb419572bb9def042166a4195026a",
+    "editors/slade-ssa/backend/mod_browser.py": "489f4b8bb4c6fa4fa8ea40cab7d030503f82756b30a42c694094abeeec016777",
+    "editors/slade-ssa/backend/package_resolver.py": "fc52bf403c807989c7b1d832685ef358d2d4a1b7f9798881c2ebe9aa284fb481",
+    "editors/slade-ssa/backend/png_profile.py": "a0e4def6066c50caaa9ccf9e144e83916bcf7746ce3fc6ea570b65120af60e10",
+    "editors/slade-ssa/backend/ssa_tool.py": "5f6236cbeaba8bf3e7c99d525142c63eef0162f69b182ea422b37ae7f3b2bc5a"
+  }
+}

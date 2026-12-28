@@ -1,0 +1,6 @@
+{
+  "result": "passed",
+  "native_malformed_cases": 4,
+  "native": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 4 malformed packages\n",
+  "frontend": "PASS graphics frontend: 2015 checks, ordered layers, campaign preservation, saved order, toggles and renderers\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+}

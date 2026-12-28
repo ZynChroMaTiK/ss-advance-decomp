@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "scope": "focused controls/settings UI",
+  "builds": [
+    "native-windows Release",
+    "native-vulkan-disabled Release"
+  ],
+  "checks_per_build": {
+    "controls_menu": 996,
+    "native_menu": 76990,
+    "controls_frontend": 89,
+    "audio_settings": 46217,
+    "settings_win32": 23905
+  },
+  "previous_sealed_artifacts_unchanged": 352,
+  "evidence": "build/controls-menu-ui-2026-12-26",
+  "visual_review": "captures/overview.png",
+  "full_suite_run": false,
+  "physical_controller_validation": false
+}

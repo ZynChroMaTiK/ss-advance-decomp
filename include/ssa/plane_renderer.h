@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 enum {SSA_PLANE_WIDTH=120,SSA_PLANE_HEIGHT=120,SSA_PLANE_LIMIT=80,
-      SSA_SKY_ROW_BYTES=768,SSA_SKY_SAMPLE_BYTES=768*120};
+      SSA_SKY_ROW_BYTES=768,SSA_SKY_SAMPLE_BYTES=768*120,SSA_SKY_UPPER_ROWS=60};
 /* Exact original252-byte record. Column x is top[x+1]/bottom[x+1]; indices
  * zero and121 represent the left/right sentinel columns -1 and120. */
 typedef struct SsaPlane {
@@ -21,8 +21,18 @@ typedef struct SsaSkyAssets {
     /* Original A98C's complete readable sampling windows. They overlap in
      * ROM; these are not a claim of two independent120-row sky images. */
     uint8_t pixels[2][SSA_SKY_SAMPLE_BYTES];
+    /* New artwork above the original visible60 rows. Keep the original
+     * sampling windows intact for recovered A98C and its ROM comparisons. */
+    uint8_t upper[2][SSA_SKY_ROW_BYTES*SSA_SKY_UPPER_ROWS];
+    unsigned upper_enabled[2];
     unsigned loaded;
 } SsaSkyAssets;
+
+/* Native backdrop row IDs0..119 retain their old meaning;120..179 address
+ * the upper extension. Callers clamp before sampling. */
+static inline const uint8_t *ssa_sky_row_pixels(const SsaSkyAssets *s,unsigned family,unsigned row)
+{return row<120?s->pixels[family]+row*SSA_SKY_ROW_BYTES:
+    s->upper[family]+(row-120)*SSA_SKY_ROW_BYTES;}
 typedef struct SsaPlaneRenderer {
     int32_t row_starts[SSA_PLANE_HEIGHT];
     uint32_t sky_offset,height_distance;

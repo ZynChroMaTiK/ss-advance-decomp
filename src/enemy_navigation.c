@@ -48,6 +48,12 @@ static uint16_t direction(const SsaMathTables *m,int32_t x,int32_t y,int32_t *di
     *distance=den ? num/den : 0;
     return h;
 }
+static uint16_t point_direction(const SsaMathTables *m,int32_t x,int32_t y,int32_t tx,int32_t ty,int wide,int32_t *distance){
+    int64_t dx=((int64_t)x-tx)/65536,dy=((int64_t)y-ty)/65536;unsigned shifts=0;uint16_t heading;
+    if(!wide)return direction(m,high(sub(x,tx)),high(sub(y,ty)),distance);
+    while(dx< -16383 || dx>16383 || dy< -16383 || dy>16383){dx/=2;dy/=2;++shifts;}
+    heading=direction(m,(int32_t)dx,(int32_t)dy,distance);*distance*=1u<<shifts;return heading;
+}
 int ssa_enemy_navigation_step(SsaEnemyNavigation *n,SsaEntity *player,
                              const SsaMathTables *m,unsigned ticks,
                              int32_t factor,const SsaEnemyNavigationOps *o) {
@@ -76,8 +82,8 @@ int ssa_enemy_navigation_step(SsaEnemyNavigation *n,SsaEntity *player,
     cf=e->type==0xcf && near==e;
     if(n->phase==0) {
         n->navigation_flags|=1;
-        n->desired_facing=(uint8_t)(direction(m,high(sub(e->body.x,player->body.x)),
-                                   high(sub(e->body.y,player->body.y)),&distance)>>8);
+        n->desired_facing=(uint8_t)(point_direction(m,e->body.x,e->body.y,player->body.x,player->body.y,
+                                   e->owner && e->owner->collision.map->wide_coordinates,&distance)>>8);
         if(o->turn(o->context,n,0x10000,&delta)<0) goto done;
         ssa_sincos(m,n->heading,&s,&c);
         x=add(e->body.x,bits((uint32_t)s*(uint32_t)(int32_t)s16(n->distance)));
@@ -93,8 +99,8 @@ int ssa_enemy_navigation_step(SsaEnemyNavigation *n,SsaEntity *player,
     }
     if(n->phase!=1 && n->phase!=2) goto finish;
     n->navigation_flags&=(uint8_t)~1u;
-    n->desired_facing=(uint8_t)(direction(m,high(sub(e->body.x,bits((uint32_t)n->waypoint_x<<16))),
-                                   high(sub(e->body.y,bits((uint32_t)n->waypoint_y<<16))),&distance)>>8);
+    n->desired_facing=(uint8_t)(point_direction(m,e->body.x,e->body.y,bits((uint32_t)n->waypoint_x<<16),bits((uint32_t)n->waypoint_y<<16),
+                                   e->owner && e->owner->collision.map->wide_coordinates,&distance)>>8);
     if(n->phase==2) n->distance=(uint16_t)distance;
     if(o->turn(o->context,n,0x10000,&delta)<0) goto done;
     delta=abs32(delta);
@@ -138,7 +144,7 @@ int ssa_enemy_path_query(SsaEnemyPath *p,const SsaMathTables *m,int32_t x0,
     p->updating=1;
     half=bits(((uint32_t)radius>>1)|(radius<0?0x80000000u:0));
     radius=add(radius,half);
-    h=(uint16_t)(direction(m,high(sub(x1,x0)),high(sub(y1,y0)),&dist)+0x4000);
+    h=(uint16_t)(point_direction(m,x1,y1,x0,y0,p->wide_coordinates,&dist)+0x4000);
     ssa_sincos(m,h,&s,&c);
     ox=fixed(s,radius); oy=fixed(c,radius);
     ex=mode?bits((uint32_t)s<<2):ox; ey=mode?bits((uint32_t)c<<2):oy;

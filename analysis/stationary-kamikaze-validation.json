@@ -1,0 +1,60 @@
+{
+  "result": "pass",
+  "revision": 9,
+  "packages": [
+    "SSACSP13",
+    "SSACOR11"
+  ],
+  "preserved_revision8_packages": [
+    "SSACSP12",
+    "SSACOR10"
+  ],
+  "validation": {
+    "focused-main-final-run": 0,
+    "build-no-vulkan": 0,
+    "kamikaze-no-vulkan": 0,
+    "blast-no-vulkan": 0,
+    "shotgun-no-vulkan": 0,
+    "werebull-no-vulkan": 0,
+    "corpses-main": 0,
+    "frontend-main": 0
+  },
+  "focused_checks": {
+    "kamikaze-main-final": 37048,
+    "kamikaze-no-vulkan": 37048,
+    "blast-main-final": 10627,
+    "blast-no-vulkan": 10627,
+    "shotgun-main-final": 39239,
+    "shotgun-no-vulkan": 39239,
+    "werebull-main-final": 14949,
+    "werebull-no-vulkan": 14949
+  },
+  "sanitizers": {
+    "classic_shotgun": {
+      "code": 0,
+      "stdout": "PASS Classic shotgun: 39239 checks; Original/Enhanced actual fire, six difficulties, horizontal size-scaled impact and lethal motion, pain/dead/boss/other-weapon exclusions, legacy descriptors, both co-op observers and FF settings\n",
+      "stderr": ""
+    },
+    "classic_werebull": {
+      "code": 0,
+      "stdout": "Strengthened horizontal werebull player kick: 26.666641, -40.000000 units/tick\nPASS Classic werebull: 14949 checks; SE1 contact/side direction, inverse size, replacement velocity, horizontal lethal motion, six difficulties, old policy, actual contact victim, both co-op observers/FF and respawn\n",
+      "stderr": ""
+    },
+    "classic_kamikaze": {
+      "code": 0,
+      "stdout": "PASS Classic kamikaze chains: 37048 checks; six difficulties, both pool orders, full/falloff damage, hurt overlap, walls, vertical range and co-op peers\n",
+      "stderr": ""
+    },
+    "classic_blast": {
+      "code": 0,
+      "stdout": "size blast cd radius32 height120: speed 38.599, travel 308.676\nsize blast ce radius64 height140: speed 16.543, travel 132.227\nsize blast cf radius48 height152: speed 20.316, travel 162.402\nsize blast d0 radius25 height90: speed 65.876, travel 526.891\nsize blast d1 radius50 height140: speed 21.175, travel 169.269\nsize blast d2 radius70 height170: speed 12.456, travel 99.533\nsize blast d3 radius48 height210: speed 14.705, travel 117.521\nsize blast d4 radius56 height180: speed 14.705, travel 117.521\nsize blast d5 radius32 height66: speed 70.181, travel 561.319\nsize blast d6 radius90 height138: speed 11.934, travel 95.351\nPASS Classic blast: 10627 checks; old modes, all enemy sizes, lethal/live sprites, walls, FF, both observers and digest state\n",
+      "stderr": ""
+    }
+  },
+  "protected_inputs_unchanged": 525,
+  "prior_shotgun_archive_unchanged": 122,
+  "limitations": [
+    "Controlled SP/co-op fixtures; no physical display/LAN/listening or whole-campaign claim.",
+    "Component sanitizers only; no full-engine sanitizer or FPS claim."
+  ]
+}

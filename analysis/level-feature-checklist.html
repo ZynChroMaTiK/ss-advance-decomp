@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSA · Level feature checklist</title>
+<style>
+:root{font:16px/1.45 "Segoe UI",system-ui,sans-serif;color:#172c36;background:#eef2f3;--green:#096550;--red:#ad392b;--rule:#dce4e5;--muted:#506371}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{padding-bottom:3rem}
+header{background:#12313d;color:#fff;border-top:5px solid #efad54}main,.wrap{max-width:1160px;margin:auto;padding:0 24px}
+header .wrap{padding-block:26px 25px;display:flex;align-items:center;gap:24px;justify-content:space-between}
+small,.kicker,.num,.tag{font-weight:700;font-size:.74rem;letter-spacing:.08em}
+.kicker{color:#ffd08c;text-transform:uppercase}h1{font-size:clamp(1.7rem,4vw,2.55rem);letter-spacing:-.04em;line-height:1.18;margin:5px 0 9px}
+header p{color:#d5e4e9;font-size:.95rem;max-width:700px}
+h2{font-size:1.13rem;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit}button,input[type=search],select{border:1px solid #bfccd1;background:white;color:#173541;border-radius:7px;padding:9px 12px;font-size:.9rem}
+button,select,.choice,input[type=checkbox],summary{cursor:pointer}button{font-weight:600;white-space:nowrap}button:hover,.choice:hover{border-color:#345460;background:#f2f8fa}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #cf7808;outline-offset:3px}
+.primary{background:#efb05e;border-color:#efb05e;color:#193440}.primary:hover{background:#ffca85}
+.tools{background:#fff;position:sticky;top:0;z-index:2;box-shadow:0 2px 7px #082c3814}
+.tools .wrap{padding-block:14px}.row,.filters,.stats,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stats{font-size:.91rem;gap:18px}.stats b{font-variant-numeric:tabular-nums}.green{color:var(--green)}.red{color:var(--red)}.right{margin-left:auto}
+.track{height:4px;border-radius:5px;background:#e5ebed;overflow:hidden;display:flex;margin:10px 0 12px}
+#yes{background:var(--green)}#no{background:var(--red)}
+.filters input{flex:1 1 180px;min-width:130px}.filters select{max-width:100%}
+#save{font-size:.78rem;color:var(--muted)}
+.hint{border-left:4px solid #db9136;background:#fff8eb;padding:12px 17px;margin:21px 0 17px;font-size:.92rem}
+.panel,details{background:white;border:1px solid var(--rule);border-radius:10px;margin-top:13px;overflow:hidden}
+.panel{padding:18px}.panel p,.note{font-size:.9rem;color:var(--muted);margin:5px 0 10px}
+summary{padding:15px 18px;display:flex;align-items:center;gap:12px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:1.2rem;color:var(--muted)}details[open]>summary:after{content:'−'}
+summary:hover,details[open]>summary{background:#f7fafb}summary .num{background:#163c4a;color:white;border-radius:5px;min-width:30px;text-align:center;padding:4px}
+.count{margin-left:auto;font-size:.82rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.desc{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;color:var(--muted);font-size:.86rem}.desc button{padding:5px 9px;font-size:.8rem}
+.feature{display:grid;grid-template-columns:2.1rem 1fr auto;align-items:center;padding:14px 18px;border-top:1px solid var(--rule);gap:10px}
+.feature.keep{background:#f2fbf7}.feature.scrap{background:#fff6f4}.num{color:#617681;font-variant-numeric:tabular-nums}
+.feature p{font-size:.9rem;color:var(--muted);margin-top:3px;max-width:740px}
+.tag{font-size:.72rem;letter-spacing:0;color:#76500d;font-weight:600;display:inline-block;background:#fff0cf;padding:2px 7px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.choices{display:flex;gap:7px}.choice{padding:8px 11px;display:flex;align-items:center;gap:7px;border:1px solid #c7d2d6;border-radius:7px;background:#fff;color:#3a535e;font-size:.9rem;font-weight:600}
+.choice input{height:17px;width:17px;margin:0;accent-color:var(--green)}
+.keep .positive{color:var(--green);border-color:var(--green)}.scrap .negative{color:var(--red);border-color:var(--red)}.negative input{accent-color:var(--red)}
+#warning{background:#fff3de;border-color:#e6bf80}ul{margin:8px 0 0;padding-left:20px;font-size:.91rem}
+textarea{display:block;width:100%;resize:vertical;padding:11px;color:inherit;border:1px solid #b7c7ce;border-radius:6px;margin:10px 0}
+#out{font: .86rem/1.5 Consolas,monospace;background:#f5f8fa}#result,#empty{padding:12px 0}
+.actions{font-size:.88rem;color:var(--muted)}.actions button{padding:6px 10px}.quiet{color:#5a6d74}
+footer{font-size:.83rem;color:#546873;margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:780px){header .wrap{display:block}header button{margin-top:16px}.wrap,main{padding:0 12px}.filters{gap:6px}.filters select,.filters input{flex:1 1 44%;min-width:0}.stats{gap:10px;font-size:.84rem}#save{display:none}.feature{grid-template-columns:1.7rem 1fr;gap:7px;padding:12px}.choices{grid-column:2}.choice{min-height:40px}.desc{flex-wrap:wrap;gap:7px}summary,.desc{padding:12px}.tag{margin:4px 3px 1px 0;display:table}.actions{gap:6px}.right{margin-left:0}.tools .wrap{padding-block:8px}.actions span{width:100%}summary{gap:8px}.count{font-size:.75rem}.track{margin:6px 0 8px}}
+@media(max-height:500px){.tools{position:static}}
+@media print{.tools{position:static}.filters,.actions,button,#save,#review,header button,.desc button{display:none!important}.feature{break-inside:avoid}body,header,header p,.kicker{color:#111;background:#fff}details{overflow:visible}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div>
+<div class="kicker">Serious Sam Advance &nbsp; / &nbsp; Modding review</div>
+<h1>Level feature checklist</h1>
+<p>The December review kept 89 features and retired seven. Existing local choices are preserved. Choose Keep or Scrap to revise this review. Click again to clear a choice. Blank means undecided. This review changes no maps, settings or code.</p>
+</div><button type="button" class="primary" id="reviewBtn">Review &amp; export ↓</button></div></header>
+<div class="tools"><div class="wrap">
+<div class="stats" aria-live="polite"><b id="progress"></b><b class="green" id="kept"></b><b class="red" id="scrapped"></b><span id="left"></span><span id="save" class="right"></span></div>
+<div class="track"><span id="yes"></span><span id="no"></span></div>
+<div class="filters">
+<input type="search" aria-label="Find a feature" id="search" placeholder="Find a feature, e.g. checkpoint">
+<select id="category" aria-label="Section"><option value="">All sections</option></select>
+<select id="filter" aria-label="Filter by choice"><option value="">All choices</option><option value="blank">Undecided</option><option value="keep">Keep</option><option value="scrap">Scrap</option></select>
+<select id="scope" aria-label="Feature scope"><option value="">All features</option><option value="map">Level &amp; campaign</option><option value="karnak">Karnak examples</option></select>
+</div></div></div>
+<main>
+<div class="hint"><b>Checkpoint guide.</b> A retry rebuilds the map from its entry state. Direct campaign launches can save that entry to disk. The Mods menu remembers unlocked levels. Neither mode saves a position halfway through a level.</div>
+<div class="actions"><span id="shown"></span><button class="right" id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="resetView">Clear filters</button><button id="print">Print</button></div>
+<div id="warning" class="panel" hidden><h2>Dependencies to review</h2><ul id="risks"></ul></div>
+<div id="empty" hidden>No matching features. Clear the filters to see the whole list.</div>
+<div id="groups"></div>
+<div class="panel" id="review">
+<h2>Review your choices</h2>
+<p>Gold labels show examples from Karnak Advance 0.7.10. They flag where a change may affect the map. The exported list includes every section, even when filtered.</p>
+<label for="notes"><b>Notes or exceptions</b></label>
+<textarea id="notes" rows="2" placeholder="For example, keep retries but skip the briefing on retry."></textarea>
+<div class="row"><button id="copy" class="primary">Copy choices</button><button id="download">Save text file</button><button id="clear" class="right quiet">Clear decisions</button></div>
+<div id="result" role="status">Paste your choices into the chat or attach the saved file.</div>
+<textarea id="out" readonly rows="8" aria-label="Decisions to send"></textarea>
+</div>
+<footer>Level review record · 19 December 2026 · Includes multiplayer and optional in-game settings in separate sections. Original mechanics appear where custom maps can use or configure them. The 33 previously scrapped ideas, including mid-level saves, remain excluded. One shared indexed world palette and one texture family per scene remain fixed. Tooling and packaging are outside this review.</footer>
+</main>
+<script>
+'use strict';
+const catalogue=`#Checkpoints & retries|These are separate behaviors. There are no placeable checkpoints inside a level.
+entry|Map-entry checkpoint|Record how the player entered the level so a retry can reconstruct that start.
+retry|Single-player death retry|Restart the map from its entry state while lives remain. Enemies and switches reset.|entry
+resume|Resume after closing the game|Direct campaign launches can persist a map-entry checkpoint for the same build. The menu uses unlocks instead.|entry
+unlock|Unlock the next level|Remember completed levels in the mod browser, separately from the original game.
+select|Replay unlocked levels|Pick an unlocked map from the campaign menu and start with its authored equipment.
+teamretry|Team wipe and voted retry|After a full co-op wipe, all players must agree to restart from the accepted entry loadouts.|coop
+revive|Individual co-op respawn|When a teammate survives, press R after the death wait to return at your clear start.|coop
+retain|Keep weapons and ammo on respawn|An individual respawn preserves the current arsenal and ammunition.|revive
+#Campaigns & exits|Choose how a level starts, finishes and connects to the next one.
+campaign|Custom campaigns|Group up to 16 maps in a fixed order, including standalone one-map campaigns.||One map
+title|Level names|Give each map a title for selection and presentation.||Karnak Advance
+start|Player start and facing|Place the starting position and set the initial viewing direction.||Authored start
+loadout|Starting weapons and ammunition|Choose owned weapons, the selected weapon and starting ammo.||Weapons 1 and 2
+vitals|Starting health and armor|Set the player’s health and armor on a fresh entry.||100 health, 0 armor
+carry|Inventory carry or reset|Choose whether normal progression carries equipment or uses the next map’s loadout.|campaign
+score|Score carry|Bring the score, including awarded bonuses, into the next level.|campaign
+sector|Walk-in exits|Finish a level by entering its designated exit sector.
+ankh|Golden Ankh exits|Finish by collecting a placed golden Ankh. The map still needs an exit destination.|pickups|Final goal
+tally|End-of-level results|Show the original time and ammunition bonus counts and completion greeting.
+#World & surfaces|These are custom map options. Keep one texture family and one shared indexed world palette per map.
+geometry|Sector geometry|Build rooms and corridors from walls and connected flat sectors.||Temple layout
+heights|Steps, terraces and windows|Vary floor and ceiling heights for stairs, platforms, sills, lintels and openings.|geometry|Temple windows
+convex|Convex map cells|Replaced by a sector tree that supports concave boundaries and keeps BSP available.|geometry
+wide|Large maps|Extend coordinates and geometry budgets for large sector-tree maps.|geometry|1,834 sectors
+colors|Flat surface colors|Choose indexed colors independently for floors and ceilings.||Painted sectors
+sky|Open sky and original panoramas|Open a ceiling to the selected family’s original sky.||Egypt sky
+panorama|Custom panoramas|Provide a stationary, 360° indexed sky image.|sky
+water|Water sectors|Mark shallow water separately from the floor color.||58 water sectors
+lava|Lava sectors|Mark hazardous surfaces that damage grounded players and enemies.
+#Walls & scenery|Masked artwork has fully transparent holes. Collision has its own rules.
+family|Custom texture families|Name a set of indexed wall materials and assign it to a map.||52 material definitions
+wall|Custom wall artwork|Apply original or authored wall tiles, including upper and lower surfaces.||Temple masonry
+composite|Composite textures|Bake multiple indexed layers into a single material during compilation.
+wallanim|Animated walls|Cycle through wall frames with individual durations and loop settings.
+fence|Masked fences and grilles|Use a two-sided middle texture with transparent index 0.
+block|Blocking fences|Stop movement across the entire line, including visible holes.|fence
+pass|Passable screens|Allow players to walk through a visible masked grille or curtain.|fence
+short|Low railings|Anchor a short fence panel to the floor. Its visual height does not set collision height.|fence
+fenceanim|Animated fences|Use timed masked frames while retaining the line’s collision behavior.|fence
+props|Custom scenery sprites|Place passive decorations with authored artwork, size and orientation.||12 object definitions
+ghost|Nonblocking scenery|Place visual decorations that can be walked through.|props
+solid|Solid scenery|Use a cylinder with a defined radius and height to obstruct movement.|props|Solid props
+views|Directional scenery|Show one of eight sprite views based on the viewing angle.|props|Eight views
+idle|Animated scenery|Run a frame timeline that loops or stops on the final frame.|props|Palm animation
+#Switches, movement & events|Events fire once per map entry. They can combine conditions without general scripting.
+door|Proximity doors|Open near players or enemies and close after the area clears. Set speed, radius and wait.||17 doors
+lift|Moving lifts|Carry riders between two floor heights with adjustable speed and pauses.||1 lift
+switch|Use switches|Press E at an eligible wall panel to activate it once, change its texture and play feedback.||12 switches
+step|Step-mounted switches|Use a lower wall on a stationary step for a switch panel.|switch,wide|Shrine panels
+locks|Locked doors and lifts|Make a mover wait for a switch or event before operating.||Gates and lift
+tele|Teleport sectors|Move a player to a destination position and facing when they enter a sector.
+events|Named one-shot events|Connect a trigger to movers, encounters or audio cues.||41 events
+region|Region triggers|Fire an event when a player enters a rectangular area.|events|25 regions
+switchchain|Switch combinations|Require one or more activated switches for an event.|switch,events|12 switch-linked events
+all|Require all prior events|Wait until every listed event has occurred.|events|4 event rules
+any|Accept any prior event|Allow any one of several listed events to trigger the next action.|events|4 event rules
+delay|Timed events|Wait a set number of gameplay ticks after the event conditions are met.|events
+#Enemies, items & encounters|Use the existing enemy controllers and pickup effects with authored placements.
+enemy|Original enemies and bosses|Place native enemy types and set their position and facing.||5 enemy types
+hp|Enemy health overrides|Adjust starting health without changing the enemy’s AI or attacks.|enemy
+pickups|Original pickups|Place weapons, health, armor, ammunition and supported items.||13 pickup definitions
+groups|Encounter groups|Group enemies or pickups for conditional activation.||35 groups
+enter|Sector-triggered encounters|Latch an encounter when a player enters a selected sector.
+kills|Defeat-count triggers|Activate enemies or reveal items after enough enemies are defeated.||Ankh after 34 defeats
+usespawn|Switch-triggered encounters|Activate an enemy or pickup directly after a switch is used.|switch
+eventspawn|Event-triggered encounters|Wake enemies or reveal pickups after a named event.|events|34 encounter groups
+spawndelay|Delayed enemy and item waves|Wait after the encounter conditions are satisfied.||34 timed groups
+boss|Boss reinforcement phases|Bind two distinct enemy groups to the original boss’s two summon phases.|enemy,groups
+#Story & NETRICSA|These are single-player campaign presentation features. A retry skips the briefing.
+tactical|Tactical briefing|Write the immediate task or route advice for a level.||Temple objectives
+strategic|Strategic briefing|Write background information and longer-term advice.||Temple overview
+journal|Carry original dossier discoveries|Preserve existing weapon and enemy discoveries across normal map transitions.
+intro|Intro cutscene|Show indexed images and scrolling text before the first map.|campaign
+chapter|Chapter interludes|Insert text and image panels after selected nonfinal maps.|campaign
+ending|Ending cutscene|Play a final set of story panels after campaign completion.|campaign
+panel|Story timing and music|Choose panel holds and supported original presentation tracks.
+#Music & sound|Level audio can use the same named events as doors and encounters.
+xm|Per-level tracker music|Assign a custom XM module as the gameplay soundtrack.||Karnak XM
+cue|Music changes and silence|Switch tracks or stop the music on a named event.|events
+hit|One-shot sound cues|Play a custom WAV when an event fires.|events
+ambient|Positional ambient sound|Place one-shot or looping mono sound sources with a radius and distance falloff.
+emitter|Event-controlled emitters|Start or stop a positional sound on a named event.|ambient,events
+originalmusic|Replace original music slots|Use XM for selected original tracks, including supported gameplay cues. This affects the pack.
+originalsfx|Replace original sound effects|Substitute samples while preserving native actions and playback behavior. This affects the pack.
+#Multiplayer levels|Individual respawns and team retries have separate choices in the first section.
+coop|Co-op campaigns|Host or join a campaign for a complete authored roster of 2–16 players.
+starts|Co-op start slots|Place separate starts for the host and each guest on every map.|coop
+shared|Shared campaign progress|Synchronize enemies, movers, pickups, encounters and exits for the team.|coop
+self|Self-damage|Players can damage themselves with their own attacks.|coop
+ff|Friendly fire toggle|Let the team choose whether players can damage teammates.|coop
+votes|Team exit votes|Require agreement from every player to advance or finish.|coop
+arena|Custom competitive arenas|Build competitive maps with authored starts and existing match rules.
+items|Arena pickups|Place supported original pickups for players to collect.|arena
+pads|Arena item spawn pads|Replenish items using one of four original schedules.|arena
+match|Multiplayer content checks|Check matching content before play. Co-op also checks the ROM, rules and simulation.
+#Optional in-game features|These are player or graphics settings, separate from author-controlled level properties.
+automap|In-level automap|Show walls, player and entity markers with zoom where available.
+net|In-game NETRICSA|Consult existing dossiers and map information during play.
+jump|Jumping|Enable optional player jumping in supported modes.
+aim|Vertical aim|Allow manual vertical aiming on supported renderers.
+camera|Third-person view|Switch the local camera in supported modes.
+decals|Surface details|Display floor and ceiling marks, water ripples, glints and shoreline waves.
+reflection|Water reflections|Show reflected scenery on eligible water surfaces.
+rays|Godrays|Render light shafts beneath open skies.
+shadows|Sprite shadows|Display shadows for players, enemies and items.`;
+const $=id=>document.getElementById(id);
+const key='ssa-level-choices-v1';
+const groups=[],items=[],byId=new Map();
+const retired=new Set(['convex','composite','wallanim','pass','short','fenceanim','hp']);
+let choices={},current;
+const pad=n=>String(n).padStart(2,'0');
+for(const line of catalogue.split('\n')){
+  const [id,title,info,links='',example='']=line.split('|');
+  if(id.startsWith('#')){
+    current={name:id.slice(1),desc:title,number:groups.length+1,items:[]};
+    groups.push(current);
+    $('category').add(new Option(current.name,current.number));
+  } else {
+    const item={id,title,info,links:links?links.split(','):[],example,group:current,number:pad(items.length+1)};
+    current.items.push(item);items.push(item);byId.set(id,item);
+  }
+}
+for(const item of items)choices[item.id]=retired.has(item.id)?'scrap':'keep';
+try{
+  const stored=JSON.parse(localStorage.getItem(key)||'{}');
+  if(stored.choices)choices={};
+  for(const item of items){
+    const v=stored.choices?.[item.id];
+    if(v==='keep'||v==='scrap') choices[item.id]=v;
+  }
+  $('notes').value=stored.notes||'';
+}catch{}
+function save(){
+  try{
+    localStorage.setItem(key,JSON.stringify({choices,notes:$('notes').value}));
+    $('save').textContent='Saved in this browser';
+  }catch{$('save').textContent='Use Save text file to keep choices'}
+}
+function matching(i){
+  const q=$('search').value.toLowerCase().trim(),scope=$('scope').value;
+  return (!$('category').value || i.group.number===Number($('category').value)) &&
+    (!$('filter').value || $('filter').value===(choices[i.id]||'blank')) &&
+    (scope!=='karnak'||i.example) && (scope!=='map'||(i.group.number<=8&&!['teamretry','revive','retain'].includes(i.id))) &&
+    [i.number,i.title,i.info,i.example,i.group.name].join(' ').toLowerCase().includes(q);
+}
+function issues(){
+  const notes=[];
+  for(const i of items){
+    if(choices[i.id]!=='keep')continue;
+    for(const id of i.links){
+      if(choices[id]==='scrap')notes.push('“'+i.title+'” is marked Keep but depends on “'+byId.get(id).title+'”, marked Scrap.');
+    }
+  }
+  const remove=id=>choices[id]==='scrap',keep=id=>choices[id]==='keep';
+  if(remove('ankh')&&remove('sector'))notes.push('Both current ways of completing a map are marked Scrap.');
+  if(remove('door')&&remove('lift')&&keep('locks'))notes.push('Locked movers need a door or lift to operate.');
+  if(remove('block')&&remove('pass')&&keep('fence'))notes.push('A masked line needs either blocking or passable movement.');
+  if(remove('starts')&&keep('coop'))notes.push('Co-op needs a separate start for each player.');
+  if(remove('votes')&&keep('coop'))notes.push('Co-op currently advances and finishes by unanimous vote.');
+  if(remove('match')&&(keep('arena')||keep('coop')))notes.push('Networked games require matching content before play.');
+  if(remove('teamretry')&&keep('coop'))notes.push('A full wipe currently requires a voted retry. There is no automatic team respawn.');
+  const affected=items.filter(i=>i.example&&remove(i.id));
+  if(affected.length)notes.push('Review Karnak Advance before removing '+affected.map(i=>'#'+i.number+' '+i.title).join(', ')+'.');
+  return notes;
+}
+function updateReport(){
+  const lines=['SSA level feature review','Leave undecided features unchanged and flag dependencies before making changes.'];
+  for(const [value,name] of [['scrap','SCRAP'],['keep','KEEP']]){
+    const selected=items.filter(i=>choices[i.id]===value);
+    lines.push('',name+' ('+selected.length+')');
+    for(const i of selected)lines.push('- '+i.number+' · '+i.title+' — '+i.info);
+  }
+  lines.push('','UNDECIDED ('+items.filter(i=>!choices[i.id]).length+') — leave unchanged');
+  for(const g of groups){
+    const rest=g.items.filter(i=>!choices[i.id]);
+    if(rest.length)lines.push(g.name+' — '+rest.map(i=>i.number+' '+i.title).join(', '));
+  }
+  const risks=issues();
+  if(risks.length)lines.push('','DEPENDENCIES TO REVIEW',...risks.map(s=>'- '+s));
+  if($('notes').value.trim())lines.push('','MY NOTES',$('notes').value.trim());
+  $('out').value=lines.join('\n');
+}
+for(const g of groups){
+  const block=document.createElement('details');
+  block.open=g.number===1;
+  block.innerHTML='<summary><span class="num">'+pad(g.number)+'</span><span>'+g.name+'</span><span class="count"></span></summary>'+
+    '<div class="desc"><span>'+g.desc+'</span><button>Keep undecided here</button></div>';
+  g.block=block;
+  g.bulk=block.querySelector('button');
+  g.bulk.onclick=()=>{
+    for(const i of g.items)if(!i.el.hidden&&!choices[i.id]) choices[i.id]='keep';
+    refresh();
+  };
+  for(const i of g.items){
+    const row=document.createElement('div');
+    row.innerHTML='<span class="num">'+i.number+'</span><div><b>'+i.title+'</b>'+
+      (retired.has(i.id)?'<span class="tag">Retired</span>':'')+
+      (i.example?'<span class="tag">Karnak · '+i.example+'</span>':'')+
+      '<p>'+i.info+'</p></div><div class="choices"></div>';
+    i.el=row;
+    for(const v of ['keep','scrap']){
+      const label=document.createElement('label'),cb=document.createElement('input');
+      label.className='choice '+(v==='keep'?'positive':'negative');
+      const name=v==='keep'?'Keep':'Scrap';
+      cb.type='checkbox';cb.setAttribute('aria-label',name+' '+i.title);
+      cb.onchange=()=>{
+        if(cb.checked)choices[i.id]=v;
+        else delete choices[i.id];
+        refresh();
+      };
+      i[v]=cb;label.append(cb,name);row.querySelector('.choices').append(label);
+    }
+    block.append(row);
+  }
+  $('groups').append(block);
+}
+function refresh(open=false){
+  let visible=0,kept=0,scrapped=0;
+  for(const g of groups){
+    let done=0,shown=0,undecided=0;
+    for(const i of g.items){
+      const v=choices[i.id];
+      i.el.hidden=!matching(i);
+      if(!i.el.hidden){shown++;if(!v)undecided++}
+      if(v)done++;
+      i.keep.checked=v==='keep';i.scrap.checked=v==='scrap';
+      if(i.keep.checked)kept++;
+      if(i.scrap.checked)scrapped++;
+      i.el.className='feature '+(v||'');
+    }
+    visible+=shown;
+    g.block.hidden=!shown;
+    if(open)g.block.open=!!shown;
+    g.block.querySelector('.count').textContent=done+' / '+g.items.length;
+    g.bulk.hidden=!undecided;
+    g.bulk.textContent='Keep remaining ('+undecided+')';
+    g.bulk.title='Mark only the visible undecided features in this section as Keep';
+  }
+  const total=items.length;
+  $('progress').textContent=(kept+scrapped)+' / '+total+' reviewed';
+  $('kept').textContent=kept+' keep';$('scrapped').textContent=scrapped+' scrap';
+  $('left').textContent=(total-kept-scrapped)+' undecided';
+  $('yes').style.width=100*kept/total+'%';$('no').style.width=100*scrapped/total+'%';
+  $('shown').textContent=visible+' matching features';$('empty').hidden=visible!==0;
+  $('risks').replaceChildren();
+  for(const text of issues()){
+    const li=document.createElement('li');li.textContent=text;$('risks').append(li);
+  }
+  $('warning').hidden=!$('risks').children.length;
+  $('result').textContent='Paste your choices into the chat or attach the saved file.';
+  save();updateReport();
+}
+for(const id of ['search','category','scope','filter'])$(id).oninput=()=>refresh(true);
+$('expand').onclick=()=>groups.forEach(g=>g.block.open=!g.block.hidden);
+$('collapse').onclick=()=>groups.forEach(g=>g.block.open=false);
+$('resetView').onclick=()=>{
+  for(const id of ['search','category','scope','filter'])$(id).value='';
+  refresh(true);
+};
+$('notes').oninput=()=>{save();updateReport()};
+$('reviewBtn').onclick=()=>{$('review').scrollIntoView({block:'end'});$('copy').focus({preventScroll:true})};
+$('clear').onclick=()=>{
+  if(confirm('Clear all choices and notes from this checklist?')){
+    choices={};$('notes').value='';refresh();
+  }
+};
+$('copy').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('out').value);
+    $('result').textContent='Copied. Paste the choices into your chat.';
+  }catch{
+    $('out').focus();$('out').select();
+    $('result').textContent='Text selected. Press Ctrl+C to copy it.';
+  }
+};
+$('download').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([$('out').value],{type:'text/plain;charset=utf-8'}));
+  a.download='SSA-level-choices.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('print').onclick=()=>{
+  const wasOpen=groups.map(g=>g.block.open);
+  $('expand').click();window.print();groups.forEach((g,i)=>g.block.open=wasOpen[i]);
+};
+refresh();
+</script>
+</body>
+</html>

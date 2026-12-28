@@ -2,6 +2,29 @@
 #define SSA_NETRICSA_H
 #include "ssa/statistics.h"
 #include <stddef.h>
+#include "ssa/ui_overlay.h"
+#include "ssa/player_limits.h"
+typedef struct SsaNetricsaScore {
+    char name[SSA_PLAYER_NAME_BYTES];
+    unsigned player,color,kills,deaths;
+    unsigned ping_ms,ping_valid;int health,armor;
+} SsaNetricsaScore;
+struct SsaNetricsa;
+/* 8px-tiled active green panel from the original NETRICSA atlas.
+ * Transparent tile index0 preserves the destination, as in the dossier overlay.
+ * Draws into a 240x160 RGB555 canvas; invalid input leaves it untouched. */
+int ssa_netricsa_frame_box(const uint8_t *rom,size_t size,uint16_t *out,size_t pixels,
+                         unsigned x,unsigned y,unsigned columns,unsigned rows);
+/* Co-op uses canonical roster order and health/armor. Winner0 is a live list. */
+int ssa_netricsa_scoreboard_layer(const struct SsaNetricsa *,const SsaNetricsaScore *,unsigned count,
+    unsigned local,unsigned winner,unsigned coop,SsaUiOverlay *);
+/* Live, non-pausing scoreboard; rows are sorted by kills, deaths, then ID.
+ * Uses the dossier fonts and green-tinted backdrop, in all renderers. */
+int ssa_netricsa_scoreboard(const struct SsaNetricsa *,const SsaNetricsaScore *,unsigned count,
+                          unsigned local,uint32_t *pixels,unsigned width,unsigned height);
+/* Final standings, winner is canonical ID+1; same font/layout as live scores. */
+int ssa_netricsa_match_results(const struct SsaNetricsa *,const SsaNetricsaScore *,unsigned count,
+                             unsigned local,unsigned winner,uint32_t *pixels,unsigned width,unsigned height);
 
 /* Value snapshot; NETRICSA never owns or advances the live world. Weapon and
  * enemy rows are cumulative campaign records; totals include the current map. */
@@ -11,6 +34,7 @@ typedef struct SsaNetricsaData {
     unsigned level,lives,show_all;
     uint32_t random;
     unsigned weapon_entries,enemy_entries; /* Persistent campaign discoveries. */
+    const char *custom_tactical,*custom_strategic; /* Borrowed validated level text. */
     unsigned opening_entry; /*0 briefing,1..10 weapon,11..22 enemy; must be available. */
 } SsaNetricsaData;
 enum { SSA_NET_CLOSE=0x10000,SSA_NET_FOCUS=0x20000,

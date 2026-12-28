@@ -1,0 +1,29 @@
+﻿{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "change":  "Saturate accumulated vertical mouse input during multiplayer encoding instead of failing submission",
+    "protocol":  "0x5353410F (unchanged)",
+    "validation":  {
+                       "baseline":  "Session regression fails at submission of INT32_MAX pitch before fix",
+                       "windows_release_build":  "pass",
+                       "focused_ctest":  "16/16 passed",
+                       "network_sanitizers":  "GCC ASan+UBSan session suite passed with leak detection enabled",
+                       "network_cases":  "1/4/16 players, 600 frames each with loss/reordering; INT32 extremes, signed16 limits and adjacent values, +/-65536, zero, small input; caller command unchanged",
+                       "frontend":  "Hidden real Windows host/join; extreme relative movement through production sampler for both players; same +/-14564 aim limits and checksums; GBA vertical-input suppression",
+                       "test_harness":  "Keep polling transport after a peer reaches the comparison frame so its final frames can reach the other peer"
+                   },
+    "logs":  [
+                 "build/net-check/pitch-before.log",
+                 "build/net-check/pitch-full-build.log",
+                 "build/net-check/pitch-frontend-build.log",
+                 "build/net-check/pitch-focused.log",
+                 "build/net-check/pitch-sanitizer.log"
+             ],
+    "source_sha256":  {
+                          "src/arena_session.c":  "3ffc523405482ce7f79ab8753a5caa2f05fe21d3ea6f472c4ec99b33ce698d8b",
+                          "include/ssa/arena_session.h":  "de83eb6a52a3047a2214873d12ddb2ec5426436739981fb39e5b925f4cc604ef",
+                          "tests/test_arena_session.c":  "c820fac98e4794794a247335264e999003721d1d4166b9207761c4c563676c60",
+                          "tests/test_multiplayer_win32.c":  "7694c53659bbf483e67cb4e1fd86611c13d0f0412df35471795298c06dae22c3"
+                      },
+    "limits":  "No physical mouse-device or LAN/router testing, campaign playthrough, new exact-C recovery, release, commit or push."
+}

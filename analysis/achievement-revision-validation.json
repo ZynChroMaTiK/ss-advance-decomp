@@ -1,0 +1,267 @@
+{
+  "production_files": [
+    "src/achievements.c",
+    "include/ssa/achievements.h",
+    "src/menu.c",
+    "src/menu_multiplayer_rows.inc"
+  ],
+  "test_files": [
+    "tests/test_achievements.c",
+    "tests/test_achievement_menu.c",
+    "tests/test_achievement_frontend_win32.c",
+    "tests/test_achievement_storage.c"
+  ],
+  "active_achievements": 18,
+  "hidden_achievements": 5,
+  "retired_ids": [
+    30,
+    31
+  ],
+  "singleplayer_only_ids": [
+    2,
+    3
+  ],
+  "saved_progress_preserved": true,
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-revision-2026-12-27\\native-windows\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        },
+        "menu_multiplayer": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_multiplayer_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4151523,
+        "achievement_frontend": 10345622,
+        "achievements": 14404,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "2a12dcfde5e23d8ca13c00063eed3b5588eb5d02ab9091b49ae8f60b6570bfb5"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-revision-2026-12-27\\native-vulkan-disabled\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--no-vulkan"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        },
+        "menu_multiplayer": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_menu_multiplayer_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4151523,
+        "achievement_frontend": 5524849,
+        "achievements": 14404,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "699510f45e9e0104546816e307ff1ac48a85de829abfb105cc8d60e770921eef"
+    }
+  },
+  "captures": {
+    "native-windows": {
+      "current": 157,
+      "exact": 124,
+      "changed": [
+        "extras-0.ppm",
+        "locked-0.ppm",
+        "locked-1.ppm",
+        "locked-2.ppm",
+        "locked-detail-15.ppm",
+        "locked-detail-2.ppm",
+        "locked-detail-29.ppm",
+        "locked-detail-3.ppm",
+        "locked-detail-32.ppm",
+        "locked-detail-6.ppm",
+        "locked-detail-9.ppm",
+        "toast-15.ppm",
+        "toast-29.ppm",
+        "toast-3.ppm",
+        "toast-32.ppm",
+        "toast-33.ppm",
+        "toast-34.ppm",
+        "toast-35.ppm",
+        "toast-37.ppm",
+        "toast-6.ppm",
+        "toast-9.ppm",
+        "unlocked-2.ppm",
+        "unlocked-detail-15.ppm",
+        "unlocked-detail-2.ppm",
+        "unlocked-detail-29.ppm",
+        "unlocked-detail-3.ppm",
+        "unlocked-detail-32.ppm",
+        "unlocked-detail-33.ppm",
+        "unlocked-detail-34.ppm",
+        "unlocked-detail-35.ppm",
+        "unlocked-detail-37.ppm",
+        "unlocked-detail-6.ppm",
+        "unlocked-detail-9.ppm"
+      ],
+      "removed": [
+        "locked-detail-30.ppm",
+        "locked-detail-31.ppm",
+        "toast-30.ppm",
+        "toast-31.ppm",
+        "unlocked-detail-30.ppm",
+        "unlocked-detail-31.ppm"
+      ],
+      "unchanged_gameplay": 90
+    },
+    "native-vulkan-disabled": {
+      "current": 121,
+      "exact": 88,
+      "changed": [
+        "extras-0.ppm",
+        "locked-0.ppm",
+        "locked-1.ppm",
+        "locked-2.ppm",
+        "locked-detail-15.ppm",
+        "locked-detail-2.ppm",
+        "locked-detail-29.ppm",
+        "locked-detail-3.ppm",
+        "locked-detail-32.ppm",
+        "locked-detail-6.ppm",
+        "locked-detail-9.ppm",
+        "toast-15.ppm",
+        "toast-29.ppm",
+        "toast-3.ppm",
+        "toast-32.ppm",
+        "toast-33.ppm",
+        "toast-34.ppm",
+        "toast-35.ppm",
+        "toast-37.ppm",
+        "toast-6.ppm",
+        "toast-9.ppm",
+        "unlocked-2.ppm",
+        "unlocked-detail-15.ppm",
+        "unlocked-detail-2.ppm",
+        "unlocked-detail-29.ppm",
+        "unlocked-detail-3.ppm",
+        "unlocked-detail-32.ppm",
+        "unlocked-detail-33.ppm",
+        "unlocked-detail-34.ppm",
+        "unlocked-detail-35.ppm",
+        "unlocked-detail-37.ppm",
+        "unlocked-detail-6.ppm",
+        "unlocked-detail-9.ppm"
+      ],
+      "removed": [
+        "locked-detail-30.ppm",
+        "locked-detail-31.ppm",
+        "toast-30.ppm",
+        "toast-31.ppm",
+        "unlocked-detail-30.ppm",
+        "unlocked-detail-31.ppm"
+      ],
+      "unchanged_gameplay": 54
+    },
+    "cross_build_exact": 121
+  },
+  "profiles_unchanged": {
+    "achievements.dat": "353e65cd179e64ace3d8c95f04801d60cca248e5807e7cc6e17d22bf9c1f9202",
+    "controls.dat": "b990baffe80b329cd6658b35080d1cb63e46afc227da9381ac0992ba44a08259",
+    "multiplayer.dat": "4dbd330d12a86b095e58e8fb946b44532ccc11c7f10d8ce7e3a8dfbbd171600e",
+    "save.dat": "2743477de16dd284313f40d8acaf828575753efbe4faf945fd32cbff8f239e1c",
+    "scores.dat": "a8f6cc0be1fbba086afc5725d953df481a89ad7190c347b5d1c9bff89d0054ce",
+    "settings.dat": "6fac31b2f25eb89668f20761242b3121b429f04d86167228f1b994689f28a2c8"
+  },
+  "unchanged_sources": [
+    "src/achievement_icons.inc",
+    "include/ssa/achievement_queue.h",
+    "src/menu_achievements.inc"
+  ],
+  "codec_byte_identical": true,
+  "component_sanitizers": {
+    "achievements": {
+      "returncode": 0,
+      "output": "PASS achievements: 14404 checks; FIFO notification queue, 18 awards, singleplayer-only kills, retired bosses, five hidden events, exact par boundaries, exclusions, counters, merge and three profile versions\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1578589 checks, 0 captures, 18 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "review": {
+    "count": 18,
+    "secret_count": 5,
+    "icons_match_game_captures": 18,
+    "sources": {
+      "src/achievements.c": "98594c77371b5d0ca3513dd6fe403bc1026072f327b3d0c2a23525df67b0b499",
+      "src/achievement_icons.inc": "be7d12949f530f88cf54908c14712a66800ceceb07736b42fc5dd9d8f86faed7",
+      "include/ssa/achievements.h": "b7945fa6b21ded98095a29977b6bbeecc144fc64d794eca980593a08270b518a"
+    }
+  },
+  "after_sha256": {
+    "src/achievements.c": "98594c77371b5d0ca3513dd6fe403bc1026072f327b3d0c2a23525df67b0b499",
+    "include/ssa/achievements.h": "b7945fa6b21ded98095a29977b6bbeecc144fc64d794eca980593a08270b518a",
+    "src/menu.c": "e2435e367aa29baa235847ce6bce62923415148b9131c819f6bafa7198c59b0b",
+    "src/menu_multiplayer_rows.inc": "c448ed343492dff291cafccc7792e1584b2f14305a5935b1357a88d8d7c285d7",
+    "tests/test_achievements.c": "05e4aab6eae698fb5dfddb442ca39e16de1579d369cabbffa6b0f674cdc737f0",
+    "tests/test_achievement_menu.c": "96f0c0c9976a5e986479e3a84951de037422c1fb481be42cd62d30bc32255cef",
+    "tests/test_achievement_frontend_win32.c": "046ea925db7dee355dd7886ff3db5db2c2ffe402f0a20738e1de3d3afec15bb3",
+    "tests/test_achievement_storage.c": "1a41071e179085d236b2866ec033b393ab147f6f9366cdb15b03ba821ac07bc2",
+    "src/achievement_icons.inc": "be7d12949f530f88cf54908c14712a66800ceceb07736b42fc5dd9d8f86faed7",
+    "include/ssa/achievement_queue.h": "31a1f2efba5fdb3dad089b5631a72c03b20d5111755f83b509bc413e87c7bcf9",
+    "src/menu_achievements.inc": "baaf737196d9283549969ce055caaee4b346710433ffbeaa61720f8a43477f74",
+    "AGENTS.md": "565507e1f42d472af07087c7f001f94ad2f84f8cbfb86ee905775c3c38aa44ed",
+    "build/native-windows/Release/ssa_native_game.exe": "2a12dcfde5e23d8ca13c00063eed3b5588eb5d02ab9091b49ae8f60b6570bfb5",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "699510f45e9e0104546816e307ff1ac48a85de829abfb105cc8d60e770921eef"
+  }
+}

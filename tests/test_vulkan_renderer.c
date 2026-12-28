@@ -13,6 +13,33 @@ static unsigned checks,draws,sprite_cases;static unsigned long long matched,pixe
 #include "sprite_clip_fixture.h"
 #include "sprite_shadow_fixture.h"
 #include "reflection_sky_fixture.h"
+static void background_parity(SsaVulkanRenderer *v,SsaNativeGame *g)
+{
+    SsaPcRenderer gpu={0},cpu={0};SsaPcHardware fallback=*ssa_vulkan_backend(v);
+    fallback.background=NULL;gpu.hardware=ssa_vulkan_backend(v);cpu.hardware=&fallback;
+    SsaRenderCamera camera=g->pc_camera;int32_t pitch=g->render_pitch;
+    unsigned features=g->vulkan_features;g->vulkan_features=0;
+    for(unsigned i=0;i<6;++i){unsigned w=i&1?641:321,h=i&1?359:217;
+        CHECK(ssa_pc_renderer_resize(&gpu,w,h)==1 && ssa_pc_renderer_resize(&cpu,w,h)==1);
+        g->pc_camera.heading=(uint16_t)(i*13000);g->render_pitch=(int32_t)(i%3)*4096-4096;
+        CHECK(ssa_pc_renderer_draw(&gpu,g)==1 && ssa_pc_renderer_draw(&cpu,g)==1);
+        CHECK(!memcmp(gpu.pixels,cpu.pixels,(size_t)w*h*4));
+        CHECK(!memcmp(gpu.depth,cpu.depth,(size_t)w*h*sizeof(float)));
+        CHECK(gpu.actor_pixels==cpu.actor_pixels && gpu.wall_pixels==cpu.wall_pixels);
+        if(gpu.water.mask)CHECK(!memcmp(gpu.water.mask,cpu.water.mask,(size_t)w*h*4));
+    }
+    g->pc_camera=camera;g->render_pitch=pitch;g->vulkan_features=features;
+    {unsigned reflections=g->water_reflections,rays=g->godrays_enabled;SsaVulkanTiming before=ssa_vulkan_timing(v);
+        g->water_reflections=g->godrays_enabled=0;gpu.color_only=1;
+        for(unsigned i=0;i<8;++i){g->vulkan_features=i;
+            CHECK(ssa_pc_renderer_draw(&gpu,g)==1 && ssa_pc_renderer_draw(&cpu,g)==1);
+            CHECK(!memcmp(gpu.pixels,cpu.pixels,(size_t)gpu.width*gpu.height*4));
+        }
+        gpu.color_only=0;g->water_reflections=reflections;g->godrays_enabled=rays;g->vulkan_features=features;
+        CHECK(ssa_vulkan_timing(v).color_passes>=before.color_passes+8);
+    }
+    ssa_pc_renderer_free(&gpu);ssa_pc_renderer_free(&cpu);
+}
 static void put32(unsigned char *p,uint32_t n){for(unsigned i=0;i<4;++i)p[i]=(unsigned char)(n>>(8*i));}
 static void snapshot(const SsaPcRenderer *r,const char *path){
     unsigned char h[54]={0};FILE *f=fopen(path,"wb");CHECK(f);h[0]='B';h[1]='M';put32(h+2,54+r->width*r->height*4);
@@ -32,11 +59,93 @@ static void compare(SsaPcRenderer *gpu,SsaPcRenderer *cpu,SsaNativeGame *g)
      * nearest-texel boundaries. Large differences catch missing/reversed scenes. */
     CHECK(match*100>=n*96);matched+=match;pixels+=n;
 }
+/* Same rasterizer, independently evaluated CPU surface rules. This isolates
+ * GPU decal arithmetic from unrelated software/Vulkan edge coverage. */
+static void surface_backend_checks(SsaVulkanRenderer *v,SsaNativeGame *g){
+    SsaPcHardware reference=*ssa_vulkan_backend(v);SsaPcRenderer gpu={0},cpu={0};
+    uint32_t frame=g->frame_game.counter;uint16_t heading=g->pc_camera.heading;
+    const uint8_t *saved[13];uint8_t *replacement[13]={0};reference.surfaces=NULL;
+    for(unsigned id=0;id<13;++id)saved[id]=g->surface_decals.images[id];
+    for(unsigned id=0;id<13;++id){unsigned w,h,ink;if(id>=4 && id<8)continue;
+        CHECK(ssa_decal_image_size(id,&w,&h,&ink)==1);
+        replacement[id]=malloc((size_t)w*h);CHECK(replacement[id]);
+        CHECK(ssa_decal_image_export(&g->surface_decals,id,replacement[id],(size_t)w*h)==1);
+    }
+    gpu.hardware=ssa_vulkan_backend(v);cpu.hardware=&reference;
+    CHECK(ssa_pc_renderer_resize(&gpu,641,427)==1 && ssa_pc_renderer_resize(&cpu,641,427)==1);
+    for(unsigned pass=0;pass<16;++pass){size_t count=(size_t)gpu.width*gpu.height,diff=0,masks=0;
+        /* Replacement art and changes at the same pointer must invalidate the
+         * retained GPU uploads. Preserve legal semantic inks and empty cells. */
+        if(pass>=8)for(unsigned id=0;id<13;++id){unsigned w,h,ink;if(!replacement[id])continue;
+            CHECK(ssa_decal_image_size(id,&w,&h,&ink)==1);
+            for(size_t at=0;at<(size_t)w*h;++at)if(replacement[id][at])
+                replacement[id][at]=(uint8_t)(1+(at+pass)%ink);
+            g->surface_decals.images[id]=replacement[id];}
+        g->frame_game.counter=pass*23;
+        g->pc_camera.heading=(uint16_t)(heading+(pass%8)*113);
+        CHECK(ssa_pc_renderer_draw(&gpu,g)==1 && ssa_pc_renderer_draw(&cpu,g)==1);
+        for(size_t i=0;i<count;++i){diff+=gpu.pixels[i]!=cpu.pixels[i];masks+=gpu.water.mask[i]!=cpu.water.mask[i];}
+        fprintf(stderr,"GPU surface parity phase%u: %zu color / %zu mask differences of %zu\n",pass,diff,masks,count);
+        CHECK(diff==0 && masks==0);
+        CHECK(!memcmp(gpu.depth,cpu.depth,count*sizeof(*gpu.depth)));
+    }
+    for(unsigned id=0;id<13;++id)g->surface_decals.images[id]=saved[id];
+    for(unsigned id=0;id<13;++id)free(replacement[id]);
+    g->frame_game.counter=frame;g->pc_camera.heading=heading;
+    ssa_pc_renderer_free(&gpu);ssa_pc_renderer_free(&cpu);
+}
 static void quad(const SsaPcHardware *hw,float left,float top,float right,float bottom,float z,const SsaPcMaterial *m)
 {
     SsaPcVertex q[4]={{left,top,z,0,0},{right,top,z,m->width,0},
         {right,bottom,z,m->width,m->height},{left,bottom,z,0,m->height}};
     CHECK(hw->triangle(hw->context,q,m)==1);q[1]=q[2];q[2]=q[3];CHECK(hw->triangle(hw->context,q,m)==1);
+}
+/* Paired hardware views differ only in GPU versus CPU reflection composition.
+ * Include retained main color, standalone multi-height composition, odd sizes,
+ * palette updates, shadow alpha, and explicit godray/indexed fallback. */
+static void reflection_backend_checks(SsaVulkanRenderer *v,SsaNativeGame *g){
+    SsaPcHardware reference=*ssa_vulkan_backend(v);SsaPcRenderer *gpu=calloc(1,sizeof *gpu),*cpu=calloc(1,sizeof *cpu);
+    unsigned decals=g->surface_decals_enabled,shadows=g->sprite_shadows_enabled,rays=g->godrays_enabled,features=g->vulkan_features;
+    uint16_t palette[256];uint32_t frame=g->frame_game.counter;SsaVulkanTiming before=ssa_vulkan_timing(v);
+    memcpy(palette,g->palette_effect.colors,sizeof palette);
+    CHECK(gpu && cpu);reference.reflection=NULL;reference.end_compact=NULL;reference.reflection_source=NULL;gpu->hardware=ssa_vulkan_backend(v);cpu->hardware=&reference;
+    uint8_t *map_copy=malloc(g->map.size),*map_original=g->map.data;CHECK(map_copy);memcpy(map_copy,map_original,g->map.size);
+    for(unsigned pass=0;pass<13;++pass){unsigned w=pass==0?1:pass&1?641:480,h=pass==0?1:pass&1?427:320;
+        size_t n=(size_t)w*h;SsaVulkanTiming start;
+        CHECK(ssa_pc_renderer_resize(gpu,w,h)==1 && ssa_pc_renderer_resize(cpu,w,h)==1);
+        g->surface_decals_enabled=pass&1;g->sprite_shadows_enabled=(pass>>1)&1;g->godrays_enabled=pass==10 || pass==12;
+        if(pass==12){g->map.data=map_copy;for(unsigned sector=0;sector<g->map.sector_count;++sector)map_copy[g->map.sectors+sector*20+11]=1;}
+        g->vulkan_features=pass==11?SSA_PC_AA|SSA_PC_AO|SSA_PC_AF:0;g->frame_game.counter=pass*19;
+        for(unsigned i=0;i<256;++i)g->palette_effect.colors[i]=(uint16_t)(palette[i]^(pass>=6?0x0421:0));
+        start=ssa_vulkan_timing(v);CHECK(ssa_pc_renderer_draw(gpu,g)==1);
+        if(pass==12)CHECK(ssa_vulkan_timing(v).reflection_passes>start.reflection_passes);
+        CHECK(ssa_pc_renderer_draw(cpu,g)==1);
+        CHECK(!memcmp(gpu->pixels,cpu->pixels,n*4) && !memcmp(gpu->depth,cpu->depth,n*sizeof(float)));
+        CHECK(!memcmp(gpu->water.mask,cpu->water.mask,n*4));
+        CHECK(gpu->water.passes==cpu->water.passes && gpu->water.actor_pixels==cpu->water.actor_pixels);
+    }
+    g->map.data=map_original;free(map_copy);
+    {SsaWaterRender *water=calloc(1,sizeof *water);SsaPcRenderer *a=calloc(1,sizeof *a),*b=calloc(1,sizeof *b);
+        uint32_t output[65*43],expected[65*43];CHECK(water && a && b);
+        a->hardware=ssa_vulkan_backend(v);b->hardware=&reference;g->godrays_enabled=0;g->vulkan_features=0;
+        CHECK(ssa_water_begin(water,&g->water_scene,&g->surface_decals,g->palette_effect.colors,0,0,224,0,1,1,65,43)==1);
+        for(unsigned pass=0;pass<2;++pass){
+            for(unsigned i=0;i<65*43;++i){output[i]=expected[i]=0x5a123456;
+                water->mask[i]=i%3?((i%2?96:128)|120u<<16|(1u+i%255)<<24):0;}
+            water->distance_dither=pass;SsaVulkanTiming start=ssa_vulkan_timing(v);
+            CHECK(ssa_pc_renderer_reflect(&a,g,&g->pc_camera,g->render_pitch,water,output,NULL)==1);
+            CHECK(ssa_vulkan_timing(v).reflection_passes==start.reflection_passes+(pass?0:2));
+            CHECK(ssa_pc_renderer_reflect(&b,g,&g->pc_camera,g->render_pitch,water,expected,NULL)==1);
+            CHECK(!memcmp(output,expected,sizeof output));
+        }
+        ssa_water_free(water);free(water);ssa_pc_renderer_free(a);ssa_pc_renderer_free(b);free(a);free(b);
+    }
+    CHECK(ssa_vulkan_timing(v).reflection_passes>before.reflection_passes);
+    fprintf(stderr,"GPU reflection parity: 13 scene views (including no-ray fast path), two-height standalone, indexed/godray fallback; %u accelerated passes\n",
+        ssa_vulkan_timing(v).reflection_passes-before.reflection_passes);
+    memcpy(g->palette_effect.colors,palette,sizeof palette);g->frame_game.counter=frame;
+    g->surface_decals_enabled=decals;g->sprite_shadows_enabled=shadows;g->godrays_enabled=rays;g->vulkan_features=features;
+    ssa_pc_renderer_free(gpu);ssa_pc_renderer_free(cpu);free(gpu);free(cpu);
 }
 /* Persistent uploads must observe mutation at the same address, live palette
  * changes, dimensions and mip levels, even after an unrelated pass. */
@@ -78,6 +187,30 @@ static void texture_cache_checks(SsaVulkanRenderer *v)
         many[0]=3;m.pixels=many;
         CHECK(hw->begin(hw->context,&r,palette,16,0,32)==1);quad(hw,-1,-1,1,1,1,&m);
         CHECK(hw->end(hw->context,&r,&samples)==1 && r.pixels[16*32+16]==palette[3]);free(many);
+    }
+    ssa_pc_renderer_free(&r);
+}
+/* Shadow coverage must preserve the destination samples used by deferred
+ * decals/water. Opaque subjects clear coverage, overlapping shadows multiply. */
+static void shadow_blend_checks(SsaVulkanRenderer *v)
+{
+    const SsaPcHardware *hw=ssa_vulkan_backend(v);SsaPcRenderer r={0};const SsaPcSample *samples;
+    uint32_t palette[256]={0};uint8_t shade=3;SsaPcMaterial floor={0},shadow={0},subject={0};
+    CHECK(ssa_pc_renderer_resize(&r,32,32)==1);
+    palette[1]=0x80c040;palette[2]=0xff00ff;floor.color=1;floor.decals=1;
+    shadow.pixels=&shade;shadow.width=shadow.height=shadow.actor=shadow.transparent=shadow.shadow=1;
+    subject.color=2;subject.actor=1;
+    for(unsigned masked=0;masked<2;++masked)for(unsigned layers=1;layers<=2;++layers){
+        memset(r.pixels,0,32*32*4);shadow.depth_test=masked;
+        CHECK(hw->begin(hw->context,&r,palette,16,0,32)==1);
+        quad(hw,-2,2,2,-2,2,&floor);
+        for(unsigned i=0;i<layers;++i)quad(hw,-1,1,1,-1,1,&shadow);
+        quad(hw,-.25f,.25f,.25f,-.25f,1,&subject);
+        CHECK(hw->end(hw->context,&r,&samples)==1);
+        CHECK((r.pixels[16*32+8]&0xffffff)==palette[1]);
+        CHECK(abs((int)(r.pixels[16*32+8]>>24)-(layers==1?84:141))<=1);
+        CHECK(samples[16*32+8].z==2 && (unsigned)samples[16*32+8].code==257);
+        CHECK(r.pixels[16*32+16]==palette[2]);
     }
     ssa_pc_renderer_free(&r);
 }
@@ -123,6 +256,18 @@ static void primitives(SsaVulkanRenderer *v)
         CHECK(r.pixels[16*32+8]==0x00ff00 && samples[16*32+8].z>2);
         CHECK(r.pixels[16*32+24]==0x00ff00 && samples[16*32+24].z>2);
         CHECK(r.pixels[16*32+16]==0x00ff00 && samples[16*32+16].z>2);
+    }
+    /* Custom masked maps: shirt wins tiny coplanar interpolation differences,
+     * but must remain occluded by a genuinely nearer fence. */
+    {SsaPcMaterial body={0},shirt={0},fence={0};body.actor=shirt.actor=1;
+        body.depth_test=1;shirt.depth_test=2;body.color=1;shirt.color=2;fence.color=3;
+        for(unsigned pass=0;pass<8;++pass){float z=1+(float)pass*31;
+            CHECK(hw->begin(hw->context,&r,palette,16,0,32)==1);
+            quad(hw,-z,z,z,-z,z,&body);quad(hw,-z,z,z,-z,z*1.000001f,&shirt);
+            quad(hw,-z*.1f,z*.1f,z*.1f,-z*.1f,z*.5f,&fence);
+            CHECK(hw->end(hw->context,&r,&samples)==1);
+            CHECK(r.pixels[16*32+8]==palette[2]);CHECK(r.pixels[16*32+16]==palette[3]);
+        }
     }
     /* Solid-colored authored mip fixtures expose which level the shader
      * actually samples as a textured quad shrinks on screen. */
@@ -427,9 +572,8 @@ int main(int argc,char **argv)
         for(unsigned legacy=0;legacy<2;++legacy){m->settings.renderer=legacy;
             for(unsigned effect=9;effect<=12;++effect){m->selection=effect;CHECK(ssa_menu_step(m,SSA_MENU_CONFIRM)==1);}
             CHECK(m->settings.vulkan_antialiasing && m->settings.vulkan_anisotropic && m->settings.vulkan_ambient_occlusion && m->settings.vulkan_motion_blur);
-            m->selection=7;CHECK(ssa_menu_step(m,SSA_MENU_DOWN)==1 && m->selection==8);
-            CHECK(ssa_menu_step(m,SSA_MENU_UP)==1 && m->selection==7);
-            CHECK(ssa_menu_pointer(m,40,72,1)==0 && m->selection==7);}
+            m->selection=7;CHECK(ssa_menu_step(m,SSA_MENU_DOWN)==1 && m->selection==7);
+            CHECK(ssa_menu_pointer(m,40,88,1)==0 && m->selection==7);}
         m->settings.renderer=SSA_RENDER_VULKAN;m->selection=3;
         CHECK(ssa_menu_step(m,SSA_MENU_DOWN)==1 && m->selection==10);
         CHECK(ssa_menu_step(m,SSA_MENU_DOWN)==1 && m->selection==9);
@@ -438,16 +582,16 @@ int main(int argc,char **argv)
         CHECK(ssa_menu_step(m,SSA_MENU_DOWN)==1 && m->selection==4);
         m->vulkan_available=0;m->selection=9;
         CHECK(ssa_menu_step(m,SSA_MENU_CONFIRM)==1 && m->settings.vulkan_antialiasing);
-        CHECK(ssa_menu_pointer(m,40,72,1)==0);m->vulkan_available=1;
-        CHECK(ssa_menu_pointer(m,40,92,1)==SSA_MENU_CONFIRM && m->selection==12);
+        CHECK(ssa_menu_pointer(m,40,88,1)==0);m->vulkan_available=1;
+        CHECK(ssa_menu_pointer(m,40,108,1)==SSA_MENU_CONFIRM && m->selection==12);
         for(unsigned renderer=0;renderer<SSA_RENDERERS;++renderer){
             m->settings.renderer=renderer;m->vsync_available=1;m->settings.vsync=0;
-            CHECK(ssa_menu_pointer(m,40,44,1)==SSA_MENU_CONFIRM && m->selection==13);
+            CHECK(ssa_menu_pointer(m,40,60,1)==SSA_MENU_CONFIRM && m->selection==13);
             CHECK(ssa_menu_step(m,SSA_MENU_CONFIRM)==1 && m->settings.vsync);
             CHECK(ssa_menu_step(m,SSA_MENU_DOWN)==1 && m->selection==(renderer==SSA_RENDER_GBA?4:3));
             m->vsync_available=0;m->selection=13;
             CHECK(ssa_menu_step(m,SSA_MENU_CONFIRM)==1 && m->settings.vsync);
-            CHECK(ssa_menu_pointer(m,40,44,1)==0);
+            CHECK(ssa_menu_pointer(m,40,60,1)==0);
             CHECK(ssa_menu_step(m,SSA_MENU_UP)==1 && m->selection==(renderer==SSA_RENDER_GBA?1:2));
         }
         m->settings.renderer=SSA_RENDER_VULKAN;m->settings.vsync=0;
@@ -464,7 +608,7 @@ int main(int argc,char **argv)
         free(m);}
     CHECK(ssa_native_game_init(g,rom,0x800000,0)==1 && ssa_native_game_step(g)==1);gpu.hardware=ssa_vulkan_backend(v);
     sprite_clip_fixture(&gpu,g);sprite_clip_fixture(&cpu,g);
-    sprite_shadow_fixture(&gpu,g);sprite_shadow_fixture(&cpu,g);
+    shadow_blend_checks(v);sprite_shadow_fixture(&gpu,g);sprite_shadow_fixture(&cpu,g);
     sprite_order(&gpu,g);
     g->mipmaps=1;
     CHECK(ssa_pc_renderer_resize(&gpu,240,160)==1);
@@ -491,6 +635,21 @@ int main(int argc,char **argv)
     g->pc_camera.sector=9;g->pc_camera.heading=0;g->surface_decals_enabled=1;g->water_reflections=1;g->render_pitch=-4096;
     CHECK(ssa_pc_renderer_resize(&gpu,480,320)==1);compare(&gpu,&cpu,g);
     CHECK(gpu.water.passes==1 && gpu.reflection && gpu.reflection->hardware==gpu.hardware);
+    {SsaWaterRender *water[2]={&gpu.water,&cpu.water};unsigned mode;
+        CHECK(!gpu.water.distance_dither && !cpu.water.distance_dither);
+        /* This camera sees only near water. Probe the midpoint using its
+         * admitted material and each renderer's actual per-draw policy. */
+        for(mode=0;mode<2;++mode){SsaWaterRender *w=water[mode];uint32_t mask,saved=w->mask[0];
+            unsigned decals=w->animated_decals;int height;
+            for(i=0;i<w->width*w->height && !(w->mask[i]>>24);++i){}
+            CHECK(i<w->width*w->height);mask=w->mask[i];height=(int)(mask&65535);
+            if(height>=32768)height-=65536;
+            w->animated_decals=0;ssa_water_rgb(w,(uint8_t)(mask>>16),0,0,height,576,0);
+            CHECK((w->mask[0]>>24)==128);w->mask[0]=saved;w->animated_decals=decals;
+        }
+    }
+    surface_backend_checks(v,g);
+    reflection_backend_checks(v,g);
     g->mipmaps=1;compare(&gpu,&cpu,g); /* Mirrored texture/sprite mip policy. */
     reflection_sky_fixture(&gpu,g);reflection_sky_fixture(&cpu,g);
     if(argc>3)snapshot(&gpu,argv[3]);
@@ -519,6 +678,13 @@ int main(int argc,char **argv)
             CHECK(gpu.godray_triangles>0 && gpu.godray_triangles==cpu.godray_triangles);
             CHECK(!memcmp(gpu.pixels,cpu.pixels,n*sizeof(*gpu.pixels)));
             CHECK(!memcmp(gpu.depth,cpu.depth,n*sizeof(*gpu.depth)));
+            {SsaGodrayMaterials materials=g->godrays.materials;uint8_t *tags=godray_fixture_lava(g);
+                uint32_t *before=malloc(n*4);CHECK(tags && before);memcpy(before,gpu.pixels,n*4);
+                CHECK(ssa_pc_renderer_draw(&gpu,g)==1 && ssa_pc_renderer_draw(&cpu,g)==1);
+                CHECK(gpu.godray_triangles==cpu.godray_triangles && memcmp(before,gpu.pixels,n*4));
+                CHECK(!memcmp(gpu.pixels,cpu.pixels,n*4) && !memcmp(gpu.depth,cpu.depth,n*sizeof(*gpu.depth)));
+                if(argc>2){char path[1024];CHECK(snprintf(path,sizeof path,"%s-lava-godrays.bmp",argv[2])>0);snapshot(&gpu,path);}
+                g->godrays.materials=materials;free(before);free(tags);}
             g->pc_camera=saved;g->render_pitch=pitch;g->water_reflections=1;
         }
         cpu.hardware=NULL;if(cpu.reflection)cpu.reflection->hardware=NULL;
@@ -528,6 +694,19 @@ int main(int argc,char **argv)
     gpu.hardware=NULL;CHECK(ssa_pc_renderer_draw(&gpu,g)==1);gpu.hardware=ssa_vulkan_backend(v);CHECK(ssa_pc_renderer_draw(&gpu,g)==1);
     scene_effects(&gpu,&cpu,g,argc>2?argv[2]:NULL);
     scene_motion(&gpu,g,argc>2?argv[2]:NULL);
+    background_parity(v,g);
+    /* Original deep lava pits, with no material/height overrides. */
+    ssa_native_game_free(g);CHECK(ssa_native_game_init(g,rom,0x800000,10)==1 && ssa_native_game_step(g)==1);
+    CHECK(ssa_native_game_prepare_view(g)==1);g->surface_decals_enabled=g->water_reflections=0;g->render_pitch=0;
+    CHECK(ssa_pc_renderer_resize(&gpu,480,320)==1);
+    for(i=0;i<2;++i){uint32_t before[480*320];unsigned changed=0,j;
+        CHECK(godray_fixture_original_lava(g,i?75:69));g->godrays_enabled=0;
+        CHECK(ssa_pc_renderer_draw(&gpu,g)==1);memcpy(before,gpu.pixels,sizeof before);
+        g->godrays_enabled=1;compare(&gpu,&cpu,g);CHECK(gpu.godray_triangles>0);
+        for(j=0;j<480*320;++j)changed+=before[j]!=gpu.pixels[j];
+        CHECK(changed>100);
+        if(argc>2){char path[1024];snprintf(path,sizeof path,"%s-original-lava-%u.bmp",argv[2],i);snapshot(&gpu,path);}
+    }
     CHECK(ssa_vulkan_validation_errors(v)==0);
     printf("{\"result\":\"pass\",\"checks\":%u,\"draws\":%u,\"sprite_order_cases\":%u,\"matching_pixels\":%llu,\"compared_pixels\":%llu,\"validation_errors\":%u,\"device\":\"%s\"}\n",checks,draws,sprite_cases,matched,pixels,ssa_vulkan_validation_errors(v),ssa_vulkan_device(v));
     ssa_pc_renderer_free(&gpu);ssa_pc_renderer_free(&cpu);ssa_native_game_free(g);free(g);free(rom);ssa_vulkan_close(v);return 0;

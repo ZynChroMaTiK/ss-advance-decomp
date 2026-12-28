@@ -1,0 +1,62 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: original1..5 shared firing;17/18 delivered",
+  "native": "PASS co-op hitscan: 220 observer/map/weapon cases, 105600 single-player baseline steps, 4576 committed shots, 110 original enemy kills, 1100 atomic guards, 44 teammate policy cases, 22 real-fire fatal retries; original1..5, canonical input, quiet presentation, Original/Software/Vulkan",
+  "observer_map_weapon_cases": 220,
+  "baseline_steps": 105600,
+  "committed_shots": 4576,
+  "original_enemy_kills": 110,
+  "atomic_guards": 1100,
+  "teammate_policy_cases": 44,
+  "real_fire_fatal_retries": 22,
+  "profiles": [
+    "BSP",
+    "convex",
+    "wide convex"
+  ],
+  "players": [
+    2,
+    4,
+    16
+  ],
+  "weapon_ids": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_weapons.c": "bd54e72345033d8d3c9fb1dc09660d6950e2ac3265766282c945d9ae73f2e841",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "src/weapon_runtime.c": "2c96c964c34b49c77a4be8baa71c80b1669bb399f000499418075dd5e4d3d1c6",
+    "include/ssa/weapon_runtime.h": "3899662c0f8ee3d41ae83a30c72631f2c86d959cf63a0895f9c341ced777745c",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "tests/test_coop_hitscan.c": "41d48e3543f57bef547159f331407586b9cd11fc554412f66e4ed371009fc0ef",
+    "tests/test_coop_selection.c": "8c6c4324f42011381d65ac023e37653acdd758f950bda657298dafe7d6ab4c03",
+    "scripts/test-coop-hitscan.py": "a12aaee19aae5e1304d2accada639c211e7fcedd380c20e2cf5edc72758b63ba"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_hitscan_check.exe": "d80f8d6c734d9923e1cd690bbcddfde82fcf99a449e42da85d3473ed674b67c4",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private agreed held/pressed commands, original1..5 only. Existing1..5 native PC cadence/range/damage policy. Quiet sounds/particles/impacts. Controlled shooter positions and a single authored D0, not an uninterrupted campaign. This gate covers1..5 only; subsequent weapon gates cover6..10. Invalid command ID11 rejects; passive selection7 remains covered. Other original controllers/individual lifecycle/network/launch remain. Full game sanitizer remains blocked by prior portability issues.",
+  "regression_evidence_sha256": {
+    "analysis\\native-weapon-runtime-validation.json": "cbc2cb1bc2d1086fe9faa7806e59579b8176c53fed29cad022f99750f58d43d4",
+    "analysis\\coop-friendly-fire-validation.json": "7624f1358c5279b38050fb0539b9d25d0c269b63ce9e4d33590158c5c9ee7f33"
+  }
+}

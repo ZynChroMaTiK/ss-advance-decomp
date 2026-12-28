@@ -1,0 +1,61 @@
+{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "function":  "sub_08000CEC",
+    "bytes":  72,
+    "matching_engine":  "decomp.wtf compile_and_diff",
+    "score":  0,
+    "export":  {
+                   "path":  "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/decomp/serious-sam-3/source",
+                   "identical":  true,
+                   "matched":  84,
+                   "functions":  526,
+                   "fallback":  [
+
+                                ],
+                   "log":  "disassembling your copy (luvdis)\nidentical: build/game.gba matches baserom.gba byte for byte (84 of 526 functions in C)\n"
+               },
+    "original_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "rebuilt_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "catalogue":  {
+                      "functions":  526,
+                      "matched":  84,
+                      "bytes":  87648,
+                      "matched_bytes":  3186,
+                      "percent_bytes":  3.63499452354874,
+                      "complete_code_coverage":  false
+                  },
+    "validation":  {
+                       "visibility_builds":  2048,
+                       "visibility_segments":  175904,
+                       "visibility_boxes":  8192,
+                       "visibility_clips":  32768,
+                       "coverage_resets":  7893,
+                       "coverage_merges":  40268,
+                       "lifecycle_rom_comparisons":  15031,
+                       "enemy_ranged_rom_comparisons":  11994,
+                       "enemy_ranged_asan_ubsan_assertions":  180884
+                   },
+    "nonmatching":  [
+                        {
+                            "function":  "sub_08012E1C",
+                            "included_in_export":  false,
+                            "percent":  82,
+                            "claim_released":  true,
+                            "best_score":  575
+                        },
+                        {
+                            "function":  "sub_08013438",
+                            "included_in_export":  false,
+                            "percent":  98.2,
+                            "claim_released":  true,
+                            "best_score":  40
+                        }
+                    ],
+    "source_sha256":  {
+                          "recovered/scene_span_covered.c":  "c5c45eb16a16737d868d86c444c662f1f5f33794a9400aac901e9e1189bad720",
+                          "recovered/enemy_health_drain.c":  "e9b365b5d203b4526825789854cd00f604cd1e51a0a6a134224831bd1db314a7",
+                          "recovered/enemy_ce_resume.c":  "1320d69d53787f97c97cc33ac62bac558ad7ebb009ec528f98f336fd134ed1d9"
+                      },
+    "limits":  "Native gameplay unchanged; protocol0x5353410F unchanged. No campaign playthrough, Windows gameplay rebuild, release, commit or push. Catalogue is incomplete and is not whole-game port coverage."
+}

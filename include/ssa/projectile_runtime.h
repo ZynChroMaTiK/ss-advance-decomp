@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #ifndef SSA_PROJECTILE_RUNTIME_H
 #define SSA_PROJECTILE_RUNTIME_H
 #include "ssa/projectile_create.h"
@@ -7,6 +8,7 @@
 #include "ssa/combat_runtime.h"
 #include "ssa/weapon_controller.h"
 #include "ssa/particle_create.h"
+#include "ssa/actor_assets.h"
 /* Measured original E3 scene:9 steady updates /60 hardware refreshes. */
 enum {SSA_TIME_STRIKE_GBA_INTERVALS=3,SSA_TIME_STRIKE_GBA_REFRESHES=20};
 typedef struct SsaProjectileRuntime {
@@ -15,12 +17,14 @@ typedef struct SsaProjectileRuntime {
     SsaProjectile projectiles[100];
     SsaWeaponEffect effects[100];
     uint8_t active[100];
-    uint32_t *hit_counts[4];
-    uint8_t *credited_kills[4];
+    uint32_t *hit_counts[SSA_MAX_PLAYERS];
+    uint8_t *credited_kills[SSA_MAX_PLAYERS];
+    /* Local achievement observations; deliberately excluded from world digests. */
+    uint32_t boss_infections[SSA_MAX_PLAYERS];
     SsaProjectileCreator creator;
     SsaProjectileBounce bounce;
     unsigned updating;
-    unsigned unlimited_player_range; /* PC shots have no age/distance expiry. */
+    unsigned unlimited_player_range; /* PC range extension; cannon retains its >480-tick fuse. */
     unsigned ballistic_player_rockets; /* PC type65 detaches from view at launch. */
     unsigned ballistic_player_prion; /* PC type69 launches on the sight ray and detaches. */
     unsigned ballistic_player_cannon; /* PC type67 detaches from view at launch. */
@@ -33,6 +37,9 @@ typedef struct SsaProjectileRuntime {
     unsigned time_strike_impact_sound; /* Optional PC landing cue ID;0 disables. Uses particle_sound. */
     uint64_t time_strike_phase[100];
     uint8_t time_strike_tick_phase[100];
+    /* Immutable original-art envelopes: rocket, cannon, Prion. Zero disables.
+     * bottom is relative to the sprite anchor, in world 16.16 units. */
+    struct {int32_t radius,height,bottom;} weapon_bounds[3];
 } SsaProjectileRuntime;
 typedef struct SsaProjectileRuntimeOps {
     const SsaCombatRuntimeOps *combat;
@@ -57,13 +64,16 @@ typedef struct SsaProjectileRuntimeOps {
  * No actor animation playback is provided. entity_runtime separately supplies
  * the native scheduler with partial controller bindings, not every type. */
 int ssa_projectile_runtime_init(SsaProjectileRuntime *,SsaCombatRuntime *,const SsaMathTables *);
+/* Bind once, before any projectile exists and before cosmetic overrides.
+ * Copies dimensions only; no renderer/asset lifetime dependency. 0/-1. */
+int ssa_projectile_runtime_bind_sprites(SsaProjectileRuntime *,const SsaActorAssets *);
 int ssa_projectile_runtime_free(SsaProjectileRuntime *);
 /* 0 updated,1 destroyed,-1 invalid/error. Types65..6B,96,E3 and attachedE2.
  * Newly spawned slots must be visited according to original active-pool order. */
 int ssa_projectile_runtime_step(SsaProjectileRuntime *,unsigned slot,unsigned ticks,
                                const SsaProjectileRuntimeOps *);
-/* Read-only PC E3 presentation: interpolate toward its next clocked position.
- * Collision, landing, damage and lifetime still use the unchanged simulation. */
+/* Read-only sprite anchor: undo weapon collider origin offsets, or interpolate
+ * E3 toward its next clocked position. Never changes simulation state. */
 int ssa_projectile_runtime_render_z(const SsaProjectileRuntime *,unsigned slot,int32_t *z);
 int ssa_projectile_runtime_release(SsaProjectileRuntime *,unsigned slot);
 /* Optional native14B60 particle backend. Rules and callback context stay stable

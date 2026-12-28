@@ -1,3 +1,5 @@
+/* NONMATCHING: decomp.wtf score40 (98.2%); entity/temporary registers differ.
+ * Native behavior is in src/enemy_ranged.c. */
 typedef struct EnemyCeResume {
     u8 pad00[0x30];
     u16 flags;
@@ -11,7 +13,11 @@ void sub_08013438(EnemyCeResume *e)
 {
     if(e->animation_done) {
         e->state=1;
-        e->flags&=0xfffe;
+        {
+            register u32 mask=0xfffe;
+            mask&=e->flags;
+            e->flags=mask;
+        }
         sub_08005394(e,10,5);
     }
 }

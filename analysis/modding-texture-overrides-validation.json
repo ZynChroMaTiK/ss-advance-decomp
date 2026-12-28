@@ -1,0 +1,301 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa\\ssa_tool.py",
+        "compile-texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt",
+        "--rom",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--output",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip"
+      ],
+      "exit_code": 0,
+      "output": "Compiled original wall texture overrides: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip\nRun with --texture-overrides \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip\" --level N. This preview never writes campaign progress.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_texture_overrides_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-magic.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-family.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-empty.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-count.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-reserved.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-rom-pin.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-palette.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-index.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-name.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-dimensions.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-bytes.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-duplicate.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-truncated.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-trailing.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-profile.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-extra-entry.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-crc.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-zip-trailing.zip"
+      ],
+      "exit_code": 0,
+      "output": "PASS: Egypt original wall overrides, 60 paired native frames, unchanged gameplay hashes/palettes/ROM, stable descriptors, all mips, visible rendering changes and atomic rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip",
+        "--level",
+        "0",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-software.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":480,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 101 Egypt replacements, level 0. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip",
+        "--level",
+        "0",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--original-renderer",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-original.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 101 Egypt replacements, level 0. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip",
+        "--level",
+        "0",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--vulkan",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\egypt-vulkan.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 101 Egypt replacements, level 0. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip",
+        "--level",
+        "6",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320"
+      ],
+      "exit_code": 1,
+      "output": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nTexture overrides rejected or selected level uses a different family.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-texture-preview.zip",
+        "--level",
+        "0",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--save-file",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\forbidden.dat"
+      ],
+      "exit_code": 2,
+      "output": "Runtime package: --mod content.ssamod [campaign: --campaign-save-dir directory / --campaign-new; textures: --level 0..11].\nOriginal wall textures: --texture-overrides textures.zip --level 0..11 (matching Egypt/Rome family). Escape exits; progress is disabled.\nCustom campaign: --campaign-preview campaign.zip [--campaign-save-dir directory] [--campaign-new]\nResumes a separate map-entry checkpoint; --campaign-new deliberately restarts.\nUsage: ssa_native_game.exe ROM.gba [--resolution auto|WIDTHxHEIGHT] [--original-renderer] [--mute] [--no-music] [--level 0..11] [--map-preview preview.zip] [--smoke] [--snapshot output.bmp]\nNative campaign (12 levels); M toggles automap (enable in Extras).\nStatic map preview: --map-preview (legacy alias --room-preview), Escape exits.\nArena host: --host 1..16 [--arena 0..3] [--port 25600] [--frag-limit 20] [--name username]\nArena join: --join IPv4 [--port 25600] [--name username]\nArena: hold Tab or N for the NETRICSA scoreboard. Names allow24 printable ASCII characters.\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa\\ssa_tool.py",
+        "compile-texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome",
+        "--rom",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--output",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip"
+      ],
+      "exit_code": 0,
+      "output": "Compiled original wall texture overrides: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip\nRun with --texture-overrides \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip\" --level N. This preview never writes campaign progress.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_texture_overrides_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-magic.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-family.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-empty.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-count.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-reserved.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-rom-pin.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-palette.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-index.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-name.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-dimensions.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-bytes.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-duplicate.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-truncated.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-trailing.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-profile.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-extra-entry.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-crc.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-zip-trailing.zip"
+      ],
+      "exit_code": 0,
+      "output": "PASS: Rome original wall overrides, 60 paired native frames, unchanged gameplay hashes/palettes/ROM, stable descriptors, all mips, visible rendering changes and atomic rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip",
+        "--level",
+        "6",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-software.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":480,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 121 Rome replacements, level 6. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip",
+        "--level",
+        "6",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--original-renderer",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-original.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 121 Rome replacements, level 6. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip",
+        "--level",
+        "6",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--vulkan",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\rome-vulkan.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nOriginal wall texture preview: 121 Rome replacements, level 6. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip",
+        "--level",
+        "0",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320"
+      ],
+      "exit_code": 1,
+      "output": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nTexture overrides rejected or selected level uses a different family.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--texture-overrides",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-texture-preview.zip",
+        "--level",
+        "6",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--resolution",
+        "480x320",
+        "--save-file",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\texture-validation-qbtwic4f\\forbidden.dat"
+      ],
+      "exit_code": 2,
+      "output": "Runtime package: --mod content.ssamod [campaign: --campaign-save-dir directory / --campaign-new; textures: --level 0..11].\nOriginal wall textures: --texture-overrides textures.zip --level 0..11 (matching Egypt/Rome family). Escape exits; progress is disabled.\nCustom campaign: --campaign-preview campaign.zip [--campaign-save-dir directory] [--campaign-new]\nResumes a separate map-entry checkpoint; --campaign-new deliberately restarts.\nUsage: ssa_native_game.exe ROM.gba [--resolution auto|WIDTHxHEIGHT] [--original-renderer] [--mute] [--no-music] [--level 0..11] [--map-preview preview.zip] [--smoke] [--snapshot output.bmp]\nNative campaign (12 levels); M toggles automap (enable in Extras).\nStatic map preview: --map-preview (legacy alias --room-preview), Escape exits.\nArena host: --host 1..16 [--arena 0..3] [--port 25600] [--frag-limit 20] [--name username]\nArena join: --join IPv4 [--port 25600] [--name username]\nArena: hold Tab or N for the NETRICSA scoreboard. Names allow24 printable ASCII characters.\n"
+    }
+  ],
+  "invalid_packages": 36,
+  "paired_native_frames": 120,
+  "families": [
+    "egypt",
+    "rome"
+  ],
+  "renderers": [
+    "software",
+    "original",
+    "vulkan"
+  ],
+  "rom_sha256": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+  "original_profile_files_unchanged": true,
+  "scope": "original-wall-texture-preview; no full campaign playthrough"
+}

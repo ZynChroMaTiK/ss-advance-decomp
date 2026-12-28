@@ -1,3 +1,5 @@
+#include "ssa/player_limits.h"
+#include "ssa/enemy_balance.h"
 #include "ssa/projectile_runtime.h"
 #include "ssa/projectile_effect.h"
 #include "ssa/projectile_extended.h"
@@ -11,7 +13,7 @@ static int bound(const SsaProjectileRuntime *r) {
     SsaScriptSpawn *s=r && r->combat?r->combat->spawn:NULL;
     return s && r->math && s->world && s->level && s->level->map &&
         s->world->cells && s->world->sectors && s->world->collision.map==s->level->map &&
-        r->combat->damage && r->combat->player_count && r->combat->player_count<=4;
+        r->combat->damage && r->combat->player_count && r->combat->player_count<=SSA_MAX_PLAYERS;
 }
 static int idle(const SsaProjectileRuntime *r) {
     unsigned i;
@@ -82,6 +84,9 @@ static int release_inner(SsaProjectileRuntime *r,unsigned slot) {
     memset(&s->actors[slot],0,sizeof(s->actors[slot]));
     memset(&r->projectiles[slot],0,sizeof(r->projectiles[slot]));
     memset(&r->effects[slot],0,sizeof(r->effects[slot]));r->active[slot]=0;
+    r->combat->coop_strike_casters[slot]=0;
+    r->combat->coop_enemy_sources[slot]=0;
+    r->combat->coop_enemy_types[slot]=0;
     r->time_strike_phase[slot]=0;r->time_strike_tick_phase[slot]=0;return 0;
 }
 int ssa_projectile_runtime_init(SsaProjectileRuntime *r,SsaCombatRuntime *combat,const SsaMathTables *math) {
@@ -91,6 +96,45 @@ int ssa_projectile_runtime_init(SsaProjectileRuntime *r,SsaCombatRuntime *combat
         r->combat=NULL;r->math=NULL;return -1;
     }
     return 0;
+}
+int ssa_projectile_runtime_bind_sprites(SsaProjectileRuntime *r,const SsaActorAssets *assets) {
+    static const unsigned animations[3]={0x0f,0x5a,0x5f},units[5]={4,6,8,12,24};
+    int32_t radius[3],height[3],bottom[3];
+    if(!idle(r) || !assets || !assets->loaded || r->weapon_bounds[0].height)return -1;
+    for(unsigned i=0;i<100;++i)if(r->active[i])return -1;
+    for(unsigned i=0;i<3;++i){const SsaActorResource *a=&assets->resources[animations[i]];
+        unsigned bit=0,count=(unsigned)a->frames*a->directions;
+        int64_t left=0,right=0,low=INT64_MAX,high=INT64_MIN;
+        if(!a->images || !count || count>a->count || !a->mip_flags || (a->mip_flags&~31u))return -1;
+        while(!(a->mip_flags&(1u<<bit)))++bit;
+        /* First available mip, all directions and frames. Retain origin offsets
+         * and use the same world-units/pixel ratio as every actor renderer. */
+        for(unsigned j=0;j<count;++j){const SsaActorImage *im=&a->images[j];
+            int64_t x=im->origin_x,y=im->origin_y;
+            if(!im->width || !im->height)return -1;
+            if(x<left)left=x;
+            if(x+im->width>right)right=x+im->width;
+            if(-y-im->height<low)low=-y-im->height;
+            if(-y>high)high=-y;
+        }
+        int64_t wide=(-left>right?-left:right)*(int64_t)units[bit]*65536;
+        low*=units[bit]*65536;high*=units[bit]*65536;
+        /* Round outwards, including negative lower bounds. */
+        wide=(wide+2)/3;low=low/3-(low<0 && low%3!=0);high=high/3+(high>0 && high%3!=0);
+        if(wide<=0 || wide>INT32_MAX || low<INT32_MIN || low>INT32_MAX ||
+           high<=low || high-low>INT32_MAX)return -1;
+        radius[i]=(int32_t)wide;height[i]=(int32_t)(high-low);bottom[i]=(int32_t)low;
+    }
+    for(unsigned i=0;i<3;++i){r->weapon_bounds[i].radius=radius[i];
+        r->weapon_bounds[i].height=height[i];r->weapon_bounds[i].bottom=bottom[i];}
+    return 0;
+}
+static int weapon_bound_index(unsigned type) {
+    return type==0x65?0:type==0x67?1:type==0x69?2:-1;
+}
+static int32_t sprite_anchor(const SsaProjectileRuntime *r,const SsaProjectile *p) {
+    int index=weapon_bound_index(p->entity->type);
+    return bits((uint32_t)p->entity->body.z-(uint32_t)(p->owner && index>=0?r->weapon_bounds[index].bottom:0));
 }
 int ssa_projectile_runtime_release(SsaProjectileRuntime *r,unsigned slot) {
     int result;if(!idle(r)) return -1;
@@ -120,6 +164,9 @@ static int allocate(void *context,SsaProjectile **out) {
     memset(&s->actors[slot],0,sizeof(s->actors[slot]));
     memset(&r->projectiles[slot],0,sizeof(r->projectiles[slot]));
     memset(&r->effects[slot],0,sizeof(r->effects[slot]));
+    r->combat->coop_strike_casters[slot]=0;
+    r->combat->coop_enemy_sources[slot]=0;
+    r->combat->coop_enemy_types[slot]=0;
     r->time_strike_phase[slot]=0;r->time_strike_tick_phase[slot]=0;
     s->actors[slot].owned=1;s->actors[slot].activation.entity=&s->actors[slot].entity;
     r->projectiles[slot].entity=&s->actors[slot].entity;r->active[slot]=1;
@@ -131,6 +178,15 @@ static int insert_create(void *context,SsaProjectile *p) {
     r->effects[slot].type=p->entity->type;
     sync_out(r,(unsigned)slot);
     return ssa_world_insert(r->combat->spawn->world,p->entity)?0:-1;
+}
+static int insert_weapon(void *context,SsaProjectile *p) {
+    SsaProjectileRuntime *r=context;int index=weapon_bound_index(p->entity->type);
+    if(index>=0 && r->weapon_bounds[index].height){
+        p->entity->radius=r->weapon_bounds[index].radius;
+        p->entity->body.height=r->weapon_bounds[index].height;
+        p->entity->body.z=bits((uint32_t)p->entity->body.z+(uint32_t)r->weapon_bounds[index].bottom);
+    }
+    return insert_create(context,p);
 }
 static int particle_animation(void *context,SsaProjectile *p) {
     SsaProjectileRuntime *r=context;int slot=slot_of(r,p);
@@ -209,7 +265,17 @@ int ssa_projectile_runtime_enemy_create_scoped(SsaProjectileRuntime *r,SsaCombat
         ssa_projectile_create(&r->creator,request,r->math,&ops,&p);
     if(p) {
         slot=slot_of(r,p);
-        if(slot<0) result=-1;else sync_out(r,(unsigned)slot);
+        if(slot<0) result=-1;else {
+            if(r->combat->coop_campaign && (request->type==0x66 || request->type==0x67 || request->type==0x6a || request->type==0x6b))
+                for(unsigned i=0;i<100;++i)if(request->source==&r->combat->spawn->actors[i].entity &&
+                    request->source->type>=0xcd && request->source->type<=0xd8 && !(request->source->body.flags&0x10)){
+                    r->combat->coop_enemy_sources[slot]=(uint8_t)(i+1);
+                    r->combat->coop_enemy_types[slot]=(uint8_t)request->source->type;break;
+                }
+            for(unsigned i=0;i<100;++i)if(request->source==&r->combat->spawn->actors[i].entity){
+                r->combat->spawn->actors[slot].achievement_prion_owner=r->combat->spawn->actors[i].achievement_prion_owner;break;}
+            sync_out(r,(unsigned)slot);
+        }
     }
     *out=p;r->updating=0;return result<0?-1:0;
 }
@@ -231,7 +297,7 @@ static void effect_copy(SsaWeaponEffect *e,const SsaProjectile *p) {
 }
 int ssa_projectile_runtime_weapon(SsaProjectileRuntime *r,SsaCombatScope *scope,
                                   SsaEntity *source,SsaWeaponEvent *event) {
-    SsaProjectileCreateOps ops={allocate,insert_create,r};SsaProjectile *p=NULL;int result=-1;
+    SsaProjectileCreateOps ops={allocate,insert_weapon,r};SsaProjectile *p=NULL;int result=-1;
     unsigned i;int16_t health;
     if(!bound(r) || r->updating || r->creator.updating || !scope || !event ||
        !r->combat->updating || !r->combat->spawn->updating ||
@@ -257,6 +323,18 @@ int ssa_projectile_runtime_weapon(SsaProjectileRuntime *r,SsaCombatScope *scope,
         if(p){
             int slot=slot_of(r,p);if(slot<0)goto done;
             p->source=source;event->effect=&r->effects[slot];
+            if(source->player_index<r->combat->player_count && source==&r->combat->players[source->player_index]->player->entity)
+                r->combat->spawn->actors[slot].achievement_strike_owner=(uint8_t)(source->player_index+1);
+            if(r->combat->coop_campaign){
+                if(source->player_index>=r->combat->player_count ||
+                   source!=&r->combat->players[source->player_index]->player->entity)goto done;
+                r->combat->coop_strike_casters[slot]=(uint8_t)(source->player_index+1);
+            }
+            /* E3 stores its target in source, so retain the casting player's
+             * independent owner ID for delayed arena damage/frag credit. */
+            if(r->combat->arena_authority && source->player_index<r->combat->player_count &&
+               source==&r->combat->players[source->player_index]->player->entity)
+                event->effect->owner=(uint8_t)(source->player_index+1);
         }
         result=0;
     } else if(event->kind==SSA_WEAPON_EFFECT_ANIMATE || event->kind==SSA_WEAPON_EFFECT_INSERT) {
@@ -281,6 +359,10 @@ int ssa_projectile_runtime_weapon(SsaProjectileRuntime *r,SsaCombatScope *scope,
         }else{
             if(!live(r,i) || p->entity->type!=0xe3 || p->source!=e->target || p->animation_period!=5)goto done;
             result=insert_create(r,p);
+            unsigned caster=s->actors[i].achievement_strike_owner;
+            if(!result && caster && caster<=r->combat->player_count && e->target->type==0xcd &&
+               !(e->target->body.flags&0x10) && !ssa_combat_scope_health(scope,e->target,&health) && health>0)
+                ++r->combat->milestones[caster-1].strike_kamikazes;
         }
     } else if(event->kind==SSA_WEAPON_PROJECTILE_COMMIT) {
         for(i=0;i<100;++i) if(event->effect==&r->effects[i]) break;
@@ -307,6 +389,9 @@ typedef struct StepCall {
 } StepCall;
 static int move(void *context,SsaProjectile *p,int32_t x,int32_t y) {
     StepCall *c=context;SsaWorld *w=c->r->combat->spawn->world;
+    int index=weapon_bound_index(p->entity->type);
+    if(p->owner && index>=0 && c->r->weapon_bounds[index].height)
+        return ssa_world_try_move_projectile(w,p->entity,x,y);
     /* Gunrilla's80-unit muzzle is inside its90+16-unit collision bounds.
      * Let its cannonball leave the shooter, without hiding any other contact
      * or extending immunity after their current bounds have separated. */
@@ -351,18 +436,30 @@ static int credits(StepCall *c,uint32_t credit,uint32_t weapon) {
 }
 static int damage(void *context,SsaProjectile *p,SsaEntity *e,uint32_t amount) {
     StepCall *c=context;int result,slot=slot_of(c->r,p),scoped_credit=p->entity->type==0x68;
+    SsaCombatDamage *d=c->r->combat->damage;
+    int arena_cannon=c->r->combat->arena_authority && p->entity->type==0x67;
+    uint32_t saved_credit=d->credit_player,*saved_hits=d->shot_hit_count;
+    uint8_t *saved_kills=d->credited_kills;
     if(slot<0) return -1;
     if(scoped_credit && credits(c,c->motion.credit,c->motion.hit_weapon)<0) return -1;
+    /* Direct cannon penetration precedes the controller's explosion credit.
+     * Ordered PC arena damage must attribute that contact to this projectile,
+     * then restore the surrounding scope. Keep original incoming-credit
+     * semantics for recovered/campaign callers. */
+    if(arena_cannon && credits(c,p->owner,p->weapon)<0) return -1;
     sync_out(c->r,(unsigned)slot);
     result=ssa_combat_scope_damage(c->scope,e,p->entity,p->source,amount);
     if(scoped_credit) {
-        c->r->combat->damage->credit_player=0;c->r->combat->damage->shot_hit_count=NULL;
+        d->credit_player=0;d->shot_hit_count=NULL;
+    }
+    if(arena_cannon) {
+        d->credit_player=saved_credit;d->shot_hit_count=saved_hits;d->credited_kills=saved_kills;
     }
     return result;
 }
 static int freeze(void *context,SsaProjectile *p,SsaEntity *target) {
     StepCall *c=context;SsaProjectileRuntime *r=c->r;SsaScriptSpawn *s=r->combat->spawn;
-    SsaProjectile *f=NULL;unsigned i;int result;(void)p;
+    SsaProjectile *f=NULL;unsigned i;int result;
     for(i=0;i<100;++i) if(target==&s->actors[i].entity && s->actors[i].owned) break;
     if(i==100 || !registered(r,target)) return -1;
     s->actors[i].parameter34=30;s->actors[i].script.flags=target->body.flags;
@@ -370,12 +467,18 @@ static int freeze(void *context,SsaProjectile *p,SsaEntity *target) {
         int health=s->actors[i].activation.health;
         s->actors[i].activation.health=(int16_t)(health>INT16_MAX/2?INT16_MAX:health*2);
     }
-    result=allocate(r,&f);if(result<0 || !f) return result;
+    result=allocate(r,&f);if(result<0)return result;
+    if(!f)goto infected;
     f->source=target;f->entity->type=0xe2;f->entity->body.x=target->body.x;
     f->entity->body.y=target->body.y;
     f->entity->body.z=bits((uint32_t)target->body.z+(uint32_t)target->body.height+0x100000u);
     f->entity->body.flags|=0x20;f->animation=0x5b;f->animation_period=5;
-    return insert_create(r,f);
+    result=insert_create(r,f);
+infected:
+    if(result==0)s->actors[i].achievement_prion_owner=(uint8_t)(p->owner<=r->combat->player_count?p->owner:0);
+    if(result==0 && (uint16_t)(target->type-0xd7)<=1 && p->owner && p->owner<=r->combat->player_count)
+        ++r->boss_infections[p->owner-1];
+    return result;
 }
 static int unlink_motion(void *context,SsaProjectile *p) {
     StepCall *c=context;return ssa_world_remove(c->r->combat->spawn->world,p->entity)?0:-1;
@@ -395,7 +498,11 @@ static int motion(void *context,SsaProjectile *p) {
     StepCall *c=context;SsaProjectileMotionOps ops=motion_ops(c);int result,slot=slot_of(c->r,p);
     if(slot<0) return -1;
     c->motion.credit=c->controller.credit;c->motion.hit_weapon=c->controller.hit_weapon;
-    result=c->r->unlimited_player_range?ssa_projectile_motion_unlimited(p,&c->motion,c->r->math,&ops):
+    /* Range extension is not a cannon fuse extension. Original type67
+     * expires after timer>480, including rolling and bouncing player shots. */
+    result=ssa_balance_boss_prion(c->r->combat->damage->alternate_balance) && p->entity->type==0x69?
+        ssa_projectile_motion_classic(p,&c->motion,c->r->math,&ops,!!c->r->unlimited_player_range):
+        c->r->unlimited_player_range && p->entity->type!=0x67?ssa_projectile_motion_unlimited(p,&c->motion,c->r->math,&ops):
         ssa_projectile_motion(p,&c->motion,c->r->math,&ops);
     c->controller.credit=c->motion.credit;c->controller.hit_weapon=c->motion.hit_weapon;
     sync_out(c->r,(unsigned)slot);return result;
@@ -418,20 +525,30 @@ static int controller_event(void *context,const SsaProjectileController *control
     }
     if(kind==SSA_PROJECTILE_PARTICLE) {
         if(c->r->particle_rules) return particle_inner(c->r,(unsigned)a,
-            p->entity->body.x,p->entity->body.y,p->entity->body.z);
+            p->entity->body.x,p->entity->body.y,sprite_anchor(c->r,p));
         return c->ops->particle(c->ops->context,c->r,(unsigned)a,
-            p->entity->body.x,p->entity->body.y,p->entity->body.z);
+            p->entity->body.x,p->entity->body.y,sprite_anchor(c->r,p));
     }
     return kind==SSA_PROJECTILE_DESTROY?0:-1;
 }
 static int create_child(void *context,const SsaProjectileCreateRequest *request,SsaProjectile **out) {
     StepCall *c=context;SsaProjectileCreateOps ops={allocate,insert_create,c->r};
-    SsaEntity *boss=NULL;
+    SsaEntity *boss=NULL;unsigned origin=0,origin_type=0,prion=0;
     /* Original children point at their parent projectile, which can disappear
      * or have its pool slot reused. Preserve the firing boss independently of
      * that parent, including further generations of a splitting volley. */
     for(unsigned i=0;i<100;++i)if(live(c->r,i) && c->r->projectiles[i].entity==request->source){
         const SsaProjectile *parent=&c->r->projectiles[i];
+        prion=c->r->combat->spawn->actors[i].achievement_prion_owner;
+        if(c->r->combat->coop_campaign && parent->entity->type==0x6a){
+            origin=c->r->combat->coop_enemy_sources[i];
+            origin_type=c->r->combat->coop_enemy_types[i];
+            if(!origin || origin>100 || parent->owner || parent->weapon ||
+               parent->source!=&c->r->combat->spawn->actors[origin-1].entity)return -1;
+            /* The original shooter can already be retired/reused. Carry the
+             * proven address across generations without granting new immunity. */
+            boss=parent->source;
+        }
         if(ssa_combat_boss_projectile(c->r->combat,parent->entity,parent->source))boss=parent->source;
         break;
     }
@@ -439,6 +556,9 @@ static int create_child(void *context,const SsaProjectileCreateRequest *request,
     if(*out) {
         slot=slot_of(c->r,*out);if(slot<0)return -1;
         if(boss)(*out)->source=boss;
+        c->r->combat->spawn->actors[slot].achievement_prion_owner=(uint8_t)prion;
+        c->r->combat->coop_enemy_sources[slot]=(uint8_t)origin;
+        c->r->combat->coop_enemy_types[slot]=(uint8_t)origin_type;
         sync_out(c->r,(unsigned)slot);
     }
     return result;
@@ -471,10 +591,15 @@ static int step_scope(void *context,SsaCombatScope *scope) {
     if(p->entity->type==0x96) result=ssa_particle_step(p);
     else if(p->entity->type==0xe2) {
         SsaProjectileMotionOps follow=motion_ops(c);
-        if(!registered(r,p->source) || (uint16_t)(p->source->type-0xcd)>9) result=-1;
+        if(!registered(r,p->source) || (uint16_t)(p->source->type-0xcd)>11) result=-1;
         else {
-            result=ssa_projectile_effect_follow(p,&follow);
-            if(result>=0) result=result?0:1;
+            int16_t target_health=1;
+            /* Boss death animations can outlast the ordinary converted-enemy
+             * flag20 transition. End the new effect at the lethal hit. */
+            if(p->source->type>=0xd7 && health(c,p->source,&target_health)<0)result=-1;
+            else if(target_health<=0)result=1;
+            else{result=ssa_projectile_effect_follow(p,&follow);
+                if(result>=0) result=result?0:1;}
         }
     } else if(p->entity->type==0x64 || p->entity->type==0x68 || p->entity->type==0x6a || p->entity->type==0xe3) {
         unsigned old_state=p->state;
@@ -499,7 +624,7 @@ int ssa_projectile_runtime_render_z(const SsaProjectileRuntime *r,unsigned slot,
     const SsaProjectile *p;int64_t next,floor,phase;
     const int64_t period=(int64_t)SSA_TIME_STRIKE_GBA_REFRESHES*280896*60;
     if(!r || !z || !bound(r) || !live(r,slot) || r->updating || r->time_strike_gba_clock>1)return -1;
-    p=&r->projectiles[slot];*z=p->entity->body.z;
+    p=&r->projectiles[slot];*z=sprite_anchor(r,p);
     if(!r->time_strike_gba_clock || p->entity->type!=0xe3 || p->state)return 1;
     next=(int64_t)*z+((int64_t)p->entity->body.velocity_z-2*65536)*
         ((r->time_strike_tick_phase[slot]+SSA_TIME_STRIKE_GBA_REFRESHES)/SSA_TIME_STRIKE_GBA_INTERVALS);

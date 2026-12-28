@@ -2,6 +2,8 @@
 
 28 December 2026
 
+This development update was released as [v0.8.0 Beta 2](https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2). The text below records the status before publication.
+
 The work below is implemented in development builds. **The public Windows download is still v0.8.0 Beta 1, released 22 October 2026, and does not contain these additions.** This website update does not publish a new game build. Some development code has not yet been published to GitHub.
 
 ## Deathmatch and co-op

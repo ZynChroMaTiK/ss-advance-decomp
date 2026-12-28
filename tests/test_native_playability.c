@@ -148,7 +148,7 @@ select_route:
  return g->level>=3?(reached?1:2):(best<256?1:2);
 }
 int main(int argc,char **argv){
- FILE *f=fopen("orig/SSA.gba","rb");uint8_t *rom=malloc(0x800000);SsaNativeGame *g=calloc(1,sizeof(*g));unsigned i,frames,steps=argc>1?(unsigned)atoi(argv[1]):10000,spawned=0,live=0,groups=0;int wx=0,wy=0,mode=0,ok;
+ FILE *f=fopen("orig/SSA.gba","rb");uint8_t *rom=malloc(0x800000);SsaNativeGame *g=calloc(1,sizeof(*g));unsigned i,frames,steps=argc>1?(unsigned)atoi(argv[1]):10000,spawned=0,live=0,groups=0,unreachable_pickups=0;int wx=0,wy=0,mode=0,ok;
  if(!f || !rom || !g || fread(rom,1,0x800000,f)!=0x800000)return 1;
  fclose(f);
  if(ssa_native_game_init(g,rom,0x800000,0)!=1){fprintf(stderr,"init%u\n",g->error_line);return 1;}
@@ -175,7 +175,13 @@ int main(int argc,char **argv){
        !((a->animation>=0x30 && a->animation<=0x32 && p->inventory.health<80) ||
          (a->animation>=0x2d && a->animation<=0x2f && p->inventory.stat_c4<25)))continue;
     d=absn(a->entity.body.x/65536-px)+absn(a->entity.body.y/65536-py);
-    if(d<gd){gd=d;goal=&a->entity;}
+    /* A nearby pickup may be on an inaccessible platform. Reject partial
+     * routes here: otherwise the input fallback walks toward the item, then
+     * replanning pulls it back to the nearest reachable grid cell forever. */
+    if(d<gd){int rx,ry;
+     if(route(g,a->entity.body.x/65536,a->entity.body.y/65536,&rx,&ry)==1){gd=d;goal=&a->entity;}
+     else ++unreachable_pickups;
+    }
    }
   }
   /* Finish a visible threat before routing to health. Longer-range shotgun
@@ -208,8 +214,8 @@ int main(int argc,char **argv){
   * Require earned score, all enemies/groups resolved and the actual VM exit;
   * do not equate a historical player-kill score with level completion. */
  ok=g->finished && !g->error_line && g->score>=2000 && !(g->score%2000) && !live && !groups && g->pickup.game.collected>=2 &&
-    g->players[0].inventory.health>0 && spawned==19 && g->level_runtime.script.exit_toggle==1;
- printf("{\"result\":\"%s\",\"frames\":%u,\"finished\":%u,\"score\":%u,\"collected\":%u,\"spawned\":%u,\"health\":%d,\"pistol_shots\":%u,\"shotgun_shots\":%u,\"live_enemies\":%u,\"open_groups\":%u}\n",
-  ok?"pass":"fail",frames,g->finished,g->score,g->pickup.game.collected,spawned,g->players[0].inventory.health,g->weapon_game.shots[1],g->weapon_game.shots[2],live,groups);
+    g->players[0].inventory.health>0 && spawned==19 && g->level_runtime.script.exit_toggle==1 && unreachable_pickups>0;
+ printf("{\"result\":\"%s\",\"frames\":%u,\"finished\":%u,\"score\":%u,\"collected\":%u,\"spawned\":%u,\"health\":%d,\"pistol_shots\":%u,\"shotgun_shots\":%u,\"live_enemies\":%u,\"open_groups\":%u,\"unreachable_pickups\":%u}\n",
+  ok?"pass":"fail",frames,g->finished,g->score,g->pickup.game.collected,spawned,g->players[0].inventory.health,g->weapon_game.shots[1],g->weapon_game.shots[2],live,groups,unreachable_pickups);
  ssa_weapon_aim_free(&sight);ssa_native_game_free(g);ssa_map_collision_free(&collision);route_graph_free();free(planner.data);free(prev);free(queue);free(g);free(rom);return ok?0:1;
 }

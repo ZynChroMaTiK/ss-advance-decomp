@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-27",
+  "result": "pass",
+  "scope": "follow-up audit repairs F1-F4 and partial F5 plus cooperative native cancellation",
+  "python_tests": 150,
+  "python_passed": true,
+  "native_editor": {
+    "--ssa-self-test": "PASS: SSA configuration, native indexed save/load, all indices, duplicate colors, opaque/masked zero, partial-alpha and palette-change rejection",
+    "--ssa-integration-test": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-32424\n\n\nmaps/first.zip\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nNative campaign link bridge: PASS\nLinked campaign: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-linked-preview.zip\nPackage order: campaign, patch\nRun with --campaign-preview. Embedded content.lock.json records ownership and selected overrides.\n\n\nRuntime campaign export bridge: PASS\nExported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-campaign.ssamod\ncampaign 0.1.0: campaign. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-campaign.ssamod\". Original profiles stay disabled.\n\n\nNative original texture bridge: PASS\nCompiled original wall texture overrides: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-texture-preview.zip\nRun with --texture-overrides \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-texture-preview.zip\" --level N. This preview never writes campaign progress.\n\n\nRuntime texture export bridge: PASS\nExported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-textures.ssamod\ntextures 0.1.0: graphics. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-textures.ssamod\". Original profiles stay disabled.\n\n\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-32424\n\n\nEditable GRO open/save/reopen: PASS\nImported 4 images; preserved 0 existing images. Mode: references. Existing edits and content retained.\n\n\nUnified New Mod menu and existing GRO asset import: PASS",
+    "zip_safety": "PASS: 25 ZIP safety checks (write, close, backup, publish, copy, Save As, lazy snapshot, nested archive and malformed inputs)",
+    "executable_sha256": "f199bf80f5afb028d01b112e4be3f0edda37d78a255700fc6e92a2c9418502b2"
+  },
+  "patch_reverse_check": "pass",
+  "vulkan": {
+    "result": "pass",
+    "checks": 8842783,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5442020,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "software_gba_surfaces": {
+    "result": "pass",
+    "checks": 47886011,
+    "draws": 61,
+    "software_changed_pixels": 134904,
+    "renderers": 2,
+    "pitch_views": 3
+  },
+  "runtime_package_validation": "analysis/modding-runtime-package-validation.json",
+  "runtime_malformed_packages": 56,
+  "mod_stacking_validation": "analysis/mod-stacking-validation.json",
+  "mod_stacking_checks": 35274,
+  "archive_probes": {
+    "patched-data": {
+      "zip_bytes": 116,
+      "catalogue_counts": [
+        2,
+        1
+      ],
+      "isolated": true
+    },
+    "strong-encryption": {
+      "zip_bytes": 116,
+      "catalogue_counts": [
+        2,
+        1
+      ],
+      "isolated": true
+    },
+    "extract-version": {
+      "zip_bytes": 116,
+      "catalogue_counts": [
+        2,
+        1
+      ],
+      "isolated": true
+    }
+  },
+  "warm_cache_measurements": [
+    {
+      "source": "heritage-graphics.gro",
+      "phase": "prepare",
+      "seconds": 40.12260520004202,
+      "cache_hit": false,
+      "snapshots": [
+        {
+          "files": 3581,
+          "bytes": 7398631,
+          "materialized": false,
+          "seconds": 0.23056140006519854
+        }
+      ],
+      "path": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\technical-audit-2026-10-27\\followup-repaired-cache\\heritage-graphics\\c0924cfeb9e87d003ce80ed21cac9792cd9491a9c1e29521187f1bc0ea885ae6\\content.bin"
+    },
+    {
+      "source": "heritage-graphics.gro",
+      "phase": "warm",
+      "seconds": 0.36946790001820773,
+      "cache_hit": true,
+      "snapshots": [
+        {
+          "files": 3581,
+          "bytes": 7398631,
+          "materialized": false,
+          "seconds": 0.185298900003545
+        }
+      ],
+      "path": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\technical-audit-2026-10-27\\followup-repaired-cache\\heritage-graphics\\c0924cfeb9e87d003ce80ed21cac9792cd9491a9c1e29521187f1bc0ea885ae6\\content.bin"
+    },
+    {
+      "source": "asterion-signal.gro",
+      "phase": "prepare",
+      "seconds": 10.849053799989633,
+      "cache_hit": false,
+      "snapshots": [
+        {
+          "files": 244,
+          "bytes": 9706600,
+          "materialized": false,
+          "seconds": 0.01997040002606809
+        }
+      ],
+      "path": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\technical-audit-2026-10-27\\followup-repaired-cache\\asterion\\9a5d01376e01f8f85dbaebc583b03fcd96c6f07a97ab161ecfe0882626433b5c\\content.bin"
+    },
+    {
+      "source": "asterion-signal.gro",
+      "phase": "warm",
+      "seconds": 0.10818969993852079,
+      "cache_hit": true,
+      "snapshots": [
+        {
+          "files": 244,
+          "bytes": 9706600,
+          "materialized": false,
+          "seconds": 0.031221500015817583
+        }
+      ],
+      "path": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\technical-audit-2026-10-27\\followup-repaired-cache\\asterion\\9a5d01376e01f8f85dbaebc583b03fcd96c6f07a97ab161ecfe0882626433b5c\\content.bin"
+    }
+  ],
+  "compact_readback_benchmark": {
+    "comparison": "full-vs-compact-readback",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "width": 1920,
+    "height": 1080,
+    "frames": 90,
+    "cases": [
+      {
+        "shadows": 0,
+        "hashes_equal": true,
+        "cpu_mean_ms": 19.649,
+        "gpu_mean_ms": 18.306,
+        "cpu_median_ms": 19.348,
+        "gpu_median_ms": 18.34,
+        "cpu_readback_mib": 43.79,
+        "gpu_readback_mib": 27.969,
+        "cpu_upload_mib": 16.389,
+        "gpu_upload_mib": 16.389,
+        "accelerated_passes": 90
+      },
+      {
+        "shadows": 1,
+        "hashes_equal": true,
+        "cpu_mean_ms": 21.143,
+        "gpu_mean_ms": 19.476,
+        "cpu_median_ms": 20.648,
+        "gpu_median_ms": 19.122,
+        "cpu_readback_mib": 43.79,
+        "gpu_readback_mib": 27.969,
+        "cpu_upload_mib": 16.389,
+        "gpu_upload_mib": 16.389,
+        "accelerated_passes": 90
+      }
+    ]
+  },
+  "input_sha256": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "mods/heritage-graphics.gro": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d",
+    "mods/asterion-signal.gro": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57"
+  },
+  "input_bytes_unchanged": true,
+  "binary_sha256": {
+    "build/native-windows/Release/ssa_native_game.exe": "25f6f84b3e5eb72786bd32e4443ea6a77eb8305ba2d610d8d0dff252caa1a7b5",
+    "build/slade-ssa/bin/Release/SLADE-SSA.exe": "f199bf80f5afb028d01b112e4be3f0edda37d78a255700fc6e92a2c9418502b2"
+  },
+  "source_sha256": {
+    "editors/slade-ssa/backend/bounded_zip.py": "07628a08db0eada13bf456c8819bb9ecc756fad35fa4ffcf45eafd1606a8b734",
+    "editors/slade-ssa/backend/frozen_files.py": "5506430ac955348839181f586cbfc625d70263a82b2058a765eb377df9232863",
+    "editors/slade-ssa/backend/source_mod.py": "571c24263fe4cfc7ede025ec2925a8c0c7426fa20f6f504e28d3e2658fa01e93",
+    "editors/slade-ssa/backend/package_resolver.py": "4c385cf1fc7259073effe65232ed4adcb3aeb2fccde7f8db35c40fb1cc2dba12",
+    "editors/slade-ssa/slade-ssa.patch": "116611e9c020b55d3988e4f1298ecb85f7c5792c7bc30857ba64b34e957e7d1c",
+    "editors/slade-ssa/overlay/src/MainEditor/SSA/SSAZipSafety.h": "b3508847cbbd8f2ab9d15319734ea1c64ecb4a55a63fa2de6e31b21a8f43958f",
+    "editors/slade-ssa/overlay/src/MainEditor/SSA/SSAZipSafetyTests.h": "a18a59f04b67fe4e507cace0c69d9d71eaf871aebd3f6a850bfcea7258354920",
+    "include/ssa/load_control.h": "0a804a89b1614afeb85752d30ec0865a62429d92b6549333d70c222d96997a00",
+    "src/runtime_mod.c": "e913ec919e1e4a6790668de1b68559b8750fb20301c81e575ade1ed0a3b31503",
+    "src/campaign_preview.c": "eaccd2bd960bbda039cca6f2886ce2082f86148041d56ffcd42e3df913aaca07",
+    "platform/win32/game_mod_browser.inc": "1fb3ab92c7f3ff3db483be55f21ffbb929cc3a10d5c4ed08067112d1490f7889",
+    "platform/win32/vulkan_renderer.c": "53aabad0edde56a4758e944c40e0ccab64798c7e5fbd8e85eb02e858d2b10718",
+    "platform/vulkan/scene.frag": "7fac575d17379a143263f18a811354068abc6097fc1b18ba16596551d2581c5a",
+    "src/pc_scene.c": "e2c9cbcbf69c1337b1d794eb695c2d3cd6f5c38a1e594c2b88aa33256f5df830",
+    "src/pc_godrays.inc": "7a9b0b570b610b881ca9aa5f18b5645949d6fc118dd8680a13bdb6310e85b8d4"
+  },
+  "limitations": [
+    "Disabled mods still eagerly admitted",
+    "Renderer still has synchronous readback/fences and CPU composition dependencies",
+    "Cancellation occurs at bounded admission checkpoints, not inside every decoder",
+    "No full campaign playthrough, physical power-loss test, coverage-guided fuzzing or comprehensive dependency security assessment"
+  ],
+  "committed": false,
+  "released": false
+}

@@ -17,7 +17,9 @@ typedef struct SsaWaterRender {
     double eye_x,eye_y,eye_z;
     uint32_t frame;
     unsigned animated_decals,reflections;
+    unsigned distance_dither; /* Original/indexed drawing only; begin resets it. */
     /* Visible water stencil: height16, original color8, blend strength8.
+     * Native fade uses smooth strength; Original uses ordered coverage.
      * A zero strength excludes dry pixels, distant water and animated decals. */
     uint32_t *mask;
     size_t capacity;
@@ -27,8 +29,12 @@ typedef struct SsaWaterRender {
     uint64_t actor_pixels;
 } SsaWaterRender;
 /* Zero-init; free before reuse and before the borrowed map is freed. */
+unsigned ssa_water_light(const uint16_t *palette,unsigned color);
 int ssa_water_scene_init(SsaWaterScene *,const SsaMapTextureBindings *,const SsaMathTables *,const SsaSkyAssets *,const uint16_t palette[256]);
 void ssa_water_scene_free(SsaWaterScene *);
+/* Render-thread-only packed boundary view. Static topology is cached; live
+ * sector heights/colors are refreshed. Borrowed until scene free. */
+const uint32_t *ssa_water_edges_gpu(const SsaWaterScene *,size_t *words);
 int ssa_water_begin(SsaWaterRender *,const SsaWaterScene *,const SsaSurfaceDecals *,const uint16_t palette[256],double x,double y,double z,uint32_t frame,unsigned glints,unsigned reflections,unsigned width,unsigned height);
 void ssa_water_free(SsaWaterRender *);
 /* Sample animated decals and record water for a separate mirrored scene pass.
@@ -44,6 +50,7 @@ int ssa_water_glint(const SsaSurfaceDecals *,double x,double y,double distance,u
 int ssa_water_ripple(const SsaSurfaceDecals *,double x,double y,double distance,uint32_t frame);
 /* Shoreline:0 clear,1 white,2 lighter water,3 base water. Two ROM bitplanes. */
 int ssa_water_edge_decal(const SsaWaterScene *,const SsaSurfaceDecals *,uint8_t color,double x,double y,double height,double distance,uint32_t frame);
+int ssa_lava_edge_decal(const SsaWaterScene *,const SsaSurfaceDecals *,uint8_t color,double x,double y,double height,double distance,uint32_t frame);
 /* Dry floor/ceiling boundary tiles reuse the same level-owned spatial index. */
 int ssa_surface_edge_decal(const SsaWaterScene *,const SsaSurfaceDecals *,unsigned ceiling,
     uint8_t color,double x,double y,double height,double distance);

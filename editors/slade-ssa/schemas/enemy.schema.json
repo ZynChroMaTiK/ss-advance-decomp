@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA editor draft: enemy",
+  "description": "Authoring shape only; engine support and nested semantics are not certified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "sprite",
+    "animation",
+    "health",
+    "movement",
+    "collision",
+    "behavior",
+    "attacks",
+    "rewards",
+    "dossier"
+  ],
+  "properties": {
+    "baseType": {
+      "type": "integer"
+    },
+    "sprite": {
+      "type": "string"
+    },
+    "animation": {
+      "type": "string"
+    },
+    "health": {
+      "type": "integer",
+      "const": 0
+    },
+    "movement": {
+      "type": "object"
+    },
+    "collision": {
+      "type": "object"
+    },
+    "behavior": {
+      "type": "string"
+    },
+    "attacks": {
+      "type": "array"
+    },
+    "rewards": {
+      "type": "object"
+    },
+    "dossier": {
+      "type": "string"
+    },
+    "format": {
+      "const": "ssa.enemy"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9_/-]+$"
+    },
+    "editor": {
+      "type": "object"
+    }
+  }
+}

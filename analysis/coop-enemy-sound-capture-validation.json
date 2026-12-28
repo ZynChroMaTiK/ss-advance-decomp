@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "native": "PASS enemy sound capture:256 copied slots, overflow,10 invalid cases, native-loop suppression, height clamp, disabled/null; source drops/re-enable, CD/CE hysteresis, retirement/reuse and isolated failure",
+  "source_sha256": {
+    "src/coop_enemy_sounds.c": "3df5d91878725bf625988ac5b4a959d23cbc9bc3851469234765ddbd55f3ff77",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "tests/test_coop_enemy_sound_capture.c": "3588bccc28eb5230f49d9dd34fca8fb8632fdf43d96c35f313fa27a5cb0f2f16",
+    "tests/test_coop_enemy_sound_capture.py": "e8d47670667f48e46a6761f752caa748b8101fcfac8bbbc9804779942d8e9bcf",
+    "src/coop_enemy_sounds.inc": "7039b7275367ad303c8671bcb7ca9bf07e8482d6364edd2035dd82a31b46813f",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26"
+  }
+}

@@ -150,6 +150,24 @@ static void flush(SsaScriptSpawn *s)
     s->pending_slot = SSA_ENTITY_POOL_CAPACITY;
 }
 
+int ssa_script_spawn_enemy(SsaScriptSpawn *s,const SsaSpawnDefinition *d,
+                          int32_t x,int32_t y,unsigned facing,unsigned tag,unsigned *slot)
+{
+    if(!ready(s) || !d || !slot || d->type<0xcd || d->type>0xd8 || d->variant ||
+       d->animation>0x8d || !d->animation_ticks || d->animation_ticks>255 || facing>255 ||
+       tag>65535 || !(tag&256) || ssa_map_sector(s->level->map,x,y)<0)return -1;
+    SpawnCall c={s,NULL,0};s->failed=0;
+    SsaLevelScriptEntity *e=allocate(&c);if(!e)return s->failed?-1:0;
+    unsigned index=s->pending_slot;
+    e->x=x;e->y=y;e->type=d->type;e->facing=(uint8_t)facing;
+    e->flags=0x80;e->timer=60;e->trigger=(uint16_t)tag;
+    if(animation(&c,e,d->animation,d->animation_ticks)<0 || insert(&c,e)<0){
+        s->pending_slot=SSA_ENTITY_POOL_CAPACITY;
+        (void)ssa_script_spawn_release(s,index);return -1;
+    }
+    e->z=(int16_t)e->floor*65536;flush(s);*slot=index;return 1;
+}
+
 static int particle(void *context, unsigned id, int32_t x, int32_t y, int32_t z)
 {
     SpawnCall *c = context;
@@ -233,6 +251,7 @@ int ssa_script_spawn_release(SsaScriptSpawn *s, unsigned slot)
     SsaScriptActor *a;
     if (!ready(s) || !(a = actor(s, slot)) ||
         (a->entity.owner && a->entity.owner != s->world)) return -1;
+    if(s->before_release)s->before_release(s->release_context,a);
     if (a->entity.owner && !ssa_world_remove(s->world, &a->entity)) return -1;
     if (ssa_entity_pool_release(&s->pool, slot) != 1) return -1;
     if (s->game.boss == &a->entity) s->game.boss = NULL;

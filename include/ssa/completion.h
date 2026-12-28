@@ -37,6 +37,8 @@ typedef struct SsaCompletionOps {
  * campaign levels0..11 are accepted. Output unchanged on invalid input. ROM is
  * read only for the original par-time table and blend coefficients. Music9 and
  * the pre-tally world capture/fade must be handled before this phase. */
+/* Original per-level time-bonus target in seconds; zero for invalid input. */
+uint32_t ssa_completion_par_seconds(const void *rom,size_t,unsigned level);
 int ssa_completion_init(SsaCompletion *,const void *rom,size_t,unsigned level,
     unsigned difficulty,uint32_t counter,uint32_t score,uint32_t elapsed,
     uint16_t flags,const int16_t ammo[8]);

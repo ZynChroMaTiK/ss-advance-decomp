@@ -41,10 +41,15 @@ static int measure(SsaWin32Audio *a,unsigned assisted,unsigned effects)
 int main(int argc,char **argv)
 {
     SsaWin32Audio *a=calloc(1,sizeof(*a));uint8_t *rom=malloc(0x800000);FILE *file;int ok=1;
-    if(argc!=2 || !a || !rom)return 2;
+    if((argc!=2 && argc!=3) || !a || !rom)return 2;
     file=fopen(argv[1],"rb");if(!file)return 2;
     if(fread(rom,1,0x800000,file)!=0x800000){fclose(file);return 2;}fclose(file);
     if(!ssa_win32_audio_open(a,rom,0x800000,0,1,0)){fprintf(stderr,"Audio open failed: %u\n",a->last_error);return 2;}
+    if(argc==3){wchar_t directory[1024];SsaSettings settings=SSA_SETTINGS_DEFAULT;
+        settings.music_style=SSA_MUSIC_XM;
+        if(!MultiByteToWideChar(CP_UTF8,0,argv[2],-1,directory,1024) ||
+           !ssa_win32_audio_load_xm_style(a,directory) || !ssa_win32_audio_settings(a,&settings))return 2;
+    }
     ok&=measure(a,0,0);ok&=measure(a,1,0);ok&=measure(a,0,1);
-    ssa_win32_audio_close(a);free(a);free(rom);return ok?0:1;
+    if(!ssa_win32_audio_close(a))return 1;free(a);free(rom);return ok?0:1;
 }

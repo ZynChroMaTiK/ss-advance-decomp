@@ -42,6 +42,7 @@ typedef struct SsaActorQueue {
     uint16_t projection_count,actor_count,draw_count;
     uint32_t clip_cursor;
     unsigned updating;
+    uint8_t fades[SSA_ACTOR_QUEUE_LIMIT]; /* Per-projection, outside original record bytes. */
     uint32_t fixed_screen_mask; /* Host presentation metadata, indexed by actor. */
 } SsaActorQueue;
 

@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "scope": "menu UX/UI; existing original menu and gameplay behavior retained",
+  "main_and_no_vulkan_games_rebuilt": true,
+  "captures_per_build": 333,
+  "cross_build_pixel_matches": 333,
+  "original_before_after_matches": 99,
+  "navigation_and_palette_mutations": 0,
+  "checks_per_build": {
+    "native_menu": 76990,
+    "controls_menu": 996,
+    "controls_frontend": 89,
+    "settings": 46217,
+    "settings_win32": 23905
+  },
+  "presentation": {
+    "main": 1288,
+    "no_vulkan": 784
+  },
+  "multiplayer_and_arena_menu_suites": "pass in both builds",
+  "previous_sealed_artifacts_verified": [
+    203,
+    352
+  ],
+  "full_suite_run": false,
+  "evidence": "build/menu-ux-2026-12-26",
+  "preview": "build/menu-ux-2026-12-26/menu-overview.png"
+}

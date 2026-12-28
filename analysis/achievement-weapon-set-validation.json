@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "changed_icon": 10,
+  "id": 15,
+  "other_icons_unchanged": 23,
+  "catalogue_palette_rendering_unchanged": true,
+  "checks_per_build": 5248266,
+  "cross_build_captures_exact": 85,
+  "review_icons_match_game": 24,
+  "editable_icon_matches_game": true,
+  "profiles_unchanged": 6,
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "81fcb0bdb3d2a100e6d46c84a68251b055ed643e9ac7f6102f9df8c98abc1d62",
+    "native-windows/ssa_achievement_menu_check.exe": "dad105465e54c44024b586e59fa7d211eea8d4d7ff400a6430b7af27f01300d0",
+    "native-vulkan-disabled/ssa_native_game.exe": "524d297acd2f673ac79c50ccd8e7a2219dc00481d371c85b82556784a41b0f68",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "6453717ef16725e0376fc777a44d6a0f535bddc19936618c75670b3ba4fffd33"
+  }
+}

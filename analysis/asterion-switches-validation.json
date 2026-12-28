@@ -1,0 +1,116 @@
+{
+  "result": "pass",
+  "release": "0.5.0",
+  "installed": "mods\\asterion-signal.ssm",
+  "sha256": "f4e5fb96f552975e08d7c0bbb977738a9605b02bc9c269e1b495da3a8e8b56b3",
+  "backup": "build\\asterion-switches-final\\previous-0.4.0.ssm",
+  "authoring_tests": 121,
+  "original_level_interaction_assertions": 43622,
+  "custom_gameplay": {
+    "result": "pass",
+    "source_sha256": "f4e5fb96f552975e08d7c0bbb977738a9605b02bc9c269e1b495da3a8e8b56b3",
+    "maps": 6,
+    "episodes": 2,
+    "malformed_packages": 34,
+    "source_cache": true,
+    "linked": true,
+    "native": [
+      "PASS custom gameplay: 14917 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS custom gameplay: 14713 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS campaign presentation: 18361 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "PASS campaign presentation: 18364 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+    ],
+    "full_playthrough": false,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "tested_source_sha256": "c3f107e76aefd12a310f58d707c165c8d76e35674d47ac541f71ca5529911e4e",
+    "post_test_documentation_refresh": "README table says switch-operated; compiled content byte-identical"
+  },
+  "alignment": [
+    {
+      "map": "arrival-court",
+      "vertices": 42,
+      "lines": 52,
+      "grid": 64,
+      "switch_panel": [
+        128,
+        256
+      ]
+    },
+    {
+      "map": "celestial-citadel",
+      "vertices": 49,
+      "lines": 61,
+      "grid": 64,
+      "switch_panel": [
+        128,
+        256
+      ]
+    },
+    {
+      "map": "forum-of-echoes",
+      "vertices": 37,
+      "lines": 47,
+      "grid": 64,
+      "switch_panel": [
+        128,
+        256
+      ]
+    },
+    {
+      "map": "lens-of-asterion",
+      "vertices": 48,
+      "lines": 60,
+      "grid": 64,
+      "switch_panel": [
+        128,
+        256
+      ]
+    },
+    {
+      "map": "meridian-gallery",
+      "vertices": 48,
+      "lines": 61,
+      "grid": 64,
+      "switch_panel": [
+        128,
+        256
+      ]
+    },
+    {
+      "map": "sunken-archive",
+      "vertices": 47,
+      "lines": 58,
+      "grid": 64,
+      "switch_panel": [
+        128,
+        256
+      ]
+    }
+  ],
+  "visual_review": [
+    "switch0-0-vulkan.bmp",
+    "switch0-1-software.bmp",
+    "switch3-0-gba.bmp",
+    "map0-software.bmp"
+  ],
+  "renderers": [
+    "Vulkan",
+    "Software",
+    "GBA indexed display"
+  ],
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "full_playthrough": false,
+  "format": "Optional SSASWCH1 extension with exact use-switches-v1 capability",
+  "feature_checks": [
+    "E input out-of-range ignored",
+    "Use prompt when in range",
+    "off/on texture swap",
+    "one-shot activation",
+    "door remains unlocked",
+    "delayed encounter activation",
+    "34 malformed packages rejected",
+    "source cache and linked builds",
+    "existing masked portals and legacy runtime mods"
+  ]
+}

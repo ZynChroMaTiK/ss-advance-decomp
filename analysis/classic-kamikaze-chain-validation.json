@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-26",
+  "result": "pass",
+  "revision": 5,
+  "builds": {
+    "build-main": 0,
+    "blast-main": 0,
+    "chain-main": 0,
+    "build-no-vulkan": 0,
+    "blast-no-vulkan": 0,
+    "chain-no-vulkan": 0
+  },
+  "native": {
+    "balance-main": 0,
+    "corpses-main": 0,
+    "frontend-main": 0
+  },
+  "chain_checks_per_build": 11239,
+  "blast_checks_per_build": 5897,
+  "balance_main_checks": 4378353,
+  "corpse_checks": 10086,
+  "frontend_counts": {
+    "renderer": 84,
+    "resident": 140,
+    "borrowed_world": 686
+  },
+  "sanitizers": {
+    "asan": true,
+    "ubsan": true,
+    "leaks": true,
+    "chain_checks": 11239,
+    "blast_checks": 5897,
+    "balance_checks": 4378353
+  },
+  "prior_archive_verified_files": 97,
+  "evidence": "build/classic-kamikaze-chain-2026-12-26",
+  "source_sha256": {
+    "AGENTS.md": "97fd6d99d1311b301040bff8b245ac9bac36ab886be5185ccd5c6732c84fe276",
+    "analysis/classic-kamikaze-chain-2026-12-26.md": "fe2d31067b129738fde40bb16648b74930a3386cfccb535cc894d9dde6e55974",
+    "CMakeLists.txt": "1f9d13b82456c2bf76dae2c15a65c1f64f17b4cc28b51845105aa5507dd1699d",
+    "include/ssa/coop_preview.h": "19d4646cbae5c88c7d4a317e9faff76bed24fb2ed74dde9d041e355733d6a38a",
+    "include/ssa/enemy_balance.h": "463e2f85a92de061c70daff4f8f13eafcb488564c2ffbaf874a45335ff1c3414",
+    "platform/win32/game_coop_catalog.inc": "134e9b6f9cb54078fee937a3fd010dc588c3f18c6bc5a4f3799f0b698a6a61db",
+    "src/combat_kamikaze.inc": "f17bb23b406a780a466496a2a976df16f725f93c93718146810588d4aa61d015",
+    "src/combat_runtime.c": "f77de47fe2eccac7144c20f5e4f9d1e3fb315069ba085bc929de4ee1df50f1c9",
+    "src/coop_catalog_package.inc": "13b6ecf7f8ad95ff24c8ec65b93123b72fb938bd4981c7ff747ad1f6a09a16e2",
+    "src/coop_original_package.inc": "c1117c19c0ec6844bbdf2119e998dee9bed2d4a2344d1f84f65d02fa125da6bc",
+    "src/coop_preview.c": "89b51480efff3c80befe5d56b2fcc24604e56d1790cd9f59197cca0be15f0290",
+    "src/native_game.c": "9a29357e0a2fcaa63762deeadc226d7fc8c20346ecd08856ec2edf8758890dad",
+    "tests/test_classic_blast.c": "ede5cf51cd33d948e6d96f002207837bd8a6c6b65f09a29ee84fdbba8963443f",
+    "tests/test_classic_kamikaze.c": "4ae97f29220a065cb0fd2ab9e7d05cc1e513b26e4d65831a3b761ff1dc658f54",
+    "tests/test_coop_frontend.c": "679a054703483bb0eda537335f8a72a894a3edcbd00767885fdea41cbd775f28"
+  },
+  "limitations": [
+    "Integer20HP,64units/metre,capsule geometry and60Hz controller propagation are Advance adaptations, not an exact SE1 port",
+    "No full-engine sanitizer/physical display/LAN/listening/FPS/whole-campaign acceptance claim",
+    "No-Vulkan broader balance/corpse/frontend executables rebuilt; main build ran those broader fixtures"
+  ]
+}

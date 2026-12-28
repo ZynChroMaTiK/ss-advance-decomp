@@ -73,6 +73,23 @@ guarded. Free before freeing the borrowed map or lookup tables.
 
 ## Evidence
 
+### Exact C recovery, 2026-10-24
+
+`recovered/scene_span_covered.c` matches `08000CEC` exactly:72 bytes, verified
+through decomp.wtf `compile_and_diff`. It returns zero when the requested span
+is contained in a covering interval, otherwise one. Its existing native
+counterpart is `uncovered()`; native visibility behavior is unchanged.
+
+The matching compiler needs a signed16-bit loop bound, then a separate inner
+32-bit comparison scope. Reusing the first endpoint and32-bit GBA cursor for
+the final halfword loads reproduces the original register allocation. This
+address representation belongs only to recovered GBA C; native code retains
+real host pointers and bounds checks. The formatted candidate also scored zero.
+The exported ROM rebuilds byte-for-byte with84 C functions and no fallback;
+evidence is recorded in `visibility-matching-validation.json`.
+
+### Native behavior
+
 Run `tests/test_world_visibility_rom.py` with the test environment. It compiles
 the native implementation and runs complete original `B6B0` list construction
 on all 16 maps, including original `B574/B428/B7B0/B818/BA04`, clipping, plane

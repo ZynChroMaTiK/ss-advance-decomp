@@ -29,7 +29,8 @@ class Game(C.Structure):
         ('enemy_hits',C.c_uint32*12),('enemy_kills',C.c_uint32*12)]+[(n,C.c_uint32) for n in
         ('frame_counter','hurt_flash','credit_player')]+[('credited_kills',C.POINTER(C.c_uint8)),
         ('local_player',C.c_uint16),('local_flags',C.c_uint16)]+[(n,C.c_uint8) for n in
-        ('player_count','winner','difficulty','god_mode','kill_limit')]+[('updating',C.c_uint)]
+        ('player_count','winner','difficulty','god_mode','kill_limit')]+[(n,C.c_uint) for n in
+        ('updating','arena_mode','alternate_balance','balance_difficulty')]
 EVENT=C.CFUNCTYPE(C.c_int,C.c_void_p,C.POINTER(Target),C.c_int,C.c_uint32,C.c_uint32)
 class Ops(C.Structure): _fields_=[('event',EVENT),('context',C.c_void_p)]
 BUILD=ROOT/'build/native-tests'; BUILD.mkdir(parents=True,exist_ok=True)

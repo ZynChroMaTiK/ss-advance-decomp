@@ -1,0 +1,46 @@
+{
+  "result": "pass",
+  "date": "2026-12-16",
+  "status": "entry17 partial; private owned live execution;17/18 delivered",
+  "results": {
+    "ssa_coop_connection_owner_check.exe": "PASS connection owner: 48 legacy cases, 64 live cases, 312 rejected reentry probes, 18 native step calls, 104 released worlds, 68 released transports; service doubles for construction, cancellation, exact-once steps, postconditions, fatal/error and failed-close retention",
+    "ssa_coop_live_check.exe": "PASS owned live co-op: 36 teams, 264 observer worlds, 25344 owned/direct ticks, 1056 guards, 792 renderer draws, 348 cancelled opens, 3894 callback checks, 69 retained close failures, 18 local fatal stops, 18 departures; exact-once owned execution, no checksum or lifecycle agreement"
+  },
+  "source_sha256": {
+    "include/ssa/coop_connection.h": "bc2c45d46c7a8bdc4acc5ddd5cad6993311e88929d120b7573fd4289e2bd3f1e",
+    "src/coop_connection.c": "c2f4e6cd2a1ff60fab6d8db1d5604548fa390458bb3b44fc910dc11859938a6b",
+    "include/ssa/coop_relay.h": "7f469d478a64ede891db4f8741f8547d4f5cba74c70516a00f19a348a77def3f",
+    "src/coop_relay.c": "b240b6ef837e37ff445a11ca9d44a8e13c1e00d2950bc39abbbe4590377e28bc",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "include/ssa/load_control.h": "0a804a89b1614afeb85752d30ec0865a62429d92b6549333d70c222d96997a00",
+    "tests/test_coop_live.c": "eaccd2e09871c2130c5c9663f6b47896eb27bbda198b07e9afb17f04a62e9ea5",
+    "tests/test_coop_connection_owner.c": "6b6cdf787da90f0342a5956d6c7d4a61efbb4386b8d63d535c5b3c5ac5fc88d6",
+    "tests/test_coop_connection_owner.py": "385476461a24f50ed1c4ec9e590e52efc82ee6bf5dbeead176bb93ae4971528c",
+    "tests/test_coop_ranged.c": "432e8d9b701b8108476c192b43be28b635e184077e36e51f5fdee0febda59cbf",
+    "tests/net_test_relay.h": "459e8d40fb7ab2251fe5adae6fc995a83ce53b2a05e3cfc075c8f30abbfffa4a",
+    "scripts/test-coop-live.py": "c621e49eadac37ec6f6312d3061ed17b715a5a19ee37d86796378c2a7d115942",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_connection_owner_check.exe": "307c96fd4400b2f46fbec8406d95f2cc02bbf3aeb7af2e45100f17a8f4278d1a",
+    "build\\native-windows\\Release\\ssa_coop_live_check.exe": "d3df8d91b7e2a77e38c77fa872e397e7538002299cd193e9df97d3986e7c0964"
+  },
+  "input_sha256": {
+    "build\\coop-audio-device\\output-0-0.zip": "ed6cf978b9551b5f57c58bcfc3c5e05f038ae600a9e161b150372bd7a5f5272f",
+    "build\\coop-audio-device\\output-0-1.zip": "4144c62d411c3e4d289debb34713bd6385bbc63f850ed0ce0da97b89ace2cf7f",
+    "build\\coop-audio-device\\output-0-2.zip": "8af3acb35d36cbb79abb6b82810673ed0cfe90fea3741e88160314379fe641b6",
+    "build\\coop-audio-device\\output-1-0.zip": "90e81cb0ecef2aa1d9afdb8fb137c08637c775da52bc5d58cd54ee9f1abfd52f",
+    "build\\coop-audio-device\\output-1-1.zip": "b7b1f9844ddbd3d2eb3deb78c1870fdddd78907bdd616b3eea1335f76104fccb",
+    "build\\coop-audio-device\\output-1-2.zip": "145bdecfa8c2e231a3970d3ecb45b835f254693b1f9ac3a61b06b3d7715d8ac5",
+    "build\\coop-audio-device\\output-2-0.zip": "8cd8d22cd1ba391216c3fdf5f524afc4f058bb1017621f1f1b8c3db37533ea3a",
+    "build\\coop-audio-device\\output-2-1.zip": "6cb19d661396fbdfc7de7a67d4bb2e712f3314ddaa954f97d5d70cb40e52f501",
+    "build\\coop-audio-device\\output-2-2.zip": "5eee2429f3db3479c8adc1b6d941317effeae931197dfd50d6c12f236506ffd8",
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258"
+  },
+  "limitations": "Actual owner keeps native sessions and v2 UDP relay; explicit step executes one agreed batch. Same-observer direct-input references, partial existing gameplay fingerprints, empty-actor movement/event maps, bothFF,two maps,ROM/full110/sparse55 banks. Controlled void floors/positions force local team-wipe stops; pause/error/tick/query/finished edits probe local guards. Fatal close is local and peers deliberately stop before executing its batch; not synchronized death/retry. Package input copies erased/freed. Owner sanitizers use native/relay service doubles; no full-native ASan. No production cross-peer checksum, input sampler, lifecycle agreement, audio/frontend integration, physicalLAN/internet or uninterrupted campaign proof.",
+  "regression_evidence_sha256": {
+    "analysis\\coop-connection-owner-validation.json": "a7e5083161413c67a27fed67955759241e9b892eb94008576885c78ebde5d22f",
+    "analysis\\coop-relay-validation.json": "2d765902bf36ef1e20999cdf4abaeb086bcc618b36641ef0617b2d8914d16014"
+  }
+}

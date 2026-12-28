@@ -7,5 +7,5 @@
   "native_guards": 14,
   "scope": "whole 08005CCC and actual 05C7C/05CA4 predicates; death, movement, camera, hazards, sector script and animation dependencies controlled; full player/entity/game/view bytes and ordered calls; not full gameplay",
   "rom_comparisons": 11656,
-  "source_sha256": "b07862303c3c06f1a30ca2ed6202304626255f329ec803ca86a405dc4ef84e63"
+  "source_sha256": "5be5d81e75623681b2117e02021e354b942176b150974bae54abb3e79ac6d080"
 }

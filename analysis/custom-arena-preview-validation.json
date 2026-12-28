@@ -1,0 +1,17 @@
+{
+  "result": "pass",
+  "status": "entry16 partial: v1 geometry/scenery foundation regression; network and item extensions have separate gates",
+  "source_tests": 7,
+  "native": "PASS custom arena BSP/convex admission; exact 16 starts; 1/4/16-player viewpoint agreement; death/respawn; Colt PvP/frag limit; scenery and material clocks; Original/Software/Vulkan; malformed and single-player isolation",
+  "rejected_native_cases": 16,
+  "gro_roundtrips": 2,
+  "cli_exports_identical": true,
+  "source_files_preserved": true,
+  "executable_sha256": "771196f0ad58c2c0edcbc351a2a8e9f1ce5f7f8e5ad6ec930149d5c57a6eb54f",
+  "fixture_sha256": {
+    "bsp.zip": "b33157675e74914b1aaad09bb4361fc33a003712c1432f55ab47f8a97af30781",
+    "convex.zip": "50e6ab72f2e9ec586805279f3d3461c5a32f92fe7e44c38621ce0fa473a05579",
+    "solo.zip": "71748d673fddce8f9cf754472517fa0ea45aeb64a2d10b958ed1b77861a4ba25"
+  },
+  "limitations": "V1 foundation gate only. V2 original items and custom-preview networking have separate gates; runtime package/source/editor launch integration remains pending."
+}

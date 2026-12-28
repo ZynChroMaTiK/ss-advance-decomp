@@ -1,0 +1,124 @@
+{
+  "result": "pass",
+  "changed_files": [
+    "AGENTS.md",
+    "README.md",
+    "src/achievements.c",
+    "src/achievement_icons.inc",
+    "tests/test_achievements.c",
+    "tests/test_achievement_frontend_win32.c",
+    "tests/test_achievement_menu.c",
+    "tests/test_achievement_storage.c",
+    "include/ssa/achievements.h"
+  ],
+  "production_files": [
+    "include/ssa/achievements.h",
+    "src/achievements.c",
+    "src/achievement_icons.inc"
+  ],
+  "active": 15,
+  "removed_id": 0,
+  "renames": {
+    "Large Numbers": "Serious Body Count",
+    "Mental's Guest List": "Mental's Most Wanted",
+    "Sand, Sweat and Shells": "Sand, Lead and Glory",
+    "When in Rome...": "When in Rome... Shoot!",
+    "Serious Company": "Bring Your Own Ammo",
+    "Seriously Serious": "Ten Times the Trouble",
+    "No More Riddles": "Riddle This!",
+    "No Time for This": "Run, Sam, Run!",
+    "Participation Trophy": "All Talk, No Frags",
+    "Party of One": "I Work Alone"
+  },
+  "redrawn_icons": 15,
+  "palette_and_icon_renderer": "byte-identical",
+  "main": {
+    "achievements": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+      ]
+    },
+    "achievement_storage": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+      ]
+    },
+    "achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-sam-style-2026-12-26\\native-windows\\captures"
+      ]
+    },
+    "achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    }
+  },
+  "no_vulkan": {
+    "achievements": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+      ]
+    },
+    "achievement_storage": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+      ]
+    },
+    "achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-sam-style-2026-12-26\\native-vulkan-disabled\\captures"
+      ]
+    },
+    "achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--no-vulkan"
+      ]
+    },
+    "native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    }
+  },
+  "linux_sanitizer_checks": {
+    "rules": 3243,
+    "menu": 1068564
+  },
+  "cross_build_captures": 52,
+  "native_preview_matches": 15,
+  "protected_inputs": {
+    "files": 527,
+    "changed": []
+  },
+  "prior_sealed_files": 2008,
+  "evidence": "build/achievement-sam-style-2026-12-26",
+  "limitations": [
+    "Focused component/native checks, not a full campaign or CTest",
+    "No full-engine sanitizer, physical input/display or performance claim"
+  ]
+}

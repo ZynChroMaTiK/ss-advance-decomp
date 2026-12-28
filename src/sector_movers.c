@@ -131,7 +131,7 @@ int ssa_sector_movers_step(SsaSectorMovers *s, unsigned ticks,
         unsigned floor_mover = flags & 256, opening = flags & 1;
         uint8_t *height = sec + (floor_mover ? 0 : 2);
         unsigned h = (opening ? u16(height) + delta : u16(height) - delta) & 65535;
-        int limit = floor_mover ? s16(u16(r + (opening ? 10 : 8))) :
+        int limit = (floor_mover || s->map->wide_coordinates) ? s16(u16(r + (opening ? 10 : 8))) :
                     s16(u16(sec)) + (opening ? 224 : 0);
         put16(height, h);
         if ((opening && s16(h) > limit) || (!opening && s16(h) < limit)) {

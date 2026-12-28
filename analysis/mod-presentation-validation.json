@@ -1,0 +1,34 @@
+{
+  "result": "pass",
+  "native": "{\"result\":\"pass\",\"frames\":3,\"health\":100,\"entities\":23,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nMod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\asterion\\2916e58770860ac9f358afd824c6d7510415f8bd9395e8bd2e0ae4d7d1f1d2bf\\content.bin\n\nRuntime mod: asterion 0.3.0 (The Asterion Signal).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: The Asterion Signal; map 1/6 (asterion:map/arrival-court). Resume uses map-entry checkpoints.\n",
+  "malformed_packages": 12,
+  "linked": true,
+  "source_cache": true,
+  "screen_inputs": [
+    "Enter",
+    "Escape",
+    "mouse",
+    "arrows"
+  ],
+  "original_story_controller": true,
+  "music": [
+    "0x72",
+    "0x80",
+    "XM",
+    "0x79"
+  ],
+  "renderers": [
+    "Software",
+    "GBA"
+  ],
+  "browser_selection": true,
+  "per_level_netricsa": true,
+  "per_level_maps": false,
+  "browser_completion_and_return": true,
+  "maps": 6,
+  "panels": 3,
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "source_sha256": "2adee8c2d65ed4c3e8019889d7c9c3f6208940d0b60401e1a62ed0fb61dda3e6",
+  "original_campaign_playthrough": false,
+  "custom_campaign_playthrough": false
+}

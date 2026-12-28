@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-30",
+  "setting": "Extras / Keep corpses",
+  "default": false,
+  "scope": "single-player",
+  "limit_per_level": 1024,
+  "ctest": {
+    "native_corpses": "pass",
+    "native_arena": "pass",
+    "settings_fields": "pass"
+  },
+  "menu": "pass; English/German/French pointer and keyboard checks",
+  "win32_settings": {
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"checks\":23885,\"score_paths\":6,\"midi_only\":false,\"hidden_window\":true,\"output_muted\":true,\"midi_device\":\"Microsoft GS Wavetable Synth\",\"midi_sequences\":26}\n",
+    "stderr": ""
+  },
+  "renderer": {
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"checks\":8842783,\"draws\":34,\"sprite_order_cases\":18,\"matching_pixels\":5442025,\"compared_pixels\":5444374,\"validation_errors\":0,\"device\":\"NVIDIA GeForce RTX 4060 Laptop GPU\"}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nVulkan/software 240x160 pitch0: 100.000% identical\nVulkan/software 240x160 pitch4096: 99.979% identical\nVulkan/software 240x160 pitch-4096: 99.906% identical\nVulkan/software 1x1 pitch-2048: 100.000% identical\nVulkan/software 321x213 pitch4096: 99.974% identical\nVulkan/software 960x640 pitch-2048: 99.951% identical\nVulkan/software 1280x720 pitch4096: 99.988% identical\nVulkan/software 240x160 pitch-2048: 99.948% identical\nVulkan/software 960x640 pitch4096: 99.968% identical\nVulkan/software 960x640 pitch0: 99.995% identical\nVulkan/software 960x640 pitch-2048: 99.976% identical\nVulkan/software 960x640 pitch-2048: 99.981% identical\nVulkan/software 960x640 pitch-2048: 99.976% identical\nVulkan/software 480x320 pitch-4096: 99.693% identical\nGPU surface parity phase0: 0 color / 0 mask differences of 273707\nGPU surface parity phase1: 0 color / 0 mask differences of 273707\nGPU surface parity phase2: 0 color / 0 mask differences of 273707\nGPU surface parity phase3: 0 color / 0 mask differences of 273707\nGPU surface parity phase4: 0 color / 0 mask differences of 273707\nGPU surface parity phase5: 0 color / 0 mask differences of 273707\nGPU surface parity phase6: 0 color / 0 mask differences of 273707\nGPU surface parity phase7: 0 color / 0 mask differences of 273707\nGPU surface parity phase8: 0 color / 0 mask differences of 273707\nGPU surface parity phase9: 0 color / 0 mask differences of 273707\nGPU surface parity phase10: 0 color / 0 mask differences of 273707\nGPU surface parity phase11: 0 color / 0 mask differences of 273707\nGPU surface parity phase12: 0 color / 0 mask differences of 273707\nGPU surface parity phase13: 0 color / 0 mask differences of 273707\nGPU surface parity phase14: 0 color / 0 mask differences of 273707\nGPU surface parity phase15: 0 color / 0 mask differences of 273707\nGPU reflection parity: 13 scene views (including no-ray fast path), two-height standalone, indexed/godray fallback; 15 accelerated passes\nVulkan/software 480x320 pitch-4096: 99.670% identical\nVulkan/software 480x320 pitch0: 99.918% identical\nVulkan/software 480x320 pitch0: 99.928% identical\n"
+  },
+  "game_build": "build/native-windows/Release/ssa_native_game.exe"
+}

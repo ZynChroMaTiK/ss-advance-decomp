@@ -1,0 +1,61 @@
+{
+  "result": "pass",
+  "status": "entry16 partial: v1 custom arena preview networking/menu regression; v2 original items have a separate gate",
+  "network": "PASS custom arena mode/capability/capacity admission; original-mode and item-capability isolation; forged configurations; reliable geometry/item 1/4/16 peers, countdown and roster departures",
+  "menus": "Arena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nPASS hidden custom-arena Host/Join/cancel/rejoin; fixed map UI; capacity rejection; two 180-tick matches; immutable map ownership; no browser/profile/live reload",
+  "separate_process_sessions": [
+    {
+      "name": "two-matching",
+      "players": 2,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "four-matching",
+      "players": 4,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "different-starts",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "different-pixels",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ]
+    }
+  ],
+  "cli_rejections": [
+    "capacity",
+    "invalid",
+    "no-role",
+    "mixed"
+  ],
+  "backend_files": 52,
+  "backend_distributions_identical": true,
+  "no_save_files": true,
+  "executable_sha256": {
+    "ssa_native_game.exe": "3cb673e0faa88c52c04fcb9f06ff14c4d7356a5e881f22e604baecfcb4ff9603",
+    "ssa_custom_arena_session_check.exe": "751e18dff659ee411f827d61a80374219e3d8fb9d18538686b90f3fa5bd55c58",
+    "ssa_custom_arena_win32_check.exe": "7dda19b8ee6af60569a6be2d73b2d5bb16691a59a7e5867cabc8b4cf5ca98075"
+  },
+  "limitations": "Local UDP, geometry/scenery fixtures only; original-item fixtures have a separate gate. Runtime mod registration, source launch and SLADE Compile/Play Arena remain pending."
+}

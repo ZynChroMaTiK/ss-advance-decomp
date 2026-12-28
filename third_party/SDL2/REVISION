@@ -1,0 +1,5 @@
+SDL 2.32.10 official Visual C++ development package (x64 and x86 runtime/import libraries).
+Source: https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-devel-2.32.10-VC.zip
+SHA256: af347939395a58b365846aaea27391e69f9ec9d4dd650d6ac40802159b418a6e
+Only controller/joystick subsystems are initialized by this project.
+Other platforms can build the same backend against their SDL2 installation.

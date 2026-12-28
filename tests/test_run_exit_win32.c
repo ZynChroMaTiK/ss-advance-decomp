@@ -133,7 +133,7 @@ int wmain(int argc,wchar_t **argv)
         CHECK(a->net_briefings==briefings+1 && a->map_views==maps+1 && a->map_starts==starts+1 && a->level_fade_starts==reveals+2);++clock_paths;
         ShowWindow(a->window,SW_HIDE);ssa_native_game_free(a->game);ssa_pc_renderer_free(&a->renderer);
     }
-    ssa_win32_audio_close(&a->audio);DestroyWindow(a->window);UnregisterClassW(wc.lpszClassName,wc.hInstance);
+    CHECK(ssa_win32_audio_close(&a->audio));DestroyWindow(a->window);UnregisterClassW(wc.lpszClassName,wc.hInstance);
     if(a->back_dc){if(a->back_original)SelectObject(a->back_dc,a->back_original);if(a->back_bitmap)DeleteObject(a->back_bitmap);DeleteDC(a->back_dc);}
     free(a->netricsa);free(a->menu);free(a->story);free(a->game);free(a->rom);free(a);
     printf("{\"result\":\"pass\",\"checks\":%u,\"native_frames\":%u,\"deaths\":%u,\"retries\":%u,\"main_returns\":%u,\"black_presentations\":%u,\"clock_paths\":%u,\"renderers\":2,\"hud_styles\":2,\"languages\":3,\"output_muted\":true}\n",

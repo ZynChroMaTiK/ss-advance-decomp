@@ -1,0 +1,25 @@
+{
+  "scope": "SLADE SSA authoring development variant",
+  "upstream": {
+    "url": "https://github.com/sirjuddington/SLADE.git",
+    "tag": "3.2.12",
+    "commit": "e54dfb3bb86c4e641133594ebf7a6b53eb981ce3",
+    "variant": "SLADE SSA",
+    "variant_version": "0.1.0-dev",
+    "vcpkg_url": "https://github.com/microsoft/vcpkg.git",
+    "vcpkg_commit": "62159a45e18f3a9ac0548628dcaf74fcb60c6ff9",
+    "patch": "editors/slade-ssa/slade-ssa.patch",
+    "overlay": "editors/slade-ssa/overlay"
+  },
+  "python_tests": 179,
+  "python_passed": false,
+  "native": "not run",
+  "runtime_mod_loading": "flat-v2-and-legacy-v1",
+  "wod0_compiler": "static-connected-convex-sectors",
+  "campaign_preview": "linear-entry-checkpoints",
+  "package_resolution": "static-campaign-build-profile-v1",
+  "original_texture_overrides": "single-family-preview-v1",
+  "manual_editing_session": "not performed",
+  "timestamp_utc": "2026-11-05T12:26:50Z",
+  "result": "fail"
+}

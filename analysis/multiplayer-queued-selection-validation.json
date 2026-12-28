@@ -1,0 +1,36 @@
+﻿{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "change":  "Compose unsent local multiplayer weapon selections without mutating agreed simulation",
+    "protocol":  "0x5353410F (unchanged)",
+    "validation":  {
+                       "baseline":  "New regression fails on second consecutive wheel event before the fix",
+                       "windows_release_build":  "pass",
+                       "focused_ctest":  "16/16 passed, including real hidden Windows multiplayer frontend",
+                       "weapon_controls":  "31086 checks passed with real window messages; physical input not tested",
+                       "arena":  "All four maps; 1/4/16 players and independent local views",
+                       "queued_selection":  "4 scenarios: local IDs 0/15, enhanced weapons on/off; each final handoff compared over 120 agreed ticks",
+                       "coverage":  [
+                                        "Repeated and reversed wheel events",
+                                        "Colt hotkey variant toggling",
+                                        "Full wheel lap and UMT/cannon wrapping",
+                                        "Unowned and empty hotkeys preserve queue",
+                                        "Q cancels pending selection",
+                                        "Canonical selection/checksum unchanged until delivery"
+                                    ],
+                       "sanitizers":  "GCC ASan+UBSan complete native arena fixture passed; -no-pie, leak scanning disabled"
+                   },
+    "logs":  [
+                 "build/net-check/queued-selection-before.log",
+                 "build/net-check/queued-selection-full-build.log",
+                 "build/net-check/queued-selection-focused.log",
+                 "build/net-check/queued-selection-arena.log",
+                 "build/net-check/queued-selection-wheel.log",
+                 "build/net-check/queued-selection-sanitizer.log"
+             ],
+    "source_sha256":  {
+                          "src/native_game.c":  "f4c33003e15676bcf5f39526792e61b46595cea35cf6e56461ee40d2f2e119c9",
+                          "tests/test_native_arena.c":  "02217d34f6c5272c58bb27e1c931d0840ef04da88e1660b12fdb34844d06feb9"
+                      },
+    "limits":  "No prediction for already-submitted inputs, physical LAN/router test, campaign playthrough, new exact-C recovery, release, commit or push."
+}

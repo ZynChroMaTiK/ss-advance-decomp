@@ -1,0 +1,57 @@
+{
+  "result": "pass",
+  "checks": {
+    "build-game": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 8.43340277671814
+    },
+    "build-menu-check": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_menu_multiplayer_check",
+        "--parallel",
+        "4",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9960019588470459
+    },
+    "menu-check": {
+      "command": [
+        "build/native-windows/Release/ssa_menu_multiplayer_check.exe",
+        "orig/SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.31189513206481934
+    }
+  },
+  "preservation": {
+    "result": "pass",
+    "historical_checked": 9046,
+    "historical_changed": [],
+    "protected_checked": 524,
+    "protected_changed": []
+  },
+  "source_sha256": {
+    "src/menu_multiplayer.inc": "cd59a67a9a6e06037597e632780ca6dd275190bff743a707777d848032037871",
+    "src/menu_multiplayer_rows.inc": "5cb60b7ff61925fa28ac106f6234de70ebe1dd07498050932252cd95432789ca"
+  },
+  "binary_sha256": "83a46f00c5b26aca8d08da962e4a33b40da0ef292d6f3819a4032c939ee6dd92"
+}

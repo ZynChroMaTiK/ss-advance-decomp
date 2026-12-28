@@ -1,0 +1,331 @@
+{
+  "result": "pass",
+  "release": "0.6.0",
+  "installed": "mods\\asterion-signal.ssm",
+  "sha256": "02aa05e5af0f122478e0dc23db99fba583d3636b8d3b406f6c6982f25aacab46",
+  "backup": "build\\asterion-galleries-final\\previous-0.5.0.ssm",
+  "geometry": [
+    {
+      "map": 0,
+      "sectors": 14,
+      "props": 14,
+      "stair_floors": [
+        160,
+        176,
+        192
+      ],
+      "gallery": {
+        "name": "Recessed painted gallery",
+        "poly": [
+          [
+            1024,
+            -448
+          ],
+          [
+            1280,
+            -448
+          ],
+          [
+            1280,
+            -512
+          ],
+          [
+            1024,
+            -512
+          ]
+        ],
+        "floor": 32,
+        "ceiling": 288,
+        "wall": "JAMB",
+        "tone": "slate",
+        "gallery": true,
+        "painting": "MURAL1",
+        "painting_edge": [
+          [
+            1280,
+            -512
+          ],
+          [
+            1024,
+            -512
+          ]
+        ],
+        "owner": 2
+      }
+    },
+    {
+      "map": 1,
+      "sectors": 16,
+      "props": 14,
+      "stair_floors": [
+        168,
+        184,
+        200
+      ],
+      "gallery": {
+        "name": "Recessed painted gallery",
+        "poly": [
+          [
+            384,
+            1280
+          ],
+          [
+            384,
+            1024
+          ],
+          [
+            320,
+            1024
+          ],
+          [
+            320,
+            1280
+          ]
+        ],
+        "floor": 184,
+        "ceiling": 440,
+        "wall": "JAMB",
+        "tone": "slate",
+        "gallery": true,
+        "painting": "MURAL2",
+        "painting_edge": [
+          [
+            320,
+            1024
+          ],
+          [
+            320,
+            1280
+          ]
+        ],
+        "owner": 5
+      }
+    },
+    {
+      "map": 2,
+      "sectors": 15,
+      "props": 14,
+      "stair_floors": [
+        168,
+        184,
+        200
+      ],
+      "gallery": {
+        "name": "Recessed painted gallery",
+        "poly": [
+          [
+            1728,
+            704
+          ],
+          [
+            1472,
+            704
+          ],
+          [
+            1472,
+            768
+          ],
+          [
+            1728,
+            768
+          ]
+        ],
+        "floor": 184,
+        "ceiling": 440,
+        "wall": "JAMB",
+        "tone": "slate",
+        "gallery": true,
+        "painting": "MURAL1",
+        "painting_edge": [
+          [
+            1472,
+            768
+          ],
+          [
+            1728,
+            768
+          ]
+        ],
+        "owner": 5
+      }
+    },
+    {
+      "map": 3,
+      "sectors": 13,
+      "props": 14,
+      "stair_floors": [
+        152,
+        168,
+        184
+      ],
+      "gallery": {
+        "name": "Recessed painted gallery",
+        "poly": [
+          [
+            1280,
+            768
+          ],
+          [
+            1024,
+            768
+          ],
+          [
+            1024,
+            832
+          ],
+          [
+            1280,
+            832
+          ]
+        ],
+        "floor": 40,
+        "ceiling": 296,
+        "wall": "JAMB",
+        "tone": "slate",
+        "gallery": true,
+        "painting": "MURAL2",
+        "painting_edge": [
+          [
+            1024,
+            832
+          ],
+          [
+            1280,
+            832
+          ]
+        ],
+        "owner": 3
+      }
+    },
+    {
+      "map": 4,
+      "sectors": 14,
+      "props": 14,
+      "stair_floors": [
+        160,
+        176,
+        192
+      ],
+      "gallery": {
+        "name": "Recessed painted gallery",
+        "poly": [
+          [
+            2368,
+            1472
+          ],
+          [
+            2112,
+            1472
+          ],
+          [
+            2112,
+            1536
+          ],
+          [
+            2368,
+            1536
+          ]
+        ],
+        "floor": 192,
+        "ceiling": 448,
+        "wall": "JAMB",
+        "tone": "slate",
+        "gallery": true,
+        "painting": "MURAL1",
+        "painting_edge": [
+          [
+            2112,
+            1536
+          ],
+          [
+            2368,
+            1536
+          ]
+        ],
+        "owner": 5
+      }
+    },
+    {
+      "map": 5,
+      "sectors": 15,
+      "props": 14,
+      "stair_floors": [
+        168,
+        184,
+        200
+      ],
+      "gallery": {
+        "name": "Recessed painted gallery",
+        "poly": [
+          [
+            2048,
+            640
+          ],
+          [
+            1792,
+            640
+          ],
+          [
+            1792,
+            704
+          ],
+          [
+            2048,
+            704
+          ]
+        ],
+        "floor": 176,
+        "ceiling": 432,
+        "wall": "JAMB",
+        "tone": "slate",
+        "gallery": true,
+        "painting": "MURAL2",
+        "painting_edge": [
+          [
+            1792,
+            704
+          ],
+          [
+            2048,
+            704
+          ]
+        ],
+        "owner": 3
+      }
+    }
+  ],
+  "new_textures": 6,
+  "new_texture_size": [
+    128,
+    128
+  ],
+  "original_palettes_unchanged": true,
+  "stairs": "Native W walking both directions on all six staircases, without jump input",
+  "renderers": [
+    "Software",
+    "GBA",
+    "Vulkan"
+  ],
+  "screenshots": "build/asterion-validation/gallery*-*.bmp and stairs*-*.bmp",
+  "custom_gameplay": {
+    "result": "pass",
+    "source_sha256": "334852e1f3178cda183756e8de1338cc048acc322dbf40dcc598dc403c434385",
+    "maps": 6,
+    "episodes": 2,
+    "malformed_packages": 34,
+    "source_cache": true,
+    "linked": true,
+    "native": [
+      "PASS custom gameplay: 15460 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS custom palettes: 27448 checks; exact Egypt/Rome effects/timing, authored colors, real hurt/UMT, automap restore, six maps",
+      "PASS custom gameplay: 15256 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS campaign presentation: 18517 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "PASS campaign presentation: 18523 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":26,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+    ],
+    "full_playthrough": false,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+  },
+  "post_test_documentation_refresh": "README exit wording only; compiled campaign entries byte-identical",
+  "full_playthrough": false
+}

@@ -10,6 +10,7 @@ typedef struct SsaRayWallCollector {
     uint8_t *visited;
     size_t capacity;
     unsigned updating;
+    unsigned tree_collected;
 } SsaRayWallCollector;
 /* Initialize zeroed storage once; free before reuse. All return 1/-1. */
 int ssa_ray_walls_init(SsaRayWallCollector *collector, const SsaMapAssets *map);

@@ -1,5 +1,12 @@
 # PC Settings and alternate music
 
+2026-11-06: XM is selectable between Original and SoundFont and uses the optional
+local `music/xm` reconstructed bank, with Original fallback when absent or invalid.
+Enabled mod soundtrack replacements take priority over this default bank.
+Custom campaigns automatically play their authored XM, regardless of this
+preference. See [XM playback, authoring and validation](xm-music.md). Earlier
+layout/version notes below are historical; current settings format is v23.
+
 Options contains Settings, Graphics, Extras, Clear Data and Credits, in that order. The redundant
 Music On/Off row is removed; use Music volume0% to silence music. Existing
 option IDs for Credits, Clear Data, Settings and Extras remain stable; Graphics is ID6.

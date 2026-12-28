@@ -1,3 +1,7 @@
+#include "ssa/weapon_selection.h"
+#include "ssa/player_limits.h"
+#include "ssa/custom_level.h"
+#include "ssa/arena_rules.h"
 #ifndef SSA_NATIVE_GAME_H
 #define SSA_NATIVE_GAME_H
 /* Campaign maps admitted by the playable frontend; library map loading is separate. */
@@ -24,6 +28,19 @@ enum { SSA_NATIVE_CAMPAIGN_LEVELS=12 };
 #include "ssa/water.h"
 #include "ssa/godrays_reference.h"
 
+typedef struct SsaAlternateWeapons {
+        unsigned enabled,dual_colts,variant,requested_variant,previous_variant;
+        unsigned equip_dual,weapon,firing_left,next_left;
+        int32_t left_y;
+        uint8_t flash_left[100];
+        SsaWeaponObject hands[2]; /* Independent original-speed recoil, right then left. */
+        /* Clock1/1200s: shot540, hand spacing270, reload1284;
+         * dual left starts396later and both finish1680after right starts. */
+        uint64_t clock,next_shot,reload_end;
+        unsigned rounds[2],reload_phase,reload_dual,shot_serial;
+        unsigned shotgun_inserting; /* Edge latch for the shell-insertion cue. */
+} SsaAlternateWeapons;
+
 /* Campaign-session dossier discoveries and individual read acknowledgements. */
 typedef struct SsaNetricsaJournal {
     uint16_t weapons,enemies,read_weapons,read_enemies;
@@ -46,11 +63,71 @@ typedef struct SsaNativeAudioOps {
     void (*source)(void *,SsaAudioSourceCommand,unsigned song,uint64_t source,const SsaAudioPoint *);
 } SsaNativeAudioOps;
 
-/* Native single-player composition. ROM is borrowed for script data and must
+/* Detached co-op presentation. Bodies have no world owner or linked-list
+ * membership. They may move during compaction, so only borrow them per draw. */
+typedef struct SsaCoopParticle {
+    SsaEntity entity;
+    SsaActorAnimation animation;
+    unsigned id;
+} SsaCoopParticle;
+typedef struct SsaCoopVisuals {
+    SsaCoopParticle particles[SSA_ACTOR_EFFECT_LIMIT];
+    unsigned enabled,count,dropped,notice_ticks;
+    uint32_t flash;
+} SsaCoopVisuals;
+
+/* Native campaign/arena composition. ROM is borrowed for script data and must
  * remain alive. All game/renderer storage stays at this stable address. */
 typedef struct SsaNativeGame {
+    unsigned player_count,local_player,arena_mode; /* Canonical team IDs, single-player uses0. */
+    unsigned coop_entry; /* Private team entry/traversal probe; campaign simulation is not admitted. */
+    unsigned coop_original; /* Native ROM campaign with canonical co-op scheduling. */
+    unsigned coop_original_exit;
+    unsigned coop_original_rescue; /* COR14=1 rescue; COR15=2 fight door; COR16=3 arrival effect/opposite door. */
+    unsigned slave_rescue_routes,slave_rescue_pending,slave_rescue_actor; /* Actor slot+1, zero when idle. */
+    uint16_t coop_original_pending[256];
+    unsigned coop_original_pending_count;
+    uint32_t coop_original_actor_generation[100]; /* Detached sound lifetimes. */
+    unsigned coop_rules,coop_rules_set; /* Immutable host policy; legacy entry defaults stay unchanged. */
+    unsigned coop_balance_revision; /* Admitted policy, independent of local settings. */
+    unsigned balance_configured;
+    uint8_t balance_regen[SSA_MAX_PLAYERS]; /* Deterministic fractional health ticks. */
+    unsigned coop_player_lifecycle; /* Explicit private session opt-in; survivors continue. */
+    struct SsaCoopPlayerSounds *coop_player_sounds; /* Borrowed only during a private session tick. */
+    struct SsaCoopEnemySounds *coop_enemy_sounds; /* Value capture, never a persistent audio callback. */
+    struct SsaCoopMoverSounds *coop_mover_sounds; /* Borrowed snapshots during a private session tick. */
+    struct SsaCoopEffectSounds *coop_effect_sounds; /* Copied impact/particle/respawn cues; no actor allocation. */
+    SsaCoopVisuals coop_visuals;
+    unsigned coop_weapon_controls; /* Private accepted selection activates passive weapon phases until retry. */
+    unsigned coop_weapon_attacks; /* Canonical slots with admitted original1..6/10 fire; reset on entry/retry. */
+    unsigned coop_prion_controls; /* Native conversion policy after first admitted Prion intent. */
+    unsigned coop_projectile_controls; /* Original mutable pool scheduling after first admitted projectile intent. */
+    uint8_t coop_actor_retired[SSA_CUSTOM_ACTORS]; /* Authored identity survives shared-slot reuse. */
+    uint8_t coop_teleport_cooldowns[SSA_MAX_PLAYERS]; /* Private per-slot traversal state, never serialized. */
+    SsaPlayerRuntime remote_players[SSA_MAX_PLAYERS];
+    SsaPlayerGameplay remote_gameplay[SSA_MAX_PLAYERS];
+    SsaWeaponRuntime remote_weapons[SSA_MAX_PLAYERS];
+    SsaActorAnimation remote_animation[SSA_MAX_PLAYERS];
+    SsaSlide remote_slides[SSA_MAX_PLAYERS];
+    uint8_t player_colors[SSA_MAX_PLAYERS]; /* Presentation only; canonical player IDs stay independent. */
+    char player_names[SSA_MAX_PLAYERS][SSA_PLAYER_NAME_BYTES]; /* Presentation-only session roster. */
+    unsigned hud_target_player; /* Sight contact: canonical ID+1, or0 for none. */
+    uint32_t deaths[SSA_MAX_PLAYERS];
+    uint8_t frags[SSA_MAX_PLAYERS],death_facing[SSA_MAX_PLAYERS],particle_owner[100];
+    SsaPcInputSample arena_input[SSA_MAX_PLAYERS];
+    uint8_t arena_weapon[SSA_MAX_PLAYERS],arena_variant[SSA_MAX_PLAYERS],arena_free_aim[SSA_MAX_PLAYERS];
+    unsigned arena_rules,arena_requested_variant;
+    unsigned arena_requested_weapon; /* Local queued input, outside simulation. */
+    struct {unsigned pending,id;int32_t x,y,z;} arena_respawn_effect[SSA_MAX_PLAYERS];
     const uint8_t *rom;size_t rom_size;
+    unsigned room_preview; /* Development content; arena_mode distinguishes arena previews. */
+    uint8_t *reload_map;size_t reload_map_size; /* Immutable admitted source, never mutable mover WOD. */
+    uint16_t preview_palette[256];
+    uint8_t custom_actor_palette[256]; /* Original-index to authored-index; index0 remains transparent. */
+    SsaCustomPaletteEffect preview_effect;
     unsigned level,loaded,error_line,finished,restart_requested;
+    unsigned lava_ticks; /* Campaign damage clock:30 active60Hz ticks, never render frames. */
+    uint32_t decoration_ticks; /* Active simulation time; pause freezes scenery. */
     unsigned music_mode,music_serial;
     unsigned gba_view; /* Level camera/autoaim, with the original cursor projected onto its shot. */
     unsigned vertical_aim; /* Opt-in mouse pitch; GBA rendering always uses original autoaim. */
@@ -68,11 +145,12 @@ typedef struct SsaNativeGame {
     unsigned godrays_enabled; /* Independent optional light shafts; default0. */
     unsigned surface_decals_enabled; /* Optional floor/ceiling detail; default0. */
     SsaSurfaceDecals surface_decals;
+    uint8_t *decal_storage; /* Owned graphics-mod sheets; freed with this game. */
     unsigned water_reflections; /* Saved Extras feature; default0. */
     SsaWaterScene water_scene;
     SsaWaterRender water_render;
     SsaGodrayReference godrays;
-    struct SsaPcRenderer *water_renderer;
+    struct SsaPcRenderer *water_renderer,*masked_reference_renderer;
     SsaNetricsaJournal journal;
     uint16_t hud_netricsa_ticks; /*2s analysis, then3s inbox travel/hold/return. */
     uint8_t hud_netricsa_repeat; /*0 none,1 legacy frame fallback,2 mixer-owned cue pair. */
@@ -93,36 +171,27 @@ typedef struct SsaNativeGame {
     SsaPaletteEffect palette_effect;
     SsaNativeAudioOps audio_ops;
     unsigned audio_weapon_loop; /* Local continuous weapon sound, source1. */
+    unsigned audio_remote_weapon[SSA_MAX_PLAYERS]; /* Arena players use spatial sources32..47. */
     unsigned previous_weapon; /* Last actually equipped weapon;0 before a change. */
     /* PC variants share the original weapon ID, ammunition and controller.
      * Variant0=original; Colt variant1=dual. No recovered inventory bits reused. */
-    struct {
-        unsigned enabled,dual_colts,variant,requested_variant,previous_variant;
-        unsigned equip_dual,weapon,firing_left,next_left;
-        int32_t left_y;
-        uint8_t flash_left[100];
-        SsaWeaponObject hands[2]; /* Independent original-speed recoil, right then left. */
-        /* Clock1/1200s: shot540, hand spacing270, reload1284;
-         * dual left starts396later and both finish1680after right starts. */
-        uint64_t clock,next_shot,reload_end;
-        unsigned rounds[2],reload_phase,reload_dual,shot_serial;
-        unsigned shotgun_inserting; /* Edge latch for the shell-insertion cue. */
-    } alternates;
+    SsaAlternateWeapons alternates,remote_alternates[SSA_MAX_PLAYERS];
     uint8_t player_death_facing; /* Body direction when death animation starts; independent of mouse look. */
     uint64_t audio_entity_sources[100],audio_source_serial;
     uint8_t audio_entity_states[100],audio_entity_types[100],audio_cd_loops[100],audio_movers[25];
-    int32_t footstep_x,footstep_y; /* Position before this simulation tick. */
-    SsaBody audio_player_before; /* Snapshot before entities, compared before movers. */
-    int16_t audio_player_health;
-    uint16_t audio_player_flags;
-    uint8_t audio_jump_held;
+    /* Presentation-only snapshots before entities, compared before movers. */
+    SsaBody audio_player_before[SSA_MAX_PLAYERS];
+    int16_t audio_player_health[SSA_MAX_PLAYERS];
+    uint16_t audio_player_flags[SSA_MAX_PLAYERS];
+    uint8_t audio_jump_held[SSA_MAX_PLAYERS];
     char notice[128];unsigned notice_ticks;
     SsaMathTables math;
     SsaVisibilityTables visibility_tables;SsaWallRenderTables wall_tables;
+    SsaCustomLevel custom;
     SsaTextureAssets textures;SsaSpriteAssets sprite_assets;SsaSkyAssets sky;
     SsaMapAssets map;SsaMapTextureBindings bindings;SsaWorld world;SsaSlide slide;
     SsaSpawnDefinitions definitions;SsaSpawnPlan plan;SsaLevelRuntime level_runtime;
-    SsaPlayerSpawn players[4];SsaPlayerRuntime player;SsaPlayerGameplay gameplay;
+    SsaPlayerSpawn players[SSA_MAX_PLAYERS];SsaPlayerRuntime player;SsaPlayerGameplay gameplay;
     SsaScriptSpawn spawn;SsaCombatDamage damage;SsaCombatRuntime combat;
     SsaEnemyQueries queries;SsaProjectileRuntime projectiles;SsaEnemyControlRuntime enemies;
     int32_t enemy_speeds[12];
@@ -140,8 +209,13 @@ typedef struct SsaNativeGame {
     /* Original layers: center, score/clock, lives, status, weapon icon, ammo. */
     SsaSpriteCache cache;SsaSpriteOam oam,original_hud_oam[6];SsaHudSpriteState hud;SsaHudNotice hud_notice;SsaDisplayRegisters registers;
     SsaWorldScene world_scene;SsaActorAssets actor_assets;SsaActorScene actor_scene;
-    SsaRenderView render_view;SsaActorSource sources[100];
-    int32_t source_z_offsets[100]; /* Presentation only, indexed like sources. */
+    /* Convex-map scenery is world-linked but never consumes simulation slots. */
+    unsigned static_prop_count;
+    SsaSpawnObject static_props[SSA_ACTOR_STATIC_LIMIT];
+    unsigned keep_corpses,corpse_count;
+    struct {SsaEntity entity;uint16_t animation,frame;uint8_t facing,owner;} corpses[SSA_ACTOR_CORPSE_LIMIT];
+    SsaRenderView render_view;SsaActorSource sources[SSA_ACTOR_SOURCE_LIMIT];
+    int32_t source_z_offsets[SSA_ACTOR_SOURCE_LIMIT]; /* Presentation only, indexed like sources. */
     SsaRenderCamera pc_camera;int32_t render_pitch;
     SsaViewPose pc_pose;SsaWeaponAim camera_trace;
     uint16_t rgb555[SSA_DISPLAY_PIXELS];uint32_t rgb888[SSA_DISPLAY_PIXELS];
@@ -178,6 +252,8 @@ int ssa_native_game_classic_crosshair(const SsaNativeGame *,uint8_t pixels[SSA_C
 int ssa_native_game_classic_hud(const SsaNativeGame *,uint8_t *,size_t);
 /* Same foreground plus an optional black-backing mask; both buffers240x160. */
 int ssa_native_game_classic_hud_layers(const SsaNativeGame *,uint8_t *,uint8_t *,size_t);
+/* Classic HUD plus the arena target username for either HUD style. */
+int ssa_native_game_hud_layers(const SsaNativeGame *,uint8_t *,uint8_t *,size_t);
 int ssa_native_game_automap_zoom(SsaNativeGame *,int steps);
 /* Read-only ongoing-campaign1231C projection (setting0). Returns equipped and
  * requested guns separately and per-weapon ownership/ammo/shot/hit rows.
@@ -191,9 +267,41 @@ int ssa_native_game_carry_next(SsaNativeCarry *,const SsaNativeGame *);
 int ssa_native_game_carry_apply(SsaNativeGame *,const SsaNativeCarry *);
 /* Returns1/-1. Zero-init before init. Free also accepts partial initialization. */
 int ssa_native_game_init(SsaNativeGame *,const uint8_t *,size_t,unsigned level);
+/* Original competitive maps12..15, two to four peers. Inputs are supplied for
+ * all canonical player IDs before each tick; networking owns tick readiness. */
+/* Configure all canonical player runtimes before the first arena tick. */
+int ssa_native_game_arena_rules(SsaNativeGame *,unsigned rules);
+int ssa_native_game_init_arena(SsaNativeGame *,const uint8_t *,size_t,unsigned level,
+    unsigned players,unsigned local,unsigned frag_limit);
+/* Stable value-only consistency check, independent of local HUD/camera. */
+uint32_t ssa_native_game_arena_checksum(const SsaNativeGame *);
+/* Private four-member arena-preview ZIP: geometry/scenery and authored starts.
+ * Used by --arena-preview sessions; runtime mod packaging/editor integration is separate.
+ * Owns copies; zero-init and free normally even on initialization failure. */
+int ssa_native_game_init_arena_preview(SsaNativeGame *,const uint8_t *,size_t,const void *,size_t,
+                                     unsigned count,unsigned local,unsigned limit);
 /* Original password settings1..36 grant their ROM loadout/difficulty.
  * Zero retains ordinary new-game initialization. Nonzero must name this level. */
 int ssa_native_game_init_loadout(SsaNativeGame *,const uint8_t *,size_t,unsigned level,unsigned setting);
+/* Native development-room ZIP. Owns copies; caller may release ZIP bytes.
+ * Zero-init game; free normally even on failed initialization. */
+int ssa_native_game_init_room(SsaNativeGame *,const uint8_t *rom,size_t,const void *zip,size_t);
+/* Private tick-zero co-op entry, not a playable campaign/arena mode. Revalidates
+ * starts; owns map/actor/player storage. Failed initialization clears its output.
+ * Original tick, carry/checkpoint and artwork-reload paths reject these entries. */
+int ssa_native_game_init_coop_entry(SsaNativeGame *,const uint8_t *,size_t,const void *,size_t,
+                                  const SsaSpawnMarker *,unsigned count,unsigned observer,unsigned exit_sector);
+int ssa_native_game_init_coop_original(SsaNativeGame *,const uint8_t *,size_t,unsigned level,
+                                     const SsaSpawnMarker *,unsigned count,unsigned observer);
+/* Explicit host difficulty also chooses the original level starter inventory.
+ * The legacy initializer above retains Normal (1). */
+int ssa_native_game_init_coop_original_difficulty(SsaNativeGame *,const uint8_t *,size_t,unsigned level,unsigned difficulty,
+                                     const SsaSpawnMarker *,unsigned count,unsigned observer);
+int ssa_native_coop_original_starts(const uint8_t *,size_t,unsigned level,SsaSpawnMarker *,unsigned count,unsigned validate);
+/* Main-thread, between ticks/draws: compatible indexed artwork only. 1 applied,
+ * 0 requires explicit level restart, -1 invalid/allocation failure. Atomic on
+ * non-success. Preserves owned image addresses and all simulation state. */
+int ssa_native_game_reload_art(SsaNativeGame *,const void *zip,size_t);
 /* Without prior progress: original New Game setting0 on map0; the ROM's
  * level/difficulty starter row on later maps. With progress: retain its complete
  * inventory, selection, history, score and H view, including carried weapons.
@@ -209,7 +317,12 @@ int ssa_native_game_step(SsaNativeGame *);
 int ssa_native_game_tick(SsaNativeGame *);
 int ssa_native_game_prepare_view(SsaNativeGame *);
 int ssa_native_game_draw(SsaNativeGame *);
-/* PC extension: select an owned weapon, retaining original lower/raise. */
+/* PC extension: select an owned weapon, retaining original lower/raise.
+ * All three observer-local selectors reject private co-op entries; use their
+ * complete agreed traversal batch instead. */
+/* Read-only local selection snapshot, also usable by a checked co-op owner.
+ * Does not mutate the game or queue/submit commands. */
+int ssa_native_game_weapon_selection(const SsaNativeGame *,SsaWeaponSelection *);
 int ssa_native_game_select_weapon(SsaNativeGame *,unsigned weapon);
 /* PC wheel/relative selection. Positive steps select higher IDs, negative lower;
  * wrap and skip unowned/empty weapons. Start from the requested weapon so rapid
@@ -227,5 +340,11 @@ int ssa_native_game_alternate_weapons(SsaNativeGame *,unsigned enabled,unsigned 
 int ssa_native_game_build_oam(SsaNativeGame *,SsaSpriteOam *,SsaSpriteDispatch *);
 struct SsaSettings;
 /* Apply runtime settings at both level entry and live option changes. */
+/* Shared deterministic campaign difficulty policy; fresh is only for spawn. */
+int ssa_native_game_balance(SsaNativeGame *,unsigned revision,unsigned difficulty,unsigned fresh);
+void ssa_native_game_balance_tick(SsaNativeGame *,unsigned ticks);
 int ssa_native_game_apply_settings(SsaNativeGame *,const struct SsaSettings *);
+/* Observer-local display options only; preserves controls, aim, host rules and
+ * weapon actions. Safe during a synchronous borrowed co-op draw. */
+int ssa_native_game_apply_view_settings(SsaNativeGame *,const struct SsaSettings *);
 #endif

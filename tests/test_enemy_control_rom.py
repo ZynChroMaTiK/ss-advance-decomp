@@ -31,7 +31,7 @@ class Navigation(C.Structure):
 class Cd(C.Structure):
     _fields_=[('activation',C.POINTER(Activation)),('navigation',C.POINTER(Navigation)),('drain_period',C.c_uint16),('drain_countdown',C.c_uint16),('animation_done',C.c_uint8),('destroy_requested',C.c_uint8),('bob_direction',C.c_uint8),('updating',C.c_uint)]
 class Game(C.Structure):
-    _fields_=[('activation',C.POINTER(ActivationGame)),('player',EP),('blocking_entity',EP),('loop_source',EP),('player_x',C.c_int32),('player_y',C.c_int32),('attack_period',C.c_uint16*12),('prion_targets',C.c_uint)]
+    _fields_=[('activation',C.POINTER(ActivationGame)),('player',EP),('blocking_entity',EP),('loop_source',EP),('player_x',C.c_int32),('player_y',C.c_int32),('attack_period',C.c_uint16*12),('prion_targets',C.c_uint),('contact_player_knockback',C.c_uint),('turn_percent',C.c_uint),('frame_counter',C.c_uint32)]
 class Event(C.Structure):
     _fields_=[('kind',C.c_int),('other',EP),('args',C.c_int32*6)]
 EVENT=C.CFUNCTYPE(C.c_int,C.c_void_p,C.POINTER(Cd),C.POINTER(Event))

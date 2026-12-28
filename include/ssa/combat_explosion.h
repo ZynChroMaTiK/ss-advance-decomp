@@ -25,4 +25,12 @@ int ssa_combat_explode(SsaCombatExplosion *explosion, const SsaMapAssets *map,
                        uint8_t game_mode, uint32_t radius_squared,
                        uint32_t damage, int include_players,
                        const SsaCombatExplosionOps *ops);
+/* Private team projection: original single-player math independently per target.
+ * The 0x67 player reduction cannot compound through earlier players or affect
+ * later enemies. Eligibility, strict radius/reject and wrapped attenuation stay
+ * original. The runtime caller preflights a full hit plan before applying damage.
+ * This helper does not decide friendly fire or validate source ownership. */
+int ssa_combat_explode_coop(SsaCombatExplosion *,const SsaMapAssets *,SsaEntity *,
+    SsaEntity *const *,size_t,uint32_t radius_squared,uint32_t damage,int include_players,
+    const SsaCombatExplosionOps *);
 #endif

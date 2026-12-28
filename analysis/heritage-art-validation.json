@@ -1,0 +1,359 @@
+{
+  "release": "0.11.1",
+  "gunrillaFramesAndMips": 9,
+  "boinkGlyphs": 101,
+  "boinkChanged": 101,
+  "wallTargets": 666,
+  "horizontalBorderMeanRGB_before": 20.321751438938936,
+  "horizontalBorderMeanRGB_after": 16.996148492242266,
+  "wallToneBefore": [
+    141.30320066337697,
+    47.49470160581973
+  ],
+  "wallToneAfter": [
+    141.30320066337697,
+    47.49470160581973
+  ],
+  "otherGraphicsUnchanged": 2858,
+  "lightingFamilies": 62,
+  "lightingVariantsAndMips": 366,
+  "maxLightingRatioError": 0.022579160406742238,
+  "classicHudReplacements": false,
+  "diagonalShadows": [
+    {
+      "target": "wall/egypt/063/0",
+      "meanLightmapError": 0.007560191533353102
+    },
+    {
+      "target": "wall/egypt/064/0",
+      "meanLightmapError": 0.009871093145648208
+    },
+    {
+      "target": "wall/rome/079/0",
+      "meanLightmapError": 0.006878809381821182
+    },
+    {
+      "target": "wall/rome/080/0",
+      "meanLightmapError": 0.015294184920230105
+    }
+  ],
+  "internalLightingProfiles": [
+    {
+      "target": "wall/egypt/004/0",
+      "meanNormalizedProfileError": 0.04007733442747964
+    },
+    {
+      "target": "wall/egypt/016/0",
+      "meanNormalizedProfileError": 0.022134491611894312
+    },
+    {
+      "target": "wall/egypt/017/0",
+      "meanNormalizedProfileError": 0.03260970544824017
+    },
+    {
+      "target": "wall/egypt/028/0",
+      "meanNormalizedProfileError": 0.03395144616488168
+    },
+    {
+      "target": "wall/egypt/031/0",
+      "meanNormalizedProfileError": 0.026845898796863013
+    },
+    {
+      "target": "wall/egypt/036/0",
+      "meanNormalizedProfileError": 0.04097217551573472
+    },
+    {
+      "target": "wall/egypt/039/0",
+      "meanNormalizedProfileError": 0.1262062682931884
+    },
+    {
+      "target": "wall/egypt/040/0",
+      "meanNormalizedProfileError": 0.05110282341857954
+    },
+    {
+      "target": "wall/egypt/043/0",
+      "meanNormalizedProfileError": 0.04715036044481996
+    },
+    {
+      "target": "wall/egypt/046/0",
+      "meanNormalizedProfileError": 0.06009625467730319
+    },
+    {
+      "target": "wall/egypt/049/0",
+      "meanNormalizedProfileError": 0.027281722798498925
+    },
+    {
+      "target": "wall/egypt/052/0",
+      "meanNormalizedProfileError": 0.011827252697475428
+    },
+    {
+      "target": "wall/egypt/055/0",
+      "meanNormalizedProfileError": 0.011133469453133288
+    },
+    {
+      "target": "wall/egypt/060/0",
+      "meanNormalizedProfileError": 0.034650379786033234
+    },
+    {
+      "target": "wall/egypt/071/0",
+      "meanNormalizedProfileError": 0.028252598410157703
+    },
+    {
+      "target": "wall/egypt/074/0",
+      "meanNormalizedProfileError": 0.020597110667597153
+    },
+    {
+      "target": "wall/egypt/077/0",
+      "meanNormalizedProfileError": 0.04213183260506638
+    },
+    {
+      "target": "wall/egypt/092/0",
+      "meanNormalizedProfileError": 0.03765707522476805
+    },
+    {
+      "target": "wall/egypt/099/0",
+      "meanNormalizedProfileError": 0.02578656632955774
+    },
+    {
+      "target": "wall/egypt/100/0",
+      "meanNormalizedProfileError": 0.02507798916455104
+    },
+    {
+      "target": "wall/rome/008/0",
+      "meanNormalizedProfileError": 0.03035912057949866
+    },
+    {
+      "target": "wall/rome/012/0",
+      "meanNormalizedProfileError": 0.0240222850123171
+    },
+    {
+      "target": "wall/rome/023/0",
+      "meanNormalizedProfileError": 0.01936350123949891
+    },
+    {
+      "target": "wall/rome/024/0",
+      "meanNormalizedProfileError": 0.02670527195010009
+    },
+    {
+      "target": "wall/rome/027/0",
+      "meanNormalizedProfileError": 0.0826957871138368
+    },
+    {
+      "target": "wall/rome/030/0",
+      "meanNormalizedProfileError": 0.006277292200339258
+    },
+    {
+      "target": "wall/rome/033/0",
+      "meanNormalizedProfileError": 0.08224430778086042
+    },
+    {
+      "target": "wall/rome/036/0",
+      "meanNormalizedProfileError": 0.046952112508154155
+    },
+    {
+      "target": "wall/rome/058/0",
+      "meanNormalizedProfileError": 0.028476045532819894
+    },
+    {
+      "target": "wall/rome/061/0",
+      "meanNormalizedProfileError": 0.050658420988046265
+    },
+    {
+      "target": "wall/rome/062/0",
+      "meanNormalizedProfileError": 0.029325774820797602
+    },
+    {
+      "target": "wall/rome/065/0",
+      "meanNormalizedProfileError": 0.08678251246877884
+    },
+    {
+      "target": "wall/rome/068/0",
+      "meanNormalizedProfileError": 0.05251786018832577
+    },
+    {
+      "target": "wall/rome/071/0",
+      "meanNormalizedProfileError": 0.026433538460083714
+    },
+    {
+      "target": "wall/rome/076/0",
+      "meanNormalizedProfileError": 0.025890690460451164
+    },
+    {
+      "target": "wall/rome/081/0",
+      "meanNormalizedProfileError": 0.03219659228735039
+    },
+    {
+      "target": "wall/rome/084/0",
+      "meanNormalizedProfileError": 0.05124514871287421
+    },
+    {
+      "target": "wall/rome/087/0",
+      "meanNormalizedProfileError": 0.08473873772993659
+    },
+    {
+      "target": "wall/rome/090/0",
+      "meanNormalizedProfileError": 0.02982272866241411
+    },
+    {
+      "target": "wall/rome/093/0",
+      "meanNormalizedProfileError": 0.035642600103797314
+    },
+    {
+      "target": "wall/rome/096/0",
+      "meanNormalizedProfileError": 0.05431561518369672
+    },
+    {
+      "target": "wall/rome/099/0",
+      "meanNormalizedProfileError": 0.0866155275741218
+    },
+    {
+      "target": "wall/rome/102/0",
+      "meanNormalizedProfileError": 0.07399925856615246
+    },
+    {
+      "target": "wall/rome/105/0",
+      "meanNormalizedProfileError": 0.03803292529337143
+    },
+    {
+      "target": "wall/rome/108/0",
+      "meanNormalizedProfileError": 0.046443030716708474
+    },
+    {
+      "target": "wall/rome/118/0",
+      "meanNormalizedProfileError": 0.022755857063902374
+    }
+  ],
+  "egyptSkyContinuous": true,
+  "egyptLandmarkPositions": [
+    {
+      "original": [
+        205,
+        95,
+        235,
+        118
+      ],
+      "heritage": [
+        204,
+        94,
+        236,
+        118
+      ]
+    },
+    {
+      "original": [
+        270,
+        71,
+        331,
+        118
+      ],
+      "heritage": [
+        270,
+        71,
+        332,
+        118
+      ]
+    },
+    {
+      "original": [
+        536,
+        63,
+        547,
+        118
+      ],
+      "heritage": [
+        537,
+        63,
+        548,
+        118
+      ]
+    }
+  ],
+  "romeSkyContinuous": true,
+  "romeLandmarkPositions": [
+    {
+      "original": [
+        390,
+        61,
+        405,
+        89
+      ],
+      "heritage": [
+        390,
+        61,
+        405,
+        89
+      ]
+    },
+    {
+      "original": [
+        452,
+        61,
+        471,
+        89
+      ],
+      "heritage": [
+        452,
+        61,
+        471,
+        89
+      ]
+    },
+    {
+      "original": [
+        509,
+        78,
+        519,
+        99
+      ],
+      "heritage": [
+        509,
+        78,
+        519,
+        99
+      ]
+    },
+    {
+      "original": [
+        523,
+        72,
+        533,
+        99
+      ],
+      "heritage": [
+        523,
+        72,
+        533,
+        99
+      ]
+    },
+    {
+      "original": [
+        538,
+        66,
+        551,
+        99
+      ],
+      "heritage": [
+        538,
+        66,
+        551,
+        99
+      ]
+    },
+    {
+      "original": [
+        573,
+        64,
+        590,
+        99
+      ],
+      "heritage": [
+        573,
+        64,
+        590,
+        99
+      ]
+    }
+  ],
+  "result": "pass"
+}

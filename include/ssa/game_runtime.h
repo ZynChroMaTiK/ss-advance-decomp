@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #ifndef SSA_GAME_RUNTIME_H
 #define SSA_GAME_RUNTIME_H
 #include "ssa/frame.h"
@@ -9,7 +10,7 @@
 
 typedef struct SsaGameRuntimeInput {
     SsaEntityRuntimeFrame entities;
-    uint16_t held[4], pressed[4];
+    uint16_t held[SSA_MAX_PLAYERS], pressed[SSA_MAX_PLAYERS];
     int32_t script_fallback_z, pickup_fallback_z;
 } SsaGameRuntimeInput;
 
@@ -20,7 +21,7 @@ typedef struct SsaGameRuntime {
     SsaPickupRespawnRuntime *pickups;
     SsaSpriteDispatch *sprites;
     const SsaWeaponAnimations *sprite_animations;
-    SsaWeaponRuntime *weapons[4];
+    SsaWeaponRuntime *weapons[SSA_MAX_PLAYERS];
     SsaWeaponGame *weapon_game;
     /* Stable, self-referencing CD controllers for newly scripted actors. */
     SsaEnemyCdRuntime owned_cd[100];
@@ -41,7 +42,7 @@ typedef struct SsaGameRuntimeOps {
     const SsaScriptSpawnOps *scripts;
     const SsaSectorMoverOps *movers;
     const SsaPickupRespawnRuntimeOps *pickups;
-    const SsaWeaponRuntimeOps *weapons[4];
+    const SsaWeaponRuntimeOps *weapons[SSA_MAX_PLAYERS];
     /* Optional observer/implementation for remaining sprite controllers.
      * Bound type2 weapons run natively; any other original handler requires
      * sprites->handler or fails. submit observes the original native queue. */

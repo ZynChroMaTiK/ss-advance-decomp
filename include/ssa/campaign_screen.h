@@ -15,9 +15,17 @@ typedef struct SsaCampaignScreen {
     int fade_volume,fade_step;
     unsigned fading,done,image_ready,updating;
     unsigned commands[4],command_count,fade_intervals[2],fade_count;
+    /* Optional authored story content. Original ROM path leaves these zero. */
+    unsigned custom_count,custom_lines[4],custom_heading[4];
+    char custom_text[4][256][32];
+    const uint8_t *custom_pixels[4];
 } SsaCampaignScreen;
 int ssa_campaign_screen_init(SsaCampaignScreen *,const uint8_t *,size_t,
                              unsigned next_level,unsigned language,unsigned music);
+typedef struct SsaCampaignPanel {const char *text;const uint8_t *rgb555;unsigned hold_ticks;} SsaCampaignPanel;
+/* Same recovered controller, stone backdrop, text ring and moving128x128 image. */
+int ssa_campaign_screen_init_custom(SsaCampaignScreen *,const uint8_t *,size_t,
+    unsigned language,unsigned music,const SsaCampaignPanel *,unsigned count);
 /* One60Hz presentation update. Processed story input bits are documented in
  * campaign_story.h. Output queues reset each step; consume initial command11
  * after init too. Commands go through the menu/music service; fade_intervals

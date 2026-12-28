@@ -1,0 +1,655 @@
+{
+  "scope": "SSA level feature review",
+  "date": "2026-12-19",
+  "mods": {
+    "asterion-signal.gro": {
+      "original_sha256": "f6cacd41960d0e0f63c0151095aa914971ccbaebf66b17030a61c239de9d4a74",
+      "converted_sha256": "38732fc906e3a95ccc2fa9b60933915d597e8327d4280e1703df3beeeb911b04",
+      "operations": {
+        "low rails": 14
+      },
+      "files": 515
+    },
+    "copper-tide.gro": {
+      "original_sha256": "5d2d6771b8934fd621ee570a442c05728a924dc24b7c98a9217b50c84c6286c9",
+      "converted_sha256": "5453cf70d04b0d42f56e435b4690044f22e90fada6844c0d01a0eecaf02afc7a",
+      "operations": {
+        "animations frozen": 2,
+        "composites": 1,
+        "enemy overrides": 4,
+        "sector trees": 3,
+        "low rails": 20,
+        "screens opened": 2
+      },
+      "files": 383
+    },
+    "doom-shareware.gro": {
+      "original_sha256": "0c4e361995545d40f1a5df9cf3b472708acecc9a3212509d45ea72db966b5823",
+      "converted_sha256": "5cffcad3ae2edcec65ed70f5c9f2ff59799b944ac12b8260171095c021bc43ba",
+      "operations": {
+        "sector trees": 9,
+        "screens opened": 1,
+        "low rails": 18
+      },
+      "files": 719
+    },
+    "dry-dock.gro": {
+      "original_sha256": "db7405cb94f23643f3bac6219adc067fe8b3a985863bf33969ff2a4bbc5389d7",
+      "converted_sha256": "104e8b99737f3c8727442129c1097908672bde34fb8396951af524d086c0f7a8",
+      "operations": {
+        "animations frozen": 2,
+        "composites": 1,
+        "sector trees": 1,
+        "screens opened": 2
+      },
+      "files": 345
+    },
+    "karnak-advance.gro": {
+      "original_sha256": "8bd73d56a089e09a19ca3e5c38610cbb51125ce4d24ccd87e90583dc6b0cf51b",
+      "converted_sha256": "c05bec12c60df27bfeedc9d81d081b1f1ec3cfab2082098dfc821e247e700ca1",
+      "operations": {
+        "sector trees": 1
+      },
+      "files": 516
+    }
+  },
+  "editor_suites": {
+    "test_actor_editor": 11,
+    "test_architecture": 7,
+    "test_arena_editors": 8,
+    "test_arena_items": 7,
+    "test_arena_package": 6,
+    "test_arena_preview": 7,
+    "test_atlas_editor": 11,
+    "test_authoring": 16,
+    "test_boss_phases": 4,
+    "test_convex_profile": 13,
+    "test_coop_compiler": 9,
+    "test_encounter_editor": 10,
+    "test_entry_editor": 11,
+    "test_extended_movers": 2,
+    "test_family_editor": 11,
+    "test_map_binding_editor": 10,
+    "test_map_compiler": 5,
+    "test_masked_portals": 3,
+    "test_material_editor": 11,
+    "test_material_layers": 3,
+    "test_original_maps": 8,
+    "test_sprite_editor": 11,
+    "test_static_objects": 6
+  },
+  "backend_modules": 51,
+  "native_admission": {
+    "campaigns": 4,
+    "arenas": 1,
+    "negative_maps": 10,
+    "concave_room": true,
+    "blocking_fence": true
+  },
+  "scope_limits": "Focused editor suites, automated rendering and admission. No complete playthrough of the migrated mods or whole historical regression audit.",
+  "coop": {
+    "scope": "Windows real-clock UDP loopback. Automated three-map campaign, two original-health bosses. No physical LAN test.",
+    "teams": [
+      {
+        "players": 2,
+        "friendly_fire": 0,
+        "lost_then_duplicated": [],
+        "renderers": [
+          "Software",
+          "Original"
+        ],
+        "ticks": 2790,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              778,
+              7
+            ],
+            [
+              2,
+              909,
+              3
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 3,
+            "tick": 990,
+            "digest": "038c4a641223fe59d76844cecfca0f8bc1c828cbd8c9cad0cd28fdc0ff6a592b"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 4,
+            "tick": 41,
+            "digest": "c8e230cbffb17492a0b211a7dfd12a3a12c95a85087b1b4668afa852f1006c62"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 5,
+            "tick": 814,
+            "digest": "31d7adda1c041ce71bdc65e81c166ec660093326e539aba4f73bddec9b10eb36"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 6,
+            "tick": 945,
+            "digest": "814a578cc7655d5d4ba2adb18ffd9f76a3d25c56974d351e1c0a555d9d392eae"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 7,
+            "tick": 945,
+            "digest": "5676d52c1685b26f6331a2283eb84152096874a069bdd0460ab6ee8cd97970e2"
+          }
+        ]
+      },
+      {
+        "players": 2,
+        "friendly_fire": 1,
+        "lost_then_duplicated": [
+          "ACK",
+          "HELLO",
+          "checksum",
+          "command",
+          "vote"
+        ],
+        "renderers": [
+          "Vulkan",
+          "Original"
+        ],
+        "ticks": 2790,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              778,
+              7
+            ],
+            [
+              2,
+              909,
+              3
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 4,
+            "tick": 990,
+            "digest": "2435ef9d55e5ef1e592ceaaf8a0507ba13b95b556b8f27c5e2d770abffb00122"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 5,
+            "tick": 41,
+            "digest": "a333b781c3ddb457e2341fc8bf5355e9ea8606ff0594d12f07e38e9acc211432"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 6,
+            "tick": 814,
+            "digest": "9739c78feeb8733b1d40e69ea7f20c5136c54438f20085992b5a54a11d92423f"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 7,
+            "tick": 945,
+            "digest": "43b18e8f62dc0b2602f3d743284a9731f9ba8ecd4f18f7af618102c3bfbf5013"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 8,
+            "tick": 945,
+            "digest": "bc434b68b010097088306dbcf3620e77c90cf0bb808dc605f3ebc29734f2c1bc"
+          }
+        ]
+      },
+      {
+        "players": 4,
+        "friendly_fire": 0,
+        "lost_then_duplicated": [],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software"
+        ],
+        "ticks": 2790,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              778,
+              7
+            ],
+            [
+              2,
+              909,
+              3
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 3,
+            "tick": 990,
+            "digest": "09bff3c506bf97dd6a3b0cd158a2bfc2e047c10d473c3cd6bcac9c34f450221e"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 4,
+            "tick": 41,
+            "digest": "5cc066009ef3d5cdd3f19f07312b02a66a0aa527f99457b3b09ee46b98b87de0"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 5,
+            "tick": 814,
+            "digest": "988e5b25efdfcb87ede2f9070ca93f0570de4185bc2f1f6334279cd15fa85edc"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 6,
+            "tick": 945,
+            "digest": "e33b3e489f13cad9d2b464fcc1fd26dcd11b06a93f2121172036a1e8b597b454"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 7,
+            "tick": 945,
+            "digest": "13abd19c4ee9d54abb1fabd8be18601aca7c648e31b0aab55b5fd311945358db"
+          }
+        ]
+      },
+      {
+        "players": 4,
+        "friendly_fire": 1,
+        "lost_then_duplicated": [
+          "ACK",
+          "HELLO",
+          "checksum",
+          "command",
+          "vote"
+        ],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software"
+        ],
+        "ticks": 2790,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              778,
+              7
+            ],
+            [
+              2,
+              909,
+              3
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 4,
+            "tick": 990,
+            "digest": "7746230af9d24ed601f6302e247b8cc8fc4c3b116c7771a0f8dbe6cdd4b99ac3"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 5,
+            "tick": 41,
+            "digest": "61fa27e2eedb2b2f2fd723d51f5e8c0c2c465798b631c36efad61b52f2f92221"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 6,
+            "tick": 814,
+            "digest": "c2632c4cb81637b91d8da23c72ad595b6f7a2e85246cf8a2fcbe7086d6c3a287"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 7,
+            "tick": 945,
+            "digest": "1200633f5fc794ce82be4903c8d66651dfaae10e1ae691831f956f03e6719bda"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 8,
+            "tick": 945,
+            "digest": "26c8aa434db73b52b6a0bc4ceaa4b9347d9e95413c5a3bbf3803449ae8b9009f"
+          }
+        ]
+      },
+      {
+        "players": 16,
+        "friendly_fire": 0,
+        "lost_then_duplicated": [],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software"
+        ],
+        "ticks": 2790,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              778,
+              7
+            ],
+            [
+              2,
+              909,
+              3
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 3,
+            "tick": 990,
+            "digest": "0abf15387141bb69765edc58eb895d05bf74c8547c0552148b8959613788aebb"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 4,
+            "tick": 41,
+            "digest": "ae9f2510db15a92c6f58e12ede8077f18df929f796ded5ad52f38deb24de7ff6"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 5,
+            "tick": 814,
+            "digest": "af10e04e5f2ea27b93bbdea7b29a97714a9e2ada4460a99404a1bd635163ff26"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 6,
+            "tick": 945,
+            "digest": "9a07de20b453a120e454df293b3fc8f5629b84ea03c72ed1b1cdb1b4406f8baf"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 7,
+            "tick": 945,
+            "digest": "e871b9094320044220ea8317f1723c29fe2ad1beea77d2a7bd1e494c1444f5f4"
+          }
+        ]
+      },
+      {
+        "players": 16,
+        "friendly_fire": 1,
+        "lost_then_duplicated": [
+          "ACK",
+          "HELLO",
+          "checksum",
+          "command",
+          "vote"
+        ],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software"
+        ],
+        "ticks": 2790,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              778,
+              7
+            ],
+            [
+              2,
+              909,
+              3
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 4,
+            "tick": 990,
+            "digest": "217fcd700a6a88486f73b80ad7fad964cf8f60169aeb830d4c79c7925d89b317"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 5,
+            "tick": 41,
+            "digest": "7987394838ab42859a5c04ad467c21bd6d899c4e88b1cbfeb3e81f404dbc1c1c"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 6,
+            "tick": 814,
+            "digest": "f0e81ada44e80f7185c1624dd4a9d88ea2c31fa83637f9ae6fc1d4b080bacdcb"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 7,
+            "tick": 945,
+            "digest": "ac22134297ba8640a33fe822bb8641ccdba3270d4952919fa73e1ad9626aa53b"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 8,
+            "tick": 945,
+            "digest": "e388b04325fbc853ffed34b3eec51a4b061630672f8a2e1396df7f2f0cafedec"
+          }
+        ]
+      }
+    ]
+  }
+}

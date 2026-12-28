@@ -83,7 +83,7 @@ static void projectile_case(const uint8_t *rom,int pitch,unsigned third,unsigned
     for(j=0;j<100;++j)if(g->projectiles.active[j] && g->projectiles.projectiles[j].entity->type==(weapon==6?0x65:weapon==10?0x67:0x69)){p=&g->projectiles.projectiles[j];break;}
     CHECK(p && p->owner==1 && (weapon==7 || p->weapon==weapon) && !(p->entity->body.flags&0x4000));
     CHECK(p->entity->body.flags&0x100); /* Original owner collision exclusion. */
-    if(weapon==7){int32_t sine,cosine,ps,pc;double dx,dy,forward,side,up,slope;
+    {int32_t sine,cosine,ps,pc;double dx,dy,forward,side,up,slope;
         CHECK((g->player.free_aim!=0)==(pitch!=0)); /* Level aim before any pitch input. */
         ssa_sincos(&g->math,g->players[0].motion.movement.heading,&sine,&cosine);
         ssa_sincos(&g->math,(uint16_t)g->player.pitch,&ps,&pc);slope=(double)ps/pc;
@@ -95,14 +95,14 @@ static void projectile_case(const uint8_t *rom,int pitch,unsigned third,unsigned
             pitch,third,g->players[0].motion.movement.heading,side,forward,p->entity->body.x,p->entity->body.y,
             g->players[0].entity.body.x,g->players[0].entity.body.y,p->timer);
         CHECK(side>-0.04 && side<0.04); /* Old40-unit sideways offset fails. */
-        CHECK(forward-192.0*pc/65536>-0.04 && forward-192.0*pc/65536<0.04);
-        CHECK(up-forward*slope>-0.04 && up-forward*slope<0.04);
+        CHECK(forward-80.0*pc/65536>-0.04 && forward-80.0*pc/65536<0.04);
+        CHECK(up-forward*slope+32>-0.04 && up-forward*slope+32<0.04);
         CHECK(!p->timer && p->source==&g->players[0].entity && p->speed==16*65536);
         CHECK(g->player.view.third_person==third); /* Close walls may legitimately retract the camera. */
     }
     vx=p->entity->body.velocity_x;vy=p->entity->body.velocity_y;vz=p->entity->body.velocity_z;facing=p->facing;
     CHECK(vx || vy);if(pitch)CHECK(vz);
-    if(weapon==7){int32_t sine,cosine,ps,pc;double forward,error;
+    {int32_t sine,cosine,ps,pc;double forward,error;
         ssa_sincos(&g->math,g->players[0].motion.movement.heading,&sine,&cosine);
         ssa_sincos(&g->math,(uint16_t)g->player.pitch,&ps,&pc);
         forward=((double)vx*sine+(double)vy*cosine)/65536;
@@ -189,10 +189,31 @@ static void cannon_floor_case(const uint8_t *rom,unsigned third,unsigned owner,u
     }
     ssa_native_game_free(g);free(g);
 }
+static void cannon_fuse_case(const uint8_t *rom,unsigned ticks){
+    SsaNativeGame *g=click_game(rom,10);unsigned slot=shot_slot(g,10),particles=0;
+    SsaProjectile *p=&g->projectiles.projectiles[slot];uint8_t before[100];
+    CHECK(g->projectiles.unlimited_player_range && p->owner==1);
+    /* Stationary XY avoids fixture collisions; speed stays nonzero so the
+     * actual controller enters motion and its original timer/expiry branch. */
+    p->entity->body.velocity_x=p->entity->body.velocity_y=p->entity->body.velocity_z=0;
+    CHECK(!g->spawn.actors[slot].activation.timer);
+    for(unsigned age=1;age<=480;++age){
+        CHECK(ssa_projectile_runtime_step(&g->projectiles,slot,1,&g->projectile_ops)==0);
+        CHECK(g->projectiles.active[slot] && p->timer==age);
+    }
+    CHECK(g->projectiles.active[slot] && p->timer==480);
+    for(unsigned i=0;i<100;++i)before[i]=g->spawn.actors[i].owned;
+    CHECK(ssa_projectile_runtime_step(&g->projectiles,slot,(uint8_t)ticks,&g->projectile_ops)==1);
+    CHECK(!g->projectiles.active[slot]);
+    for(unsigned i=0;i<100;++i)if(g->spawn.actors[i].owned && !before[i] &&
+        g->spawn.actors[i].entity.type==0x96 && g->spawn.actors[i].animation==g->particle_rules.animation[4])++particles;
+    CHECK(particles==1);ssa_native_game_free(g);free(g);
+}
 int main(int argc,char **argv){
     FILE *f;uint8_t *rom=malloc(0x800000);unsigned w,mode,scoped,loops=0,rockets=0,prions=0,cannons=0;
     CHECK(argc==2 && rom);f=fopen(argv[1],"rb");CHECK(f);CHECK(fread(rom,1,0x800000,f)==0x800000);fclose(f);
     clipped_portal();
+    cannon_fuse_case(rom,1);cannon_fuse_case(rom,7);
     for(scoped=0;scoped<2;++scoped)
         for(mode=0;mode<3;++mode){ceiling_case(rom,6,scoped,mode);ceiling_case(rom,7,scoped,mode);
             cannon_floor_case(rom,scoped,0,mode);cannon_floor_case(rom,scoped,1,mode);}

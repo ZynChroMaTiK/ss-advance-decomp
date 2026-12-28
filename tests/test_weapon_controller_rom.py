@@ -16,13 +16,13 @@ class Control(C.Structure):_fields_=[('current',u32),('flags',u32),('requested',
 class Body(C.Structure):_fields_=[('x',i32),('y',i32),('z',i32),('vx',i32),('vy',i32),('vz',i32),('height',i32),('flags',u16),('floor',i16),('ceiling',i16),('hover',C.c_int8),('step',C.c_int8)]
 class Entity(C.Structure):pass
 EP=C.POINTER(Entity)
-Entity._fields_=[('body',Body),('radius',i32),('type',u16),('player_index',u8),('leaf',C.c_int),('sector',C.c_int),('cell',C.c_size_t),('owner',C.c_void_p),('bn',EP),('bp',EP),('sn',EP),('sp',EP)]
+Entity._fields_=[('body',Body),('radius',i32),('type',u16),('player_index',u8),('leaf',C.c_int),('sector',C.c_int),('cell',C.c_size_t),('owner',C.c_void_p),('bn',EP),('bp',EP),('sn',EP),('sp',EP)]+[(n,C.c_int32) for n in ('blast_x','blast_y')]
 class Object(C.Structure):_fields_=[('link',u32),('type',u16),('subtype',u16),('slot',u16),('index',u16),('x',i32),('y',i32),('sx',i16),('sy',i16),('previous',u16),('frame',u16),('flags',u32),('animation',u16),('frame_index',u16),('period',u8),('elapsed',u8),('done',u8),('unknown27',u8),('scalex',u16),('scaley',u16),('unknown2c',u16),('layer',u8),('owner',u8)]
 assert C.sizeof(Object)==48
 class Aim(C.Structure):_fields_=[('target',EP),('slope',i32),('marker',i32),('fraction',i32)]
 class Effect(C.Structure):_fields_=[('x',i32),('y',i32),('z',i32),('vx',i32),('vy',i32),('vz',i32),('travel',i32),('radius',i32),('target',EP),('type',u16),('flags',u16),('state',u8),('owner',u8),('weapon',u8)]
 class State(C.Structure):_fields_=[('inventory',C.POINTER(Inventory)),('control',C.POINTER(Control)),('object',C.POINTER(Object)),('source',EP),('source_health',i16),('held',u16),('pressed',u16),('heading',u16),('cooldown',u16*10),('aim_slope',i32),('aim',Aim),('updating',C.c_uint)]
-class Game(C.Structure):_fields_=[('frame',u32),('shots',u32*10),('flags',u16),('local_flags',u16),('ticks',u8),('players',u8),('motion_index',u8),('request',u32)]
+class Game(C.Structure):_fields_=[('frame',u32),('shots',u32*10),('flags',u16),('local_flags',u16),('ticks',u8),('players',u8),('motion_index',u8),('request',u32),('arena_mode',C.c_uint)]
 class Event(C.Structure):_fields_=[('kind',C.c_int),('args',i32*8),('target',EP),('effect',C.POINTER(Effect)),('result',i32)]
 AC=C.CFUNCTYPE(C.c_int,C.c_void_p,C.POINTER(State),u16,i32,C.POINTER(Aim))
 EC=C.CFUNCTYPE(C.c_int,C.c_void_p,C.POINTER(State),C.POINTER(Event))

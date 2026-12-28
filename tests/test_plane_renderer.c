@@ -11,7 +11,14 @@ int main(int argc,char **argv)
     CHECK(argc==2);f=fopen(argv[1],"rb");CHECK(f!=NULL);CHECK(fseek(f,0,SEEK_END)==0);length=ftell(f);CHECK(length>0);rewind(f);
     rom=(unsigned char *)malloc((size_t)length);sky=(SsaSkyAssets *)calloc(1,sizeof(*sky));CHECK(rom && sky);
     CHECK(fread(rom,1,(size_t)length,f)==(size_t)length);fclose(f);
-    CHECK(ssa_sky_assets_load(sky,rom,(size_t)length)==1);free(rom);
+    CHECK(ssa_sky_assets_load(sky,rom,(size_t)length)==1);
+    CHECK(!memcmp(sky->pixels[0],rom+0x46285c,SSA_SKY_SAMPLE_BYTES));
+    CHECK(!memcmp(sky->pixels[1],rom+0x46dc5c,SSA_SKY_SAMPLE_BYTES));
+    CHECK(sky->upper_enabled[0] && sky->upper_enabled[1]);
+    for(level=0;level<2;++level)for(y=0;y<60;++y){
+        CHECK(!memcmp(sky->upper[level]+y*768,sky->upper[level]+y*768+640,128));
+        CHECK(ssa_sky_row_pixels(sky,level,120+y)==sky->upper[level]+y*768);}
+    free(rom);
     for(level=0;level<16;++level) {
         CHECK(ssa_plane_pool_init(&pool,level)==1);CHECK(pool.capacity==(level==2?80u:64u));
         p=ssa_plane_find(&pool,100,0);CHECK(p!=NULL);CHECK(ssa_plane_check(&pool,p,0,119)==p);

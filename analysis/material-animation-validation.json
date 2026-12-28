@@ -1,0 +1,6 @@
+{
+  "result": "passed",
+  "source_malformed_cases": 9,
+  "native_malformed_cases": 17,
+  "log": "PASS animated opaque walls and masked fences, all mips, looping/finish, tick/pause, three renderers, fixed collision, campaign capability and malformed admission\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+}

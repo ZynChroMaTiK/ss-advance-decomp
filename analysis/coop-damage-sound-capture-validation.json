@@ -1,0 +1,16 @@
+{
+  "result": "pass",
+  "native": "PASS hurt capture: 49152 original damage comparisons,1024 sixteen-player gate ticks,256 copied slots, overflow,4 invalid cases, native flash/flag/parity/wrap, muted history, dropped sources and isolated dispatch failure",
+  "source_sha256": {
+    "src/coop_damage_sounds.c": "e66be9930cac2e057bb582262a70e7d048f914a9bf63e94a847463774d44a72d",
+    "src/palette_effect.c": "8a578b4cfc52ca7fad128f69ca0af3e729f2a87ecd8cb0539abc7b149b5022c2",
+    "src/combat_damage.c": "89e4b9ed8fa01f9900dc0ccf72cd725186953e0592b0373db5a833f521dddb4b",
+    "tests/test_coop_damage_sound_capture.c": "2bee4edfcc53c5ae38781ad49859a4c00730b803ac914010dd6cacf1f57d6d27",
+    "src/coop_damage_sounds.inc": "ff33061bb6bbe31ab56ed69219b589f58cb9ea4a878e19ad980783ff80c74838",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "include/ssa/combat_runtime.h": "c70909e5ae3e7ff00a3de9e6c87dc9755e0a54c322415dc47ff44980f62bc942",
+    "tests/test_coop_damage_sound_capture.py": "7bbec0420e0f3d1cc01fbb5e597988b162a6b0c2293582ca511fced6da0ff0f6"
+  }
+}

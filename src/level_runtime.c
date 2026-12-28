@@ -2,6 +2,12 @@
 #include <string.h>
 
 static unsigned u16(const uint8_t *p) { return p[0] | (unsigned)p[1]<<8; }
+int ssa_level_runtime_init_static(SsaLevelRuntime *l,SsaMapAssets *m,const uint8_t *rom,size_t size) {
+    if(!l || l->map || l->updating || l->switches.entries || !m || !m->data || !rom || !size)return -1;
+    memset(l,0,sizeof(*l));l->map=m;l->movers.map=m;l->switches.map=m;
+    l->data.rom=rom;l->data.size=size;
+    return ssa_level_script_reset(&l->script)?0:-1;
+}
 static int valid(const SsaLevelRuntime *l) {
     return l && !l->updating && !l->movers.updating && !l->switches.updating &&
         !l->script.updating && l->map && l->map->data && l->data.rom &&
@@ -28,9 +34,14 @@ int ssa_level_runtime_free(SsaLevelRuntime *l) {
     memset(l,0,sizeof(*l)); return 0;
 }
 typedef struct LineCall { SsaLevelRuntime *l; const SsaSectorMoverOps *sound; } LineCall;
+int ssa_level_runtime_enqueue(SsaLevelRuntime *l,unsigned tag){
+    if(!l)return -1;
+    if(l->custom_trigger)return l->custom_trigger(l->custom_context,tag);
+    return ssa_level_script_queue(&l->script,&l->data,l->level,tag)?0:-1;
+}
 static int enqueue(void *context,unsigned tag) {
     LineCall *c=context;
-    return ssa_level_script_queue(&c->l->script,&c->l->data,c->l->level,tag) ? 0 : -1;
+    return ssa_level_runtime_enqueue(c->l,tag);
 }
 static int line_sound(void *context,unsigned id) {
     LineCall *c=context;
@@ -45,9 +56,19 @@ static int line(SsaLevelRuntime *l,unsigned kind,unsigned id,const SsaSectorMove
 }
 static int sector(SsaLevelRuntime *l,unsigned id) {
     size_t offset;
-    if (id>=l->map->sector_count || id>=256 || l->map->sectors>l->map->size ||
+    if (id>=l->map->sector_count || l->map->sectors>l->map->size ||
         (size_t)(id+1)>(l->map->size-l->map->sectors)/20) return -1;
     offset=l->map->sectors+(size_t)id*20;
+    /* Admitted sector-tree maps have no ROM sector scripts and can exceed the
+     * original VM's 256-entry visited table. Custom encounters track entry
+     * separately; never index that table with a custom cell ID. */
+    if (l->map->sector_tree) return u16(l->map->data+offset+16)?-1:0;
+    if (id>=256) return -1;
+    if(l->custom_trigger && !l->script.visited[id]){
+        unsigned flags=u16(l->map->data+offset+16);
+        if((flags&256) && ssa_level_runtime_enqueue(l,flags&255)<0)return -1;
+        l->script.visited[id]=1;return 0;
+    }
     return ssa_level_script_enter(&l->script,&l->data,l->level,id,
                                    (uint16_t)u16(l->map->data+offset+16)) ? 0 : -1;
 }

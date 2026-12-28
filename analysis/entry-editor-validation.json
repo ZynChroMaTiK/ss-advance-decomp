@@ -1,0 +1,38 @@
+{
+  "result": "pass",
+  "date": "2026-11-06",
+  "roadmap_entry_7": "partial",
+  "entry-editor-result.txt": "PASS: sky/map-entry controls, compiled previews, invalid image/unusable weapon/ammo rejection, folder/GRO save/reopen and stale rejection",
+  "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-30604\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-30604\n\n\nEditable GRO open/save/reopen: PASS",
+  "native": [
+    "PASS: edited title/health/armor/weapon/ammo, exact 76800 sky indices, native sky adoption/draw, owned package, entry checkpoint restoration and next-map inventory reset/original sky fallback",
+    "PASS: edited title/health/armor/weapon/ammo, exact 76800 sky indices, native sky adoption/draw, owned package, entry checkpoint restoration and next-map inventory reset/original sky fallback"
+  ],
+  "editor_sha256": "9e68f9a7abcc161feba79e2e632a1fcafe598c8c6cbb9edeba31cd3c794deb0b",
+  "folder_and_gro_reopen": true,
+  "source_artwork_geometry_events_and_unrelated_assets_preserved": true,
+  "only_selected_sky_and_map_settings_rewritten": true,
+  "installed_packs_changed": false,
+  "manual_editor_session": false,
+  "new_netricsa_support": false,
+  "previews": [
+    "build/slade-ssa/bin/Release/ssa-selftest/entry-preview-1.png",
+    "build/slade-ssa/bin/Release/ssa-selftest/entry-preview-3.png"
+  ],
+  "python_distinct_tests": 16,
+  "python_logs": [
+    "build/entry-editor-python.log",
+    "build/entry-editor-followup-python.log"
+  ],
+  "bundled_backend_files_match": 40,
+  "backend_sha256": "a1d54a04251a14e9bfd8117d4e6f5c5f03e4342f62628965c46e74b550824f39",
+  "native_check_build": "pass",
+  "slade_build": "pass",
+  "full_frontend_relink": "blocked by pre-existing running ssa_native_game.exe; left running; backend copied and verified independently",
+  "initial_failures": [
+    "Test fixture passed decoded palette bytes instead of RGB555 entries to PNG encoder; corrected fixture.",
+    "First native controls run stopped without a stage report; diagnostic-enhanced rerun and final run passed.",
+    "Existing generic campaign test assumes an empty weapon journal; replaced its use here with a focused authored-loadout checkpoint/transition test."
+  ],
+  "full_manual_playthrough": false
+}

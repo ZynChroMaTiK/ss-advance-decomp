@@ -1,6 +1,7 @@
 #include "ssa/native_game.h"
 #include "ssa/pc_renderer.h"
 #include <float.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -97,6 +98,48 @@ static void water_blend_checks(void){
     }
     ssa_water_free(r);free(r);
 }
+static void water_distance_dither_checks(void){
+    SsaWaterRender r={0};SsaSurfaceDecals d={0};uint16_t palette[256]={0};
+    unsigned step,x,y;uint64_t previous=UINT64_MAX;
+    d.loaded=1;d.water_floor[1]=1;palette[1]=3|(8<<5)|(25<<10);
+    CHECK(ssa_water_begin(&r,NULL,&d,palette,0,0,64,0,0,1,8,8)==1);
+    r.distance_dither=1;
+    for(step=0;step<=64;++step){
+        double distance=384+step*6,fade=(768-distance)/384;unsigned count=0;
+        uint64_t current=0;fade=fade*fade*(3-2*fade);
+        for(y=0;y<8;++y)for(x=0;x<8;++x){
+            size_t at=y*8+x;double wx=(int)x*2-16,wy=(int)y*2-16;uint32_t mask;
+            CHECK(ssa_water_rgb(&r,1,wx,wy,0,distance,at)==palette[1]);mask=r.mask[at];
+            CHECK(!mask || mask==UINT32_C(0xff010000));
+            if(mask){++count;current|=UINT64_C(1)<<at;}
+            /* Pattern is tied to world texels, not time, screen pixels,
+             * rendering resolution or signed-coordinate truncation. */
+            r.frame=step*83;
+            CHECK(ssa_water_index(&r,1,wx+.75,wy+.75,0,distance,63-at)==1);
+            CHECK(r.mask[63-at]==mask);
+            CHECK(ssa_water_rgb(&r,1,wx+16,wy+16,0,distance,at)==palette[1]);
+            CHECK(r.mask[at]==mask);
+        }
+        CHECK(fabs((double)count-fade*64)<=.500001);
+        CHECK(!(current&~previous));previous=current;
+        if(step==0)CHECK(count==64);
+        if(step==32)CHECK(count==32);
+        if(step==64)CHECK(count==0);
+    }
+    /* Nearby water retains the original uniform half-alpha reflection. */
+    for(y=0;y<8;++y)for(x=0;x<8;++x){
+        ssa_water_rgb(&r,1,x*2,y*2,0,200,y*8+x);
+        CHECK(r.mask[y*8+x]==UINT32_C(0xff010000));
+    }
+    /* Reusing the render state in a native draw must clear the GBA policy.
+     * At fixed distance, smooth fade has no world-position variation. */
+    CHECK(ssa_water_begin(&r,NULL,&d,palette,0,0,64,0,0,1,8,8)==1 && !r.distance_dither);
+    for(y=0;y<8;++y)for(x=0;x<8;++x){
+        ssa_water_rgb(&r,1,x*2,y*2,0,576,y*8+x);
+        CHECK((r.mask[y*8+x]>>24)==128);
+    }
+    ssa_water_free(&r);
+}
 static void edge_word(uint8_t *p,int value){p[0]=(uint8_t)value;p[1]=(uint8_t)((unsigned)value>>8);}
 static void water_tile_checks(void){unsigned a,b,frame,y;
     CHECK(sizeof water_ripples+sizeof water_ripples_surface==18432);
@@ -133,15 +176,25 @@ static void water_tile_checks(void){unsigned a,b,frame,y;
 }
 static void surface_edge_checks(const SsaNativeGame *g,const char *dir)
 {
-    uint8_t data[132]={0},baseline[2][256*16];uint16_t palette[256]={0};
+    uint8_t data[132]={0},baseline[2][256*32];uint16_t palette[256]={0};
     SsaMapAssets map={0};SsaMapTextureBindings bindings={0};SsaWaterScene scene={0};SsaSurfaceDecals d={0};
-    unsigned surface,bank,other,joins,v,x,y,hit[2]={0},empty=0;uint32_t preview[256*256];
-    CHECK(sizeof surface_edge_tiles==8192);
-    for(surface=0;surface<2;++surface)for(bank=0;bank<8;++bank){
-        for(other=0;other<bank;++other)CHECK(memcmp(surface_edge_tiles[surface][bank],surface_edge_tiles[surface][other],sizeof surface_edge_tiles[0][0]));
-        for(joins=0;joins<4;++joins)for(v=0;v<16;++v){uint64_t row=surface_edge_tiles[surface][bank][joins][v];
-            CHECK((row&1)==((joins&1)?surface_edge_tiles[surface][0][3][v]&1:0));
-            CHECK((row>>63)==((joins&2)?surface_edge_tiles[surface][0][3][v]&1:0));}
+    unsigned surface,bank,other,joins,v,x,y,hit[2]={0},outer[2]={0},empty=0;uint32_t preview[256*256];
+    CHECK(sizeof surface_edge_tiles==1024 && SURFACE_EDGE_VARIANTS==1);
+    /* Joined grain must vary along the wall too. Extruding one endpoint
+     * column across the transition creates repeating horizontal bars. */
+    {unsigned transitions=0,pairs=0;
+        for(bank=0;bank<SURFACE_EDGE_VARIANTS;++bank)for(other=0;other<SURFACE_EDGE_VARIANTS;++other)for(v=0;v<16;++v){
+            unsigned row=(unsigned)(surface_edge_tiles[bank][3][v]>>56)|
+                ((unsigned)(surface_edge_tiles[other][3][v]&255)<<8);
+            for(x=1;x<16;++x){transitions+=((row>>x)^(row>>(x-1)))&1;++pairs;}
+        }
+        CHECK(transitions>pairs/5);
+    }
+    for(surface=0;surface<2;++surface)for(bank=0;bank<SURFACE_EDGE_VARIANTS;++bank){
+        for(other=0;other<bank;++other)CHECK(memcmp(surface_edge_tiles[bank],surface_edge_tiles[other],sizeof surface_edge_tiles[0]));
+        for(joins=0;joins<4;++joins)for(v=0;v<32;++v){uint64_t row=surface_edge_tiles[bank][joins][v];
+            CHECK((row&1)==((joins&1)?surface_edge_tiles[0][3][v]&1:0));
+            CHECK((row>>63)==((joins&2)?surface_edge_tiles[0][3][v]&1:0));}
     }
     map.data=data;map.size=sizeof data;map.vertices=0;map.vertex_count=3;
     map.lines=12;map.line_count=1;map.sectors=92;map.sector_count=2;bindings.map=&map;
@@ -152,10 +205,10 @@ static void surface_edge_checks(const SsaNativeGame *g,const char *dir)
     palette[1]=20|(20<<5)|(20<<10);palette[2]=16|(16<<5)|(16<<10);palette[3]=12|(12<<5)|(12<<10);
     CHECK(ssa_surface_decals_init(&d,palette,0)==1);
     CHECK(ssa_water_scene_init(&scene,&bindings,&g->math,&g->sky,palette)==1);d.edge_scene=&scene;
-    for(surface=0;surface<2;++surface)for(y=0;y<256;++y)for(x=0;x<16;++x){
+    for(surface=0;surface<2;++surface)for(y=0;y<256;++y)for(x=0;x<32;++x){
         double wx=-1-2*(double)x,wy=-255+2*(double)y,h=surface?64:0;unsigned color=surface+1;
         int on=ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)color,wx,wy,h,100);
-        baseline[surface][y*16+x]=(uint8_t)on;hit[surface]+=on;empty+=!on;
+        baseline[surface][y*32+x]=(uint8_t)on;if(x>=16)outer[surface]+=on;hit[surface]+=on;empty+=!on;
         CHECK(on==ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)color,wx+0.25,wy+0.25,h,100));
         CHECK(!ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)color,-65,wy,h,100));
         CHECK(!ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)color,wx,wy,h+1,100));
@@ -163,17 +216,39 @@ static void surface_edge_checks(const SsaNativeGame *g,const char *dir)
         if(on)CHECK(ssa_surface_decals_sample_plane(&d,surface,(uint8_t)color,wx,wy,h,100)==d.shades[color]);
     }
     CHECK(hit[0]>100 && hit[1]>100 && empty>4000);
+    CHECK(outer[0]>0 && outer[1]>0); /* Newly covered32..64-world-unit strip. */
+    {uint8_t *replacement=calloc(256*256,1);CHECK(replacement);
+        for(surface=0;surface<2;++surface){d.images[8+surface]=replacement;
+            for(other=0;other<2;++other)for(y=0;y<256;++y)
+                CHECK(!ssa_surface_edge_decal(&scene,&d,other,(uint8_t)(other+1),-1,-255+2*(double)y,other?64:0,100));
+            memset(replacement,1,256*256);
+            for(other=0;other<2;++other)for(y=0;y<256;++y)for(x=0;x<32;++x)if(baseline[other][y*32+x])
+                CHECK(ssa_surface_edge_decal(&scene,&d,other,(uint8_t)(other+1),-1-2*(double)x,-255+2*(double)y,other?64:0,100)==1);
+            d.images[8+surface]=NULL;memset(replacement,0,256*256);
+        }
+        /* Move the wall so the wider strip crosses a spatial-index bucket.
+         * The former32-unit index bounds would miss this whole outer strip. */
+        ssa_water_scene_free(&scene);edge_word(data,40);edge_word(data+4,40);edge_word(data+8,40);
+        CHECK(ssa_water_scene_init(&scene,&bindings,&g->math,&g->sky,palette)==1);
+        memset(replacement,1,256*256);
+        for(surface=0;surface<2;++surface){unsigned extended=0;d.images[8+surface]=replacement;
+            for(y=0;y<256;++y){double wy=-255+2*(double)y;
+                extended+=ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)(surface+1),-23,wy,surface?64:0,100);
+                CHECK(!ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)(surface+1),-25,wy,surface?64:0,100));}
+            CHECK(extended>0);d.images[8+surface]=NULL;}
+        ssa_water_scene_free(&scene);edge_word(data,0);edge_word(data+4,0);edge_word(data+8,0);
+        CHECK(ssa_water_scene_init(&scene,&bindings,&g->math,&g->sky,palette)==1);free(replacement);}
     /* Rendering a collinear wall as one line, reversed, or split must select
      * precisely the same connected tiles, including negative coordinates. */
     ssa_water_scene_free(&scene);edge_word(data+12,1);edge_word(data+14,0);edge_word(data+24,1);edge_word(data+26,0);
     CHECK(ssa_water_scene_init(&scene,&bindings,&g->math,&g->sky,palette)==1);
-    for(surface=0;surface<2;++surface)for(y=0;y<256;++y)for(x=0;x<16;++x)
-        CHECK(baseline[surface][y*16+x]==ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)(surface+1),-1-2*(double)x,-255+2*(double)y,surface?64:0,100));
+    for(surface=0;surface<2;++surface)for(y=0;y<256;++y)for(x=0;x<32;++x)
+        CHECK(baseline[surface][y*32+x]==ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)(surface+1),-1-2*(double)x,-255+2*(double)y,surface?64:0,100));
     ssa_water_scene_free(&scene);map.line_count=2;edge_word(data+12,0);edge_word(data+14,2);edge_word(data+24,0);edge_word(data+26,1);
     memcpy(data+52,data+12,40);edge_word(data+52,2);edge_word(data+54,1);
     CHECK(ssa_water_scene_init(&scene,&bindings,&g->math,&g->sky,palette)==1);
-    for(surface=0;surface<2;++surface)for(y=0;y<256;++y)for(x=0;x<16;++x)
-        CHECK(baseline[surface][y*16+x]==ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)(surface+1),-1-2*(double)x,-255+2*(double)y,surface?64:0,100));
+    for(surface=0;surface<2;++surface)for(y=0;y<256;++y)for(x=0;x<32;++x)
+        CHECK(baseline[surface][y*32+x]==ssa_surface_edge_decal(&scene,&d,surface,(uint8_t)(surface+1),-1-2*(double)x,-255+2*(double)y,surface?64:0,100));
     /* Same-height open portals are not wall joints. Live mover heights matter. */
     edge_word(data+112,0);edge_word(data+114,64);
     for(surface=0;surface<2;++surface)for(y=0;y<256;++y)
@@ -182,7 +257,7 @@ static void surface_edge_checks(const SsaNativeGame *g,const char *dir)
     for(y=0;y<256;++y)CHECK(!ssa_surface_edge_decal(&scene,&d,0,1,-1,-255+2*(double)y,0,100));
     d.water_floor[1]=0;
     for(y=0;y<256;++y)for(x=0;x<256;++x){unsigned side=x/128,col=x%128;
-        int on=col<64?baseline[side][y*16+col/4]:0;
+        int on=col<64?baseline[side][y*32+col/2]:0;
         preview[y*256+x]=on?(side?0x686862:0x827c69):(side?0x807f78:0xa09b87);}
     snapshot(dir,"dry-edge-tiles",0,preview,256,256);
     ssa_water_scene_free(&scene);
@@ -239,6 +314,14 @@ static void water_edge_checks(const SsaNativeGame *g,const char *dir){
                 if(kind && x>=2 && (frame==36 || frame==96)){unsigned k=frame==96;center[k]+=x;weight[k]+=1;}}}
         CHECK(weight[0]>0 && weight[1]>0 && center[1]/weight[1]>center[0]/weight[0]+3);d.seed=saved;}
     CHECK(near>100 && wide>1000 && !far && animated>1000 && found);
+    {uint8_t *replacement=calloc(1024*512,1);CHECK(replacement);d.images[12]=replacement;
+        CHECK(!ssa_water_edge_decal(&scene,&d,1,hit_x,hit_y,0,100,hit_frame));
+        for(unsigned ink=1;ink<=3;++ink){unsigned color=ink==1?scene.foam[1]:ink==2?scene.ripples[1]:1;
+            memset(replacement,(int)ink,1024*512);
+            CHECK(ssa_water_edge_decal(&scene,&d,1,hit_x,hit_y,0,100,hit_frame)==(int)ink);
+            CHECK(ssa_water_begin(r,&scene,&d,palette,-32,0,64,hit_frame,1,1,1,1)==1);
+            CHECK(ssa_water_index(r,1,hit_x,hit_y,0,100,0)==color && !r->mask[0]);
+        }d.images[12]=NULL;free(replacement);}
     CHECK(ssa_water_begin(r,&scene,&d,palette,-32,0,64,hit_frame,1,1,1,1)==1);
     CHECK(ssa_water_rgb(r,1,hit_x,hit_y,0,100,0)==palette[scene.foam[1]] && !r->mask[0]);
     CHECK(ssa_water_index(r,1,hit_x,hit_y,0,100,0)==scene.foam[1]);
@@ -288,14 +371,14 @@ static void materials(const uint8_t *rom){
         for(surface=0;surface<2;++surface){unsigned cell,texel,bank,tile;
             for(cell=0;cell<4096;++cell)if(d->tiles[surface][cell] && d->tiles[surface][cell]<SSA_SURFACE_STAIN_TILES)break;
             CHECK(cell<4096);bank=d->variations[surface][cell];tile=d->tiles[surface][cell];
-            for(texel=0;texel<128*128;++texel)if(d->atlas->masks[surface][bank][tile][texel])break;
+            for(texel=0;texel<128*128;++texel)if(d->atlas->masks[bank][tile][texel])break;
             CHECK(texel<128*128);wx[surface]=(cell%64*128+texel%128)*2.0;wy[surface]=(cell/64*128+texel/128)*2.0;
         }
         CHECK(d->water_floor[20] && (family?!d->water_floor[130]:d->water_floor[19]));
         CHECK(!d->water_floor[33] && !d->water_floor[family?222:120]);
         for(c=1;c<256;++c){
             CHECK(d->shades[c] && (palette.colors[d->shades[c]]&0x7fff)!=(palette.colors[c]&0x7fff));
-            CHECK(ssa_surface_decals_sample(d,0,(uint8_t)c,wx[0],wy[0],100)==(d->water_floor[c]?c:d->shades[c]));
+            CHECK(ssa_surface_decals_sample(d,0,(uint8_t)c,wx[0],wy[0],100)==(d->water_floor[c] || d->lava_floor[c]?c:d->shades[c]));
             CHECK(ssa_surface_decals_sample(d,1,(uint8_t)c,wx[1],wy[1],100)==d->shades[c]);
         }
         for(level=family*6;level<family*6+6;++level){
@@ -305,7 +388,7 @@ static void materials(const uint8_t *rom){
             for(i=0;i<map.sector_count;++i)for(surface=0;surface<2;++surface){
                 c=map.data[map.sectors+i*20+10+surface];
                 if(!c){CHECK(!ssa_surface_decals_sample(d,surface,0,wx[surface],wy[surface],100));continue;}
-                if(!surface && d->water_floor[c]){++water;
+                if(!surface && (d->water_floor[c] || d->lava_floor[c])){++water;
                     CHECK(ssa_surface_decals_sample(d,0,(uint8_t)c,wx[0],wy[0],100)==c);
                 }else{if(surface)++ceilings;else ++floors;
                     CHECK(ssa_surface_decals_sample(d,surface,(uint8_t)c,wx[surface],wy[surface],100)==d->shades[c]);}
@@ -503,7 +586,7 @@ static void masks(SsaNativeGame *g,const char *dir){
         library_signature=signature;}
     CHECK(d->connections[SSA_SURFACE_STAIN_FULL]==15 && d->corners[SSA_SURFACE_STAIN_FULL]==15);
     for(surface=0;surface<2;++surface)for(bank=0;bank<SSA_SURFACE_DECAL_VARIATIONS;++bank){
-        const uint16_t *t=d->atlas->thresholds[surface][bank];unsigned buckets[16]={0},transitions=0,pairs=0;
+        const uint16_t *t=d->atlas->thresholds[bank];unsigned buckets[16]={0},transitions=0,pairs=0;
         for(y=0;y<S;++y)for(x=0;x<S;++x){unsigned a=t[y*S+x]<32768;
             ++buckets[t[y*S+x]>>12];
             if(x){++pairs;transitions+=a!=(t[y*S+x-1]<32768);}
@@ -515,20 +598,11 @@ static void masks(SsaNativeGame *g,const char *dir){
     }
     for(surface=0;surface<2;++surface)for(bank=0;bank<SSA_SURFACE_DECAL_VARIATIONS;++bank)
         for(variant=0;variant<SSA_SURFACE_DECAL_TILES;++variant){
-        const uint8_t *m=d->atlas->masks[surface][bank][variant];unsigned links=d->connections[variant],corners=d->corners[variant];
+        const uint8_t *m=d->atlas->masks[bank][variant];unsigned links=d->connections[variant],corners=d->corners[variant];
         if(!(corners&SSA_SURFACE_STAIN_NW))CHECK(!m[0]);
         if(!(corners&SSA_SURFACE_STAIN_NE))CHECK(!m[S-1]);
         if(!(corners&SSA_SURFACE_STAIN_SW))CHECK(!m[(S-1)*S]);
         if(!(corners&SSA_SURFACE_STAIN_SE))CHECK(!m[S*S-1]);
-        if(corners){unsigned base,i;const uint8_t *unfilled;
-            for(base=1;base<SSA_SURFACE_STAIN_TILES;++base)
-                if(d->connections[base]==links && !d->corners[base])break;
-            CHECK(base<SSA_SURFACE_STAIN_TILES);unfilled=d->atlas->masks[surface][bank][base];
-            /* Diagonal support must not paint rectangular quadrants across
-             * either central seam of an otherwise identical tile piece. */
-            for(i=0;i<S;++i){
-                CHECK(m[i*S+63]==unfilled[i*S+63] && m[i*S+64]==unfilled[i*S+64]);
-                CHECK(m[63*S+i]==unfilled[63*S+i] && m[64*S+i]==unfilled[64*S+i]);}}
         for(y=0;y<S;++y)for(x=0;x<S;++x){unsigned a=m[y*S+x];
             CHECK(a==0 || a==255);
             if(!variant)CHECK(!a);
@@ -540,13 +614,20 @@ static void masks(SsaNativeGame *g,const char *dir){
     }
     CHECK(edge_stains>100);
     for(surface=0;surface<2;++surface)for(bank=0;bank<SSA_SURFACE_DECAL_VARIATIONS;++bank){unsigned stained=0,inner=0,outer=0,ni=0,no=0,differences=0;
-        const uint8_t *full=d->atlas->masks[surface][bank][SSA_SURFACE_STAIN_FULL],*single=d->atlas->masks[surface][bank][1];
-        for(y=0;y<S;++y)for(x=0;x<S;++x){int dx=(int)x*2-127,dy=(int)y*2-127,rr=dx*dx+dy*dy;
+        const uint8_t *full=d->atlas->masks[bank][SSA_SURFACE_STAIN_FULL],*corner=d->atlas->masks[bank][1];
+        for(y=0;y<S;++y)for(x=0;x<S;++x){int dx=x<96?96-(int)x:0,dy=y<96?96-(int)y:0,rr=dx*dx+dy*dy;
             stained+=full[y*S+x]!=0;
-            differences+=full[y*S+x]!=d->atlas->masks[surface][0][SSA_SURFACE_STAIN_FULL][y*S+x];
-            if(rr>=112*112)CHECK(!single[y*S+x]); /* Rounded, inset exposed corners. */
-            if(rr<70*70){++ni;inner+=single[y*S+x]!=0;}
-            if(rr>=75*75 && rr<105*105){++no;outer+=single[y*S+x]!=0;}}
+            differences+=full[y*S+x]!=d->atlas->masks[0][SSA_SURFACE_STAIN_FULL][y*S+x];
+            if(rr>=8100)CHECK(!corner[y*S+x]); /* Rounded, inset exposed corners. */
+            /* Measure feathering relative to the trimmed circular arc, while
+             * retaining the older outer bound above. The rim moved inward. */
+            dx=127-(int)x;dy=127-(int)y;
+            int radial=(int)sqrt((double)(dx*dx+dy*dy))-31;
+            if(radial<0)radial=0;
+            rr=radial*radial;
+            if(rr>=8100)CHECK(!corner[y*S+x]);
+            if(rr<1500){++ni;inner+=corner[y*S+x]!=0;}
+            if(rr>=4500 && rr<7000){++no;outer+=corner[y*S+x]!=0;}}
         CHECK(stained>S*S/3 && stained<S*S*4/5);
         if(bank)CHECK(differences>S*S/10);
         CHECK(outer>20 && inner*no>outer*ni*2);
@@ -556,7 +637,7 @@ static void masks(SsaNativeGame *g,const char *dir){
             for(yy=y;yy<y+8;++yy)for(xx=x;xx<x+8;++xx)count+=full[yy*S+xx]!=0;
             CHECK(count<64);}
     }
-    for(surface=0;surface<2;++surface){unsigned empty=0,single=0,corners=0,edges=0,full=0,noisy=0,banks[SSA_SURFACE_DECAL_VARIATIONS]={0};
+    for(surface=0;surface<2;++surface){unsigned empty=0,corners=0,concave=0,edges=0,full=0,noisy=0,banks[SSA_SURFACE_DECAL_VARIATIONS]={0};
         for(y=0;y<64;++y)for(x=0;x<64;++x){unsigned tile=d->tiles[surface][y*64+x],links=d->connections[tile],i;
             unsigned right=d->tiles[surface][y*64+((x+1)&63)],down=d->tiles[surface][((y+1)&63)*64+x];
             CHECK(tile<SSA_SURFACE_DECAL_TILES);
@@ -566,23 +647,21 @@ static void masks(SsaNativeGame *g,const char *dir){
             CHECK(!!(links&SSA_SURFACE_STAIN_SOUTH)==!!(d->connections[down]&SSA_SURFACE_STAIN_NORTH));
             /* Every bank can meet every other bank without a changed port. */
             for(bank=0;bank<SSA_SURFACE_DECAL_VARIATIONS;++bank)for(i=0;i<S;++i){
-                CHECK(d->atlas->masks[surface][bank][tile][i*S+S-1]==d->atlas->masks[surface][0][right][i*S]);
-                CHECK(d->atlas->masks[surface][bank][tile][(S-1)*S+i]==d->atlas->masks[surface][0][down][i]);
-                CHECK(d->atlas->masks[surface][bank][tile][i*S]==d->atlas->masks[surface][0][tile][i*S]);
-                CHECK(d->atlas->masks[surface][bank][tile][i]==d->atlas->masks[surface][0][tile][i]);}
+                CHECK(d->atlas->masks[bank][tile][i*S+S-1]==d->atlas->masks[0][right][i*S]);
+                CHECK(d->atlas->masks[bank][tile][(S-1)*S+i]==d->atlas->masks[0][down][i]);
+                CHECK(d->atlas->masks[bank][tile][i*S]==d->atlas->masks[0][tile][i*S]);
+                CHECK(d->atlas->masks[bank][tile][i]==d->atlas->masks[0][tile][i]);}
             empty+=!tile || tile==SSA_SURFACE_NOISE_TILE;noisy+=tile==SSA_SURFACE_NOISE_TILE;
-            single+=tile==1;corners+=links==3 || links==6 || links==9 || links==12;
-            edges+=links==7 || links==11 || links==13 || links==14;full+=tile==SSA_SURFACE_STAIN_FULL;
+            corners+=links==3 || links==6 || links==9 || links==12;
+            concave+=tile>=5 && tile<=8;edges+=links==7 || links==11 || links==13 || links==14;full+=tile==SSA_SURFACE_STAIN_FULL;
         }
-        CHECK(empty>64*64/2 && empty<64*64*4/5 && single>5 && corners>5 && edges>5 && full>5);
-        {unsigned bx,by,empty_blocks=0;
-            for(by=0;by<16;++by)for(bx=0;bx<16;++bx){unsigned xx,yy,count=0;
-                for(yy=0;yy<4;++yy)for(xx=0;xx<4;++xx){unsigned t=d->tiles[surface][(by*4+yy)*64+bx*4+xx];
-                    count+=t!=0 && t!=SSA_SURFACE_NOISE_TILE;}
-                empty_blocks+=!count;}
-            CHECK(surface?(empty_blocks>0 && empty_blocks<32):empty_blocks==0);}
+        CHECK(empty>64*64/2 && empty<64*64*7/8 && corners>5 && concave>5 && edges>5 && full>5);
+        /* Every occupied cell belongs to a broad patch; no isolated, end,
+         * straight narrow, small-corner or junction topology can be selected. */
+        CHECK(corners+concave+edges+full+empty==64*64);
+
         CHECK(noisy>empty/8 && noisy<empty/3);
-        for(bank=0;bank<SSA_SURFACE_DECAL_VARIATIONS;++bank)CHECK(banks[bank]>800 && banks[bank]<1250);
+        for(bank=0;bank<SSA_SURFACE_DECAL_VARIATIONS;++bank)CHECK(banks[bank]==4096);
     }
     for(x=1;x<256;++x)CHECK(d->shades[x]!=0);
     for(surface=0;surface<2;++surface){unsigned cell,stain=0,far=0,solid=0;
@@ -633,7 +712,7 @@ static void masks(SsaNativeGame *g,const char *dir){
         int32_t tx=(int32_t)x*16-4096,ty=(int32_t)y*16-4096;
         unsigned cell=(((unsigned)ty>>7)&63)*64+(((unsigned)tx>>7)&63),tile=d->tiles[surface][cell];
         unsigned a=ssa_surface_decals_texel(d,surface,tx,ty);
-        CHECK(a==d->atlas->masks[surface][d->variations[surface][cell]][tile][((unsigned)ty&127)*S+((unsigned)tx&127)]);
+        CHECK(a==d->atlas->masks[d->variations[surface][cell]][tile][((unsigned)ty&127)*S+((unsigned)tx&127)]);
         CHECK(a==ssa_surface_decals_texel(d,surface,tx+8192,ty-8192));
         CHECK(ssa_surface_decals_sample(d,surface,(uint8_t)c,tx*2.0,ty*2.0,100)==(a?d->shades[c]:c));
     }
@@ -679,7 +758,7 @@ static void masks(SsaNativeGame *g,const char *dir){
     snapshot(dir,"floor-left-ceiling-right",g->level,atlas,256,128);
     {uint32_t *layout=malloc(1024*512*sizeof(*layout));CHECK(layout);
         for(y=0;y<640;++y)for(x=0;x<640;++x){unsigned surface=x>=320,tile=(x%320)/64+5*(y/64);
-            unsigned shade=tile<SSA_SURFACE_DECAL_TILES?d->atlas->masks[surface][0][tile][(y%64)*2*S+(x%64)*2]:0,value=255-shade/2;
+            unsigned shade=tile<SSA_SURFACE_DECAL_TILES?d->atlas->masks[0][tile][(y%64)*2*S+(x%64)*2]:0,value=255-shade/2;
             layout[y*640+x]=(value<<16)|(value<<8)|value;}
         snapshot(dir,"stain-tile-library",g->level,layout,640,640);
         for(y=0;y<512;++y)for(x=0;x<1024;++x){unsigned surface=x>=512;
@@ -718,11 +797,21 @@ static void slave_pool(SsaNativeGame *g,SsaPcRenderer *r,const uint8_t *rom,cons
     CHECK(ssa_water_begin(&r->water,&g->water_scene,&g->surface_decals,g->palette_effect.colors,
         0,0,224,0,0,1,120,120)==1);
     CHECK(ssa_water_reference(&r->water,&pool,&camera,fb,sizeof fb)==1);
-    /* The far two rows are beyond the shorter range or round to zero
-     * reflection strength; they retain the exact pale pool material. */
-    for(y=80;y<120;++y){CHECK(!!(r->water.mask[y*120+50]>>24)==(y>=82));
+    /* The GBA plane adapter must select exactly the same world-texel
+     * coverage as native sampling, leaving holes only inside the fade. */
+    {unsigned reflected=0,clear=0;
+    for(y=80;y<120;++y){
+        double distance=128*(0x55b05a/65536.0)*1.5/(y+0.5-60);
+        double lateral=(50.5-60)/(0x55b05a/65536.0);
+        uint32_t mask=r->water.mask[y*120+50];
+        if(distance>=768)CHECK(!mask);
+        else if(distance<=384)CHECK(mask>>24);
+        else {reflected+=(mask>>24)!=0;clear+=!mask;}
+        ssa_water_rgb(&r->water,120,-lateral*distance,-distance,96,distance,0);
+        CHECK(r->water.mask[0]==mask);
         CHECK(fb[y*120+50]==120);
         CHECK(!r->water.mask[y*120+51] && !r->water.mask[y*120+52]);}
+    CHECK(reflected && clear);}
     g->surface_decals.level=0;CHECK(!ssa_surface_decals_water(&g->surface_decals,120,96));
     g->surface_decals.level=6;CHECK(!ssa_surface_decals_water(&g->surface_decals,120,96));
     ssa_native_game_free(g);
@@ -757,7 +846,7 @@ int main(int argc,char **argv){
     uint8_t *rom=malloc(0x800000);SsaNativeGame *g=calloc(1,sizeof(*g));SsaPcRenderer r={0};FILE *f;
     uint32_t *old=malloc(480*320*4);float *depth=malloc(480*320*sizeof(float));unsigned level,pitch,i,total,reference_changed=0;
     CHECK(argc>=2 && rom && g && old && depth);f=fopen(argv[1],"rb");CHECK(f && fread(rom,1,0x800000,f)==0x800000);fclose(f);
-    water_tile_checks();water_blend_checks();materials(rom);
+    water_tile_checks();water_blend_checks();water_distance_dither_checks();materials(rom);
     for(level=0;level<=6;level+=6){
         CHECK(ssa_native_game_init(g,rom,0x800000,level)==1 && !g->surface_decals_enabled);
         sample_cache_checks(g);

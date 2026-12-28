@@ -78,6 +78,47 @@ int ssa_map_leaf(const SsaMapAssets *m, int32_t x, int32_t y) {
     uint16_t index;
     size_t remaining;
     if (!m) return -1;
+    if(m->sector_tree){
+        /* Hierarchy branches can overlap. Shared edges belong to the lowest
+         * sector number, independent of subdivision and branch order. */
+        unsigned stack[50],used=1,best=m->leaf_count;
+        if(!m->sector_bounds || m->node_count+1!=m->leaf_count)return -1;
+        stack[0]=m->node_count?m->node_count-1u:0x8000u;
+        remaining=(size_t)m->node_count+m->leaf_count;
+        while(used){
+            unsigned child=stack[--used],j;
+            if(!remaining--)return -1;
+            if(!(child&0x8000)){
+                const uint8_t *node;
+                if(child>=m->node_count || used>48)return -1;
+                node=m->data+m->nodes+32*child;
+                for(j=0;j<2;j++){
+                    const uint8_t *box=node+8+8*j;
+                    if(x>=s16(box)*65536 && y>=s16(box+2)*65536 &&
+                       x<=s16(box+4)*65536 && y<=s16(box+6)*65536)
+                        stack[used++]=u16(node+24+2*j);
+                }
+            }else{
+                unsigned id=child&32767,inside=0;
+                const uint8_t *leaf;
+                if(id>=best)continue;
+                leaf=m->data+m->leaves+8*id;
+                for(j=0;j<u16(leaf);j++){
+                    const uint8_t *seg=m->data+m->segments+16*(u16(leaf+2)+j);
+                    const uint8_t *a=m->data+m->vertices+4*u16(seg),*b=m->data+m->vertices+4*u16(seg+2);
+                    int64_t ax=s16(a),ay=s16(a+2),bx=s16(b),by=s16(b+2);
+                    int64_t cross=(bx-ax)*(y-ay*65536)-(by-ay)*(x-ax*65536);
+                    if(!cross && ((x>=ax*65536 && x<=bx*65536)||(x>=bx*65536 && x<=ax*65536)) &&
+                       ((y>=ay*65536 && y<=by*65536)||(y>=by*65536 && y<=ay*65536))){
+                        inside=1;break;
+                    }
+                    if((ay*65536>y)!=(by*65536>y) && (cross>0)==(by>ay))inside^=1;
+                }
+                if(inside)best=id;
+            }
+        }
+        return best<m->leaf_count?(int)best:-1;
+    }
     index=(uint16_t)(m->node_count-1u);
     remaining=(size_t)m->node_count+1;
     while (index!=UINT16_MAX && remaining--) {
@@ -146,9 +187,17 @@ static int visit_line(SsaMapCollision *c, const SsaBounds *b, uint16_t index) {
         b->top<=(int32_t)s16(l+18)*65536 || b->bottom>=(int32_t)s16(l+16)*65536) return 1;
     if (u16(l)>=m->vertex_count || !(v=record(m,m->vertices,u16(l),4))) return -1;
     x=s16(v); y=s16(v+2); dx=s16(l+4); dy=s16(l+6);
-    if (ssa_box_line_side(b,x,y,dx,dy,u16(l+24))!=-1) return 1;
+    if(m->wide_coordinates){
+        int64_t px=(int64_t)x*65536,py=(int64_t)y*65536;
+        int64_t cross[4]={((int64_t)b->left-px)*dy-((int64_t)b->bottom-py)*dx,
+            ((int64_t)b->left-px)*dy-((int64_t)b->top-py)*dx,
+            ((int64_t)b->right-px)*dy-((int64_t)b->bottom-py)*dx,
+            ((int64_t)b->right-px)*dy-((int64_t)b->top-py)*dx};
+        if((cross[0]>=0 && cross[1]>=0 && cross[2]>=0 && cross[3]>=0) ||
+           (cross[0]<=0 && cross[1]<=0 && cross[2]<=0 && cross[3]<=0))return 1;
+    }else if (ssa_box_line_side(b,x,y,dx,dy,u16(l+24))!=-1) return 1;
     if (u16(l+36)) c->special_lines[c->special_count++]=index;
-    if (!(u16(l+26)&4)) { c->blocking_line=index; return 0; }
+    if (!(u16(l+26)&4) || (m->masked_portals && (u16(l+26)&1))) { c->blocking_line=index; return 0; }
     a=s16(l+12); d=s16(l+14);
     if (a<0 || d<0 || a>=m->sector_count || d>=m->sector_count ||
         !(front=record(m,m->sectors,(size_t)a,20)) || !(back=record(m,m->sectors,(size_t)d,20))) return -1;
@@ -158,7 +207,11 @@ static int visit_line(SsaMapCollision *c, const SsaBounds *b, uint16_t index) {
     if (ceil<c->ceiling) { c->ceiling=ceil; c->ceiling_line=index; }
     if (floor>c->floor) c->floor=floor;
     if (low<c->low_floor) c->low_floor=low;
-    if (c->ceiling==c->floor) { c->blocking_line=index; return 0; }
+    /* A wide-map step beside a closed door can raise the accumulated floor
+     * above its ceiling. Equality alone depends on block traversal order. */
+    if (c->ceiling==c->floor || (m->wide_coordinates && c->ceiling<c->floor)) {
+        c->blocking_line=index; return 0;
+    }
     return 1;
 }
 
@@ -178,6 +231,10 @@ int ssa_map_query_visit(SsaMapCollision *c, int32_t old_x, int32_t old_y, int32_
     b.left=sub(old_x<x ? old_x : x,radius); b.right=add(old_x<x ? x : old_x,radius);
     b.bottom=sub(old_y<y ? old_y : y,radius); b.top=add(old_y<y ? y : old_y,radius);
     s=ssa_map_sector(m,x,y);
+    /* Indexed sectors describe only playable space, unlike a BSP's exhaustive
+     * leaves. A candidate outside every cell is a blocked move, not corrupt
+     * geometry. Let the caller slide/stop instead of aborting the frame. */
+    if (s<0 && m->sector_tree && m->sector_bounds) return 0;
     if (s<0 || !(sector=record(m,m->sectors,(size_t)s,20)) || !(blocks=record(m,m->blockmap,0,8))) return -1;
     c->floor=c->low_floor=s16(sector); c->ceiling=s16(sector+2);
     if (m->size<0x48) return -1;
@@ -193,12 +250,17 @@ int ssa_map_query_visit(SsaMapCollision *c, int32_t old_x, int32_t old_y, int32_
     }
     left=asr(sub(b.left,ox),23); right=asr(sub(b.right,ox),23);
     bottom=asr(sub(b.bottom,oy),23); top=asr(sub(b.top,oy),23);
+    if(m->wide_coordinates){left=ssa_map_wide_block(b.left,ox);right=ssa_map_wide_block(b.right,ox);
+        bottom=ssa_map_wide_block(b.bottom,oy);top=ssa_map_wide_block(b.top,oy);}
     /* Original visits x outside, y inside; cells outside map are empty. */
     if (left<0) left=0;
     if (bottom<0) bottom=0;
     if (right>=width) right=width-1;
     if (top>=height) top=height-1;
     for (bx=left;bx<=right;++bx) for (by=bottom;by<=top;++by) {
+        if(m->block_offsets){size_t cell=(size_t)by*(unsigned)width+(unsigned)bx;uint32_t k;
+            for(k=m->block_offsets[cell];k<m->block_offsets[cell+1];++k){int result=visit_line(c,&b,m->block_lines[k]);
+                if(result!=1)return result;}continue;}
         const uint8_t *cell=record(m,m->blockmap,4+(size_t)by*(unsigned)width+(unsigned)bx,2);
         size_t cursor;
         if (!cell) return -1;

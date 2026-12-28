@@ -24,6 +24,10 @@ int ssa_enemy_face(SsaEnemyMotion *, const SsaEntity *target, const SsaMathTable
 /* 04614: returns pre-turn delta via output; equality still decrements facing.
  * Native return 0/-1; ticks must fit original unsigned byte. */
 int ssa_enemy_turn(SsaEnemyMotion *, unsigned ticks, int32_t *delta);
+/* Optional SE1-style chase rotation. Percent0 preserves the original routine;
+ *100/125 clamp at the target heading. End-of-step simulation ticks distribute
+ *the extra quarter turn deterministically, including uint32 clock wrap. */
+int ssa_enemy_turn_scaled(SsaEnemyMotion *,unsigned ticks,uint32_t frame_counter,unsigned percent,int32_t *delta);
 /* 045C4 (also 045EC): table-based distance, including signed wrap at 32768. */
 int ssa_enemy_distance(const SsaEntity *, const SsaEntity *, const SsaMathTables *, int32_t *distance);
 /* 04498: increment counter, attempt XY move, run vertical even when blocked.

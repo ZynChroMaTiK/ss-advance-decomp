@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA editor draft: sound",
+  "description": "Authoring shape only; engine support and nested semantics are not certified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "sample",
+    "gain",
+    "spatial",
+    "loop",
+    "priority",
+    "voiceLimit"
+  ],
+  "properties": {
+    "sample": {
+      "type": "string"
+    },
+    "gain": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "spatial": {
+      "enum": [
+        "mono",
+        "none"
+      ]
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "priority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "voiceLimit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "format": {
+      "const": "ssa.sound"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9_/-]+$"
+    },
+    "editor": {
+      "type": "object"
+    }
+  }
+}

@@ -54,4 +54,8 @@ int ssa_player_stops_moving(const SsaMovement *);
  * Protected-player and local-player indices are distinct original globals. */
 int ssa_player_frame_step(SsaPlayerFrame *, SsaPlayerFrameGame *,
                            const SsaPlayerFrameOps *);
+/* PC competitive policy: run the original multiplayer respawn countdown even
+ * in a one-player practice arena, without inventing a second player record. */
+int ssa_player_frame_step_arena(SsaPlayerFrame *, SsaPlayerFrameGame *,
+                                 const SsaPlayerFrameOps *);
 #endif

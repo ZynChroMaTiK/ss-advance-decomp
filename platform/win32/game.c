@@ -2,7 +2,9 @@
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #define _CRT_SECURE_NO_WARNINGS
+#include "ssa/session_transition.h"
 #include <windows.h>
+#include <commdlg.h>
 #include <bcrypt.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -12,10 +14,19 @@
 #include <errno.h>
 #include <limits.h>
 #include "ssa/native_game.h"
+#include "ssa/player_colors.h"
+#include "ssa/campaign_preview.h"
+#include "ssa/texture_overrides.h"
+#include "ssa/runtime_mod.h"
+#include "ssa/arena_session.h"
+#include "ssa/coop_checked.h"
+#include "ssa/room_preview.h"
 #include "ssa/pc_renderer.h"
+#include "ssa/presentation_schedule.h"
 #include "vulkan_renderer.h"
 #include "ssa/map_view.h"
 #include "ssa/menu.h"
+#include "ssa/gamepad_device.h"
 #include "ssa/campaign_screen.h"
 #include "ssa/netricsa.h"
 #include "ssa/native_statistics.h"
@@ -23,10 +34,72 @@
 #include "ssa/run_exit.h"
 #include "audio_win32.h"
 #include "profile_win32.h"
+#include "achievements_win32.h"
+#include "ssa/achievement_queue.h"
 
+typedef struct ModLibrary ModLibrary;
+typedef struct CoopFrontend {
+    uint8_t *package;size_t size;
+    SsaCoopChecked *owner;
+    SsaCoopLobby *lobby;
+    SsaCoopLobbyConfig selected;
+    SsaCoopCatalog catalog;
+    wchar_t catalog_paths[SSA_COOP_CATALOG_CAMPAIGNS][2048];
+    unsigned catalog_kinds[SSA_COOP_CATALOG_CAMPAIGNS],launch_map,match_attempted;
+    uint8_t serious_key[32];unsigned serious_levels,serious_revision,serious_difficulty;
+    unsigned picking;
+    SsaCoopCheckedInfo info;
+    unsigned playing,confirm_leave,leave,vote,silent,dead,menu_muted;
+    unsigned score_keys,pause_pressed,pause_generation;
+    unsigned launch_fade,launch_gain;uint64_t launch_at,frame_now;
+    uint64_t pause_at;SsaIntermission *pause;
+    char names[SSA_MAX_PLAYERS][SSA_PLAYER_NAME_BYTES];uint8_t colors[SSA_MAX_PLAYERS];
+    uint64_t next_draw,progress_at;
+    LARGE_INTEGER presentation_at;unsigned presentation_tick;
+    const char *error;
+} CoopFrontend;
+typedef enum DisplaySource {DISPLAY_NATIVE,DISPLAY_PC,DISPLAY_SCREEN,DISPLAY_NETRICSA} DisplaySource;
 typedef struct App {
+    DisplaySource frame_source; /* Last completed draw, independent of current menu/session flags. */
+    CoopFrontend coop;
+    ModLibrary *mod_library;
+    unsigned browser_session,browser_campaign,browser_modified,mods_loading;
+    const wchar_t *mods_directory,*rom_path;
+    SsaRuntimeMod runtime_mod;
+    unsigned arena_mod_enabled;SsaMultiplayerContent arena_content;
+    unsigned browser_arena_choice,browser_arena_owned;
+    uint8_t *arena_preview;size_t arena_preview_size; /* Sealed selection; retries borrow until explicitly replaced. */
+    const wchar_t *reload_source,*reload_cache,*reload_campaign,*reload_preview;
+    uint8_t reload_extras[3][32];
+    unsigned reload_clock_reset;
+    SsaTextureOverrides texture_overrides;
+    SsaModScreen *mod_screen;
+    unsigned mod_screen_active,mod_screen_panel,mod_screen_pressed,mod_screen_held,mod_story_exit_ready;
+    int mod_screen_scroll;
+    SsaCampaignPreview custom_campaign;
+    uint64_t music_events_seen;
+    uint64_t sound_events_seen;unsigned emitter_started,emitter_stopped;
+    unsigned custom_campaign_enabled,custom_checkpoint_enabled,custom_walk;
+    HANDLE custom_checkpoint_lock;
+    wchar_t custom_checkpoint_path[32768];
+    SsaArenaSession *arena;
+    unsigned arena_players,arena_port,arena_map,arena_limit,arena_local,arena_ticks,arena_test_frames;
+    uint64_t arena_test_done;
+    char arena_address[64],arena_name[SSA_PLAYER_NAME_BYTES];
+    unsigned arena_score_keys,arena_color,arena_menu_session,arena_leave_requested,arena_settings_saved;
+    unsigned arena_results;
+    unsigned arena_transition,arena_transition_ticks;
+    LARGE_INTEGER arena_tick_at;
+    SsaSettings arena_saved_settings;
+    SsaMultiplayerConfig multiplayer;
+    wchar_t multiplayer_path[32768];
     HWND window;SsaNativeGame *game;uint8_t *rom;size_t rom_size;
     unsigned level,captured,running,smoke,failed,reload,smoke_frames;
+    unsigned smoke_presentation;
+    unsigned vsync_override;
+    double presentation_alpha;
+    uint64_t presentation_epoch,presentation_draws,presentation_blends,swapchain_presents;
+    HANDLE presentation_timer;
     unsigned advance;
     unsigned automap_keys;
     unsigned death_active,death_fade,death_black;
@@ -34,6 +107,7 @@ typedef struct App {
     SsaNativeCarry entry;
     SsaCampaignScreen *story;
     SsaNetricsa *netricsa;
+    SsaUiOverlay scoreboard;
     SsaStatisticsTotals statistics;
     SsaStatisticsRows statistics_rows;
     unsigned net_active,net_pressed,net_held,net_counter,net_ticks,net_test,net_checks,net_data_checks,net_music_checks;
@@ -61,8 +135,28 @@ typedef struct App {
     unsigned level_select_test;
     unsigned level_starter_checks;
     SsaWin32Profile profile;
+    SsaAchievementStore achievement_store;
+    SsaAchievementTracker achievement_tracker;
+    SsaAchievementQueue achievement_queue;
+    SsaUiOverlay achievement_foreground,achievement_toast,achievement_composed;
+    uint64_t achievement_toast_until,achievement_save_at,achievement_toast_started;
+    unsigned achievement_scroll_start,achievement_scroll_drawn;
+    unsigned achievements_ready,achievement_generation;
+    SsaSeriousProgress serious_progress;
+    unsigned balance_difficulty,serious_disqualified;
     SsaWin32Scores scores;
     SsaSettings settings;
+    SsaControls controls;
+    SsaControlState control_state;
+    SsaGamepadDevice gamepad;
+    SsaGamepadState pad;
+    unsigned controls_ready,gamepad_attempted,control_context;
+    uint32_t control_ui_down;
+    uint64_t control_poll_at,control_repeat_at;
+    LARGE_INTEGER control_frequency,control_clock;
+    double control_fraction_x,control_fraction_y;
+    int control_wheel;
+    wchar_t controls_path[32768];
     WINDOWPLACEMENT windowed_placement;
     LONG_PTR windowed_style;
     unsigned display_applied,window_mode,display_switching;
@@ -84,6 +178,7 @@ typedef struct App {
     unsigned audio_test_worker,audio_test_m_key,audio_test_footsteps,audio_test_spatial,audio_test_music;
     unsigned audio_test_music_queued,audio_test_level_starts,audio_test_fade;
     SsaWin32Audio audio;
+    ULONGLONG audio_close_retry;
     SsaPcRenderer renderer;
     SsaVulkanRenderer *vulkan;
     unsigned vulkan_requested;
@@ -98,7 +193,32 @@ typedef struct App {
     uint64_t presentation_samples;
     BITMAPINFO bitmap;
 } App;
+#include "game_achievements.inc"
+static void release(App *a);
+static int browser_start(App *,unsigned,unsigned);
+static int browser_return(App *);
+static int browser_retry(App *);
+static int browser_apply_walls(App *,SsaNativeGame *);
+static int browser_actions(App *);
+static SsaModBrowser *browser_catalog(App *);
+static int browser_graphics(App *,const SsaGraphicsOverrides **);
+static int browser_music(App *);
+static void browser_clear(App *);
+static void serious_menu_refresh(App *);
+static void serious_complete(App *a,const uint8_t key[32],unsigned count,unsigned level,unsigned revision,unsigned difficulty){
+    if(!ssa_serious_difficulty(revision,difficulty))return;
+    if(!ssa_win32_serious_store(&a->profile,&a->serious_progress,key,count,level,0)){
+        a->menu_notice="Could not save Serious campaign progress.";a->menu_notice_ticks=300;}
+    serious_menu_refresh(a);
+}
+static void browser_arena_menu(App *);
+static void browser_arena_forget(App *,unsigned);
+static int browser_arena_prepare(App *,unsigned);
+static void coop_catalog_refresh(App *);
+static int coop_catalog_prepare(App *,unsigned,unsigned,unsigned);
+static int coop_catalog_match(App *,const SsaCoopLobbyConfig *);
 #include "game_vsync.inc"
+#include "game_arena.inc"
 static const wchar_t CLASS_NAME[]=L"SeriousSamAdvanceNativeGame";
 static const wchar_t TITLE[]=L"Serious Sam Advance";
 enum { MAP_BLACK_HOLD_TICKS=15, LEVEL_FADE_TICKS=60, PASSWORD_TEST_LEVELS=SSA_NATIVE_CAMPAIGN_LEVELS-1 };
@@ -107,6 +227,14 @@ static uint64_t elapsed_us(LARGE_INTEGER start)
     LARGE_INTEGER now,frequency;
     if(!start.QuadPart || !QueryPerformanceCounter(&now) || !QueryPerformanceFrequency(&frequency))return 0;
     return (uint64_t)(now.QuadPart-start.QuadPart)*1000000u/(uint64_t)frequency.QuadPart;
+}
+static double presentation_fraction(App *a,double acc,int smooth)
+{
+    double alpha=smooth?acc*60:1;
+    /* A waiting lockstep tick must not restart its blend every local tick. */
+    if(smooth && a->arena && a->arena_tick_at.QuadPart)
+        alpha=(double)elapsed_us(a->arena_tick_at)*60/1000000;
+    return alpha>1?1:alpha;
 }
 /* Audio diagnostics query independent instances rather than ROM route slots. */
 static const SsaAudioPlayer *audio_test_latest(const SsaAudio *a,unsigned song)
@@ -136,12 +264,30 @@ done:
 }
 static void release(App *a)
 {
+    ++a->presentation_epoch;ssa_pc_renderer_interpolate(&a->renderer,NULL,1,a->presentation_epoch);
+    if(a->coop.owner)(void)ssa_coop_checked_focus(a->coop.owner,0);
+    if(a->controls_ready){ssa_controls_block(&a->control_state);a->control_state.held=0;a->control_wheel=0;}
     unsigned held=a->captured;a->captured=0;a->wheel_remainder=0;a->menu_held_keys=0;a->story_held=0;a->automap_keys=0;
     a->net_held=0;
     a->screen_held=0;
     ssa_pc_input_runtime_focus(&a->game->input_runtime,0);
     ssa_pc_input_runtime_enable(&a->game->input_runtime,0);
     if(held){ClipCursor(NULL);SetCursor(LoadCursorW(NULL,MAKEINTRESOURCEW(32512)) /* IDC_ARROW, also in non-UNICODE test builds */);}
+}
+static void presentation_wait(App *a,double seconds)
+{
+    seconds=ssa_presentation_wait_limit(seconds);
+    if(seconds<=0)return;
+    if(!a->presentation_timer){
+        /* High-resolution waitable timers avoid the default ~15.6ms sleep
+         * granularity without changing the system-wide timer period. */
+        a->presentation_timer=CreateWaitableTimerExW(NULL,NULL,0x2,TIMER_ALL_ACCESS);
+        if(!a->presentation_timer)a->presentation_timer=CreateWaitableTimerW(NULL,FALSE,NULL);
+    }
+    LARGE_INTEGER due;due.QuadPart=-(LONGLONG)(seconds*10000000);if(!due.QuadPart)due.QuadPart=-1;
+    if(a->presentation_timer && SetWaitableTimer(a->presentation_timer,&due,0,NULL,NULL,FALSE))
+        MsgWaitForMultipleObjectsEx(1,&a->presentation_timer,INFINITE,QS_ALLINPUT,MWMO_INPUTAVAILABLE);
+    else MsgWaitForMultipleObjectsEx(0,NULL,(DWORD)(seconds*1000),QS_ALLINPUT,MWMO_INPUTAVAILABLE);
 }
 static int confine(App *a)
 {
@@ -155,9 +301,15 @@ static int confine(App *a)
 }
 static void capture(App *a)
 {
-    if(a->captured)return;
-    if(a->map_active || a->menu_active || a->story_active || a->net_active || a->screen_active || a->death_active ||
-       a->game->players[0].inventory.health<=0)return;
+    if(a->coop.owner){
+        if(!a->captured && a->coop.playing && !a->coop.confirm_leave && confine(a)){
+            a->captured=1;SetCursor(NULL);(void)ssa_coop_checked_focus(a->coop.owner,1);
+        }
+        return;
+    }
+    if(a->captured || a->arena_transition || a->arena_results)return;
+    if(a->mod_screen_active || a->map_active || a->menu_active || a->story_active || a->net_active || a->screen_active || a->death_active ||
+       a->game->players[a->game->local_player].inventory.health<=0)return;
     if(!confine(a))return;
     a->captured=1;
     SetCursor(NULL);ssa_pc_input_runtime_focus(&a->game->input_runtime,1);
@@ -222,20 +374,50 @@ static void display_toggle(App *a)
 static int presentation_error(const char *stage)
 {fprintf(stderr,"Presentation failed: %s (Windows error %lu).\n",stage,(unsigned long)GetLastError());return 0;}
 static int snapshot_surface(const wchar_t *,const BITMAPINFO *,const uint32_t *);
-static const uint32_t *display_pixels(const App *a)
-{
-    if(a->screen_active)return a->screen_pixels;
-    if(a->net_active && !a->net_prelevel)return a->net_pixels;
-    return !a->map_active && !a->menu_active && !a->story_active && !a->net_active &&
-        !(a->game->players[0].motion.movement.flags&8) && a->renderer.pixels && !a->original_renderer?a->renderer.pixels:a->game->rgb888;
+#include "game_frame.inc"
+/* Shared presentation policy: the scene request and CPU window fallback use
+ * the same gain. Device-completed fades are never applied a second time. */
+static void session_end_reveal(App *a){
+    a->level_revealing=a->level_fade=0;
+    if(a->arena_transition==2)a->arena_transition=a->arena_transition_ticks=0;
+    if(a->coop.launch_fade==2)a->coop.launch_fade=0;
 }
+static int session_fade(const App *a,unsigned *gain,unsigned *scale){
+    if(a->coop.launch_fade){*gain=a->coop.launch_gain;*scale=SSA_SESSION_FADE_SCALE;return 1;}
+    if(a->coop.owner){*gain=*scale=0;return 0;}
+    if(a->level_revealing){*scale=LEVEL_FADE_TICKS;*gain=ssa_transition_gain(a->level_fade,*scale,0);return 1;}
+    if(a->arena_transition){*scale=30;*gain=ssa_transition_gain(a->arena_transition_ticks,*scale,a->arena_transition==2);return 1;}
+    *gain=*scale=0;return 0;
+}
+static void coop_overlay(const App *,HDC,int,int);
 static int present(App *a,HDC window_dc)
 {
     RECT rect;int w,h,ox,oy,ow,oh,n;HDC dc;
-    int rw=a->bitmap.bmiHeader.biWidth,rh=-a->bitmap.bmiHeader.biHeight;
-    const uint32_t *pixels=display_pixels(a);
     if(!GetClientRect(a->window,&rect))return presentation_error("client bounds");
     w=rect.right;h=rect.bottom;if(w<=0 || h<=0)return 1;
+    DisplayFrame frame;if(!display_frame(a,&frame))return presentation_error("frame ownership");
+    int rw=(int)frame.width,rh=(int)frame.height;
+    const uint32_t *pixels=frame.pixels;
+    int device_faded=frame.device_faded;
+    /* Keep the window's presenter after its first Vulkan frame. Menus and
+     * overlays still render on the CPU; switching renderers also keeps their
+     * original CPU pixels. Mixing a live WSI window with a GDI blit can leave
+     * its last gameplay image displayed even though the menu keeps updating. */
+    WindowPresenter presenter=window_presenter(a);
+    int coop_plain=!a->coop.owner || (a->coop.playing && !a->coop.error && !a->coop.confirm_leave &&
+        (a->coop.score_keys || (!a->coop.dead && !a->coop.silent)) && (a->coop.info.state==SSA_CHECKED_INPUT || a->coop.info.state==SSA_CHECKED_VERIFYING) &&
+        GetTickCount64()<=a->coop.progress_at+1500);
+    int arena_plain=!a->arena || (ssa_arena_info(a->arena).state==SSA_ARENA_RUNNING &&
+        (!a->arena_transition || device_faded));
+    if(a->settings.renderer==SSA_RENDER_VULKAN && presenter==WINDOW_VULKAN && frame.source==DISPLAY_PC && !a->screen_active &&
+       ((!a->level_revealing && !a->death_active) || device_faded) && arena_plain && coop_plain && (!a->startup_test || a->smoke_presentation) &&
+       (!a->smoke || a->smoke_presentation) &&
+       (frame.pc.state==SSA_PC_FRAME_DEVICE?ssa_vulkan_present_device(a->vulkan,a->window,&a->renderer,a->settings.vsync):
+        ssa_vulkan_present(a->vulkan,a->window,pixels,(unsigned)rw,(unsigned)rh,a->settings.vsync))==1){
+        ++a->swapchain_presents;goto presented;
+    }
+    if(!display_materialize(a,&frame))return presentation_error("device frame readback");
+    pixels=frame.pixels;
     if(!a->back_dc){a->back_dc=CreateCompatibleDC(window_dc);if(!a->back_dc)return presentation_error("memory DC");}
     if(a->back_width!=w || a->back_height!=h){
         HBITMAP bitmap;HGDIOBJ old;void *bits=NULL;BITMAPINFO info={0};
@@ -257,8 +439,14 @@ static int present(App *a,HDC window_dc)
     SetStretchBltMode(dc,COLORONCOLOR);
     n=StretchDIBits(dc,ox,oy,ow,oh,0,0,rw,rh,pixels,&a->bitmap,DIB_RGB_COLORS,SRCCOPY);
     SetBkMode(dc,TRANSPARENT);SetTextColor(dc,RGB(255,255,255));
-    if(a->menu_active && a->menu_notice_ticks && a->menu_notice)
+    if(a->coop.owner)coop_overlay(a,dc,w,h);
+    else if(a->menu_active && a->menu_notice_ticks && a->menu_notice)
         TextOutA(dc,12,h-28,a->menu_notice,(int)strlen(a->menu_notice));
+    if(a->arena && !a->menu_active && !a->screen_active){SsaArenaInfo info=ssa_arena_info(a->arena);wchar_t text[192];RECT message={0,h/3,w,h*2/3};
+        text[0]=0;
+        if(info.state!=SSA_ARENA_RUNNING)swprintf(text,192,L"Waiting for players: %u / %u\nUDP port %u\nEsc for menu",info.connected,info.players,a->arena_port);
+        if(text[0])DrawTextW(dc,text,-1,&message,DT_CENTER|DT_WORDBREAK);
+    }
     if(n==0 || n==(int)GDI_ERROR)return presentation_error("stretch frame");
     if(!GdiFlush())return presentation_error("finish offscreen composition");
     if(a->startup_test && a->transition_test && a->map_views==1 && a->level_revealing){
@@ -272,22 +460,25 @@ static int present(App *a,HDC window_dc)
     }
     /* Apply the reveal to the completed window image, including HUD/text and
      * bars. The PC/reference render buffers stay at their original brightness. */
-    if(a->level_revealing){size_t i;unsigned gain=LEVEL_FADE_TICKS-a->level_fade;
-        for(i=0;i<(size_t)w*(size_t)h;++i){unsigned c=a->back_pixels[i];
-            a->back_pixels[i]=((((c>>16)&255)*gain/LEVEL_FADE_TICKS)<<16)|
-                ((((c>>8)&255)*gain/LEVEL_FADE_TICKS)<<8)|((c&255)*gain/LEVEL_FADE_TICKS);
-        }
+    if(!device_faded){unsigned gain,scale;
+        if(session_fade(a,&gain,&scale))ssa_transition_pixels(a->back_pixels,(size_t)w*h,gain,scale);
     }
     if(a->smoke && rw==w && rh==h && w>200 && h>200){unsigned i;
         for(i=1;i<=3;++i){size_t at=(size_t)(h*(int)i/4)*(unsigned)w+(unsigned)(w*(int)i/4);
             if((a->back_pixels[at]&0xffffff)!=(pixels[at]&0xffffff))return presentation_error("offscreen pixel verification");
             ++a->presentation_samples;
         }}
-    n=StretchDIBits(window_dc,0,0,w,h,0,0,w,h,a->back_pixels,&a->back_info,DIB_RGB_COLORS,SRCCOPY);
-    if(n==0 || n==(int)GDI_ERROR)return presentation_error("finished frame blit");
-    if(!GdiFlush())return presentation_error("display frame completion");
-    if(a->settings.vsync && a->vsync_available && IsWindowVisible(a->window) && !IsIconic(a->window))
-        presentation_sync_wait(a);
+    if(presenter==WINDOW_VULKAN && ssa_vulkan_present(a->vulkan,a->window,a->back_pixels,(unsigned)w,(unsigned)h,a->settings.vsync)==1){
+        ++a->swapchain_presents;
+    }else{
+        ssa_vulkan_present_reset(a->vulkan);
+        n=StretchDIBits(window_dc,0,0,w,h,0,0,w,h,a->back_pixels,&a->back_info,DIB_RGB_COLORS,SRCCOPY);
+        if(n==0 || n==(int)GDI_ERROR)return presentation_error("finished frame blit");
+        if(!GdiFlush())return presentation_error("display frame completion");
+        if(a->settings.vsync && a->vsync_available && IsWindowVisible(a->window) && !IsIconic(a->window))
+            presentation_sync_wait(a);
+    }
+presented:
     if(a->net_active){unsigned weapons,enemies;
         if(ssa_netricsa_viewed(a->netricsa,&weapons,&enemies)!=1 ||
            ssa_native_game_netricsa_read(a->game,weapons,enemies)!=1)return presentation_error("NETRICSA read acknowledgement");}
@@ -326,19 +517,23 @@ static int present(App *a,HDC window_dc)
     }
     ++a->presents;return 1;
 }
+#include "game_scene.inc"
 static int render(App *a)
 {
-    RECT rect;unsigned w=a->render_width,h=a->render_height;
-    if(a->screen_active){
+    unsigned w,h;
+    if(a->screen_active && !a->arena){
         if(ssa_intermission_overlay(a->intermission,a->screen_backdrop,a->screen_width,a->screen_height,a->screen_pixels)!=1)return 0;
-        a->bitmap.bmiHeader.biWidth=(LONG)a->screen_width;a->bitmap.bmiHeader.biHeight=-(LONG)a->screen_height;return 1;
+        a->bitmap.bmiHeader.biWidth=(LONG)a->screen_width;a->bitmap.bmiHeader.biHeight=-(LONG)a->screen_height;
+        a->frame_source=DISPLAY_SCREEN;return 1;
     }
     if(a->net_active && !a->net_prelevel){
         if(ssa_netricsa_overlay(a->netricsa,a->net_backdrop,a->net_hud_frame,a->net_width,a->net_height,a->net_pixels)!=1)return 0;
-        a->bitmap.bmiHeader.biWidth=(LONG)a->net_width;a->bitmap.bmiHeader.biHeight=-(LONG)a->net_height;return 1;
+        a->bitmap.bmiHeader.biWidth=(LONG)a->net_width;a->bitmap.bmiHeader.biHeight=-(LONG)a->net_height;
+        a->frame_source=DISPLAY_NETRICSA;return 1;
     }
-    if(a->map_active || a->menu_active || a->story_active || a->net_active){unsigned i;
-        if((a->net_active?ssa_netricsa_draw(a->netricsa,a->game->rgb555,SSA_DISPLAY_PIXELS):
+    if(a->mod_screen_active || a->map_active || a->menu_active || a->story_active || a->net_active){unsigned i;
+        if((a->mod_screen_active?ssa_mod_screen_draw(a->mod_screen,a->game->rgb555):
+            a->net_active?ssa_netricsa_draw(a->netricsa,a->game->rgb555,SSA_DISPLAY_PIXELS):
             a->story_active?ssa_campaign_screen_draw(a->story,a->game->rgb555,SSA_DISPLAY_PIXELS):
             a->menu_active?ssa_menu_draw(a->menu,a->game->rgb555,SSA_DISPLAY_PIXELS):
             ssa_map_view_draw(a->map_view,a->game->rgb555,SSA_DISPLAY_PIXELS))!=1)return 0;
@@ -346,48 +541,66 @@ static int render(App *a)
             unsigned r=c&31,g=(c>>5)&31,b=(c>>10)&31;
             a->game->rgb888[i]=((r*255/31)<<16)|((g*255/31)<<8)|(b*255/31);
         }
-        a->bitmap.bmiHeader.biWidth=240;a->bitmap.bmiHeader.biHeight=-160;return 1;
-    }
-    if(a->original_renderer || (a->game->players[0].motion.movement.flags&8)){a->bitmap.bmiHeader.biWidth=240;a->bitmap.bmiHeader.biHeight=-160;
-        if(ssa_native_game_draw(a->game)!=1)return 0;
-    }else{
-    if(ssa_native_game_prepare_view(a->game)<0)return 0;
-    if(!w){if(!GetClientRect(a->window,&rect))return 0;
-        if(rect.right<=0 || rect.bottom<=0)return 1;
-        w=(unsigned)rect.right;h=(unsigned)rect.bottom;}
-    if(a->settings.aspect_ratio==SSA_ASPECT_GBA){int x,y,width,height;
-        if(!ssa_ui_viewport((int)w,(int)h,240,160,&x,&y,&width,&height))return 0;
-        w=(unsigned)width;h=(unsigned)height;
-    }
-    if(ssa_pc_renderer_resize(&a->renderer,w,h)<0){
-        fprintf(stderr,"Could not allocate render resolution %ux%u.\n",w,h);return 0;}
-    a->renderer.hardware=a->settings.renderer==SSA_RENDER_VULKAN?ssa_vulkan_backend(a->vulkan):NULL;
-    if(ssa_pc_renderer_draw(&a->renderer,a->game)<0){
-        if(a->renderer.hardware){
-            fprintf(stderr,"Vulkan rendering failed; returning to software.\n");
-            a->renderer.hardware=NULL;if(a->renderer.reflection)a->renderer.reflection->hardware=NULL;
-            ssa_vulkan_close(a->vulkan);a->vulkan=NULL;a->settings.renderer=SSA_RENDER_SOFTWARE;
-            if(a->menu){a->menu->settings.renderer=SSA_RENDER_SOFTWARE;a->menu->vulkan_available=0;}
-            a->menu_notice="Vulkan unavailable; using Software.";a->menu_notice_ticks=300;
-            if(ssa_pc_renderer_draw(&a->renderer,a->game)>0)goto rendered;
+        /* Menus share gameplay's cached, queued notification layer. Compose
+         * after RGB conversion so menu drawing and palette state stay intact. */
+        if(a->menu_active && !a->mod_screen_active && !a->net_active && !a->story_active){
+            const SsaUiOverlay *overlay=achievement_layer(a,NULL);
+            if(overlay)ssa_ui_overlay_draw(overlay,a->game->rgb888,240,160);
         }
-        fprintf(stderr,"PC renderer rejected frame %lu.\n",(unsigned long)a->game->frame_game.counter);return 0;}
-rendered:
-    a->bitmap.bmiHeader.biWidth=(LONG)w;a->bitmap.bmiHeader.biHeight=-(LONG)h;
+        a->bitmap.bmiHeader.biWidth=240;a->bitmap.bmiHeader.biHeight=-160;a->frame_source=DISPLAY_NATIVE;return 1;
     }
-    if(a->death_active){size_t i,count=(size_t)a->bitmap.bmiHeader.biWidth*(unsigned)-a->bitmap.bmiHeader.biHeight;
-        uint32_t *pixels=a->original_renderer || (a->game->players[0].motion.movement.flags&8)?a->game->rgb888:a->renderer.pixels;
+    SceneRenderRequest request=scene_request(a,a->game,a->presentation_alpha);
+    if(!request.fade_scale && a->death_active){
+        request.fade_gain=a->death_fade==0xf00?0:16-a->death_fade/256;
+        request.fade_scale=16;request.fade_bias=15;
+    }
+    if(a->arena && !a->screen_active && (a->arena_score_keys || a->arena_results)){
+        SsaNetricsaScore rows[SSA_MAX_PLAYERS]={0};
+        for(unsigned i=0;i<a->arena_players;++i){rows[i].player=i;rows[i].color=ssa_arena_color(a->arena,i);
+            rows[i].kills=a->game->frags[i];rows[i].deaths=a->game->deaths[i];
+            rows[i].ping_valid=ssa_arena_ping(a->arena,i,&rows[i].ping_ms);
+            snprintf(rows[i].name,sizeof rows[i].name,"%s",ssa_arena_name(a->arena,i));}
+        if(ssa_netricsa_scoreboard_layer(a->netricsa,rows,a->arena_players,a->arena_local,
+            a->arena_results?a->game->damage.winner:0,0,&a->scoreboard)!=1)return 0;
+        request.overlay=&a->scoreboard;
+    }
+    if(!render_scene(a,&request))return 0;
+    /* Pause still consumes CPU pixels. Lists compose with the scene on GPU. */
+    if(a->arena && a->screen_active &&
+       !a->original_renderer && !(a->game->players[a->game->local_player].motion.movement.flags&8) &&
+       ssa_pc_renderer_readback(&a->renderer)!=1)return 0;
+    if(a->arena && a->screen_active){
+        const uint32_t *live=a->original_renderer || (a->game->players[a->game->local_player].motion.movement.flags&8)?a->game->rgb888:a->renderer.pixels;
+        w=(unsigned)a->bitmap.bmiHeader.biWidth;h=(unsigned)-a->bitmap.bmiHeader.biHeight;
+        if(!a->screen_pixels || a->screen_width!=w || a->screen_height!=h){
+            uint32_t *pixels;
+            if(!w || !h || (uint64_t)w*h>SIZE_MAX/sizeof(*pixels))return 0;
+            pixels=realloc(a->screen_pixels,(size_t)w*h*sizeof(*pixels));if(!pixels)return 0;
+            a->screen_pixels=pixels;a->screen_width=w;a->screen_height=h;
+        }
+        if(ssa_intermission_overlay(a->intermission,live,w,h,a->screen_pixels)!=1)return 0;
+        a->frame_source=DISPLAY_SCREEN;return 1;
+    }
+    if(a->death_active && !(display_source(a)==DISPLAY_PC && a->renderer.frame_fade_applied &&
+       (a->renderer.device_frame==SSA_PC_FRAME_DEVICE || a->renderer.device_frame==SSA_PC_FRAME_READBACK))){
+        size_t i,count=(size_t)a->bitmap.bmiHeader.biWidth*(unsigned)-a->bitmap.bmiHeader.biHeight;
+        uint32_t *pixels=a->original_renderer || (a->game->players[a->game->local_player].motion.movement.flags&8)?a->game->rgb888:a->renderer.pixels;
         unsigned darken=a->death_fade/256;
         for(i=0;i<count;++i){unsigned c=pixels[i],r=(c>>16)&255,g=(c>>8)&255,b=c&255;
             pixels[i]=a->death_fade==0xf00?0:((r-r*darken/16)<<16)|((g-g*darken/16)<<8)|(b-b*darken/16);}
     }
     return 1;
 }
+static int custom_campaign_music(App *a);
+static int custom_event_music(App *a);
+static int custom_sounds_tick(App *a);
+static int begin_level_reveal(App *a);
 #include "game_screens.inc"
 static int level_options(const App *a,SsaNativeGame *g)
 {
     static const uint8_t continues[]={5,3,2};
     g->damage.difficulty=(uint8_t)a->difficulty;
+    if(a->settings.alternate_balance && ssa_native_game_balance(g,SSA_ENEMY_BALANCE_SE1,a->balance_difficulty,0)!=1)return 0;
     g->hud_notice.language=a->language;
     g->high_score=ssa_scores_valid(&a->scores.data)?a->scores.data.entries[0].score:0;
     if(ssa_native_game_apply_settings(g,&a->settings)!=1)return 0;
@@ -396,7 +609,10 @@ static int level_options(const App *a,SsaNativeGame *g)
 }
 static void save_change(App *a,unsigned action,unsigned value)
 {
+    if(action==SSA_SAVE_COMPLETE && (a->browser_session || a->browser_modified))return;
     int ok=ssa_win32_profile_store(&a->profile,action,value);
+    if(action==SSA_SAVE_CLEAR && !achievement_clear(a))ok=0;
+    if(action==SSA_SAVE_CLEAR){if(!ssa_win32_serious_store(&a->profile,&a->serious_progress,NULL,0,0,1))ok=0;serious_menu_refresh(a);browser_clear(a);ssa_multiplayer_defaults(&a->multiplayer);if(a->menu)a->menu->multiplayer=a->multiplayer;if(!multiplayer_write(a))ok=0;}
     if(action==SSA_SAVE_CLEAR && ssa_scores_valid(&a->scores.data)){
         if(!ssa_win32_scores_store(&a->scores,1,0,NULL))ok=0;
         if(a->menu)a->menu->scores=a->scores.data;
@@ -442,11 +658,16 @@ static void settings_change(App *a)
         a->menu_notice="Display mode could not be changed.";a->menu_notice_ticks=300;}
     if(next.renderer!=a->settings.renderer || next.vulkan_motion_blur!=a->settings.vulkan_motion_blur)
         ++a->renderer.motion.epoch; /* Also reset if modes are toggled between scene draws. */
+    if(next.alternate_balance!=a->settings.alternate_balance)a->serious_disqualified=1;
+    unsigned xm_changed=next.music_style==SSA_MUSIC_XM && a->settings.music_style!=SSA_MUSIC_XM;
     a->settings=next;a->original_renderer=next.renderer==SSA_RENDER_GBA;
+    if(!next.achievement_popups)achievement_dismiss(a);
     if(ssa_native_game_apply_settings(a->game,&next)!=1){
         fprintf(stderr,"Could not apply runtime settings at frame%lu.\n",(unsigned long)a->game->frame_game.counter);
         a->failed=1;
     }
+    if(xm_changed && !a->failed)achievement_event(a,SSA_ACH_XM);
+    if(next.alternate_balance)a->balance_difficulty=a->game->damage.balance_difficulty;
     if(!next.automap_enabled){a->automap_keys=0;a->wheel_remainder=0;}
     if(a->profile.enabled && !ssa_win32_settings_write(&next,a->settings_path)){
         a->menu_notice="Could not save Settings. Changes apply for this session.";a->menu_notice_ticks=300;}
@@ -455,6 +676,8 @@ static void screen_commands(App *a)
 {
     unsigned i;
     for(i=0;i<a->intermission->command_count;++i){unsigned c=a->intermission->commands[i];
+        /* Multiplayer menus must not suspend/restart the live music bus. */
+        if(a->arena && (c==4 || c==5 || c==6))continue;
         if(c>=256)ssa_win32_audio_play(&a->audio,c-256);
         else ssa_win32_audio_menu_command(&a->audio,c,a->level,!a->no_music);
     }
@@ -462,9 +685,27 @@ static void screen_commands(App *a)
 static int begin_intermission(App *a,unsigned completion)
 {
     size_t count;uint32_t *back,*pixels;
-    if(a->screen_active || a->menu_active || a->story_active || a->map_active || a->net_active || a->level_revealing)return 0;
+    if(a->mod_screen_active || a->screen_active || a->menu_active || a->story_active || a->map_active || a->net_active)return 0;
+    /* Pause ends the visual reveal before capturing its full-bright backdrop.
+     * No world tick or fade countdown is needed, and resume cannot restart it. */
+    if(!completion)session_end_reveal(a);
     if(!a->intermission){a->intermission=calloc(1,sizeof(*a->intermission));if(!a->intermission)return 0;}
     if(ssa_intermission_init(a->intermission,a->game,a->language,completion)!=1)return 0;
+    {const SsaGraphicsOverrides *p;if(!browser_graphics(a,&p))return 0;ssa_graphics_overrides_map(p,&a->intermission->text);}
+    if(completion && a->custom_campaign_enabled){
+        /* Reuse the original bonus controller and per-level greeting. Custom
+         * maps borrow the corresponding original par-time/greeting slot. */
+        unsigned slot=a->custom_campaign.index%SSA_NATIVE_CAMPAIGN_LEVELS;
+        if(ssa_completion_init(&a->intermission->tally,a->rom,a->rom_size,slot,
+            a->game->damage.difficulty,a->game->frame_game.counter,a->game->score,
+            a->game->frame_game.elapsed,a->game->frame_game.flags,&a->game->players[0].inventory.ammo[2])!=1)return 0;
+        ssa_win32_audio_end_custom_music(&a->audio);
+    }
+    if(a->arena && !completion){
+        release(a);a->screen_held=a->screen_pressed=a->arena_score_keys=0;
+        a->game->arena_requested_weapon=0;a->screen_active=1;
+        screen_commands(a);++a->transition_frame;return render(a);
+    }
     {SsaSpriteOam saved=a->game->oam,filtered=saved,saved_layers[6];SsaSpriteDispatch sprites=a->game->sprites;
         SsaWeaponObject objects[SSA_SPRITE_CAPACITY];unsigned i;int ok;
         for(i=0;i<SSA_SPRITE_CAPACITY;++i){objects[i]=*sprites.objects[i];sprites.objects[i]=&objects[i];}
@@ -475,9 +716,12 @@ static int begin_intermission(App *a,unsigned completion)
             if(objects[slot].type!=13 && objects[slot].type!=14)sprites.active[sprites.active_count++]=slot;}
         memcpy(saved_layers,a->game->original_hud_oam,sizeof saved_layers);
         ok=ssa_native_game_build_oam(a->game,&a->game->oam,&sprites)==1;filtered=a->game->oam;
-        if(ok){unsigned suppressed=a->game->hud_suppressed;
-            if(completion)a->game->hud_suppressed=1;
+        if(ok){unsigned suppressed=a->game->hud_suppressed;uint16_t palette[256];
+            memcpy(palette,a->game->palette_effect.colors,sizeof palette);
+            if(completion){a->game->hud_suppressed=1;
+                memcpy(a->game->palette_effect.colors,a->intermission->background_palette,sizeof palette);}
             a->game->oam=filtered;ok=render(a);a->game->oam=saved;
+            memcpy(a->game->palette_effect.colors,palette,sizeof palette);
             a->game->hud_suppressed=suppressed;}
         a->game->oam=saved;memcpy(a->game->original_hud_oam,saved_layers,sizeof saved_layers);
         if(!ok)return 0;
@@ -487,22 +731,27 @@ static int begin_intermission(App *a,unsigned completion)
     if(!count || count>SIZE_MAX/sizeof(*back))return 0;
     back=malloc(count*sizeof(*back));pixels=malloc(count*sizeof(*pixels));
     if(!back || !pixels){free(back);free(pixels);return 0;}
+    if(!display_readback(a)){free(back);free(pixels);return 0;}
     memcpy(back,display_pixels(a),count*sizeof(*back));
     free(a->screen_backdrop);free(a->screen_pixels);a->screen_backdrop=back;a->screen_pixels=pixels;
     release(a);a->screen_held=a->screen_pressed=0;a->screen_active=1;
-    if(completion && a->audio.device && !ssa_win32_audio_screen(&a->audio,a->level,9))return 0;
+    if(completion && ssa_win32_audio_active(&a->audio) && !ssa_win32_audio_screen(&a->audio,a->level,9))return 0;
     screen_commands(a);++a->transition_frame;return render(a);
 }
 static unsigned screen_completion_music_finished(App *a)
 {
-    if(!a->audio.device)return 1;
+    if(!ssa_win32_audio_active(&a->audio))return 1;
     /* Original02932 reads03006994: player0 from the ROM player table.
      * Song7 is a short PSG cue on player1, not a spoken Sam recording. */
     return !ssa_win32_audio_status(&a->audio).music_active;
 }
 static int finish_intermission(App *a)
 {
-    if(a->intermission->completion){SsaCompletionRecord record;unsigned i;
+    if(a->intermission->completion && a->custom_campaign_enabled){
+        if(a->tally_recorded || a->intermission->tally.stage!=6 || a->intermission->tally.running)return 0;
+        a->game->score=a->intermission->tally.score;
+        a->intermission->tally.recorded=1;a->tally_recorded=1;
+    }else if(a->intermission->completion){SsaCompletionRecord record;unsigned i;
         if(ssa_native_completion_record(&record,&a->intermission->tally,a->game,&a->statistics,(uint8_t)a->completion_setting)!=1 ||
            ssa_native_game_carry_next(&a->completed_carry,a->game)!=1)return 0;
         a->completed_carry.score=record.totals.score;a->statistics=record.totals;a->tally_recorded=1;
@@ -516,10 +765,15 @@ static int finish_intermission(App *a)
     free(a->screen_backdrop);free(a->screen_pixels);a->screen_backdrop=a->screen_pixels=NULL;
     ++a->transition_frame;
     if(a->intermission->completion){
+        /* The custom campaign loop now owns its chapter/next-map handoff.
+         * Do not enter original profiles, high scores or original-map reload. */
+        if(a->custom_campaign_enabled)return 1;
         if(a->level+1==SSA_NATIVE_CAMPAIGN_LEVELS)return begin_story(a,12);
         a->reload=a->advance=1;return 1;
     }
     if(a->intermission->pause.input_state==5){
+        if(a->arena){a->arena_leave_requested=1;return 1;}
+        if(a->browser_session || a->browser_modified)return browser_return(a);
         return begin_score_menu(a,a->game->score);
     }
     capture(a);
@@ -557,9 +811,10 @@ static int death_tick(App *a)
     /* The original terminal handoff consumes a life. Rebuild the level from
      * its entry snapshot while lives remain, without a restart prompt. */
     a->advance=0;
-    if(destination==SSA_RUN_RETRY){a->reload=1;return 1;}
+    if(destination==SSA_RUN_RETRY){if(a->browser_session)return browser_retry(a);a->reload=1;return 1;}
     a->death_active=0;
     a->reload=0;
+    if(a->browser_session)return browser_return(a);
     if(!begin_menu(a))return 0;
     a->menu->page=a->menu->draw_page=SSA_MENU_MAIN;
     if(ssa_menu_step(a->menu,0)!=1)return 0;
@@ -573,9 +828,9 @@ static int game_tick(App *a)
     /* Pause belongs to the frontend screens. A dead player still needs entity
      * updates to finish06154 and request its terminal fade; retaining bit1
      * here would freeze that scene indefinitely. Mode4 freezes it deliberately. */
-    if(a->game->players[0].inventory.health<=0 && a->game->game.life_game.input_state!=4)
+    if(a->game->players[a->game->local_player].inventory.health<=0 && a->game->game.life_game.input_state!=4)
         a->game->frame_game.flags&=~1u;
-    if(a->game->players[0].motion.movement.flags&8){
+    if(a->game->players[a->game->local_player].motion.movement.flags&8){
         if((a->automap_keys&1) && ssa_native_game_automap_zoom(a->game,1)<0)return -1;
         if((a->automap_keys&2) && ssa_native_game_automap_zoom(a->game,-1)<0)return -1;
     }
@@ -586,22 +841,38 @@ static int game_tick(App *a)
         a->game->input.down&=~(uint32_t)SSA_PC_SPACE;a->game->input.pressed&=~(uint32_t)SSA_PC_SPACE;
         a->game->input.jump_pressed=0;
     }
+    if(!a->game->frame_game.counter)++a->achievement_generation;
+    unsigned achievement_map=a->custom_campaign_enabled?a->custom_campaign.index:a->game->level;
+    achievement_observe(a,a->game,SSA_ACH_SOLO,a->achievement_generation,achievement_map,0);
     result=ssa_native_game_tick(a->game);
+    if(result==1)achievement_observe(a,a->game,SSA_ACH_SOLO,a->achievement_generation,achievement_map,
+        a->game->finished && (a->game->room_preview || a->game->level_runtime.script.exit_toggle==1));
+    if(result==1 && !custom_event_music(a))return -1;
+    if(result==1 && !custom_sounds_tick(a))return -1;
+    if(result==1 && !a->browser_session && (a->game->room_preview || a->texture_overrides.loaded))return result;
     if(result==1 && a->window && a->game->game.life_game.input_state==4 && !a->death_active &&
        !a->smoke && !begin_death_exit(a))return -1;
     if(result==1 && a->game->finished && a->game->level_runtime.script.exit_toggle==1 &&
-       a->game->players[0].inventory.health>0 && !a->completion_recorded){
-        save_change(a,SSA_SAVE_COMPLETE,a->level);a->completion_recorded=1;
+       a->game->players[a->game->local_player].inventory.health>0 && !a->completion_recorded){
+        save_change(a,SSA_SAVE_COMPLETE,a->level);
+        if(!a->browser_session && !a->browser_modified && !a->serious_disqualified)serious_complete(a,ssa_advance_progress_key,12,a->level,a->game->damage.alternate_balance,ssa_combat_difficulty(&a->game->damage));
+        a->completion_recorded=1;
     }
-    if(result==1 && a->window && a->game->finished && a->game->players[0].inventory.health>0 && !a->screen_active &&
+    if(result==1 && !a->browser_session && a->window && a->game->finished && a->game->players[a->game->local_player].inventory.health>0 && !a->screen_active &&
        !a->tally_recorded && !a->level_revealing && !a->smoke && !begin_intermission(a,1))return -1;
     return result;
 }
+static int coop_lobby_join(App *);
+static int coop_lobby_service(App *,uint64_t);
+static int coop_lobby_action(App *,unsigned);
+#include "game_multiplayer.inc"
+#include "game_coop.inc"
 static int finish_menu(App *a)
 {
+    browser_arena_forget(a,0);
     memset(&a->statistics,0,sizeof(a->statistics));memset(&a->statistics_rows,0,sizeof(a->statistics_rows));
     a->tally_recorded=a->completion_recorded=a->advance=a->reload=a->death_active=a->death_fade=a->death_black=0;
-    a->language=a->menu->language;a->difficulty=a->menu->difficulty;a->no_music=!a->menu->music_enabled;
+    a->language=a->menu->language;a->balance_difficulty=a->menu->difficulty;a->difficulty=ssa_balance_base(a->settings.alternate_balance?SSA_ENEMY_BALANCE_SE1:0,a->menu->difficulty);a->no_music=!a->menu->music_enabled;
     {SsaNativeGame *next=calloc(1,sizeof(*next));
         if(!next)return 0;
         if(a->menu->level>=SSA_NATIVE_CAMPAIGN_LEVELS ||
@@ -613,14 +884,19 @@ static int finish_menu(App *a)
             a->menu->loadout?SSA_ALTERNATE_LOADOUT:a->menu->level==0?SSA_ALTERNATE_NEW_GAME:SSA_ALTERNATE_RETAIN)!=1){
             ssa_native_game_free(next);free(next);return 0;}
         release(a);ssa_native_game_free(a->game);free(a->game);a->game=next;a->level=a->menu->level;
+        if(a->browser_session){ssa_campaign_preview_free(&a->custom_campaign);a->custom_campaign_enabled=a->browser_session=0;}
         ssa_pc_renderer_free(&a->renderer);
-        if(a->audio.device){SsaNativeAudioOps ops={ssa_win32_audio_play,ssa_win32_audio_stop,&a->audio,
+        if(ssa_win32_audio_active(&a->audio)){SsaNativeAudioOps ops={ssa_win32_audio_play,ssa_win32_audio_stop,&a->audio,
             ssa_win32_audio_play_at,ssa_win32_audio_listen,ssa_win32_audio_move,ssa_win32_audio_music,ssa_win32_audio_source};
             if(ssa_native_game_bind_audio(a->game,&ops)<0)return 0;}
-        if(ssa_native_game_carry_capture(&a->entry,a->game)!=1)return 0;
+        if(!level_options(a,a->game) || ssa_native_game_balance(a->game,a->game->damage.alternate_balance,
+            ssa_combat_difficulty(&a->game->damage),1)!=1 || ssa_native_game_carry_capture(&a->entry,a->game)!=1)return 0;
     }
     a->completion_setting=a->menu->loadout;
     if(!level_options(a,a->game))return 0;
+    a->browser_modified=0;
+    a->serious_disqualified=0;
+    if(!browser_apply_walls(a,a->game))return 0;
     a->menu_active=0;a->menu_pressed=0;++a->menu_starts;
     return !a->menu->loadout && a->level==0?begin_story(a,0):begin_netricsa(a,1);
 }
@@ -628,6 +904,12 @@ static int menu_frozen(const App *a)
 {return a->game->frame_game.counter==a->menu_game_counter;}
 static int menu_action(App *a)
 {
+    if(a->coop.lobby && (a->menu->net_action==SSA_MENU_NET_CANCEL || a->menu->net_action==SSA_MENU_NET_START))
+        return coop_lobby_action(a,a->menu->net_action);
+    if(a->menu->net_action==SSA_MENU_COOP_PICK || a->menu->net_action==SSA_MENU_COOP_READY)
+        return coop_menu_action(a);
+    if(!browser_actions(a))return 0;
+    if(!multiplayer_action(a))return 0;
     if(a->menu->quit_requested){release(a);a->running=0;return 1;}
     return !a->menu->done || finish_menu(a);
 }
@@ -635,14 +917,15 @@ static int begin_level_reveal(App *a)
 {
     /* Flush old screen/death audio before the first gameplay tick. Music and
      * non-music starts reset the sound fade and transient confirm effect. */
-    if(a->audio.device && !ssa_win32_audio_begin_level(&a->audio,a->level)){
+    if(ssa_win32_audio_active(&a->audio) && !ssa_win32_audio_begin_level(&a->audio,a->level)){
         fprintf(stderr,"Level audio start failed (%u); continuing silently.\n",a->audio.last_error);
         ssa_win32_audio_close(&a->audio);(void)ssa_native_game_bind_audio(a->game,NULL);
     }
+    if(a->custom_campaign_enabled && !custom_campaign_music(a))return 0;
     a->map_active=0;a->map_fire=0;
     a->completion_recorded=a->tally_recorded=0;
     a->reveal_presented_at.QuadPart=0;
-    if(a->startup_test && a->audio.device){unsigned song;int valid;
+    if(a->startup_test && ssa_win32_audio_active(&a->audio)){unsigned song;int valid;
         EnterCriticalSection(&a->audio.mutex);
         valid=ssa_audio_music_select(a->rom,a->rom_size,2,a->level,1,&song)==1 &&
             a->audio.mixer.master_gain==1 && !(a->audio.mixer.music.flags&12) &&
@@ -653,7 +936,7 @@ static int begin_level_reveal(App *a)
         ++a->level_music_checks;
     }
     if(a->startup_test && (a->transition_test || a->password_test || a->direct_level || a->level_select_test)){
-        if(memcmp(&a->game->players[0].inventory,&a->entry.inventory,sizeof(SsaInventory)) ||
+        if(memcmp(&a->game->players[a->game->local_player].inventory,&a->entry.inventory,sizeof(SsaInventory)) ||
            a->game->score!=a->entry.score || a->game->gameplay.weapon.requested!=a->entry.weapon)return 0;
         ++a->reveal_entry_checks;
     }
@@ -697,7 +980,7 @@ static int begin_level_reveal(App *a)
     }
     a->level_revealing=1;a->level_fade=LEVEL_FADE_TICKS;++a->level_fade_starts;++a->transition_frame;
     a->reveal_tick_base=a->reveal_game_ticks;
-    a->reveal_x=a->game->players[0].entity.body.x;a->reveal_y=a->game->players[0].entity.body.y;
+    a->reveal_x=a->game->players[a->game->local_player].entity.body.x;a->reveal_y=a->game->players[a->game->local_player].entity.body.y;
     if(a->startup_test && a->transition_test){
         ssa_pc_input_runtime_focus(&a->game->input_runtime,1);ssa_pc_input_runtime_enable(&a->game->input_runtime,1);
         SendMessageW(a->window,WM_KEYDOWN,'W',0);
@@ -739,12 +1022,13 @@ static int reload(App *a)
             a->statistics_rows.weapons[i].hits+=completed.rows.weapons[i].hits;}
     }
     if(!level_options(a,next)){ssa_native_game_free(next);free(next);return 0;}
+    if(!browser_apply_walls(a,next)){ssa_native_game_free(next);free(next);return 0;}
     next->gameplay.life_game.continue_flag=next->game.life_game.continue_flag=(uint8_t)lives;
     if(a->advance)a->completion_setting=0;
-    release(a);ssa_native_game_free(a->game);free(a->game);a->game=next;a->level=level;a->entry=carry;
+    release(a);ssa_native_game_free(a->game);free(a->game);a->game=next;a->level=level;a->entry=carry;a->serious_disqualified=0;
     a->death_active=a->death_fade=a->death_black=0;
     ssa_pc_renderer_free(&a->renderer);
-    if(a->audio.device){SsaNativeAudioOps ops={ssa_win32_audio_play,ssa_win32_audio_stop,&a->audio,
+    if(ssa_win32_audio_active(&a->audio)){SsaNativeAudioOps ops={ssa_win32_audio_play,ssa_win32_audio_stop,&a->audio,
         ssa_win32_audio_play_at,ssa_win32_audio_listen,ssa_win32_audio_move,ssa_win32_audio_music,ssa_win32_audio_source};
         if(ssa_native_game_bind_audio(a->game,&ops)<0)return 0;
     }
@@ -758,6 +1042,15 @@ static int reload(App *a)
     }
     return chapter?begin_story(a,6):begin_netricsa(a,1);
 }
+static int browser_return(App *);
+static int custom_presentation_enter(App *,unsigned);
+#include "game_campaign_preview.inc"
+#include "game_mod_presentation.inc"
+#include "game_source_mod.inc"
+static void reload_signature(const SsaRuntimeMod *,uint8_t [3][32]);
+#include "game_mod_browser.inc"
+#include "game_coop_catalog.inc"
+#include "game_live_reload.inc"
 /* Test-only shell transitions. Actual exits/combat are verified separately by
  * the normal-input campaign checker, without these inventory/death fixtures. */
 static int transition_check(App *a,unsigned frames)
@@ -766,7 +1059,7 @@ static int transition_check(App *a,unsigned frames)
     unsigned target=cycle+1,base=40+70*cycle;
     if(target>=SSA_NATIVE_CAMPAIGN_LEVELS)return 1;
     if(!phase && frames>=base){
-        SsaInventory *inventory=&a->game->players[0].inventory;
+        SsaInventory *inventory=&a->game->players[a->game->local_player].inventory;
         inventory->health=(int16_t)(target==1?61:52+10*target);
         inventory->weapons=7;inventory->ammo[1]=35;inventory->ammo[2]=(int16_t)(target==1?17:21+target);
         a->game->score=12345+11111*cycle;
@@ -796,7 +1089,7 @@ static int transition_check(App *a,unsigned frames)
            memcmp(&a->entry.inventory,&a->transition_expected.inventory,sizeof(SsaInventory)) ||
            a->game->finished || a->game->error_line)return 0;
         if(phase==2){
-            a->game->players[0].inventory.health=0;a->game->players[0].inventory.ammo[2]=0;a->game->score=99999;
+            a->game->players[a->game->local_player].inventory.health=0;a->game->players[a->game->local_player].inventory.ammo[2]=0;a->game->score=99999;
             SendMessageW(a->window,WM_KEYDOWN,VK_RETURN,0);
         }
         ++a->transition_stage;
@@ -805,21 +1098,31 @@ static int transition_check(App *a,unsigned frames)
 }
 static unsigned menu_pointer_input(App *a,int x,int y,unsigned click)
 {
-    unsigned before=a->menu->selection,input=ssa_menu_pointer(a->menu,x,y,click);
+    unsigned before=a->menu->selection,color=a->menu->multiplayer.color,input=ssa_menu_pointer(a->menu,x,y,click);
     /* Pointer updates happen before the next menu tick clears its command
      * queue. Deliver the same cycling cue as keyboard movement right here. */
-    if(a->menu->selection!=before)ssa_win32_audio_menu_command(&a->audio,12,a->level,!a->no_music);
+    if(a->menu->selection!=before || a->menu->multiplayer.color!=color)ssa_win32_audio_menu_command(&a->audio,12,a->level,!a->no_music);
     return input;
 }
-static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
+static LRESULT CALLBACK game_message(HWND w,UINT msg,WPARAM wp,LPARAM lp)
 {
     App *a=(App *)(uintptr_t)GetWindowLongPtrW(w,GWLP_USERDATA);
     if(msg==WM_NCCREATE){a=((CREATESTRUCTW *)lp)->lpCreateParams;a->window=w;SetWindowLongPtrW(w,GWLP_USERDATA,(LONG_PTR)a);}
     if(!a)return DefWindowProcW(w,msg,wp,lp);
+    if(msg==WM_TIMER && wp==0x5353 && a->coop.picking){
+        if(a->coop.lobby)(void)ssa_coop_lobby_poll(a->coop.lobby,GetTickCount64());
+        return 0;
+    }
+    /* Window shortcuts belong to every session, before mode-specific input. */
+    if((msg==WM_KEYDOWN || msg==WM_KEYUP) && wp==VK_F11){
+        if(msg==WM_KEYDOWN && !(lp&((LPARAM)1<<30)) && !a->display_switching)display_toggle(a);
+        return 0;
+    }
+    if(a->coop.owner && coop_input(a,msg,wp,lp))return 0;
     switch(msg){
     case WM_CLOSE:release(a);DestroyWindow(w);return 0;
     case WM_DESTROY:release(a);a->running=0;PostQuitMessage(0);return 0;
-    case WM_KILLFOCUS:case WM_ENTERSIZEMOVE:case WM_ENTERMENULOOP:case WM_CANCELMODE:release(a);break;
+    case WM_KILLFOCUS:case WM_ENTERSIZEMOVE:case WM_ENTERMENULOOP:case WM_CANCELMODE:a->arena_score_keys=a->coop.score_keys=a->coop.pause_pressed=0;release(a);break;
     case WM_SETFOCUS:case WM_EXITSIZEMOVE:case WM_EXITMENULOOP:
         if(!a->startup_test && !a->smoke)capture(a);break;
     case WM_DPICHANGED:{const RECT *bounds=(const RECT *)lp;
@@ -853,10 +1156,18 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
                 (void)menu_pointer_input(a,x,y,0);
         }return 0;
     case WM_CHAR:
-        if(a->menu_active && (a->menu->page==SSA_MENU_PASSWORD || a->menu->page==SSA_MENU_SCORE_NAME)){
+        if(a->menu_active && (a->menu->page==SSA_MENU_COOP || a->menu->page==SSA_MENU_PASSWORD || a->menu->page==SSA_MENU_SCORE_NAME || (a->menu->page>=SSA_MENU_MULTIPLAYER && a->menu->page<=SSA_MENU_LOBBY))){
             (void)ssa_menu_text(a->menu,(unsigned)wp);return 0;
         }break;
+    case WM_RBUTTONDOWN:
+        if(a->menu_active){RECT bounds;int x,y;
+            if(GetClientRect(w,&bounds) && ssa_ui_pointer(bounds.right,bounds.bottom,240,160,
+                (short)LOWORD(lp),(short)HIWORD(lp),&x,&y))a->menu_pressed|=menu_pointer_input(a,x,y,2);
+        }return 0;
     case WM_LBUTTONDOWN:
+        if(a->mod_screen_active){a->mod_screen_pressed=0x10000;return 0;}
+        if(a->arena_transition)return 0;
+        if(a->arena_results)return 0;
         if(!a->smoke){if(a->screen_active){RECT bounds;int x,y;
                 a->screen_held|=1;
                 if(a->intermission->completion)a->screen_pressed|=1;
@@ -876,20 +1187,28 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
             else if(a->captured)ssa_pc_input_runtime_button(&a->game->input_runtime,1,1);}return 0;
     case WM_LBUTTONUP:a->screen_held&=~1u;ssa_pc_input_runtime_button(&a->game->input_runtime,1,0);return 0;
     case WM_MOUSEWHEEL:
-        if(a->net_active){int delta=a->wheel_remainder+(short)HIWORD(wp),steps=delta/WHEEL_DELTA;
-            a->wheel_remainder=delta%WHEEL_DELTA;if(steps)netricsa_wheel(a,steps);return 0;}
+        if(a->mod_screen_active){a->mod_screen_scroll-=GET_WHEEL_DELTA_WPARAM(wp)/WHEEL_DELTA*10;return 0;}
+        if(a->menu_active){int steps=ssa_weapon_wheel_steps(&a->wheel_remainder,(short)HIWORD(wp));
+            if(!ssa_menu_scroll(a->menu,-steps))a->wheel_remainder=0;
+            return 0;}
+        if(a->net_active){int steps=ssa_weapon_wheel_steps(&a->wheel_remainder,(short)HIWORD(wp));if(steps)netricsa_wheel(a,steps);return 0;}
         if(a->captured && !a->menu_active && !a->map_active &&
-           !(a->game->frame_game.flags&1) && a->game->players[0].inventory.health>0 &&
+           !(a->game->frame_game.flags&1) && a->game->players[a->game->local_player].inventory.health>0 &&
            a->game->input.focused && a->game->input.enabled){
-            int delta=a->wheel_remainder+(short)HIWORD(wp),steps=delta/WHEEL_DELTA;
-            a->wheel_remainder=delta%WHEEL_DELTA;
-            if(steps){if(a->game->players[0].motion.movement.flags&8)ssa_native_game_automap_zoom(a->game,steps);
+            int steps=ssa_weapon_wheel_steps(&a->wheel_remainder,(short)HIWORD(wp));
+            if(steps){if(a->game->players[a->game->local_player].motion.movement.flags&8)ssa_native_game_automap_zoom(a->game,steps);
                 else ssa_native_game_cycle_weapon(a->game,-steps);}
         }else a->wheel_remainder=0;
         return 0;
     case WM_KEYDOWN:case WM_KEYUP:{
         int down=msg==WM_KEYDOWN,repeat=down && (lp&((LPARAM)1<<30))!=0;
-        if(wp==VK_F11){if(down && !repeat && !a->display_switching)display_toggle(a);return 0;}
+        if(a->arena_transition && wp!=VK_F11 && !(a->arena_transition==2 && (wp==VK_ESCAPE || wp=='P')))return 0;
+        if(wp==VK_F5){if(down && !repeat)live_reload(a,(GetKeyState(VK_CONTROL)&0x8000)!=0);return 0;}
+        if(a->mod_screen_active){unsigned held=wp==VK_UP || wp=='W'?0x40u:wp==VK_DOWN || wp=='S'?0x80u:wp==VK_RIGHT?0x800000u:0;
+            if(down)a->mod_screen_held|=held;else a->mod_screen_held&=~held;
+            if(down && !repeat && (wp==VK_RETURN || wp==VK_SPACE || wp==VK_ESCAPE || wp==VK_TAB))a->mod_screen_pressed=0x10000;
+            return 0;
+        }
         if(a->screen_active){
             unsigned bit=wp==VK_RETURN?2u:wp==VK_SPACE?4u:0;
             if(down)a->screen_held|=bit;else a->screen_held&=~bit;
@@ -924,7 +1243,7 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
             return 0;
         }
         if(a->menu_active){
-            int editing=a->menu && (a->menu->page==SSA_MENU_PASSWORD || a->menu->page==SSA_MENU_SCORE_NAME);
+            int editing=a->menu && (a->menu->page==SSA_MENU_COOP || a->menu->page==SSA_MENU_PASSWORD || a->menu->page==SSA_MENU_SCORE_NAME || (a->menu->page>=SSA_MENU_MULTIPLAYER && a->menu->page<=SSA_MENU_LOBBY));
             unsigned key=wp==VK_UP?1u:!editing && wp=='W'?2u:wp==VK_DOWN?4u:!editing && wp=='S'?8u:0;
             if(down)a->menu_held_keys|=key;else a->menu_held_keys&=~key;
             if(editing && down && wp==VK_DELETE){(void)ssa_menu_text(a->menu,127);return 0;}
@@ -933,6 +1252,15 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
                     a->menu->score_cursor=wp==VK_HOME?0:(uint8_t)a->menu->score_length;
                 else if(a->menu->page==SSA_MENU_PASSWORD && a->menu->password_typed)
                     a->menu->password_cursor=wp==VK_HOME?0:(uint8_t)strlen(a->menu->password);
+                else if(a->menu->page==SSA_MENU_COOP){
+                    const char *field=a->menu->coop.port;
+                    a->menu->net_typed=1;a->menu->net_cursor=wp==VK_HOME?0:(uint8_t)strlen(field);}
+                else if(a->menu->page>=SSA_MENU_MULTIPLAYER && a->menu->page<=SSA_MENU_LOBBY){
+                    const char *field=a->menu->page==SSA_MENU_HOST && (a->menu->selection>=1 && a->menu->selection<=3)?a->menu->net_number:
+                        a->menu->page==SSA_MENU_PLAYER?a->menu->multiplayer.name:
+                        a->menu->page==SSA_MENU_JOIN && !a->menu->selection?a->menu->multiplayer.address:a->menu->multiplayer.port;
+                    a->menu->net_typed=1;a->menu->net_cursor=wp==VK_HOME?0:(uint8_t)strlen(field);}
+
                 return 0;}
             if(down && !repeat){
                 if(wp==VK_UP || (!editing && wp=='W'))a->menu_pressed|=SSA_MENU_UP;
@@ -943,18 +1271,37 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
                 else if(wp==VK_ESCAPE)a->menu_pressed|=SSA_MENU_BACK;
             }return 0;
         }
+        if(a->arena_results){
+            if(down && !repeat && (wp==VK_RETURN || wp==VK_ESCAPE))a->arena_leave_requested=1;
+            return 0;
+        }
+        if(!a->browser_session && (a->game->room_preview || a->texture_overrides.loaded) &&
+           !(a->game->custom.enabled && (wp=='N' || wp==VK_TAB)) && (wp==VK_ESCAPE || wp=='P' || wp=='N' || wp==VK_TAB)){
+            if(down && !repeat && wp==VK_ESCAPE)PostQuitMessage(0);return 0;}
+        if(a->arena && (wp==VK_ESCAPE || wp=='P' || wp=='N' || wp==VK_TAB || wp=='M')){
+            if(wp==VK_TAB || wp=='N'){unsigned bit=wp==VK_TAB?1:2;if(down)a->arena_score_keys|=bit;else a->arena_score_keys&=~bit;return 0;}
+            if(down && !repeat && (wp==VK_ESCAPE || wp=='P') && !begin_intermission(a,0))a->failed=1;return 0;
+        }
         if(down && !repeat && (wp=='N' || wp==VK_TAB) && !a->map_active && !a->level_revealing){
             if(a->settings.ingame_netricsa && !begin_netricsa(a,0))a->failed=1;return 0;}
         if(down && !repeat && (wp==VK_ESCAPE || wp=='P')){
-            if(!a->map_active && !a->level_revealing && !a->game->finished && a->game->players[0].inventory.health>0){
+            /* Skip an outgoing visual transition through its usual destination.
+             * Death still consumes the normal life/retry; never revive its old
+             * world just to display pause. Game over returns to the main menu. */
+            if(a->map_active && a->map_view->leaving && !begin_level_reveal(a)){a->failed=1;return 0;}
+            if(a->death_active){
+                a->death_fade=0xf00;a->death_black=1;
+                if(!death_tick(a) || (a->reload && !reload(a))){a->failed=1;return 0;}
+            }
+            if(!a->map_active && !a->menu_active && !a->mod_screen_active && !a->game->finished && a->game->players[a->game->local_player].inventory.health>0){
                 if(!begin_intermission(a,0))a->failed=1;
             }
             return 0;
         }
         if(wp=='M'){
             if(down && !repeat && a->settings.automap_enabled && a->captured && !a->map_active && !a->level_revealing &&
-               !a->game->finished && a->game->players[0].inventory.health>0 && !(a->game->frame_game.flags&1)){
-                if(ssa_native_game_automap(a->game,!(a->game->players[0].motion.movement.flags&8))<0)a->failed=1;
+               !a->game->finished && a->game->players[a->game->local_player].inventory.health>0 && !(a->game->frame_game.flags&1)){
+                if(ssa_native_game_automap(a->game,!(a->game->players[a->game->local_player].motion.movement.flags&8))<0)a->failed=1;
                 a->automap_keys=0;a->wheel_remainder=0;++a->transition_frame;
                 /* Keep pixel ownership and bitmap dimensions synchronized
                  * before a queued WM_PAINT can present this mode. */
@@ -964,7 +1311,7 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
         if(wp==VK_ADD || wp==VK_OEM_PLUS || wp==VK_SUBTRACT || wp==VK_OEM_MINUS){
             unsigned bit=(wp==VK_ADD || wp==VK_OEM_PLUS)?1u:2u;
             if(!down)a->automap_keys&=~bit;
-            else if(a->captured && (a->game->players[0].motion.movement.flags&8) && !repeat)a->automap_keys|=bit;
+            else if(a->captured && (a->game->players[a->game->local_player].motion.movement.flags&8) && !repeat)a->automap_keys|=bit;
             return 0;
         }
         if(a->map_active && down && !repeat && (wp==VK_RETURN || wp==VK_SPACE)){a->map_fire=1;return 0;}
@@ -976,10 +1323,10 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
             a->reload=1;return 0;
         }
         if((a->captured || (a->startup_test && a->transition_test && a->level_revealing)) && wp<128){
-            if(down && !repeat && wp>='0' && wp<='9' && !(a->game->players[0].motion.movement.flags&8))
+            if(down && !repeat && wp>='0' && wp<='9' && !(a->game->players[a->game->local_player].motion.movement.flags&8))
                 ssa_native_game_select_weapon(a->game,ssa_weapon_order_id(wp=='0'?9:(unsigned)(wp-'1')));
-            else if(down && !repeat && wp=='Q' && !a->map_active && !(a->game->players[0].motion.movement.flags&8) && !(a->game->frame_game.flags&1) &&
-                    a->game->input.focused && a->game->input.enabled && a->game->players[0].inventory.health>0)
+            else if(down && !repeat && wp=='Q' && !a->map_active && !(a->game->players[a->game->local_player].motion.movement.flags&8) && !(a->game->frame_game.flags&1) &&
+                    a->game->input.focused && a->game->input.enabled && a->game->players[a->game->local_player].inventory.health>0)
                 ssa_native_game_previous_weapon(a->game);
             else ssa_pc_input_runtime_key(&a->game->input_runtime,(int)wp,down,repeat);
         }return 0;}
@@ -987,8 +1334,13 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
         RAWINPUT raw;UINT size=sizeof(raw),got=GetRawInputData((HRAWINPUT)lp,RID_INPUT,&raw,&size,sizeof(RAWINPUTHEADER));
         if(got!=(UINT)-1 && got>=sizeof(RAWINPUTHEADER)+sizeof(RAWMOUSE) && raw.header.dwType==RIM_TYPEMOUSE &&
            !(raw.data.mouse.usFlags&MOUSE_MOVE_ABSOLUTE) && a->captured && GetForegroundWindow()==w)
-            ssa_pc_input_runtime_relative(&a->game->input_runtime,(int32_t)raw.data.mouse.lLastX,
-                a->original_renderer?0:(int32_t)raw.data.mouse.lLastY);
+        {
+            int32_t dy=(int32_t)raw.data.mouse.lLastY;
+            if(a->controls_ready && a->controls.invert_mouse)dy=dy==INT32_MIN?INT32_MAX:-dy;
+            if(a->coop.owner)(void)ssa_coop_checked_relative_xy(a->coop.owner,(int32_t)raw.data.mouse.lLastX,dy);
+            else ssa_pc_input_runtime_relative(&a->game->input_runtime,(int32_t)raw.data.mouse.lLastX,
+                a->original_renderer?0:dy);
+        }
         return DefWindowProcW(w,msg,wp,lp);}
     case WM_SETCURSOR:if(a->captured && LOWORD(lp)==HTCLIENT){SetCursor(NULL);return TRUE;}break;
     case WM_ERASEBKGND:return 1;
@@ -997,6 +1349,7 @@ static LRESULT CALLBACK proc(HWND w,UINT msg,WPARAM wp,LPARAM lp)
     }
     return DefWindowProcW(w,msg,wp,lp);
 }
+#include "game_controls.inc"
 static int snapshot_surface(const wchar_t *path,const BITMAPINFO *info,const uint32_t *pixels)
 {
     BITMAPFILEHEADER h={0};FILE *f;int ok;size_t bytes;
@@ -1011,51 +1364,107 @@ static int snapshot_surface(const wchar_t *path,const BITMAPINFO *info,const uin
 }
 static int snapshot(App *a,const wchar_t *path)
 {
-    const uint32_t *pixels=display_pixels(a);
-    return snapshot_surface(path,&a->bitmap,pixels);
+    if(!path)return 1;
+    DisplayFrame frame;
+    if(!display_frame(a,&frame) || !display_materialize(a,&frame))return 0;
+    return snapshot_surface(path,&a->bitmap,frame.pixels);
 }
 #include "game_diagnostics.inc"
+static void audio_service(App *a)
+{
+    if(ssa_win32_audio_active(&a->audio) && !ssa_win32_audio_pump(&a->audio)){
+        fprintf(stderr,"Audio output failed (%u); continuing silently.\n",a->audio.last_error);
+        (void)ssa_win32_audio_close(&a->audio);a->audio_close_retry=GetTickCount64()+250;
+        (void)ssa_native_game_bind_audio(a->game,NULL);
+    }
+    if(a->audio.closing && a->audio.owner_thread && GetTickCount64()>=a->audio_close_retry){
+        (void)ssa_win32_audio_close(&a->audio);a->audio_close_retry=GetTickCount64()+250;
+    }
+}
+static int audio_close_for_exit(App *a)
+{
+    for(unsigned tries=0;tries<10;++tries){
+        if(ssa_win32_audio_close(&a->audio))return 1;
+        if(tries<9)Sleep(10);
+    }
+    fprintf(stderr,"Could not close audio output (%u); retaining audio storage and ROM until process exit.\n",a->audio.close_error);
+    return 0;
+}
 static int run(App *a)
 {
-    LARGE_INTEGER frequency,previous,now;double acc=0;MSG m;unsigned frames=0;
+    LARGE_INTEGER frequency,previous,now;double acc=0;MSG m;unsigned frames=0,scripted_frame=UINT_MAX;
     if(!QueryPerformanceFrequency(&frequency) || !QueryPerformanceCounter(&previous))return 0;
+    LARGE_INTEGER started=previous;double last_draw=0;
     if(a->smoke){ssa_pc_input_runtime_focus(&a->game->input_runtime,1);ssa_pc_input_runtime_enable(&a->game->input_runtime,1);}
     else {
         ssa_pc_input_runtime_focus(&a->game->input_runtime,0);ssa_pc_input_runtime_enable(&a->game->input_runtime,0);
-        if(!(a->story_requested?begin_story(a,a->story_requested-1):a->direct_level?begin_netricsa(a,1):begin_menu(a)))return 0;
-        ShowWindow(a->window,a->startup_test?SW_SHOWNOACTIVATE:SW_SHOW);UpdateWindow(a->window);
+        if(!a->arena && !a->game->room_preview && !a->texture_overrides.loaded && !(a->story_requested?begin_story(a,a->story_requested-1):a->direct_level?begin_netricsa(a,1):begin_menu(a)))return 0;
+        ShowWindow(a->window,a->startup_test || a->arena_test_frames?SW_SHOWNOACTIVATE:SW_SHOW);UpdateWindow(a->window);
+        if(a->game->room_preview || a->texture_overrides.loaded)capture(a);
     }
     a->running=1;
+    if(!a->smoke && a->custom_campaign_enabled && !custom_presentation_enter(a,a->custom_campaign.index==0))return 0;
+    if(!a->smoke && !a->startup_test && a->menu_active && !browser_begin(a))return 0;
     while(a->running){unsigned rendered_frame=frames,map_rendered_frame=a->map_view?a->map_view->frame:0,
         menu_rendered_frame=a->menu_wait_ticks,transition_rendered_frame=a->transition_frame;
         while(PeekMessageW(&m,NULL,0,0,PM_REMOVE)){if(m.message==WM_QUIT){a->running=0;break;}TranslateMessage(&m);DispatchMessageW(&m);}
         if(!a->running || a->failed)break;
+        achievement_service(a,GetTickCount64(),0);
+        controls_poll(a,GetTickCount64());
+        if(a->coop.owner){
+            if(!coop_service(a,GetTickCount64()))return 0;
+            if(!QueryPerformanceCounter(&previous))return 0;
+            acc=0;presentation_wait(a,SSA_PRESENT_NETWORK_POLL_SECONDS);
+            continue;
+        }
+        if(a->reload_clock_reset){if(!QueryPerformanceCounter(&previous))return 0;acc=0;a->reload_clock_reset=0;
+            ++a->presentation_epoch;ssa_pc_renderer_interpolate(&a->renderer,NULL,1,a->presentation_epoch);}
+        if(a->coop.lobby && !coop_lobby_service(a,GetTickCount64()))return 0;
+        if(a->coop.owner)continue;
+        if(a->arena && !multiplayer_poll(a))return 0;
         /* Gameplay owns mouse look automatically; no click-to-play mode. */
         if(!a->startup_test && !a->smoke && !a->captured)capture(a);
-        if(a->reload){if(!reload(a))return 0;if(a->startup_test)++a->startup_restarts;}
-        if(a->audio.device && !ssa_win32_audio_pump(&a->audio)){
-            fprintf(stderr,"Audio output failed (%u); continuing silently.\n",a->audio.last_error);ssa_win32_audio_close(&a->audio);
-            (void)ssa_native_game_bind_audio(a->game,NULL);
+        if(a->mods_loading && !browser_poll(a))return 0;
+        if(a->custom_campaign_enabled && !a->mod_screen_active && !a->menu_active && !a->screen_active && !a->death_active){unsigned completed=a->custom_campaign.index;int shown=custom_completion_begin(a),transition;
+            if(shown<0)return 0;
+            if(!shown)shown=custom_presentation_exit(a);
+            if(shown<0)return 0;transition=shown?0:custom_campaign_advance(a);
+            if(transition>0)a->mod_story_exit_ready=0;
+            if(transition<0)return 0;
+            if(transition>0 && a->browser_session)browser_completed(a,completed);
+            if(transition==2){shown=custom_presentation_begin(a,2);if(shown<0)return 0;
+                if(!shown){if(a->browser_session){if(!browser_return(a))return 0;}else return 1;}}
         }
+        if(!a->browser_session && (a->game->room_preview || a->texture_overrides.loaded) && (a->reload ||
+           (!a->custom_campaign_enabled && a->game->finished) || a->game->players[0].inventory.health<=0))return 1;
+        if(a->reload){if(!reload(a))return 0;if(a->startup_test)++a->startup_restarts;}
+        audio_service(a);
         diagnostics_audio(a,frames);
-        if(a->smoke_resize && frames==2 && !SetWindowPos(a->window,NULL,0,0,1024,768,
-            SWP_NOMOVE|SWP_NOACTIVATE|SWP_NOZORDER))return 0;
-        if(a->smoke){
-            unsigned n=frames%240;
-            ssa_pc_input_runtime_key(&a->game->input_runtime,'W',n<30,0);
-            ssa_pc_input_runtime_key(&a->game->input_runtime,' ',n<3,0);
-            if(n==60 || n==180){ssa_pc_input_runtime_key(&a->game->input_runtime,'H',1,0);ssa_pc_input_runtime_key(&a->game->input_runtime,'H',0,0);}
-            ssa_pc_input_runtime_button(&a->game->input_runtime,1,n%30<15);
-            if(a->smoke_look && !a->original_renderer && (n==10 || n==90 || n==150))
-                ssa_pc_input_runtime_relative(&a->game->input_runtime,0,n==90?170:-85);
-            acc=1.0/60.0;
-        } else {
+        if(a->smoke && !a->smoke_presentation)acc=1.0/60.0;
+        if(!a->smoke || a->smoke_presentation){
             if(!QueryPerformanceCounter(&now))return 0;
             acc+=(double)(now.QuadPart-previous.QuadPart)/(double)frequency.QuadPart;previous=now;
             if(acc>8.0/60.0)acc=8.0/60.0;
         }
         while(acc>=1.0/60.0){
-            if(a->death_active){
+        if(a->smoke_resize && frames==2 && !SetWindowPos(a->window,NULL,0,0,1024,768,
+            SWP_NOMOVE|SWP_NOACTIVATE|SWP_NOZORDER))return 0;
+        if(a->smoke && frames!=scripted_frame){
+            scripted_frame=frames;
+            if(a->smoke_presentation){ssa_pc_input_runtime_focus(&a->game->input_runtime,1);ssa_pc_input_runtime_enable(&a->game->input_runtime,1);}
+            unsigned n=frames%240;
+            ssa_pc_input_runtime_key(&a->game->input_runtime,'W',a->custom_walk || n<30,0);
+            ssa_pc_input_runtime_key(&a->game->input_runtime,' ',n<3,0);
+            if(n==60 || n==180){ssa_pc_input_runtime_key(&a->game->input_runtime,'H',1,0);ssa_pc_input_runtime_key(&a->game->input_runtime,'H',0,0);}
+            ssa_pc_input_runtime_button(&a->game->input_runtime,1,!a->custom_walk && n%30<15);
+            if(a->smoke_look && !a->original_renderer && (n==10 || n==90 || n==150))
+                ssa_pc_input_runtime_relative(&a->game->input_runtime,0,n==90?170:-85);
+        }
+
+            if(a->arena && a->arena_transition==1){if(!multiplayer_transition_tick(a))return 0;
+            }else if(a->arena && !a->menu_active){int advanced=multiplayer_tick(a);if(advanced<0){if(a->arena_test_frames)return 0;if(!multiplayer_leave(a,ssa_arena_failure_message(a->arena)))return 0;}else frames+=(unsigned)advanced;
+            }else if(a->mod_screen_active){if(!custom_presentation_tick(a))return 0;
+            }else if(a->death_active){
                 if(!death_tick(a))return 0;
             }else if(a->screen_active){
                 /* Screen clock is60Hz even when the scene/render rate differs. */
@@ -1089,7 +1498,7 @@ static int run(App *a)
                            a->netricsa->data.rows.weapons[j].ammo!=snapshot.rows.weapons[j].ammo)return 0;
                         ++a->net_data_checks;
                     }
-                    if(t>=25 && t<95 && a->audio.device){int valid;unsigned song;
+                    if(t>=25 && t<95 && ssa_win32_audio_active(&a->audio)){int valid;unsigned song;
                         EnterCriticalSection(&a->audio.mutex);
                         valid=a->no_music?!a->audio.mixer.players[0].active:
                             ssa_audio_music_select(a->rom,a->rom_size,a->game->music_mode,a->level,1,&song)==1 &&
@@ -1117,7 +1526,7 @@ static int run(App *a)
                         printf("{\"result\":\"pass\",\"story\":%u,\"story_ticks\":%u,\"frozen_game_counter\":%u,"
                             "\"music_checks\":%u,\"audio_device\":%u,\"audio_errors\":%u,\"map_active\":%u,\"menu_active\":%u,\"briefing_active\":%u}\n",
                             a->story_requested-1,a->story_ticks,a->game->frame_game.counter,a->story_music_checks,
-                            a->audio.device?1u:0u,a->audio.mixer.errors,a->map_active,a->menu_active,a->net_active && a->net_prelevel);
+                            ssa_win32_audio_active(&a->audio)?1u:0u,a->audio.mixer.errors,a->map_active,a->menu_active,a->net_active && a->net_prelevel);
                         return 1;
                     }
                 }
@@ -1131,9 +1540,11 @@ static int run(App *a)
                 {unsigned previous_music=a->menu->music_enabled,previous_language=a->menu->language,p=a->menu->page,t=a->menu_page_ticks;
                     unsigned held=(a->menu_held_keys&3?SSA_MENU_UP:0u)|(a->menu_held_keys&12?SSA_MENU_DOWN:0u);
                     int32_t old_y=a->menu->credits_y;
+                    serious_menu_refresh(a);
                     if(ssa_menu_step_input(a->menu,a->menu_pressed,held)!=1)return 0;
                     score_change(a);
                     settings_change(a);
+                    controls_change(a);
                     if(a->menu->clear_requested)save_change(a,SSA_SAVE_CLEAR,0);
                     else if(previous_language!=a->menu->language)save_change(a,SSA_SAVE_LANGUAGE,a->menu->language);
                     if(previous_music!=a->menu->music_enabled)++a->menu_toggle_count;
@@ -1170,6 +1581,7 @@ static int run(App *a)
                     a->menu_notice_ticks=180;
                 }
                 if(!menu_action(a))return 0;
+                if(a->coop.owner){acc=0;break;}
                 if(!a->running)return 1;
             }else if(a->map_active && a->map_view->done){
                 if(a->map_black_hold){--a->map_black_hold;++a->map_hold_ticks;++a->transition_frame;}
@@ -1177,7 +1589,7 @@ static int run(App *a)
             }else if(a->map_active){int first;
                 if(a->game->frame_game.counter){fprintf(stderr,"Gameplay advanced during map view.\n");return 0;}
                 ++a->map_wait_ticks;
-                if(a->startup_test && a->audio.device && !a->map_view->leaving){unsigned song;int valid;
+                if(a->startup_test && ssa_win32_audio_active(&a->audio) && !a->map_view->leaving){unsigned song;int valid;
                     EnterCriticalSection(&a->audio.mutex);
                     valid=ssa_audio_music_select(a->rom,a->rom_size,3,a->level,1,&song)==1 &&
                         (a->no_music?!a->audio.mixer.players[0].active:a->audio.mixer.music_command==3 &&
@@ -1209,7 +1621,7 @@ static int run(App *a)
                     --a->level_fade;++a->level_fade_ticks;
                     if(a->startup_test && a->transition_test && a->level_fade==LEVEL_FADE_TICKS-6){
                         SendMessageW(a->window,WM_KEYUP,'W',0);
-                        if(a->game->players[0].entity.body.x==a->reveal_x && a->game->players[0].entity.body.y==a->reveal_y){
+                        if(a->game->players[a->game->local_player].entity.body.x==a->reveal_x && a->game->players[a->game->local_player].entity.body.y==a->reveal_y){
                             fprintf(stderr,"Movement blocked during level reveal.\n");return 0;}
                         ++a->reveal_move_checks;
                     }
@@ -1233,16 +1645,31 @@ static int run(App *a)
                 }
             }
             acc-=1.0/60.0;
+            if(a->custom_campaign_enabled && ssa_campaign_preview_at_exit(&a->custom_campaign,a->game)){acc=0;break;}
             /* Present terminal black while the map still owns the display.
              * Drop catch-up time at this boundary: level initialization must
              * wait for the next presentation tick, even after a slow frame. */
             if(a->map_active && a->map_view->leaving){acc=0;break;}
             if(a->transition_frame!=transition_rendered_frame)break;
         }
-        if(frames!=rendered_frame || (a->map_active && a->map_view->frame!=map_rendered_frame) ||
-            (a->menu_active && a->menu_wait_ticks!=menu_rendered_frame) || a->transition_frame!=transition_rendered_frame){
+        if(a->coop.owner)continue;
+        int smooth=(!a->smoke || a->smoke_presentation) && !a->startup_test && !a->original_renderer &&
+            (a->captured || a->smoke_presentation || a->death_active || a->arena_transition) &&
+            !a->menu_active && !a->map_active && !a->story_active && !a->net_active && !a->mod_screen_active &&
+            !a->screen_active &&
+            !(a->game->players[a->game->local_player].motion.movement.flags&8);
+        if(!QueryPerformanceCounter(&now))return 0;
+        double draw_time=(double)(now.QuadPart-started.QuadPart)/(double)frequency.QuadPart;
+        a->presentation_alpha=presentation_fraction(a,acc,smooth);
+        if(!smooth){++a->presentation_epoch;ssa_pc_renderer_interpolate(&a->renderer,NULL,1,a->presentation_epoch);}
+        int present_smooth=smooth || (!a->startup_test && !a->original_renderer &&
+            (a->arena_transition==1 || (a->coop.lobby && a->coop.launch_fade==1)));
+        int changed=frames!=rendered_frame || (a->map_active && a->map_view->frame!=map_rendered_frame) ||
+            (a->menu_active && a->menu_wait_ticks!=menu_rendered_frame) || a->transition_frame!=transition_rendered_frame;
+        if(ssa_presentation_due(draw_time,last_draw,present_smooth,changed)){
             HDC dc;int shown;
             if(!render(a))return 0;
+            last_draw=draw_time;
             if(a->net_test && a->net_active && a->net_ticks==(a->net_prelevel?64u:80u)){
                 const wchar_t *directory=_wgetenv(L"SSA_NETRICSA_CAPTURE_DIR");
                 if(directory && *directory){wchar_t path[32768];
@@ -1264,15 +1691,22 @@ static int run(App *a)
             }
         }
         if(!a->initial_width){a->initial_width=(unsigned)a->bitmap.bmiHeader.biWidth;a->initial_height=(unsigned)(-a->bitmap.bmiHeader.biHeight);}
-        if(a->smoke && frames==a->smoke_frames){
+        if(a->smoke && frames>=a->smoke_frames){
             HDC dc=GetDC(a->window);int shown;
             if(!dc)return 0;shown=present(a,dc);ReleaseDC(a->window,dc);if(!shown)return 0;
+            if(a->vulkan && !ssa_vulkan_flush(a->vulkan))return 0;
+            SsaVulkanTiming timing=ssa_vulkan_timing(a->vulkan);
             printf("{\"result\":\"pass\",\"frames\":%u,\"health\":%d,\"entities\":%u,\"score\":%u,\"hidden_window\":true,"
-                "\"render_width\":%ld,\"render_height\":%ld,\"world_rays\":%llu,\"initial_width\":%u,\"initial_height\":%u,\"pitch\":%ld,\"buffered_presents\":%llu,\"presentation_samples\":%llu}\n",
-                frames,a->game->players[0].inventory.health,a->game->spawn.pool.active_count,a->game->score,
+                "\"render_width\":%ld,\"render_height\":%ld,\"world_rays\":%llu,\"initial_width\":%u,\"initial_height\":%u,\"pitch\":%ld,\"buffered_presents\":%llu,\"presentation_samples\":%llu,\"scene_draws\":%llu,\"interpolated_subframes\":%llu,\"swapchain_presents\":%llu,\"elapsed_seconds\":%.6f,\"real_clock\":%s,\"resident_frames\":%llu,\"scene_readback_bytes\":%llu,\"present_upload_bytes\":%llu,\"materialize_bytes\":%llu,\"effects_metadata_bytes\":%llu,\"device_reflections\":%llu,\"device_godray_spans\":%llu,\"deferred_submissions\":%llu,\"deferred_presents\":%llu,\"overlapping_prepares\":%llu,\"fence_waits\":%llu}\n",
+                frames,a->game->players[a->game->local_player].inventory.health,a->game->spawn.pool.active_count,a->game->score,
                 a->bitmap.bmiHeader.biWidth,-a->bitmap.bmiHeader.biHeight,(unsigned long long)a->renderer.rays,
                 a->initial_width,a->initial_height,(long)a->game->player.pitch,(unsigned long long)a->presents,
-                (unsigned long long)a->presentation_samples);return 1;
+                (unsigned long long)a->presentation_samples,(unsigned long long)a->presentation_draws,
+                (unsigned long long)a->presentation_blends,(unsigned long long)a->swapchain_presents,elapsed_us(started)/1000000.0,a->smoke_presentation?"true":"false",
+                (unsigned long long)timing.resident_frames,(unsigned long long)timing.scene_readback_bytes,(unsigned long long)timing.present_upload_bytes,(unsigned long long)timing.materialize_bytes,
+                (unsigned long long)timing.effects_metadata_bytes,(unsigned long long)timing.device_reflections,(unsigned long long)timing.device_godray_spans,
+                (unsigned long long)timing.deferred_submissions,(unsigned long long)timing.deferred_presents,
+                (unsigned long long)timing.overlapping_prepares,(unsigned long long)timing.fence_waits);return 1;
         }
         if(a->transition_test && !transition_check(a,frames))return 0;
         if(a->startup_test && !a->transition_test && frames>=60 && !a->startup_restarts)a->reload=1;
@@ -1296,11 +1730,11 @@ static int run(App *a)
                (a->level_select_test && (a->level!=a->level_select_test-1 ||
                 a->menu->loadout!=a->difficulty*12+a->level+1 || ssa_profile_unlocked(&a->profile.data,a->level)!=1)) ||
                a->game->damage.difficulty!=a->difficulty ||
-               (a->password_test && (a->level!=(a->password_test-1)%PASSWORD_TEST_LEVELS+1 || !a->password_test_edges || !a->audio.device ||
+               (a->password_test && (a->level!=(a->password_test-1)%PASSWORD_TEST_LEVELS+1 || !a->password_test_edges || !ssa_win32_audio_active(&a->audio) ||
                 a->menu->loadout!=((a->password_test-1)/PASSWORD_TEST_LEVELS)*12+(a->password_test-1)%PASSWORD_TEST_LEVELS+2 ||
                 a->level_music_checks!=a->map_views)) ||
                (a->menu_test && (a->menu_toggle_count || a->menu_credits_checks!=72 || a->menu_mouse_checks!=2 ||
-                a->menu_music_continuity!=(a->no_music?0u:2u) || !a->audio.device || a->level_music_checks!=a->map_views)) ||
+                a->menu_music_continuity!=(a->no_music?0u:2u) || !ssa_win32_audio_active(&a->audio) || a->level_music_checks!=a->map_views)) ||
                a->map_active || a->map_views!=a->startup_restarts+1 || a->map_starts!=a->map_views ||
                a->map_black_presents!=a->map_views || a->map_fade_presents<a->map_views ||
                a->level_revealing || a->map_hold_ticks!=MAP_BLACK_HOLD_TICKS*a->map_views ||
@@ -1309,10 +1743,10 @@ static int run(App *a)
                a->map_wait_ticks!=70*a->map_views ||
                ((a->audio_test || a->transition_test) &&
                 (a->map_music_checks!=9*a->map_views || a->level_music_checks!=a->map_views)))return 0;
-            if(a->transition_test && (a->transition_stage!=4u*(SSA_NATIVE_CAMPAIGN_LEVELS-1) || !a->audio.device || a->audio.mixer.errors ||
+            if(a->transition_test && (a->transition_stage!=4u*(SSA_NATIVE_CAMPAIGN_LEVELS-1) || !ssa_win32_audio_active(&a->audio) || a->audio.mixer.errors ||
                a->audio.mixer.master_gain!=1 || (a->no_music?a->audio.mixer.players[0].active:
                !a->audio.mixer.players[0].active || a->audio.mixer.music_command!=2)))return 0;
-            if(a->audio_test && (!a->audio.device || !a->audio.recycled || !ssa_win32_audio_position(&a->audio) ||
+            if(a->audio_test && (!ssa_win32_audio_active(&a->audio) || !a->audio.recycled || !ssa_win32_audio_position(&a->audio) ||
                 a->audio.mixer.errors || !a->audio_test_worker || !a->audio_test_m_key ||
                 a->audio_test_footsteps!=2 || a->audio_test_spatial!=2 || a->audio_test_music!=3 || a->audio_test_level_starts!=2 || a->audio_test_fade!=2))return 0;
             printf("{\"result\":\"pass\",\"startup_path\":\"normal\",\"frames\":%u,\"raw_input_registered\":true,"
@@ -1322,7 +1756,7 @@ static int run(App *a)
                 "\"map_black_hold_ticks\":%u,\"level_fade_ticks\":%u,\"level_fade_starts\":%u,\"level_fade_presents\":%u,\"black_hold_min_us\":%llu,\"level_fade_min_us\":%llu,"
                 "\"menu_starts\":%u,\"menu_frozen_ticks\":%u,\"difficulty\":%u,\"language\":%u,\"menu_music_toggles\":%u,\"menu_credits_checks\":%u,\"password_edges\":%u,\"password_loadout\":%u,\"reveal_weapon_checks\":%u,"
                 "\"reveal_game_ticks\":%u,\"reveal_move_checks\":%u,\"reveal_hud_checks\":%u,\"reveal_entry_checks\":%u,\"menu_mouse_checks\":%u,\"menu_music_continuity\":%u,\"level_starter_checks\":%u}\n",frames,(unsigned long long)a->presents,a->startup_restarts,
-                a->level,a->transition_stage,a->audio.device?1u:0u,(unsigned long long)a->audio.submitted,(unsigned long long)a->audio.recycled,
+                a->level,a->transition_stage,ssa_win32_audio_active(&a->audio)?1u:0u,(unsigned long long)a->audio.submitted,(unsigned long long)a->audio.recycled,
                 ssa_win32_audio_position(&a->audio),(unsigned long long)a->audio.mixer.notes,a->audio.mixer.errors,a->audio_test_worker,a->audio_test_m_key,a->audio_test_footsteps,a->audio_test_spatial,a->audio_test_music,a->audio_test_level_starts,a->audio_test_fade,
                 a->map_views,a->map_starts,a->map_wait_ticks,a->map_music_checks,a->level_music_checks,a->map_black_presents,a->map_fade_presents,
                 a->map_hold_ticks,a->level_fade_ticks,a->level_fade_starts,a->level_fade_presents,
@@ -1332,7 +1766,15 @@ static int run(App *a)
                 a->menu_mouse_checks,a->menu_music_continuity,a->level_starter_checks);
             return 1;
         }
-        if(!a->smoke)MsgWaitForMultipleObjectsEx(0,NULL,8,QS_ALLINPUT,MWMO_INPUTAVAILABLE);
+        if(!a->smoke || a->smoke_presentation){
+            /* Account for render/GDI/DWM time before sleeping. An unconditional
+             * 8ms here stacks a second wait after VSync and misses refreshes. */
+            if(!QueryPerformanceCounter(&now))return 0;
+            double remaining=1.0/60.0-acc-(double)(now.QuadPart-previous.QuadPart)/(double)frequency.QuadPart;
+            remaining=ssa_presentation_remaining(remaining,
+                (double)(now.QuadPart-started.QuadPart)/(double)frequency.QuadPart,last_draw,present_smooth);
+            presentation_wait(a,remaining);
+        }
     }
     return !a->failed;
 }
@@ -1346,16 +1788,52 @@ static int resolution(App *a,const wchar_t *value)
 }
 int wmain(int argc,wchar_t **argv)
 {
-    App a={0};WNDCLASSEXW wc={0};RAWINPUTDEVICE raw={0};HINSTANCE instance=GetModuleHandleW(NULL);
+    /* The sole launcher lives until process exit. Keep its campaign, audio
+     * and long-path buffers off the game thread's stack during mod loading. */
+    static App a;
+    WNDCLASSEXW wc={0};RAWINPUTDEVICE raw={0};HINSTANCE instance=GetModuleHandleW(NULL);
+    const wchar_t *preview_path=NULL,*campaign_path=NULL,*campaign_directory=NULL,*texture_path=NULL,*mod_path=NULL,*arena_preview_path=NULL;unsigned campaign_new=0;
+    const wchar_t *mod_cache=NULL,*mod_campaign=NULL;wchar_t *prepared_mod=NULL;unsigned source_kind=0,source_level=0;
+    const wchar_t *arena_source=NULL,*arena_id=NULL;
     const wchar_t *path=NULL,*shot=NULL,*save_path=NULL,*soundfont_path=L"soundfonts/SC-55.sf2";int i,result=1,registered=0,raw_registered=0;
     unsigned midi_delay_ms=SSA_MIDI_DELAY_MS;
     /* Keep auto resolution in physical client pixels on high-DPI monitors. */
     if(!SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2))SetProcessDPIAware();
-    a.smoke_frames=600;a.difficulty=1;
+    ssa_multiplayer_defaults(&a.multiplayer);a.arena_color=3;
+    a.smoke_frames=600;a.difficulty=1;a.arena_port=25600;a.arena_limit=20;
     for(i=1;i<argc;++i){
-        if(!wcscmp(argv[i],L"--smoke"))a.smoke=1;
+        if(!wcscmp(argv[i],L"--host") && i+1<argc){wchar_t *end;unsigned long n=wcstoul(argv[++i],&end,10);
+            if(a.arena_players || a.arena_address[0] || *end || n<1 || n>SSA_MAX_PLAYERS)goto usage;a.arena_players=(unsigned)n;}
+        else if(!wcscmp(argv[i],L"--color") && i+1<argc){wchar_t *end;unsigned long n=wcstoul(argv[++i],&end,10);if(*end || n>=SSA_PLAYER_COLORS)goto usage;a.arena_color=(unsigned)n;}
+        else if(!wcscmp(argv[i],L"--name") && i+1<argc){
+            if(!WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,argv[++i],-1,a.arena_name,sizeof a.arena_name,NULL,NULL))goto usage;}
+        else if(!wcscmp(argv[i],L"--join") && i+1<argc){
+            if(a.arena_players || a.arena_address[0] || !WideCharToMultiByte(CP_UTF8,WC_ERR_INVALID_CHARS,argv[++i],-1,a.arena_address,sizeof a.arena_address,NULL,NULL))goto usage;}
+        else if((!wcscmp(argv[i],L"--port") || !wcscmp(argv[i],L"--arena") || !wcscmp(argv[i],L"--frag-limit") || !wcscmp(argv[i],L"--net-frames")) && i+1<argc){
+            const wchar_t *option=argv[i];wchar_t *end;unsigned long n=wcstoul(argv[++i],&end,10);
+            if(!argv[i][0] || *end)goto usage;
+            if(!wcscmp(option,L"--port")){if(!n || n>65535)goto usage;a.arena_port=(unsigned)n;}
+            else if(!wcscmp(option,L"--arena")){if(n>3)goto usage;a.arena_map=(unsigned)n;}
+            else if(!wcscmp(option,L"--frag-limit")){if(!n || n>100)goto usage;a.arena_limit=(unsigned)n;}
+            else{if(!n || n>100000)goto usage;a.arena_test_frames=(unsigned)n;}}
+        else if((!wcscmp(argv[i],L"--room-preview") || !wcscmp(argv[i],L"--map-preview")) && i+1<argc)preview_path=argv[++i];
+        else if(!wcscmp(argv[i],L"--campaign-preview") && i+1<argc)campaign_path=argv[++i];
+        else if(!wcscmp(argv[i],L"--texture-overrides") && i+1<argc)texture_path=argv[++i];
+        else if(!wcscmp(argv[i],L"--mod") && i+1<argc){if(mod_path)goto usage;mod_path=argv[++i];}
+        else if(!wcscmp(argv[i],L"--arena-mod") && i+1<argc){if(mod_path)goto usage;mod_path=argv[++i];a.arena_mod_enabled=1;}
+        else if(!wcscmp(argv[i],L"--arena-preview") && i+1<argc){if(arena_preview_path)goto usage;arena_preview_path=argv[++i];}
+        else if(!wcscmp(argv[i],L"--arena-source") && i+1<argc){if(arena_source)goto usage;arena_source=argv[++i];}
+        else if(!wcscmp(argv[i],L"--arena-id") && i+1<argc){if(arena_id)goto usage;arena_id=argv[++i];}
+        else if(!wcscmp(argv[i],L"--cache-dir") && i+1<argc){if(mod_cache)goto usage;mod_cache=argv[++i];}
+        else if(!wcscmp(argv[i],L"--mods-dir") && i+1<argc){if(a.mods_directory)goto usage;a.mods_directory=argv[++i];}
+        else if(!wcscmp(argv[i],L"--mod-campaign") && i+1<argc){if(mod_campaign)goto usage;mod_campaign=argv[++i];}
+        else if(!wcscmp(argv[i],L"--campaign-save-dir") && i+1<argc)campaign_directory=argv[++i];
+        else if(!wcscmp(argv[i],L"--campaign-new"))campaign_new=1;
+        else if(!wcscmp(argv[i],L"--campaign-walk-test"))a.custom_walk=1;
+        else if(!wcscmp(argv[i],L"--smoke"))a.smoke=1;
         else if(!wcscmp(argv[i],L"--smoke-resize"))a.smoke_resize=1;
         else if(!wcscmp(argv[i],L"--smoke-look"))a.smoke_look=1;
+        else if(!wcscmp(argv[i],L"--smoke-presentation"))a.smoke_presentation=1;
         else if(!wcscmp(argv[i],L"--smoke-present-each"))a.smoke_present_each=1;
         else if(!wcscmp(argv[i],L"--startup-test"))a.startup_test=1;
         else if(!wcscmp(argv[i],L"--audio-test"))a.audio_test=1;
@@ -1379,6 +1857,10 @@ int wmain(int argc,wchar_t **argv)
         else if(!wcscmp(argv[i],L"--resolution") && i+1<argc){if(!resolution(&a,argv[++i]))goto usage;}
         else if(!wcscmp(argv[i],L"--original-renderer"))a.original_renderer=1;
         else if(!wcscmp(argv[i],L"--vulkan"))a.vulkan_requested=1;
+        else if(!wcscmp(argv[i],L"--vsync") && i+1<argc){++i;
+            if(!wcscmp(argv[i],L"off"))a.vsync_override=1;
+            else if(!wcscmp(argv[i],L"on"))a.vsync_override=2;
+            else goto usage;}
         else if(!wcscmp(argv[i],L"--story") && i+1<argc){wchar_t *end;unsigned long n=wcstoul(argv[++i],&end,10);
             if(a.direct_level || !argv[i][0] || *end || (n!=0 && n!=6 && n!=12))goto usage;
             a.story_requested=(unsigned)n+1;a.level=n==12?11:(unsigned)n;a.direct_level=1;}
@@ -1387,8 +1869,23 @@ int wmain(int argc,wchar_t **argv)
         else if(!wcscmp(argv[i],L"--save-file") && i+1<argc)save_path=argv[++i];
         else if(argv[i][0]!=L'-' && !path)path=argv[i];else goto usage;
     }
-    if(!path || (!a.smoke && (a.smoke_frames!=600 || a.smoke_resize || a.smoke_look || a.smoke_present_each)))goto usage;
+    if(!path || (!a.smoke && (a.smoke_frames!=600 || a.smoke_resize || a.smoke_look || a.smoke_present_each || a.smoke_presentation)))goto usage;
+    if(preview_path && (a.arena_players || a.arena_address[0] || a.direct_level || a.story_requested || a.startup_test || save_path))goto usage;
+    if(campaign_path && (preview_path || a.arena_players || a.arena_address[0] || a.direct_level || a.story_requested || a.startup_test || save_path))goto usage;
+    if((campaign_directory || campaign_new || a.custom_walk) && !campaign_path && !mod_path)goto usage;
+    if(mod_path && (preview_path || campaign_path || texture_path || a.story_requested || a.startup_test || save_path ||
+       (!a.arena_mod_enabled && (a.arena_players || a.arena_address[0]))))goto usage;
+    if(a.arena_mod_enabled && (!(a.arena_players || a.arena_address[0]) || mod_campaign || campaign_directory || campaign_new || a.custom_walk))goto usage;
+    if(arena_source && (arena_preview_path || !arena_id || !source_mod_path(arena_source)))goto usage;
+    if(arena_id && !arena_source)goto usage;
+    if((arena_preview_path || arena_source) && (!(a.arena_players || a.arena_address[0]) || mod_path || preview_path || campaign_path || texture_path ||
+       save_path || a.mods_directory || (mod_cache && !arena_source) || mod_campaign || campaign_directory || campaign_new || a.custom_walk || a.arena_map))goto usage;
+    if((mod_cache || mod_campaign) && !arena_source && (!mod_path || !source_mod_path(mod_path)))goto usage;
+    if(texture_path && (preview_path || campaign_path || !a.direct_level || a.story_requested || a.startup_test || save_path || a.arena_players || a.arena_address[0]))goto usage;
+    if(a.custom_walk && !a.smoke)goto usage;
     if(a.startup_test && a.smoke)goto usage;
+    if((a.arena_players || a.arena_address[0]) && (a.smoke || a.startup_test || a.direct_level || a.story_requested))goto usage;
+    if(a.arena_test_frames && !(a.arena_players || a.arena_address[0]))goto usage;
     if(a.story_requested && (a.smoke || a.menu_test || a.password_test || a.level_select_test || a.audio_test || a.transition_test))goto usage;
     if(a.audio_test && !a.startup_test)goto usage;
     if(a.net_test && (!a.startup_test || a.smoke || a.story_requested || a.audio_test || a.menu_test || a.password_test || a.transition_test))goto usage;
@@ -1398,11 +1895,71 @@ int wmain(int argc,wchar_t **argv)
     if(a.level_select_test && (!a.startup_test || a.audio_test || a.transition_test || a.direct_level || a.menu_test || a.password_test || !a.mute))goto usage;
     a.game=calloc(1,sizeof(*a.game));if(!a.game){fprintf(stderr,"Could not allocate native game state.\n");goto done;}
     if(!read_rom(&a,path)){fwprintf(stderr,L"Could not load the expected SSA.gba ROM: %ls\n",path);goto done;}
-    if(!ssa_win32_profile_open(&a.profile,save_path?save_path:L"save.dat",save_path || (!a.smoke && !a.startup_test))){
+    a.rom_path=path;
+    if(arena_source){
+        prepared_mod=calloc(32768,sizeof(*prepared_mod));
+        if(!prepared_mod || !prepare_source_content(arena_source,path,mod_cache,NULL,arena_id,prepared_mod,&source_kind,&source_level))goto done;
+        arena_preview_path=prepared_mod;
+    }
+    if(arena_preview_path && !arena_preview_read(&a,arena_preview_path)){
+        fprintf(stderr,"Custom arena preview rejected: invalid map/items/starts or player capacity.\n");goto done;}
+    a.reload_source=mod_path;a.reload_cache=mod_cache;a.reload_campaign=mod_campaign;a.reload_preview=preview_path;
+    if(mod_path && source_mod_path(mod_path)){
+        prepared_mod=calloc(32768,sizeof(*prepared_mod));
+        if(!prepared_mod || !prepare_source_mod(mod_path,path,mod_cache,mod_campaign,prepared_mod,&source_kind,&source_level))goto done;
+        mod_path=prepared_mod;
+        if(source_kind==SSA_MOD_TEXTURES && !a.direct_level){a.level=source_level;a.direct_level=1;}
+        if(source_kind==SSA_MOD_GRAPHICS && !a.direct_level)a.level=source_level;
+    }
+    if(mod_path){FILE *file=_wfopen(mod_path,L"rb");long length;uint8_t *bytes;int loaded;
+        if(!file){fprintf(stderr,"Could not open runtime mod.\n");goto done;}
+        if(fseek(file,0,SEEK_END) || (length=ftell(file))<=0 || length>SSA_MOD_MAX_BYTES){fclose(file);goto done;}
+        rewind(file);bytes=malloc((size_t)length);if(!bytes){fclose(file);goto done;}
+        if(fread(bytes,1,(size_t)length,file)!=(size_t)length){free(bytes);fclose(file);goto done;}
+        fclose(file);loaded=ssa_runtime_mod_load(&a.runtime_mod,bytes,(size_t)length,a.rom,a.rom_size);free(bytes);
+        if(loaded!=1){fprintf(stderr,"Runtime mod rejected: invalid package, unsupported capability, ROM or payload mismatch.\n");goto done;}
+        if(a.arena_mod_enabled && ssa_runtime_mod_multiplayer_content(&a.runtime_mod,&a.arena_content)!=1){
+            fprintf(stderr,"--arena-mod requires an original graphics/XM/SFX replacement pack or an arena runtime package; co-op remains unsupported.\n");goto done;}
+        if(a.runtime_mod.kind==SSA_MOD_ARENA){
+            if(!a.arena_mod_enabled || a.direct_level || a.arena_map || a.mods_directory || !arena_package_adopt(&a)){
+                fprintf(stderr,"Arena packages require --arena-mod with Host/Join, no original-map/browser selection, and a supported player capacity.\n");goto done;}}
+        reload_signature(&a.runtime_mod,a.reload_extras);
+        if(source_kind && source_kind!=a.runtime_mod.kind)goto done;
+        if((a.runtime_mod.kind==SSA_MOD_CAMPAIGN && a.direct_level) ||
+           (a.runtime_mod.kind==SSA_MOD_TEXTURES && (!a.direct_level || campaign_directory || campaign_new || a.custom_walk)) ||
+           (a.runtime_mod.kind==SSA_MOD_GRAPHICS && (campaign_directory || campaign_new || a.custom_walk))){
+            fprintf(stderr,"Campaign mods choose their own entry map. Original graphics mods do not use campaign checkpoints; legacy texture packages also require --level.\n");result=2;goto done;}
+        /* Move validated consumers before begin; their owned payloads are stable. */
+        a.custom_campaign=a.runtime_mod.campaign;memset(&a.runtime_mod.campaign,0,sizeof(a.runtime_mod.campaign));
+        a.texture_overrides=a.runtime_mod.textures;memset(&a.runtime_mod.textures,0,sizeof(a.runtime_mod.textures));
+        fprintf(stderr,"Runtime mod: %s %s (%s).\n",a.runtime_mod.id,a.runtime_mod.release,a.runtime_mod.title);
+    }
+    if(!ssa_win32_profile_open(&a.profile,save_path?save_path:L"save.dat",!arena_preview_path && !preview_path && !campaign_path && !texture_path && !mod_path && (save_path || (!a.smoke && !a.startup_test)))){
         fprintf(stderr,"Could not load save data (Windows error %u); using defaults: %ls\n",a.profile.last_error,a.profile.path);
         a.menu_notice="Save data could not be loaded. Using defaults.";a.menu_notice_ticks=300;
     }
+    if(!ssa_win32_serious_open(&a.profile,&a.serious_progress)){
+        a.menu_notice="Serious campaign progress could not be loaded.";a.menu_notice_ticks=300;}
+    {wchar_t achievements_path[32768];
+        if(save_path){if(swprintf(achievements_path,32768,L"%ls.achievements",save_path)<0)goto done;}
+        else wcscpy_s(achievements_path,32768,L"achievements.dat");
+        a.achievements_ready=a.profile.enabled && !a.smoke && !a.startup_test;
+        if(!ssa_win32_achievements_open(&a.achievement_store,achievements_path,a.achievements_ready)){
+            a.menu_notice="Achievements could not be loaded. Saving disabled.";a.menu_notice_ticks=300;}}
     a.language=a.profile.data.language;
+    if(save_path){if(swprintf(a.multiplayer_path,32768,L"%ls.multiplayer",save_path)<0)goto done;}
+    else wcscpy_s(a.multiplayer_path,32768,L"multiplayer.dat");
+    if(a.profile.enabled && !multiplayer_read(&a)){a.menu_notice="Multiplayer preferences could not be loaded.";a.menu_notice_ticks=300;}
+    if(!ssa_achievement_shirtless_unlocked(&a.achievement_store.data)){
+        if(a.multiplayer.color==SSA_PLAYER_SHIRTLESS)a.multiplayer.color=3;
+        if(a.arena_color==SSA_PLAYER_SHIRTLESS)a.arena_color=3;
+    }
+    a.balance_difficulty=ssa_balance_from_base(a.difficulty);
+    ssa_controls_defaults(&a.controls);a.controls_ready=1;
+    if(save_path){if(swprintf(a.controls_path,32768,L"%ls.controls",save_path)<0)goto done;}
+    else wcscpy_s(a.controls_path,32768,L"controls.dat");
+    if(a.profile.enabled && !ssa_win32_controls_read(&a.controls,a.controls_path)){
+        a.menu_notice="Controls could not be loaded. Using defaults.";a.menu_notice_ticks=300;}
     a.settings=(SsaSettings)SSA_SETTINGS_DEFAULT;
     if(save_path){if(swprintf(a.settings_path,32768,L"%ls.settings",save_path)<0)goto done;}
     else wcscpy_s(a.settings_path,32768,L"settings.dat");
@@ -1417,8 +1974,10 @@ int wmain(int argc,wchar_t **argv)
             a.menu_notice="Scores could not be loaded. Using defaults.";a.menu_notice_ticks=300;
         }
     }
+    if(preview_path || campaign_path || texture_path || (mod_path && !a.arena_mod_enabled))a.settings.renderer=SSA_RENDER_SOFTWARE;
     if(a.original_renderer)a.settings.renderer=SSA_RENDER_GBA; /* Explicit CLI override. */
     if(a.vulkan_requested)a.settings.renderer=SSA_RENDER_VULKAN;
+    if(a.vsync_override)a.settings.vsync=a.vsync_override==2;
     presentation_sync_init(&a);
     a.vulkan=ssa_vulkan_open();
     if(a.settings.renderer==SSA_RENDER_VULKAN && !a.vulkan){
@@ -1427,17 +1986,60 @@ int wmain(int argc,wchar_t **argv)
         a.menu_notice="Vulkan unavailable; using Software.";a.menu_notice_ticks=300;
     }
     a.original_renderer=a.settings.renderer==SSA_RENDER_GBA;
-    if(a.direct_level?
+    if((a.arena_players || a.arena_address[0]) && !arena_open(&a))goto done;
+    if(campaign_path || a.runtime_mod.kind==SSA_MOD_CAMPAIGN){int opened=custom_campaign_open(&a,campaign_path,campaign_directory,campaign_new);
+        if(opened==2){result=0;goto done;}
+        if(!opened){fprintf(stderr,"Custom campaign or checkpoint could not be opened.\n");goto done;}
+    }else if(preview_path){
+        FILE *preview_file=_wfopen(preview_path,L"rb");long length;uint8_t *bytes;int initialized;
+        if(!preview_file){fprintf(stderr,"Could not open room preview ZIP.\n");goto done;}
+        if(fseek(preview_file,0,SEEK_END) || (length=ftell(preview_file))<=0 || length>8*1024*1024){fclose(preview_file);goto done;}
+        rewind(preview_file);bytes=malloc((size_t)length);if(!bytes){fclose(preview_file);goto done;}
+        if(fread(bytes,1,(size_t)length,preview_file)!=(size_t)length){free(bytes);fclose(preview_file);goto done;}
+        fclose(preview_file);initialized=ssa_native_game_init_room(a.game,a.rom,a.rom_size,bytes,(size_t)length);free(bytes);
+        if(initialized!=1){fprintf(stderr,"Room preview rejected or initialization failed at line%u.\n",a.game->error_line);goto done;}
+        fprintf(stderr,"Native static-map preview: %u sectors, %u walls, custom indexed textures/palette. Escape exits; progress is disabled.\n",a.game->map.sector_count,a.game->map.line_count);
+    }else if(a.arena?
+       arena_initialize(&a,a.game,ssa_arena_info(a.arena))!=1:
+       a.direct_level?
        ssa_native_game_init_loadout(a.game,a.rom,a.rom_size,a.level,a.difficulty*12+a.level+1)!=1:
        ssa_native_game_init_campaign(a.game,a.rom,a.rom_size,a.level,a.difficulty,NULL)!=1){
         fprintf(stderr,"Native init failed line%u\n",a.game->error_line);goto done;}
+    if(a.arena){a.arena_saved_settings=a.settings;a.arena_settings_saved=1;multiplayer_rules_settings(&a,ssa_arena_info(a.arena).rules);
+        a.arena_transition=2;
+        if(a.arena_test_frames)a.settings.display_mode=SSA_DISPLAY_WINDOWED;
+        a.arena_limit=ssa_arena_info(a.arena).frag_limit;a.game->damage.kill_limit=(uint8_t)a.arena_limit;}
     if(!level_options(&a,a.game))goto done;
-    if(ssa_native_game_alternate_weapons(a.game,a.settings.alternate_weapons,
+    if((a.runtime_mod.kind==SSA_MOD_GRAPHICS || a.runtime_mod.combined_graphics) && !browser_apply_walls(&a,a.game))goto done;
+    if(texture_path || a.texture_overrides.loaded){
+        if(texture_path){
+        FILE *file=_wfopen(texture_path,L"rb");long length;uint8_t *bytes;int loaded;
+        if(!file){fprintf(stderr,"Could not open texture override ZIP.\n");goto done;}
+        if(fseek(file,0,SEEK_END) || (length=ftell(file))<=0 || length>8*1024*1024){fclose(file);goto done;}
+        rewind(file);bytes=malloc((size_t)length);if(!bytes){fclose(file);goto done;}
+        if(fread(bytes,1,(size_t)length,file)!=(size_t)length){free(bytes);fclose(file);goto done;}
+        fclose(file);loaded=ssa_texture_overrides_load(&a.texture_overrides,bytes,(size_t)length,a.rom,a.rom_size);free(bytes);
+        if(loaded!=1){fprintf(stderr,"Texture override package rejected.\n");goto done;}
+        }
+        if(ssa_texture_overrides_apply(&a.texture_overrides,a.game)!=1){
+            fprintf(stderr,"Texture overrides rejected or selected level uses a different family.\n");goto done;}
+        fprintf(stderr,"Original wall texture preview: %u %s replacements, level %u. Escape exits; progress is disabled.\n",
+            a.texture_overrides.count,a.texture_overrides.family?"Rome":"Egypt",a.level);
+    }
+    if(a.arena && ssa_native_game_arena_rules(a.game,ssa_arena_info(a.arena).rules)!=1)goto done;
+    if(!a.arena && !(a.custom_campaign_enabled && a.custom_campaign.has_entry) && ssa_native_game_alternate_weapons(a.game,a.settings.alternate_weapons,
         a.direct_level?SSA_ALTERNATE_LOADOUT:SSA_ALTERNATE_NEW_GAME)!=1)goto done;
     a.completion_setting=a.direct_level?a.difficulty*12+a.level+1:0;
-    if(ssa_native_game_carry_capture(&a.entry,a.game)!=1)goto done;
+    if(!a.arena && ssa_native_game_carry_capture(&a.entry,a.game)!=1)goto done;
+    if(a.custom_campaign_enabled && (ssa_campaign_preview_checkpoint(&a.custom_campaign,a.game)!=1 || !custom_checkpoint_write(&a))){
+        fprintf(stderr,"Could not establish campaign entry checkpoint.\n");goto done;}
+    if(a.arena){SsaNetricsaData data={0};data.weapon_entries=1;
+        a.netricsa=calloc(1,sizeof(*a.netricsa));
+        if(!a.netricsa || ssa_netricsa_init(a.netricsa,a.rom,a.rom_size,a.language,&data)!=1 || ssa_arena_ready(a.arena)!=1){fprintf(stderr,"Arena scoreboard initialization failed.\n");goto done;}}
     if(!a.smoke && (!a.startup_test || a.audio_test || a.transition_test || a.menu_test || a.password_test || a.story_requested || a.net_test)){
         if(ssa_win32_audio_open(&a.audio,a.rom,a.rom_size,a.level,a.mute,a.no_music)){
+            (void)ssa_win32_audio_load_xm_style(&a.audio,L"music/xm");
+            if(!browser_music(&a))goto done;
             EnterCriticalSection(&a.audio.mutex);
             if(a.audio.midi)(void)ssa_win32_midi_set_delay(a.audio.midi,midi_delay_ms);
             LeaveCriticalSection(&a.audio.mutex);
@@ -1449,6 +2051,7 @@ int wmain(int argc,wchar_t **argv)
             SsaNativeAudioOps ops={ssa_win32_audio_play,ssa_win32_audio_stop,&a.audio,
                 ssa_win32_audio_play_at,ssa_win32_audio_listen,ssa_win32_audio_move,ssa_win32_audio_music,ssa_win32_audio_source};
             if(ssa_native_game_bind_audio(a.game,&ops)<0)goto done;
+            if(a.custom_campaign_enabled && !custom_campaign_music(&a))goto done;
         }else fprintf(stderr,"Audio output unavailable (%u); continuing silently.\n",a.audio.last_error);
     }
     a.bitmap.bmiHeader.biSize=sizeof(BITMAPINFOHEADER);a.bitmap.bmiHeader.biWidth=240;a.bitmap.bmiHeader.biHeight=-160;
@@ -1464,18 +2067,43 @@ int wmain(int argc,wchar_t **argv)
         raw_registered=1;}
     if(run(&a) && snapshot(&a,shot))result=0;
 done:
-    ssa_win32_audio_close(&a.audio);
+    ssa_gamepad_device_close(&a.gamepad);
+    achievement_service(&a,GetTickCount64(),1);
+    if(a.coop.owner){
+        unsigned tries=0;
+        while(ssa_coop_checked_close(&a.coop.owner)!=1 && ++tries<10)Sleep(10);
+        if(a.coop.owner){fprintf(stderr,"Could not close co-op output.\n");return 1;}
+    }
+    if(!audio_close_for_exit(&a))return 1;
+    ssa_coop_lobby_close(a.coop.lobby);
+    free(a.coop.package);free(a.coop.pause);
+    browser_close(&a);
+    ssa_runtime_mod_free(&a.runtime_mod);
+    free(prepared_mod);
+    ssa_texture_overrides_free(&a.texture_overrides);
+    if(a.custom_checkpoint_lock)CloseHandle(a.custom_checkpoint_lock);
+    free(a.mod_screen);
+    ssa_campaign_preview_free(&a.custom_campaign);
+    ssa_arena_close(a.arena);a.arena=NULL;
+    free(a.arena_preview);a.arena_preview=NULL;
     if(a.window)release(&a);
     if(raw_registered){raw.dwFlags=RIDEV_REMOVE;raw.hwndTarget=NULL;if(!RegisterRawInputDevices(&raw,1,sizeof(raw)))result=1;}
+    ssa_vulkan_present_reset(a.vulkan);
     if(a.window && IsWindow(a.window))DestroyWindow(a.window);
     if(registered)UnregisterClassW(CLASS_NAME,instance);
     ssa_pc_renderer_free(&a.renderer);
     ssa_vulkan_close(a.vulkan);
+    if(a.presentation_timer)CloseHandle(a.presentation_timer);
     if(a.dwm)FreeLibrary(a.dwm);
     if(a.back_dc){if(a.back_original)SelectObject(a.back_dc,a.back_original);
         if(a.back_bitmap)DeleteObject(a.back_bitmap);DeleteDC(a.back_dc);}
     free(a.intermission);free(a.screen_backdrop);free(a.screen_pixels);
     if(a.game){ssa_native_game_free(a.game);free(a.game);}free(a.map_view);free(a.menu);free(a.story);free(a.netricsa);free(a.net_backdrop);free(a.net_hud_frame);free(a.net_pixels);free(a.rom);return result;
 usage:
-    fwprintf(stderr,L"Usage: ssa_native_game.exe ROM.gba [--resolution auto|WIDTHxHEIGHT] [--original-renderer] [--mute] [--no-music] [--level 0..%u] [--smoke] [--snapshot output.bmp]\nNative campaign (%u levels); M toggles automap (enable in Extras).\n",SSA_NATIVE_CAMPAIGN_LEVELS-1,SSA_NATIVE_CAMPAIGN_LEVELS);return 2;
+    fwprintf(stderr,L"Mod: --mod content.gro (or mod folder / linked profile JSON). Optional: --cache-dir directory, --mod-campaign ID. Legacy .ssamod supported.\n");
+    fwprintf(stderr,L"Matched arena replacements: --host/--join ... --arena-mod source-or-package (every peer must use the exact same pack).\n");
+    fwprintf(stderr,L"Custom arena: --host/--join ... --arena-preview compiled.zip, or --arena-source folder.gro --arena-id namespace:map/name [--cache-dir path].\n");
+    fwprintf(stderr,L"Original wall textures: --texture-overrides textures.zip --level 0..11 (matching Egypt/Rome family). Escape exits; progress is disabled.\n");
+    fwprintf(stderr,L"Custom campaign: --campaign-preview campaign.zip [--campaign-save-dir directory] [--campaign-new]\nResumes a separate map-entry checkpoint; --campaign-new deliberately restarts.\n");
+    fwprintf(stderr,L"Usage: ssa_native_game.exe ROM.gba [--resolution auto|WIDTHxHEIGHT] [--original-renderer] [--vsync on|off] [--mute] [--no-music] [--level 0..%u] [--map-preview preview.zip] [--smoke] [--snapshot output.bmp]\nNative campaign (%u levels); M toggles automap (enable in Extras).\nStatic map preview: --map-preview (legacy alias --room-preview), Escape exits.\nArena host: --host 1..16 [--arena 0..3] [--port 25600] [--frag-limit 20] [--name username]\nArena join: --join IPv4 [--port 25600] [--name username]\nArena: hold Tab or N for the NETRICSA scoreboard. Names allow24 printable ASCII characters.\n",SSA_NATIVE_CAMPAIGN_LEVELS-1,SSA_NATIVE_CAMPAIGN_LEVELS);return 2;
 }

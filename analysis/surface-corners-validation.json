@@ -1,0 +1,136 @@
+{
+  "result": "pass",
+  "scope": "removal-only convex stain corner trim",
+  "other_artwork_unchanged": true,
+  "layout_and_bank_tables_unchanged": true,
+  "old_ports_unchanged": true,
+  "unchanged_heritage_members": 3833,
+  "corner_metrics": {
+    "before": [
+      17235,
+      15970,
+      16183,
+      15029
+    ],
+    "after": [
+      14974,
+      13697,
+      13966,
+      13037
+    ],
+    "removed_pixels": 8743,
+    "removed_fraction": 0.13572504152630516
+  },
+  "native_surfaces": {
+    "result": "pass",
+    "checks": 47832600,
+    "draws": 61,
+    "software_changed_pixels": 5051,
+    "renderers": 2,
+    "pitch_views": 3
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 15406761,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5441990,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "no_vulkan_exact_images": 30,
+  "component_sanitizers": {
+    "result": "pass",
+    "checks": {
+      "assets": {
+        "exit_code": 0,
+        "stdout": "Layout bridges phase 0: 7347\nLayout bridges phase 1: 7367\nLayout bridges phase 2: 7430\nLayout bridges phase 3: 7526\nLayout bridges phase 4: 7604\nLayout bridges phase 5: 7557\nLayout bridges phase 6: 7359\nLayout bridges phase 7: 7194\nPASS 9 shared decal sheets and4 legacy aliases: dimensions, inks, empty tiles, sampling and shared-default isolation\n",
+        "stderr": ""
+      },
+      "surfaces": {
+        "exit_code": 0,
+        "stdout": "{\"result\":\"pass\",\"checks\":47832600,\"draws\":61,\"software_changed_pixels\":5051,\"renderers\":2,\"pitch_views\":3}\n",
+        "stderr": ""
+      }
+    },
+    "exact_windows_parity": true,
+    "scope": "surface and decal components only"
+  },
+  "adapter": {
+    "result": "pass",
+    "sheets": 9,
+    "rejectedPackages": 10,
+    "undefinedSourceInkRejected": true,
+    "bundledDefaultsMatchNative": true,
+    "native": "PASS original graphics: 224 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+    "stainTiles": 15,
+    "sharedFloorCeiling": true,
+    "legacySourceAliasPrecedence": true,
+    "legacySourceConvertedWithoutModification": true,
+    "legacyEdgeDepthConverted": true,
+    "legacyNative": "PASS original graphics: 3145900 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+  },
+  "installed_cache": {
+    "heritage": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\heritage-graphics\\2a797931f541783477c041ab08d6df945fc22265e8be5bafeb7f8d67fa223e5f\\content.bin",
+      "kind": "graphics",
+      "level": 0,
+      "cacheHit": true,
+      "key": "2a797931f541783477c041ab08d6df945fc22265e8be5bafeb7f8d67fa223e5f",
+      "artifacts": {
+        "hits": 0,
+        "misses": 0,
+        "pruned": 0,
+        "mapHits": 0,
+        "mapMisses": 0,
+        "materialHits": 0,
+        "materialMisses": 0,
+        "imageHits": 0,
+        "imageMisses": 0,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 0,
+        "spriteMisses": 0,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "heritage_seconds": 1.6741653999779373,
+    "karnak": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\karnak-advance\\784a27481ebf861613f2db606eb36eb7c5bbd26c4296b105cb42fc773516f4f0\\content.bin",
+      "kind": "campaign",
+      "level": 0,
+      "cacheHit": false,
+      "key": "784a27481ebf861613f2db606eb36eb7c5bbd26c4296b105cb42fc773516f4f0",
+      "artifacts": {
+        "hits": 393,
+        "misses": 320,
+        "pruned": 198,
+        "mapHits": 0,
+        "mapMisses": 1,
+        "materialHits": 104,
+        "materialMisses": 52,
+        "imageHits": 197,
+        "imageMisses": 122,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 90,
+        "spriteMisses": 144,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 2,
+        "xmMisses": 1,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "karnak_seconds": 58.40733869999531
+  },
+  "evidence": "build\\surface-corners-2026-12-26",
+  "limitations": "No physical display, whole-engine sanitizer, multiplayer campaign or FPS claim."
+}

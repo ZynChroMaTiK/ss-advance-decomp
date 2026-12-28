@@ -92,7 +92,7 @@ static void line(SsaMapView *v,const char *s,int x,int y,unsigned font,unsigned 
             if(glyph>=126)return;
             m=metric(v,font,glyph);
             v->glyphs[v->glyph_count++]=(SsaMapGlyph){(int16_t)(x-m[0]),(int16_t)y,(uint8_t)glyph,(uint8_t)font,(uint8_t)palette};
-            x+=m[1]+1;
+            x+=(m[1]==0xcd?1:m[1])+1;
         }else if(c==32)x+=(int)size/2;
     }
 }

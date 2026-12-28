@@ -1,0 +1,95 @@
+{
+  "result": "pass",
+  "date": "2026-12-26",
+  "revision": 8,
+  "old_revision": 7,
+  "packages": [
+    "SSACSP12",
+    "SSACOR10"
+  ],
+  "preserved_packages": [
+    "SSACSP11",
+    "SSACOR09",
+    "all earlier versions"
+  ],
+  "builds": {
+    "build-main-final": 0,
+    "shotgun-main-final": 0,
+    "werebull-main-final": 0,
+    "blast-main-final": 0,
+    "kamikaze-main-final": 0,
+    "build-no-vulkan": 0,
+    "shotgun-no-vulkan": 0,
+    "werebull-no-vulkan": 0,
+    "blast-no-vulkan": 0,
+    "kamikaze-no-vulkan": 0
+  },
+  "focused_counts": {
+    "shotgun-main-final": 38223,
+    "shotgun-no-vulkan": 38223,
+    "werebull-main-final": 13634,
+    "werebull-no-vulkan": 13634,
+    "blast-main-final": 8900,
+    "blast-no-vulkan": 8900,
+    "kamikaze-main-final": 18129,
+    "kamikaze-no-vulkan": 18129
+  },
+  "native": {
+    "balance-main": 0,
+    "corpses-main": 0,
+    "frontend-main": 0
+  },
+  "sanitizers": {
+    "classic_shotgun": {
+      "code": 0,
+      "output": "PASS Classic shotgun: 38223 checks; Original/Enhanced actual fire, six difficulties, horizontal size-scaled impact and lethal motion, pain/dead/boss/other-weapon exclusions, legacy descriptors, both co-op observers and FF settings\n"
+    },
+    "classic_werebull": {
+      "code": 0,
+      "output": "Strengthened horizontal werebull player kick: 26.666641, -40.000000 units/tick\nPASS Classic werebull: 13634 checks; SE1 contact/side direction, inverse size, replacement velocity, horizontal lethal motion, six difficulties, old policy, actual contact victim, both co-op observers/FF and respawn\n"
+    },
+    "classic_kamikaze": {
+      "code": 0,
+      "output": "PASS Classic kamikaze chains: 18129 checks; six difficulties, both pool orders, full/falloff damage, hurt overlap, walls, vertical range and co-op peers\n"
+    },
+    "classic_blast": {
+      "code": 0,
+      "output": "size blast cd radius32 height120: speed 38.599, travel 308.676\nsize blast ce radius64 height140: speed 16.543, travel 132.227\nsize blast cf radius48 height152: speed 20.316, travel 162.402\nsize blast d0 radius25 height90: speed 65.876, travel 526.891\nsize blast d1 radius50 height140: speed 21.175, travel 169.269\nsize blast d2 radius70 height170: speed 12.456, travel 99.533\nsize blast d3 radius48 height210: speed 14.705, travel 117.521\nsize blast d4 radius56 height180: speed 14.705, travel 117.521\nsize blast d5 radius32 height66: speed 70.181, travel 561.319\nsize blast d6 radius90 height138: speed 11.934, travel 95.351\nPASS Classic blast: 8900 checks; old modes, all enemy sizes, lethal/live sprites, walls, FF, both observers and digest state\n"
+    },
+    "enemy_balance": {
+      "code": 0,
+      "output": "boss d7 weapon2 difficulty0: damage 135 -> 180, shots 9, hits 9\nboss d7 weapon2 difficulty1: damage 135 -> 90, shots 9, hits 9\nboss d7 weapon2 difficulty2: damage 90 -> 90, shots 9, hits 9\nboss d7 weapon2 difficulty3: damage 54 -> 90, shots 9, hits 9\nboss d7 weapon2 difficulty4: damage 54 -> 90, shots 9, hits 9\nboss d7 weapon2 difficulty5: damage 54 -> 90, shots 9, hits 9\nboss d7 weapon3 difficulty0: damage 240 -> 320, shots 4, hits 12\nboss d7 weapon3 difficulty1: damage 240 -> 160, shots 4, hits 12\nboss d7 weapon3 difficulty2: damage 160 -> 160, shots 4, hits 12\nboss d7 weapon3 difficulty3: damage 104 -> 160, shots 4, hits 12\nboss d7 weapon3 difficulty4: damage 104 -> 160, shots 4, hits 12\nboss d7 weapon3 difficulty5: damage 104 -> 160, shots 4, hits 12\nboss d7 weapon4 difficulty0: damage 1302 -> 924, shots 42, hits 42\nboss d7 weapon4 difficulty1: damage 1302 -> 462, shots 42, hits 42\nboss d7 weapon4 difficulty2: damage 882 -> 462, shots 42, hits 42\nboss d7 weapon4 difficulty3: damage 588 -> 462, shots 42, hits 42\nboss d7 weapon4 difficulty4: damage 588 -> 462, shots 42, hits 42\nboss d7 weapon4 difficulty5: damage 588 -> 462, shots 42, hits 42\nboss d7 weapon5 difficulty0: damage 1764 -> 1176, shots 42, hits 42\nboss d7 weapon5 difficulty1: damage 1764 -> 588, shots 42, hits 42\nboss d7 weapon5 difficulty2: damage 1176 -> 588, shots 42, hits 42\nboss d7 weapon5 difficulty3: damage 756 -> 588, shots 42, hits 42\nboss d7 weapon5 difficulty4: damage 756 -> 588, shots 42, hits 42\nboss d7 weapon5 difficulty5: damage 756 -> 588, shots 42, hits 42\nboss d8 weapon2 difficulty0: damage 135 -> 180, shots 9, hits 9\nboss d8 weapon2 difficulty1: damage 135 -> 90, shots 9, hits 9\nboss d8 weapon2 difficulty2: damage 90 -> 90, shots 9, hits 9\nboss d8 weapon2 difficulty3: damage 54 -> 90, shots 9, hits 9\nboss d8 weapon2 difficulty4: damage 54 -> 90, shots 9, hits 9\nboss d8 weapon2 difficulty5: damage 54 -> 90, shots 9, hits 9\nboss d8 weapon3 difficulty0: damage 240 -> 320, shots 4, hits 12\nboss d8 weapon3 difficulty1: damage 240 -> 160, shots 4, hits 12\nboss d8 weapon3 difficulty2: damage 160 -> 160, shots 4, hits 12\nboss d8 weapon3 difficulty3: damage 104 -> 160, shots 4, hits 12\nboss d8 weapon3 difficulty4: damage 104 -> 160, shots 4, hits 12\nboss d8 weapon3 difficulty5: damage 104 -> 160, shots 4, hits 12\nboss d8 weapon4 difficulty0: damage 1302 -> 924, shots 42, hits 42\nboss d8 weapon4 difficulty1: damage 1302 -> 462, shots 42, hits 42\nboss d8 weapon4 difficulty2: damage 882 -> 462, shots 42, hits 42\nboss d8 weapon4 difficulty3: damage 588 -> 462, shots 42, hits 42\nboss d8 weapon4 difficulty4: damage 588 -> 462, shots 42, hits 42\nboss d8 weapon4 difficulty5: damage 588 -> 462, shots 42, hits 42\nboss d8 weapon5 difficulty0: damage 1764 -> 1176, shots 42, hits 42\nboss d8 weapon5 difficulty1: damage 1764 -> 588, shots 42, hits 42\nboss d8 weapon5 difficulty2: damage 1176 -> 588, shots 42, hits 42\nboss d8 weapon5 difficulty3: damage 756 -> 588, shots 42, hits 42\nboss d8 weapon5 difficulty4: damage 756 -> 588, shots 42, hits 42\nboss d8 weapon5 difficulty5: damage 756 -> 588, shots 42, hits 42\nCD difficulty0 observer0: moved 92 ticks, first contact 93\nCD difficulty0 observer1: moved 92 ticks, first contact 93\nlive difficulty0 boss0: both observers match; first summon 0\nCD difficulty1 observer0: moved 92 ticks, first contact 93\nCD difficulty1 observer1: moved 92 ticks, first contact 93\nlive difficulty1 boss0: both observers match; first summon 0\nCD difficulty2 observer0: moved 92 ticks, first contact 93\nCD difficulty2 observer1: moved 92 ticks, first contact 93\nlive difficulty2 boss0: both observers match; first summon 0\nCD difficulty3 observer0: moved 73 ticks, first contact 74\nCD difficulty3 observer1: moved 73 ticks, first contact 74\nlive difficulty3 boss0: both observers match; first summon 0\nCD difficulty4 observer0: moved 73 ticks, first contact 74\nCD difficulty4 observer1: moved 73 ticks, first contact 74\nlive difficulty4 boss0: both observers match; first summon 0\nCD difficulty5 observer0: moved 73 ticks, first contact 74\nCD difficulty5 observer1: moved 73 ticks, first contact 74\nlive difficulty5 boss0: both observers match; first summon 0\nlive difficulty0 boss1: both observers match; first summon 788\nlive difficulty1 boss1: both observers match; first summon 788\nlive difficulty2 boss1: both observers match; first summon 788\nlive difficulty3 boss1: both observers match; first summon 646\nlive difficulty4 boss1: both observers match; first summon 646\nlive difficulty5 boss1: both observers match; first summon 646\nlive difficulty0 boss1: both observers match; first summon 948\nlive difficulty1 boss1: both observers match; first summon 948\nlive difficulty2 boss1: both observers match; first summon 948\nlive difficulty3 boss1: both observers match; first summon 760\nlive difficulty4 boss1: both observers match; first summon 760\nlive difficulty5 boss1: both observers match; first summon 760\nPASS alternate enemy balance: 4378353 checks; legacy/new descriptors, real hitscan cadence/damage, both bosses/phases/deaths,6 difficulties, observer agreement, host isolation and lifecycle\n"
+    }
+  },
+  "protected_inputs_unchanged": 525,
+  "prior_archives_unchanged": {
+    "classic-impact-tuning-2026-12-26": 108,
+    "mod-work-progress-2026-12-26": 3250
+  },
+  "previous_impulses": {
+    "blast": {
+      "result": "pass",
+      "unchanged_measurements": 10
+    },
+    "werebull": {
+      "result": "pass",
+      "unchanged_measurements": 1
+    }
+  },
+  "reference_impulse": {
+    "reference_enemy_radius": 32,
+    "reference_enemy_height": 120,
+    "original_center_damage": 40,
+    "original_speed_units_per_tick": 24,
+    "enhanced_all_pellets_damage": 70,
+    "enhanced_speed_units_per_tick": 42,
+    "single_pellet_damage": 5,
+    "single_pellet_speed_units_per_tick": 3,
+    "maximum_component_units_per_tick": 96
+  },
+  "limitations": [
+    "New gameplay requires updated co-op peers; old descriptors retain old behavior.",
+    "Controlled gameplay fixtures, not physical display/LAN/listening or whole-campaign acceptance.",
+    "Component ASan/UBSan/leak checks only; no full-engine sanitizer or new FPS claim."
+  ]
+}

@@ -15,7 +15,7 @@ static int ready(const SsaEnemyQueries *q) {
 static int ordered(const SsaEnemyQueries *q,SsaEntity **out) {
     const SsaScriptSpawn *s=q->spawn;
     unsigned i,j,slot,n=s->pool.active_count;
-    if (n>100 || n!=s->world->entity_count) return -1;
+    if (n>100 || n+s->scenery_count!=s->world->entity_count) return -1;
     for (i=0;i<n;++i) {
         slot=s->pool.active_slots[i];
         if (slot>=100 || !s->pool.occupied[slot] || s->pool.positions[slot]!=i) return -1;
@@ -73,6 +73,7 @@ int ssa_enemy_queries_init(SsaEnemyQueries *q,SsaScriptSpawn *s,const SsaMathTab
         !s->world || s->updating || !m || count!=s->reserved || count>100 ||
         (count && !reserved)) return -1;
     if (ssa_enemy_ray_init(&q->ray,s->level->map)<0) return -1;
+    q->path.wide_coordinates=s->level->map->wide_coordinates;
     q->spawn=s; q->math=m; q->reserved_count=(unsigned)count;
     for (i=0;i<count;++i) q->reserved[i]=reserved[i];
     if (!ready(q) || ordered(q,entities)<0) {

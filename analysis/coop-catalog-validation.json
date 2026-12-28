@@ -1,0 +1,84 @@
+{
+  "result": "partial",
+  "requested_goal_complete": false,
+  "loaded_custom_campaigns": "pass",
+  "base_campaigns": "pending user choice: original behavior or explicitly adapted remakes; entries are not playable",
+  "date": "2026-12-23",
+  "evidence": {
+    "catalog-checks-01": {
+      "path": "build/coop-catalog-2026-12-23/catalog-checks-01/validation.json",
+      "sha256": "19ca517476103a11b7734c6e0c982cd12f4d399d0c1cc50fbeeb8d8c9654efa2"
+    },
+    "regression-01": {
+      "path": "build/coop-catalog-2026-12-23/regression-01/validation.json",
+      "sha256": "b4c8499687635abe280b1efd0327937378e0c445ecc8a9c2f1ed433199b4cc96"
+    },
+    "sanitizer-01": {
+      "path": "build/coop-catalog-2026-12-23/sanitizer-01/validation.json",
+      "sha256": "daee0850767adcde4449c63e57cbf0e980a062877c01f76fb32ae3f8e85f4e5c"
+    },
+    "finish-checks-01": {
+      "path": "build/coop-catalog-2026-12-23/finish-checks-01/validation.json",
+      "sha256": "3e57db09a74975c8c59f40ac10f85fe34a725d51f82b40d39f473e55cbd2d337"
+    }
+  },
+  "source_sha256": {
+    "src/coop_agreement.c": "5afa292887ebcaa2869b35e73f9436f4fa6a13d7e66295a6bdb9ee45661b73b9",
+    "src/coop_checked.c": "f94f44b4b02e69db1c885d6a15d312583638f36d1d87b3f340ddcb0459d63267",
+    "src/coop_preview.c": "29c894b1df72c3de3e45f9bd936577f3d74578ce831145ee69515c4670e448f1",
+    "src/coop_session.c": "2bb54ba22c2c10dee91bfb916b858e8a4624009a3dbcbd2b2703d8bbda11cec8",
+    "src/menu_multiplayer.inc": "d2aab1787aba2cd63c5d7b6f2bbca8f2f348c0cc30a487b75a4469020276bdc2",
+    "include/ssa/coop_preview.h": "09b87b7cdbe0a8b57cea136b331f0ce90363efb9c5d907705c8127f4df8b538b",
+    "include/ssa/coop_session.h": "a29be78d9682a6a161fc137fe33cab43bb5640973f86443b7174e67ef848fae5",
+    "include/ssa/menu.h": "7e2e19b396f29b2524a731f093ba80c73c27e9fbd76f2ae671e69a5698e66302",
+    "include/ssa/mod_browser.h": "64656b6ae85deede031fcf0ffe0331dba18ce9eb1a0f2721ebb5e571bcb387d2",
+    "platform/win32/game.c": "15634137356186e1be422217966cfdf2f8397de22306be15e129adebb93bdc8c",
+    "platform/win32/game_coop.inc": "d138971c4b78548b3c57bc2ac10af0abfebf2ebe0705156aa30d6e4182c7d735",
+    "platform/win32/game_mod_browser.inc": "e7e2eb5641f9acdb32ac019f26f7ead960e1384319dd8d849fbef7f921c3af76",
+    "platform/win32/game_screens.inc": "8a660e8751c1395ae4b7f15523aef508e725aeba516ebfd1a0bb39923601ffb7",
+    "tests/test_coop_frontend.c": "19e7564731d311feb0d14225db912800dc4477d3f4245848b5871f74d01d95a3",
+    "tests/test_menu_multiplayer.c": "7cd893b8eb10f50c92d196897197f1ca0211ea0549c270ace80c696befba1ff0",
+    "tests/coop_acceptance/peer.c": "b2fdc6a0b744b419f02da3d956e70e172e6e45ae47640373e2bab1cfd560fafa",
+    "src/coop_catalog_package.inc": "43c9a4413526d26aecbd686a9a2c6dacdc292de236a8d428a81151d0776c5b34",
+    "platform/win32/game_coop_catalog.inc": "2aeca51387ca60b250f8bd034e7c147962e2e5c95be0d985a27e3132cf77b77a",
+    "tests/test_coop_catalog.c": "17a7cab86083afe53187cdca53582cd91e5c64c489f841149f595cf8d9d9374d",
+    "CMakeLists.txt": "92bf5e747a32e3b8f277b82c5bb3768f656dab56b7f9033e63cd35996857318e",
+    "AGENTS.md": "4318273ff023385dcf990f5ee956c2dd1c4829da400c9b0eb585b95e7e9e6070"
+  },
+  "binaries": {
+    "build/native-windows/Release/ssa_native_game.exe": "1443565ddd64403f5393757637220706599396a785512b770a2c93d2b84c35a9",
+    "build/native-windows/Release/ssa_coop_catalog_check.exe": "c03b4c103544ad3eba1daf529b55f18b212813c675a71ed9fc54a729489dd4c2",
+    "build/native-windows/Release/ssa_coop_frontend_check.exe": "6b9e25268b622b8831b0ca2178fff8aa20197aa4ea1f1ec7d6df6f315abfee44",
+    "build/native-windows/Release/ssa_menu_multiplayer_check.exe": "d26a9b57da22869a35a465d6a04795abd3ad708b6e98eeeba0b01c1b14385b5e",
+    "build/coop-acceptance/native/Release/ssa_coop_acceptance.exe": "0ea7900fe625d1d5e64e256e2e3fcb25367313aaaf2cf545477aad6640426e0c",
+    "build/coop-catalog-2026-12-23/no-vulkan/Release/ssa_native_game.exe": "d06eefaa0e1856d46c77935641f3e39aba9d76ccafce13447ae279263a47cb30",
+    "build/coop-catalog-2026-12-23/no-vulkan/Release/ssa_coop_catalog_check.exe": "5a3545cfa90b3feb7533e6d91893d5ad6389c13d182a6990cd8b3174984daf27",
+    "build/coop-catalog-2026-12-23/no-vulkan/Release/ssa_coop_frontend_check.exe": "dfbf92bf68ea2998fabdce1a59200159abdfbbcad270f7aea51958048ec7b4ed"
+  },
+  "before_snapshots_preserved": 953,
+  "protected_inputs_unchanged": 524,
+  "historical_artifacts_unchanged": 756,
+  "tests": {
+    "native_package_checks_per_build": 540,
+    "sanitizer_component_checks": 540,
+    "ctests": 38,
+    "multiplayer_renderer_cases": 8,
+    "campaign_teams": 6,
+    "campaign_processes": 44,
+    "campaign_ticks_each": 3208,
+    "selected_level": true,
+    "loaded_karnak_rosters": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "disabled_guest_content": true
+  },
+  "late_changes": "After regression-01, clarified the unavailable-base message and added a disabled-content frontend regression. finish-checks-01 rebuilds main/all, no-Vulkan and isolated acceptance and reruns both package/frontend variants.",
+  "limitations": [
+    "Base Egypt/Rome co-op playback is not implemented.",
+    "All maps must fit the selected roster.",
+    "No full-engine sanitizer, physical display/LAN/listening or new FPS claim."
+  ]
+}

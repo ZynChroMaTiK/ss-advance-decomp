@@ -1,0 +1,48 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+layout(std430,binding=0) buffer Frame {uint pixels[];};
+layout(std430,binding=1) readonly buffer Overlay {uint data[];};
+layout(push_constant) uniform View {uint width,height,tilesX,shadows,binOffset,listOffset,fadeGain,fadeScale,fadeBias;} view;
+uint blend(uint a,uint b,uint alpha) {
+    uint value=b&0xff000000u;
+    for(uint shift=0;shift<24;shift+=8)
+        value|=((((a>>shift)&255u)*alpha+((b>>shift)&255u)*(255u-alpha)+127u)/255u)<<shift;
+    return value;
+}
+void main() {
+    uvec2 p=gl_GlobalInvocationID.xy;
+    if(p.x>=view.width || p.y>=view.height)return;
+    uint begin=0u,end=0u;
+    if(view.listOffset!=0xffffffffu){
+        uint bin=view.binOffset+2u*((p.y>>5)*view.tilesX+(p.x>>5));
+        begin=data[bin];end=begin+data[bin+1u];
+    }
+    // Empty HUD bins leave the resident pixel untouched. Shadows and fades
+    // still visit the whole frame; no sample survives from an earlier frame.
+    if(view.shadows==0u && view.fadeScale==0u && begin==end)return;
+    uint at=p.y*view.width+p.x,value=pixels[at];
+    if(view.shadows!=0u && (value>>24)!=0u)value=blend(0u,value, value>>24)&0xffffffu;
+    if(view.listOffset==0xffffffffu){pixels[at]=value;return;}
+    for(uint item=begin;item<end;++item){
+        uint rect=8u*data[view.listOffset+item];
+        if(p.x<data[rect] || p.y<data[rect+1u] || p.x>=data[rect+2u] || p.y>=data[rect+3u])continue;
+        uint color=data[rect+4u],mode=data[rect+5u];
+        if(mode==0u)value=color;
+        else if(mode==1u){
+            uint next=value&0xff000000u;
+            for(uint shift=0;shift<24;shift+=8)next|=((((value>>shift)&255u)*45u+50u)/100u)<<shift;
+            value=next;
+        }else if(mode==258u){
+            bool dossier=color==1u;
+            uint l=(77u*((value>>16)&255u)+150u*((value>>8)&255u)+29u*(value&255u)+(dossier?128u:0u))>>8;
+            value=((l*18u/100u)<<16)|((l*(dossier?48u:40u)/100u)<<8)|(l*(dossier?25u:22u)/100u);
+        }else value=blend(color,value,mode-2u);
+    }
+    if(view.fadeScale!=0u){
+        uint faded=0u;
+        for(uint shift=0;shift<24;shift+=8)
+            faded|=(( ((value>>shift)&255u)*view.fadeGain+view.fadeBias)/view.fadeScale)<<shift;
+        value=faded;
+    }
+    pixels[at]=value;
+}

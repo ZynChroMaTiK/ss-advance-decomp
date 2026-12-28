@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-05",
+  "result": "pass",
+  "native": "original XM ownership, layering, mixer, lifecycle and fallback",
+  "malformed_packages": 10,
+  "maximum_24_tracks": true,
+  "frontend_smoke_launches": 2,
+  "threaded_frontend": "layer order, toggles, fallback, custom entry/retry/return, direct combined and decoder ownership",
+  "installed_mods_changed": false
+}

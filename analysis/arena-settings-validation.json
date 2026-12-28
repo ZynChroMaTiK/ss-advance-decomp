@@ -1,0 +1,25 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry16 partial: arena settings, compile and solo play actions delivered",
+  "source_tests": 9,
+  "real_slade": {
+    "arena-editor-result.txt": "PASS: arena schedule choice, read-only identity/counts, invalid schedule rejection, folder/GRO save/reopen, stale rejection, compile and native source play\n",
+    "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-46624\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-46624\n\n\nEditable GRO open/save/reopen: PASS\n"
+  },
+  "native": "PASS 2 edited arena exports: native admission, exact starts, 360-tick viewpoint agreement, Original/Software/Vulkan, no campaign controls",
+  "native_exports": 2,
+  "native_source_playtests": 2,
+  "playtest_ticks": 360,
+  "only_selected_map_definition_changed": true,
+  "folder_gro_exports_identical": true,
+  "no_saves": true,
+  "backend_files": 54,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\slade-ssa\\bin\\Release\\SLADE-SSA.exe": "8dddda8365ab67de308759cbb3d6a77d8b039b31b166d52e5e1e013d73daadcd",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "e0bb345a7095c660a0adeaf6297105fbab57cbeda1178d30831a3f0bc17e54f9",
+    "build\\native-windows\\Release\\ssa_arena_editors_check.exe": "a598589e9eef1d32f4dd01c6d29a242089d80d1850e1220b7309a15be04dc26c"
+  },
+  "limitations": "Original schedules only; no arena reload, new gameplay or runtime format. Play Arena is a solo test session and holds editing until game exit. Browser discovery, runtime arena packages and co-op remain pending."
+}

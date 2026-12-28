@@ -1,0 +1,125 @@
+{
+  "result": "pass",
+  "scope": "dry stain artwork and Heritage builder defaults",
+  "noise_edges_water_unchanged": true,
+  "layout_and_bank_tables_unchanged": true,
+  "two_pixel_ports_unchanged": true,
+  "unchanged_heritage_members": 3833,
+  "native_surfaces": {
+    "result": "pass",
+    "checks": 47756268,
+    "draws": 61,
+    "software_changed_pixels": 5071,
+    "renderers": 2,
+    "pitch_views": 3
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 15406761,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5442000,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "no_vulkan_exact_images": 30,
+  "component_sanitizers": {
+    "result": "pass",
+    "checks": {
+      "assets": {
+        "exit_code": 0,
+        "stdout": "Layout bridges phase 0: 7347\nLayout bridges phase 1: 7367\nLayout bridges phase 2: 7430\nLayout bridges phase 3: 7526\nLayout bridges phase 4: 7604\nLayout bridges phase 5: 7557\nLayout bridges phase 6: 7359\nLayout bridges phase 7: 7194\nPASS 9 shared decal sheets and4 legacy aliases: dimensions, inks, empty tiles, sampling and shared-default isolation\n",
+        "stderr": ""
+      },
+      "surfaces": {
+        "exit_code": 0,
+        "stdout": "{\"result\":\"pass\",\"checks\":47756268,\"draws\":61,\"software_changed_pixels\":5071,\"renderers\":2,\"pitch_views\":3}\n",
+        "stderr": ""
+      }
+    },
+    "exact_windows_parity": true,
+    "scope": "surface and decal components only"
+  },
+  "adapter": {
+    "result": "pass",
+    "sheets": 9,
+    "rejectedPackages": 10,
+    "undefinedSourceInkRejected": true,
+    "bundledDefaultsMatchNative": true,
+    "native": "PASS original graphics: 224 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+    "stainTiles": 15,
+    "sharedFloorCeiling": true,
+    "legacySourceAliasPrecedence": true,
+    "legacySourceConvertedWithoutModification": true,
+    "legacyEdgeDepthConverted": true,
+    "legacyNative": "PASS original graphics: 3145900 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+  },
+  "builder": {
+    "result": "pass",
+    "dry_sheets_match_defaults": 4,
+    "unchanged_other_sheet_cases": 20
+  },
+  "installed_cache": {
+    "heritage": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\heritage-graphics\\0e63739e4b40d370d12e1451a3835f2654e7ad0a3298a22e315a0a05d522b9f6\\content.bin",
+      "kind": "graphics",
+      "level": 0,
+      "cacheHit": true,
+      "key": "0e63739e4b40d370d12e1451a3835f2654e7ad0a3298a22e315a0a05d522b9f6",
+      "artifacts": {
+        "hits": 0,
+        "misses": 0,
+        "pruned": 0,
+        "mapHits": 0,
+        "mapMisses": 0,
+        "materialHits": 0,
+        "materialMisses": 0,
+        "imageHits": 0,
+        "imageMisses": 0,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 0,
+        "spriteMisses": 0,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "heritage_seconds": 0.5254808999889065,
+    "karnak": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\karnak-advance\\0b7d99579143faf4ae3aa3956979625af599b358c6a8b337d5b1a681fd9c07ce\\content.bin",
+      "kind": "campaign",
+      "level": 0,
+      "cacheHit": false,
+      "key": "0b7d99579143faf4ae3aa3956979625af599b358c6a8b337d5b1a681fd9c07ce",
+      "artifacts": {
+        "hits": 393,
+        "misses": 320,
+        "pruned": 198,
+        "mapHits": 0,
+        "mapMisses": 1,
+        "materialHits": 104,
+        "materialMisses": 52,
+        "imageHits": 197,
+        "imageMisses": 122,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 90,
+        "spriteMisses": 144,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 2,
+        "xmMisses": 1,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "karnak_seconds": 28.934101099992404
+  },
+  "evidence": "build\\surface-stains-2026-12-26",
+  "limitations": "No physical display, whole-engine sanitizer, multiplayer campaign or FPS claim. Finite tiles still repeat at long distances."
+}

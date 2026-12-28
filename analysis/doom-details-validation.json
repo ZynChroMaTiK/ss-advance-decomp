@@ -1,0 +1,150 @@
+{
+  "result": "pass",
+  "maps": [
+    {
+      "map": "E1M1",
+      "sky_height_boundaries": [
+        54,
+        55,
+        59,
+        157,
+        163,
+        219,
+        223,
+        226
+      ],
+      "decorations": 33,
+      "fences": 7,
+      "sky_cells": 21,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M2",
+      "sky_height_boundaries": [
+        19,
+        29,
+        44,
+        45,
+        49,
+        366,
+        370,
+        380,
+        1076,
+        1084
+      ],
+      "decorations": 52,
+      "fences": 0,
+      "sky_cells": 30,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M3",
+      "sky_height_boundaries": [
+        342,
+        715,
+        716,
+        719
+      ],
+      "decorations": 60,
+      "fences": 14,
+      "sky_cells": 33,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M9",
+      "sky_height_boundaries": [
+        199,
+        346,
+        378,
+        383,
+        447,
+        449,
+        450,
+        452,
+        454,
+        455,
+        458,
+        459,
+        462,
+        463,
+        465,
+        467
+      ],
+      "decorations": 39,
+      "fences": 5,
+      "sky_cells": 70,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M4",
+      "sky_height_boundaries": [],
+      "decorations": 57,
+      "fences": 3,
+      "sky_cells": 1,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M5",
+      "sky_height_boundaries": [
+        0,
+        1,
+        8,
+        9,
+        27,
+        610,
+        613,
+        614
+      ],
+      "decorations": 30,
+      "fences": 0,
+      "sky_cells": 25,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M6",
+      "sky_height_boundaries": [
+        264,
+        266,
+        267,
+        420,
+        423,
+        434,
+        952,
+        957,
+        963
+      ],
+      "decorations": 37,
+      "fences": 17,
+      "sky_cells": 50,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M7",
+      "sky_height_boundaries": [
+        274,
+        744,
+        763,
+        764,
+        766
+      ],
+      "decorations": 36,
+      "fences": 0,
+      "sky_cells": 15,
+      "sky_flags_match_wad": true
+    },
+    {
+      "map": "E1M8",
+      "sky_height_boundaries": [
+        123,
+        124,
+        125
+      ],
+      "decorations": 34,
+      "fences": 0,
+      "sky_cells": 63,
+      "sky_flags_match_wad": true
+    }
+  ],
+  "music_byte_identical": true,
+  "full_playthrough": false
+}

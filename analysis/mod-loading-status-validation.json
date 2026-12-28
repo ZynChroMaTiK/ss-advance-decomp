@@ -1,0 +1,39 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "python_checks": 20,
+  "linux_callback_checks": 3,
+  "focused_ctests": 37,
+  "native_fixtures": {
+    "main": "pass",
+    "no_vulkan": "pass"
+  },
+  "actual_installed_startup": [
+    {
+      "case": "cold",
+      "seconds": 98.66774759997497,
+      "returncode": 0
+    },
+    {
+      "case": "warm",
+      "seconds": 6.982849099993473,
+      "returncode": 0
+    }
+  ],
+  "unchanged_packages": {
+    "(0, 3)": "9e46ef9b6893b5da5d8cb0e5965a461ff51494b01c8aa292ae2fed704ed3b2a0",
+    "(1, 1)": "65df6c56bb74b4767c8c80ddd6640d81462c60d38b07f37cdf22877863ad547b"
+  },
+  "protected_files_unchanged": 524,
+  "progress_record": {
+    "current": "SSAPRG02",
+    "legacy_read": "SSAPRG01",
+    "counter_interval_seconds": 0.2
+  },
+  "capture": "build/mod-loading-status-2026-12-23/loading-detail.bmp",
+  "limitations": [
+    "Hidden-window captures; no physical display or listening claim.",
+    "Startup timings are local observations, not controlled paired benchmarks."
+  ],
+  "prior_evidence_files_unchanged": 85
+}

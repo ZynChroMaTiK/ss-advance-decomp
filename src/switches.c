@@ -91,7 +91,7 @@ int ssa_switch_activate(SsaSwitches *s,unsigned line,const SsaSwitchOps *ops) {
     if (i==s->count) return -1;
     e=&s->entries[i];
     if (e->flags&1) return 0;
-    s->updating=1; e->flags|=1; put16(sd+6,e->on_texture);
+    s->updating=1; e->flags|=1; put16(sd+((e->flags&SSA_SWITCH_LOWER_WALL)?8:6),e->on_texture);
     result=ops->enqueue(ops->context,e->trigger);
     if (result>=0) result=ops->sound(ops->context,41);
     s->updating=0;

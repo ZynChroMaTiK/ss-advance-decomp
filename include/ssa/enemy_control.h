@@ -18,6 +18,8 @@ typedef struct SsaEnemyControlGame {
     int32_t player_x, player_y;
     uint16_t attack_period[12]; /* 0844BFD8, stride eight; original low halfword */
     unsigned prion_targets; /* PC: allow firing at the selected converted enemy. Default off. */
+    unsigned contact_player_knockback; /* Private co-op: push the contacted player, not the pursuit target. */
+    unsigned turn_percent;uint32_t frame_counter; /* Transient optional SE1 rotation. */
 } SsaEnemyControlGame;
 typedef enum SsaEnemyControlEventKind {
     SSA_ENEMY_CONTROL_ANIMATION,

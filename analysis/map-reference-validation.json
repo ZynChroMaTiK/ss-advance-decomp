@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-06",
+  "result": "pass",
+  "scope": "retained roadmap entry 9: automatic map reference retargeting",
+  "python": {
+    "tests": 77,
+    "failures": 0,
+    "errors": 0,
+    "modules": [
+      "test_authoring",
+      "test_regressions",
+      "test_map_compiler",
+      "test_architecture",
+      "test_extended_movers",
+      "test_source_mod",
+      "test_asset_cache",
+      "test_map_references",
+      "test_custom_switches",
+      "test_room_compiler"
+    ],
+    "additionalImportPublicationTests": 3,
+    "total": 80,
+    "log": "build/map-reference-python.log"
+  },
+  "native": {
+    "selfTest": {
+      "returncode": 0,
+      "output": "PASS: SSA configuration, native indexed save/load, all indices, duplicate colors, opaque/masked zero, partial-alpha and palette-change rejection\n"
+    },
+    "integration": {
+      "returncode": 0,
+      "output": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-31188\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-31188\n\n\nEditable GRO open/save/reopen: PASS\n"
+    },
+    "log": "build/map-reference-native-results.json",
+    "coverage": [
+      "folder and GRO map saves",
+      "legacy numeric migration",
+      "property paste identity preservation",
+      "real clipboard architecture copy/paste",
+      "wall split",
+      "sector divider drawing",
+      "sector join alias inheritance",
+      "native editor undo/redo with geometry rebuild",
+      "removed-reference save rejection with unchanged map/definition bytes",
+      "GRO save and unpack/reopen"
+    ]
+  },
+  "builds": {
+    "slade": "build/map-reference-build.log",
+    "windowsGameAndBackend": "build/map-reference-native-build.log",
+    "canonicalPatchReverseCheck": "pass",
+    "packagedBackendMatchesSource": {
+      "build\\slade-ssa\\bin\\Release\\ssa": true,
+      "build\\native-windows\\Release\\mod-tools": true
+    }
+  },
+  "compilerChecks": [
+    "numeric/stable/alias byte equivalence",
+    "sector reordering",
+    "switch alias material and gameplay resolution",
+    "numeric-only legacy compiler tables",
+    "multi-definition source references",
+    "nonstandard definition filename",
+    "alias limits/Unicode/global collisions",
+    "conflicting control merges",
+    "malformed/truncated/duplicate/trailing IPC",
+    "invalid IPC preserves previous output",
+    "legacy room metadata compatibility"
+  ],
+  "publicationRepair": {
+    "reason": "Observed transient Windows access-denied directory publication during native GRO roundtrip",
+    "policy": "At most five rename attempts for Windows errors 5/32, 750 ms total delay; abort if destination appears; no retry for unrelated errors",
+    "tests": [
+      "transient recovery",
+      "bounded exhaustion",
+      "concurrent destination preservation",
+      "unrelated error propagation"
+    ]
+  },
+  "limits": [
+    "No full campaign playthrough",
+    "No exhaustive upstream editor-action coverage",
+    "No installed mods, ROM or saves changed",
+    "Nine of eighteen retained features delivered; remaining work and showcase pending"
+  ],
+  "hashes": {
+    "map_references.py": "d1190c2cbea0e8a6b966c9f6303ab7566c9afb5e27cafcb9eb29a0370b64546f",
+    "map_source.py": "89325d851e9bac5179aff1aa9b2e7d2dc46c8a18df7c60d47bbbaa475089df71",
+    "map_compiler.py": "f661465b5e219cd0c3ddc0894f141e630885f6baf96e46ec335236e4648c9997",
+    "gameplay_compiler.py": "38a72dee27c2ae2c4f310fd8ad078d48985cdb0718807952088a208898a55057",
+    "room_compiler.py": "b331fc9c0a0c10e6bdaa0622469604e5220e0724d36f044e70cc3f59a35a1713",
+    "ssa_tool.py": "2e4591dd6aae6992f82390909ad2fc437864b1e254ca3755aac2935f1302af68"
+  }
+}

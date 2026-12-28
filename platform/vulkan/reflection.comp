@@ -1,0 +1,38 @@
+#version 450
+layout(local_size_x=8,local_size_y=8) in;
+// Input: reflected BGRA, float2 depth/code samples, destination BGRA, liquid mask, RGB555 palette (bit16: lava).
+// Output: composed destination BGRA and two counters. Reflected pixels remain
+// GPU-private; callers needing CPU overlays use the ordinary scene finish.
+layout(std430,binding=0) readonly buffer Inputs {uint src[];};
+layout(std430,binding=1) buffer Outputs {uint dst[];};
+layout(push_constant) uniform View {uint width,height,first,end,key,shadows,stride;} view;
+shared uint actors,walls;
+void main(){
+    if(gl_LocalInvocationIndex==0u){actors=0u;walls=0u;}barrier();
+    uint x=gl_GlobalInvocationID.x,y=gl_GlobalInvocationID.y+view.first,n=view.stride;
+    if(x<view.width && y<view.end){
+        uint at=y*view.width+x,to=(view.height-1u-y)*view.width+x;
+        uint color=src[at],code=uint(uintBitsToFloat(src[n+at*2u+1u]));
+        if((code&2048u)!=0u)atomicAdd(actors,1u);
+        if((code&6144u)==4096u)atomicAdd(walls,1u);
+        if(view.shadows!=0u && (color>>24)!=0u){
+            uint strength=255u-(color>>24),resolved=0u;
+            for(uint c=0u;c<24u;c+=8u)resolved|=((((color>>c)&255u)*strength+127u)/255u)<<c;
+            color=resolved;
+        }
+        uint result=src[3u*n+to],mask=src[4u*n+to],fade=mask>>24;
+        if(fade!=0u && (mask&65535u)==view.key){
+            uint base=src[5u*n+((mask>>16)&255u)],blend=0u;
+            uint divisor=(base&65536u)!=0u?1275u:510u; //20% lava,50% water.
+            for(uint c=0u;c<3u;++c){
+                uint a=(base>>(c*5u))&31u,b=(color>>(19u-c*8u))&31u;
+                uint value=(a*(divisor-fade)+b*fade+divisor/2u)/divisor;
+                blend|=((value<<3u)|(value>>2u))<<(16u-c*8u);
+            }
+            result=blend|(result&0xff000000u);
+        }
+        dst[to]=result;
+    }
+    barrier();
+    if(gl_LocalInvocationIndex==0u){atomicAdd(dst[n],actors);atomicAdd(dst[n+1u],walls);}
+}

@@ -29,6 +29,6 @@ void ssa_test_audio_volume(const uint8_t *rom,const int *in,unsigned *out){
     a.rom=rom;a.rom_size=0x800000;a.sample_rate=24000;
     t->volume=(unsigned)in[0];t->pan=(unsigned)in[1];
     v.velocity=(unsigned)in[2];v.instrument_pan=in[3];v.envelope_level=(unsigned)in[4];v.length=1;
-    voice_volume(&a,&v,0,out,out+1);out[2]=psg_goal(&a,&v);
+    voice_volume(&a,&v,out,out+1);out[2]=psg_goal(&a,&v);
     (void)sample(&a,&v,&l,&r);out[3]=(unsigned)(l*256);out[4]=(unsigned)(r*256);
 }

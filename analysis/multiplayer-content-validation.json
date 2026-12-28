@@ -1,0 +1,73 @@
+{
+  "result": "pass",
+  "scope": "strict opt-in original-arena replacement packs; custom arenas/co-op remain pending",
+  "network": "PASS full 256-bit content/capability agreement; version/mode/reserved validation; forged/missing proof; stock isolation; idle lobby admission; reliable 1/4/16-player matches and lobbies",
+  "consumer": "PASS matched package identity/repacked ZIP; native original-only rejection; four arenas; graphics/shirt refresh; Original/Software/Vulkan; threaded XM/PCM; stock isolation; synchronized gameplay; live reload excluded\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU",
+  "separate_process_sessions": [
+    {
+      "name": "source-and-runtime",
+      "arena": 0,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "host_ready_seconds": 4.331,
+      "logs": [
+        "build/multiplayer-content/source-and-runtime-0.log",
+        "build/multiplayer-content/source-and-runtime-1.log"
+      ]
+    },
+    {
+      "name": "gro-and-runtime",
+      "arena": 3,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "host_ready_seconds": 0.928,
+      "logs": [
+        "build/multiplayer-content/gro-and-runtime-0.log",
+        "build/multiplayer-content/gro-and-runtime-1.log"
+      ]
+    },
+    {
+      "name": "different-release",
+      "arena": 0,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ],
+      "host_ready_seconds": 0.548,
+      "logs": [
+        "build/multiplayer-content/different-release-0.log",
+        "build/multiplayer-content/different-release-1.log"
+      ]
+    },
+    {
+      "name": "different-pcm",
+      "arena": 0,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ],
+      "host_ready_seconds": 0.689,
+      "logs": [
+        "build/multiplayer-content/different-pcm-0.log",
+        "build/multiplayer-content/different-pcm-1.log"
+      ]
+    }
+  ],
+  "campaign_rejected": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "ssa_multiplayer_content_check.exe": "2c7c366b5710580eb80820d20fc526a375ceb3dab60331cf8de9e137e6b605d7",
+    "ssa_multiplayer_content_win32_check.exe": "9dce627fe789ba20067360871135880ffd1bba5aa40e48fb24f3b635698be8e3"
+  },
+  "limitations": "Local UDP tests, not a physical LAN/Internet test or authentication. No download, arbitrary mod stack, custom arenas or co-op."
+}

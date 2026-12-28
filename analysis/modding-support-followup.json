@@ -1,0 +1,295 @@
+{
+  "scope": "modding contract, authoring tools and runtime boundaries",
+  "timestamp_utc": "2026-10-24T11:29:01Z",
+  "baseline_test_exit_code": 0,
+  "baseline_test_log": "test_reject_unsupported_and_invalid_references (test_authoring.MapTests.test_reject_unsupported_and_invalid_references) ... ok\ntest_zip_interchange_roundtrip (test_authoring.MapTests.test_zip_interchange_roundtrip) ... ok\ntest_all_filters (test_authoring.PNGTests.test_all_filters) ... ok\ntest_all_indices_duplicate_colors_and_mask_policy (test_authoring.PNGTests.test_all_indices_duplicate_colors_and_mask_policy) ... ok\ntest_profile_dimension_and_palette_limits (test_authoring.PNGTests.test_profile_dimension_and_palette_limits) ... ok\ntest_rejected_profiles_and_corruption (test_authoring.PNGTests.test_rejected_profiles_and_corruption) ... ok\ntest_duplicate_keys_and_wrong_types (test_authoring.ProjectTests.test_duplicate_keys_and_wrong_types) ... ok\ntest_every_asset_template_registers_and_has_schema (test_authoring.ProjectTests.test_every_asset_template_registers_and_has_schema) ... ok\ntest_explicit_palette_migration_preserves_indices (test_authoring.ProjectTests.test_explicit_palette_migration_preserves_indices) ... ok\ntest_map_family_and_placement_assignments (test_authoring.ProjectTests.test_map_family_and_placement_assignments) ... ok\ntest_mask_mismatch_and_palette_drift (test_authoring.ProjectTests.test_mask_mismatch_and_palette_drift) ... ok\ntest_new_project_and_resources (test_authoring.ProjectTests.test_new_project_and_resources) ... ok\ntest_no_overwrite_and_no_runtime_pack (test_authoring.ProjectTests.test_no_overwrite_and_no_runtime_pack) ... ok\ntest_registry_and_paths (test_authoring.ProjectTests.test_registry_and_paths) ... ok\ntest_reproducible_authoring_archive (test_authoring.ProjectTests.test_reproducible_authoring_archive) ... ok\ntest_wav_and_xm_headers (test_authoring.ProjectTests.test_wav_and_xm_headers) ... ok\ntest_export_preserves_nonasset_backup_and_rejects_reserved_index (test_regressions.AuditRegressions.test_export_preserves_nonasset_backup_and_rejects_reserved_index) ... ok\ntest_family_aliases_are_isolated_and_palette_updates_every_resource (test_regressions.AuditRegressions.test_family_aliases_are_isolated_and_palette_updates_every_resource) ... ok\ntest_interrupted_transaction_blocks_mutation_and_recovers (test_regressions.AuditRegressions.test_interrupted_transaction_blocks_mutation_and_recovers) ... ok\ntest_malformed_definition_numbers_and_png_return_diagnostics (test_regressions.AuditRegressions.test_malformed_definition_numbers_and_png_return_diagnostics) ... ok\ntest_manifest_capabilities_dependencies_and_overrides_reject (test_regressions.AuditRegressions.test_manifest_capabilities_dependencies_and_overrides_reject) ... ok\ntest_map_required_coordinates_proxies_and_trigger (test_regressions.AuditRegressions.test_map_required_coordinates_proxies_and_trigger) ... ok\ntest_nested_campaign_animation_and_collision_references (test_regressions.AuditRegressions.test_nested_campaign_animation_and_collision_references) ... ok\ntest_palette_preflight_failure_changes_nothing (test_regressions.AuditRegressions.test_palette_preflight_failure_changes_nothing) ... ok\ntest_palette_write_failure_rolls_back_all_files (test_regressions.AuditRegressions.test_palette_write_failure_rolls_back_all_files) ... ok\ntest_panels_illustrations_font_and_timing (test_regressions.AuditRegressions.test_panels_illustrations_font_and_timing) ... ok\ntest_positioned_stereo_sound_rejected (test_regressions.AuditRegressions.test_positioned_stereo_sound_rejected) ... ok\ntest_project_zip_rejects_traversal_before_writing (test_regressions.AuditRegressions.test_project_zip_rejects_traversal_before_writing) ... ok\ntest_project_zip_roundtrip_and_hash_failure_are_atomic (test_regressions.AuditRegressions.test_project_zip_roundtrip_and_hash_failure_are_atomic) ... ok\ntest_wrong_case_mip_and_transparency_assertion (test_regressions.AuditRegressions.test_wrong_case_mip_and_transparency_assertion) ... ok\ntest_wrong_payload_extension_rejected (test_regressions.AuditRegressions.test_wrong_payload_extension_rejected) ... ok\ntest_zip_source_rejects_wad_and_duplicate_entries (test_regressions.AuditRegressions.test_zip_source_rejects_wad_and_duplicate_entries) ... ok\ntest_embedded_mono_and_packed_pattern (test_xm.XMTests.test_embedded_mono_and_packed_pattern) ... ok\ntest_every_truncation_is_rejected (test_xm.XMTests.test_every_truncation_is_rejected) ... ok\ntest_profile_extensions_and_bad_references (test_xm.XMTests.test_profile_extensions_and_bad_references) ... ok\n\n----------------------------------------------------------------------\nRan 35 tests in 7.155s\n\nOK\n",
+  "native_tests_this_audit": "not run by this script; see slade-ssa-validation.json",
+  "previous_native_result": "pass",
+  "previous_native_timestamp": "2026-10-24T11:28:34Z",
+  "executable_matches_previous_native_report": true,
+  "observations": [
+    {
+      "case": "baseline",
+      "observed": {
+        "result": "pass",
+        "errors": [],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "manifest_unknown_and_unsupported",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "unknown manifest fields"
+        ],
+        "warnings": [],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "boolean_format_versions",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "unsupported manifest"
+        ],
+        "warnings": [],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "dangling_campaign_edges",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:campaign/test: unresolved/wrong-type map: audit:map/missing"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "missing_animation_frame",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:animation/test: unknown animation frame"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "negative_collision_bounds",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:object/test: collision dimensions must be positive: radius"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "invalid_cutscene_and_netricsa_payloads",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:cutscene/test: missing/wrong-case image: ../missing.png",
+          "audit:netricsa/test: missing/wrong-case image: missing.png"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "contradictory_transparent_index",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:material/wall: transparentIndex must be 0"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "missing_vertex_coordinate",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:map/first: missing required X/Y coordinate"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified."
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "invalid_floor_proxy",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:map/first: invalid floor/ceiling palette proxy"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified."
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "unresolved_map_trigger",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:map/first: unresolved/wrong-type map reference: audit:trigger/missing"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified."
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "fractional_timing",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "definitions/projectile/test.projectile.json: invalid type for lifetimeTicks"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "corrupt_png_deflate",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:material/wall: invalid PNG deflate stream",
+          "images/wall.png: invalid PNG deflate stream"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "nonstring_format",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "definition format must be a string: definitions/material/wall.material.json",
+          "audit:family/main: unresolved material alias"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "oversized_json_integer",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "JSON integer exceeds exact authoring range"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "wrong_case_mip_path",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:material/wall: missing/wrong-case mip payload"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "same_alias_in_separate_families",
+      "observed": {
+        "validation": {
+          "result": "pass",
+          "errors": [],
+          "warnings": [
+            "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+            "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+          ],
+          "runtimeReady": false
+        },
+        "refresh": "Refreshed editor palette and texture resources."
+      }
+    },
+    {
+      "case": "failed_palette_migration_mutates_project",
+      "observed": {
+        "migration": "Applied shared palette without changing indices. Backup: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-modding-audit-dzh7oh01\\failed_palette_migration_mutates_project.palette-backup.ssaproj",
+        "palette_changed": true,
+        "image_changed": true,
+        "resources_changed": true,
+        "backup_exists": true
+      }
+    },
+    {
+      "case": "registered_payload_omitted_from_archive",
+      "observed": {
+        "operation_rejected": "ValueError",
+        "message": "audit:material/wall: image payload must use .png"
+      }
+    },
+    {
+      "case": "registered_definition_replaced_by_generated_index",
+      "observed": {
+        "operation_rejected": "ValueError",
+        "message": "reserved authoring path: authoring-index.json\nmissing or wrong-case definition path: authoring-index.json"
+      }
+    },
+    {
+      "case": "invalid_font_glyph",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:font/test: sprite rectangle outside atlas"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    },
+    {
+      "case": "stereo_positioned_sound",
+      "observed": {
+        "result": "fail",
+        "errors": [
+          "audit:sound/test: positioned sound requires mono PCM"
+        ],
+        "warnings": [
+          "Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.",
+          "audit:map/first: UDMF interchange checked; WOD0 compilation and topology validation pending"
+        ],
+        "runtimeReady": false
+      }
+    }
+  ]
+}

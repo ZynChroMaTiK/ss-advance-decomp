@@ -1,6 +1,7 @@
 #ifndef SSA_SWITCHES_H
 #define SSA_SWITCHES_H
 #include "ssa/map_assets.h"
+#define SSA_SWITCH_LOWER_WALL 0x100u /* Native admitted stationary plinth. */
 
 typedef struct SsaSwitchEntry {
     uint16_t line;
@@ -27,7 +28,8 @@ typedef struct SsaSwitchOps {
  * Returns 0 success. Map and ROM layout must be valid for AENP. */
 int ssa_switches_init(SsaSwitches *, SsaMapAssets *, const uint8_t *rom, size_t size);
 int ssa_switches_free(SsaSwitches *);
-/* Original 1C518: first matching record, latch flag1, set front middle texture,
+/* Original 1C518: first matching record, latch flag1, set front middle texture
+ * (front lower for an admitted native SSA_SWITCH_LOWER_WALL plinth),
  * enqueue trigger then emit sound41. Already on is a no-op. Both callbacks
  * required; >=0 success/<0 failure. Previous effects remain after failure.
  * No reentry/free/pointer replacement or map layout mutation in callbacks.

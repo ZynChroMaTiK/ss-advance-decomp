@@ -13,7 +13,8 @@ typedef struct SsaWin32Midi {
     double *music_delay;unsigned delay_frames,delay_cursor;
 } SsaWin32Midi;
 SsaWin32Midi *ssa_win32_midi_open(SsaAudio *);
-void ssa_win32_midi_close(SsaWin32Midi *);
+/* 0 retains the object/device for retry; 1 frees it. NULL succeeds. */
+int ssa_win32_midi_close(SsaWin32Midi *);
 void ssa_win32_midi_volume(SsaWin32Midi *);
 /* Set outside rendering, under the audio mutex. Clears buffered music. */
 int ssa_win32_midi_set_delay(SsaWin32Midi *,unsigned milliseconds);

@@ -1,0 +1,35 @@
+{
+  "result": "pass",
+  "date": "2026-11-06",
+  "roadmap_entry_7": "partial",
+  "package-editor-result.txt": "PASS: package title/release controls, read-only ID, invalid metadata rejection, folder/GRO save/reopen and stale rejection",
+  "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-45420\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-45420\n\n\nEditable GRO open/save/reopen: PASS",
+  "native": [
+    "PASS: exact edited title/release, unchanged package ID, new exported identity, old-checkpoint rejection, new checkpoint, native entry/draw and exit movement",
+    "PASS: exact edited title/release, unchanged package ID, new exported identity, old-checkpoint rejection, new checkpoint, native entry/draw and exit movement"
+  ],
+  "editor_sha256": "b74d896959738b15fe7ce666b854ec28f6d650e1b7d1c9cbb46df29632a0330d",
+  "folder_and_gro_reopen": true,
+  "all_compiled_campaign_bytes_unchanged": true,
+  "only_manifest_title_and_release_changed": true,
+  "supported_creation_types": [
+    "animation",
+    "campaign",
+    "cutscene",
+    "emitter",
+    "enemy",
+    "family",
+    "material",
+    "music",
+    "object",
+    "pickup",
+    "sky",
+    "sound",
+    "sprite"
+  ],
+  "existing_drafts_preserved": true,
+  "installed_packs_changed": false,
+  "rom_and_saves_changed": false,
+  "manual_editor_session": false,
+  "full_manual_playthrough": false
+}

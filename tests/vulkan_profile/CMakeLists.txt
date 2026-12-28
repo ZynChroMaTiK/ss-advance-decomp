@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.20)
+project(ssa_vulkan_profile LANGUAGES C)
+if(NOT WIN32)
+    message(FATAL_ERROR "This isolated diagnostic uses the Windows Vulkan backend")
+endif()
+add_subdirectory(../.. engine EXCLUDE_FROM_ALL)
+get_target_property(profile_definitions ssa_vulkan_backend COMPILE_DEFINITIONS)
+if(NOT "SSA_HAVE_VULKAN" IN_LIST profile_definitions)
+    message(FATAL_ERROR "The Vulkan SDK and glslangValidator are required")
+endif()
+add_executable(ssa_vulkan_profile ../bench_vulkan.c backend.c)
+target_compile_features(ssa_vulkan_profile PRIVATE c_std_11)
+target_compile_definitions(ssa_vulkan_profile PRIVATE SSA_HAVE_VULKAN _CRT_SECURE_NO_WARNINGS)
+target_include_directories(ssa_vulkan_profile PRIVATE
+    $<TARGET_PROPERTY:ssa_vulkan_backend,INCLUDE_DIRECTORIES>)
+target_link_libraries(ssa_vulkan_profile PRIVATE ssa_pc_renderer)
+# Reuse the exact shader generation rules, but do not link the ordinary backend.
+add_dependencies(ssa_vulkan_profile ssa_vulkan_backend)
+add_subdirectory(../vulkan_post_image image-check EXCLUDE_FROM_ALL)
+add_subdirectory(../vulkan_ray_image ray-check EXCLUDE_FROM_ALL)
+add_custom_target(ssa_vulkan_profile_suite DEPENDS ssa_vulkan_profile ssa_vulkan_bench
+    ssa_vulkan_ray_image ssa_vulkan_post_image ssa_vulkan_effects_check
+    ssa_vulkan_compose_check ssa_vulkan_pipeline_check)
+if(MSVC)
+    set_source_files_properties(backend.c PROPERTIES COMPILE_OPTIONS "/W4;/WX")
+endif()

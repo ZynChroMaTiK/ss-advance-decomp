@@ -1,5 +1,6 @@
 #include "ssa/sprite_shadows.h"
 #include "ssa/render_view.h"
+#include "ssa/lava_decals.h"
 #include <math.h>
 #include <limits.h>
 #include "sprite_shadow_texture.inc"
@@ -8,7 +9,7 @@ void ssa_sprite_shadow_palette(uint8_t colors[4][256],const uint16_t palette[256
 {
     unsigned level,i,j;
     for(level=0;level<4;++level)for(i=0;i<256;++i){unsigned best=i,error=UINT_MAX,gain=100-level*11;
-        if(level)for(j=1;j<256;++j){int dr=(int)(palette[j]&31)*100-(int)(palette[i]&31)*(int)gain;
+        if(level)for(j=0;j<256;++j){int dr=(int)(palette[j]&31)*100-(int)(palette[i]&31)*(int)gain;
             int dg=(int)((palette[j]>>5)&31)*100-(int)((palette[i]>>5)&31)*(int)gain;
             int db=(int)((palette[j]>>10)&31)*100-(int)((palette[i]>>10)&31)*(int)gain;
             unsigned e=(unsigned)(dr*dr+dg*dg+db*db);if(e<error){best=j;error=e;}}
@@ -19,14 +20,14 @@ int ssa_sprite_shadows_prepare(SsaSpriteShadows *s,const SsaMapAssets *map,const
     const SsaActorSource *sources,unsigned count,const SsaEntity *player,const SsaSurfaceDecals *decals,const uint8_t *colors)
 {
     unsigned i;if(!s || !map || !map->data || !assets || !colors || count>100 || (!sources && count))return -1;
-    s->count=0;for(i=0;i<SSA_SHADOW_LIMIT;++i)s->indices[i]=-1;
+    s->count=0;s->colors=colors;for(i=0;i<SSA_SHADOW_LIMIT;++i)s->indices[i]=-1;
     for(i=0;i<count;++i){const SsaActorSource *a=&sources[i];const SsaEntity *e=a->entity;
         const uint8_t *sector;double radius,air;unsigned x,y;SsaSpriteShadow *v;
-        if(!e || (e!=player && (e->type<0xcd || (e->type>0xd8 && e->type!=0xe1))) ||
+        if(a->fade || !e || (e!=player && (e->type<0xcd || (e->type>0xd8 && e->type!=0xe1))) ||
            (a->flags&0x2000) || !a->animation || a->animation>=SSA_ACTOR_RESOURCE_COUNT || a->frame>=65534)continue;
         if(e->sector<0 || (unsigned)e->sector>=map->sector_count)continue;
         sector=map->data+map->sectors+(size_t)e->sector*20;
-        if(!sector[10] || ssa_surface_decals_water(decals,sector[10],s16(sector)))continue;
+        if(!sector[10] || (ssa_surface_decals_water(decals,sector[10],s16(sector)) || ssa_lava_surface(decals,sector[10],e->body.x/65536.0,e->body.y/65536.0)))continue;
         radius=e->radius/65536.0*0.85;
         if(radius<1){const SsaActorResource *r=&assets->resources[a->animation];unsigned bit=0;
             const SsaActorImage *im=ssa_actor_assets_image(assets,a->animation,1);
@@ -42,7 +43,7 @@ int ssa_sprite_shadows_prepare(SsaSpriteShadows *s,const SsaMapAssets *map,const
         v->source=i;s->indices[i]=(int)s->count;
         for(x=0;x<SSA_SHADOW_WIDTH;++x)for(y=0;y<SSA_SHADOW_HEIGHT;++y){
             unsigned shade=(shadow_texture[y*4+2][x]*v->strength+128)/256;
-            v->pixels[x*SSA_SHADOW_HEIGHT+y]=shade?colors[shade*256+sector[10]]:0;}
+            v->pixels[x*SSA_SHADOW_HEIGHT+y]=(uint8_t)shade;}
         ++s->count;
     }
     return 1;
@@ -83,13 +84,13 @@ static int draw_underlay(void *context,const SsaActorQueue *q,unsigned actor,uin
         if(y<clips[x*2] || y>=clips[x*2+1])continue;
         u=(unsigned)((x+.5-left)*SSA_SHADOW_WIDTH/w);t=(unsigned)((y+.5-top)*SSA_SHADOW_HEIGHT/h);
         if(u>=SSA_SHADOW_WIDTH || t>=SSA_SHADOW_HEIGHT)continue;
-        pixel=v->pixels[u*SSA_SHADOW_HEIGHT+t];if(pixel)fb[y*120+x]=pixel;}
+        pixel=v->pixels[u*SSA_SHADOW_HEIGHT+t];if(pixel)fb[y*120+x]=l->shadows->colors[pixel*256+fb[y*120+x]];}
     return 1;
 }
 int ssa_sprite_shadows_reference(SsaSpriteShadows *s,SsaActorScene *scene,const SsaRenderCamera *camera,
     uint32_t flags,const SsaActorSource *sources,unsigned count,const int32_t *offsets)
 {
-    ShadowLayer layer={0};if(!s || !camera || count>SSA_SHADOW_LIMIT)return -1;
+    ShadowLayer layer={0};if(!s || !camera || count>SSA_ACTOR_SOURCE_LIMIT)return -1;
     layer.shadows=s;layer.camera=camera;layer.sources=sources;layer.offsets=offsets;
     return ssa_actor_scene_draw_layers(scene,camera,flags,sources,count,offsets,draw_underlay,&layer);
 }

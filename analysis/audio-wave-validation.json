@@ -32,9 +32,9 @@
   "physical_listening_tested": false,
   "hardware_reference": "https://github.com/mgba-emu/mgba/blob/master/src/gb/audio.c",
   "source_sha256": {
-    "src/audio.c": "f0a492179f155387cad911d71c143d11f3074e2dd444b2daf21e653c0ee75893",
-    "include/ssa/audio.h": "ac206e701b9b4af0d109e4bafeeefa012304558d5ec675cffeba1babb6983ddd",
-    "tests/audio_wave_oracle.c": "9ed064d53df7603fff3a0599f6ebbaaa0bdc45fd9bb4046010e89881cadc2ca5",
+    "src/audio.c": "bcf6a722524133e03c136878e643d81f9b960e93168a163216390e65c287efd7",
+    "include/ssa/audio.h": "a68b08bb62a3104e8b8967816316befbc40b249ea720e3449c2cb728d992277e",
+    "tests/audio_wave_oracle.c": "b949f16cfb92313bd94393f7160bb58f88942902f6c492c76e9dabfaa80d0ec1",
     "tests/test_audio_wave.py": "3bd737e14f11848c236992fb7b0eb3d62f00805cf28bbe56f88af964fa6dbea0"
   }
 }

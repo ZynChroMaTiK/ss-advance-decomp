@@ -1,0 +1,621 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "production_files": [
+    "include/ssa/native_game.h",
+    "src/native_settings.c",
+    "platform/win32/game_coop.inc",
+    "src/coop_audio_device.c",
+    "include/ssa/coop_audio_device.h",
+    "src/coop_checked_audio.inc",
+    "include/ssa/coop_checked.h",
+    "platform/win32/coop_audio_win32.c",
+    "platform/win32/coop_audio_win32.h",
+    "src/coop_checked.c"
+  ],
+  "source_changes": {
+    "AGENTS.md": "739d8d6605e4acd6063fb476cd17b41a60d23772b07782feffe503d1c542861d",
+    "include/ssa/native_game.h": "d95157cd4f372b96a73a25147bb5ea819245dbcf098ed828c803ecb7f116ac20",
+    "src/native_settings.c": "253d475f831763702ec83ec53fa2b48d4387b988b960cdeed0e6d83e0cb3949a",
+    "platform/win32/game_coop.inc": "85843f238398f89266366e23a1e704c54c3f80c60f31250df40db92ae77c266c",
+    "src/coop_audio_device.c": "48185c6dc51d79c10bd7c5d6bd08d96f7c4f81cbaa953389c076633f95eba2aa",
+    "include/ssa/coop_audio_device.h": "48305a6a0eebaa5167561a74339dd060d5fb463f0418b5a02d83a989fc09b9e8",
+    "src/coop_checked_audio.inc": "a3ffac9324ad3e36893d69a032f94efa7f8f2b3d379657c39916cf74f81548d7",
+    "include/ssa/coop_checked.h": "37159a9711f9316d867eb9e165a6be32eb3ac0a953621bdeccf55359ec98f35c",
+    "platform/win32/coop_audio_win32.c": "2c63823e9bbb0d291a8fe35476666c37f4d0dd7526d636af3e92dec460b49400",
+    "platform/win32/coop_audio_win32.h": "f6cbe2509ecfaf4a6aaf1fa578e90add061684b7f82668286f23ef7f854fa275",
+    "tests/test_coop_frontend.c": "5dfb6c32e49bcd541ea5e826c058ae3d082507d36d1d30faf84e703a4d26f36a",
+    "tests/test_native_settings.c": "7087744e963eeb0b5d09bafc5b7fb166e47e58d0c8325e22452e2c790ea4130c",
+    "tests/test_coop_audio_queue.c": "f3aaf7418b585bc09a702407eb6d1120979e648c8ad81791fd3c90d865872bc7",
+    "tests/test_coop_audio_win32_faults.c": "41df6713a15c7cf0e7fdbd2f1fbc2961633e747791847ed43d4a729db75004e1",
+    "tests/coop_checked_audio.inc": "b3e1926a3bf7ae234eca8bfaad4e9ae676986f5ccb8f35c024f117f5f9fbe109",
+    "src/coop_checked.c": "da8dc1e3b19aa5c0e3db34ab128a6316b6e1892c216326bc20ca5ac3ba86be2a",
+    "tests/test_multiplayer_win32.c": "a9252a15ccd493449dce39bf2d172bb5661206edb7a87e84cc13af1dfd1fde98"
+  },
+  "new_test": "tests/coop_audio_cadence.inc",
+  "runs": {
+    "checked-audio-both-depths": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_checked_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8259472846984863
+    },
+    "checked-audio": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_checked_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5293846130371094
+    },
+    "checked-rebuild": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_checked_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 10.457119226455688
+    },
+    "deathmatch-diagnostic-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 8.10782766342163
+    },
+    "deathmatch-final-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 8.089517831802368
+    },
+    "deathmatch-rebuild": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 8.330262184143066
+    },
+    "focused-ctest": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "build/native-windows",
+        "-C",
+        "Release",
+        "-R",
+        "^(native_settings|music_percussion)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 2.3912432193756104
+    },
+    "local-audio-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "ssa_coop_checked_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 33.104273557662964
+    },
+    "local-checked-audio": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_checked_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7545111179351807
+    },
+    "local-checked-long-wait": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_checked_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7664370536804199
+    },
+    "local-checked-rebuild": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_checked_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 7.026892185211182
+    },
+    "local-main-frontend": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "64673",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\local-main-frontend\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 31.877652883529663
+    },
+    "local-no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/coop-av-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "ssa_coop_checked_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 36.76367139816284
+    },
+    "local-no-vulkan-checked": {
+      "command": [
+        "build/coop-av-2026-12-24/no-vulkan/Release/ssa_coop_checked_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9482464790344238
+    },
+    "local-no-vulkan-frontend": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "61007",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\local-no-vulkan-frontend\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 24.09085488319397
+    },
+    "main-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "ssa_native_settings_check",
+        "ssa_coop_audio_win32_faults_check",
+        "ssa_coop_checked_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 52.05425238609314
+    },
+    "main-deathmatch-complete": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 15.898936986923218
+    },
+    "main-deathmatch-diagnostic": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 1,
+      "seconds": 14.083282709121704
+    },
+    "main-deathmatch-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 1,
+      "seconds": 14.696810722351074
+    },
+    "main-deathmatch": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 1,
+      "seconds": 15.131975412368774
+    },
+    "main-frontend": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "55989",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\main-frontend\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 29.476825952529907
+    },
+    "native-settings": {
+      "command": [
+        "build/native-windows/Release/ssa_native_settings_check.exe",
+        "orig/SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.25718212127685547
+    },
+    "no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/coop-av-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "ssa_native_settings_check",
+        "ssa_coop_audio_win32_faults_check",
+        "ssa_coop_checked_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 71.42360281944275
+    },
+    "no-vulkan-checked-audio": {
+      "command": [
+        "build/coop-av-2026-12-24/no-vulkan/Release/ssa_coop_checked_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 0.7467749118804932
+    },
+    "no-vulkan-configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        ".",
+        "-B",
+        "build/coop-av-2026-12-24/no-vulkan",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 20.058404684066772
+    },
+    "no-vulkan-deathmatch-complete": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\no-vulkan\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 16.837839126586914
+    },
+    "no-vulkan-deathmatch-final-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/coop-av-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 8.327614545822144
+    },
+    "no-vulkan-deathmatch-rebuild": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/coop-av-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 8.291473388671875
+    },
+    "no-vulkan-frontend": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "55201",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-av-2026-12-24\\no-vulkan-frontend\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 24.991738319396973
+    },
+    "no-vulkan-native-settings": {
+      "command": [
+        "build/coop-av-2026-12-24/no-vulkan/Release/ssa_native_settings_check.exe",
+        "orig/SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2664158344268799
+    },
+    "no-vulkan-winmm-faults": {
+      "command": [
+        "build/coop-av-2026-12-24/no-vulkan/Release/ssa_coop_audio_win32_faults_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.10096955299377441
+    },
+    "queue-sanitizer-build": {
+      "command": [
+        "wsl",
+        "--exec",
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Iinclude",
+        "src/coop_audio_device.c",
+        "tests/test_coop_audio_queue.c",
+        "-o",
+        "build/coop-av-2026-12-24/queue-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 13.799293756484985
+    },
+    "queue-sanitizer-check": {
+      "command": [
+        "wsl",
+        "--exec",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "build/coop-av-2026-12-24/queue-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 2.930022954940796
+    },
+    "winmm-faults": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_audio_win32_faults_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09963631629943848
+    }
+  },
+  "final_checks": [
+    "local-audio-build",
+    "local-no-vulkan-build",
+    "local-main-frontend",
+    "local-no-vulkan-frontend",
+    "local-checked-long-wait",
+    "local-no-vulkan-checked",
+    "main-deathmatch-complete",
+    "no-vulkan-deathmatch-complete",
+    "native-settings",
+    "no-vulkan-native-settings",
+    "winmm-faults",
+    "no-vulkan-winmm-faults",
+    "queue-sanitizer-build",
+    "queue-sanitizer-check",
+    "focused-ctest"
+  ],
+  "preservation": {
+    "result": "pass",
+    "previous_sealed_files": 6630,
+    "allowed_live_changes": {
+      "AGENTS.md": {
+        "before": "ae438c94a34dce316f32f335b18f8e98a699432c388f2f92885c648eb41db838",
+        "after": "739d8d6605e4acd6063fb476cd17b41a60d23772b07782feffe503d1c542861d"
+      },
+      "build/native-windows/Release/ssa_coop_audio_win32_faults_check.exe": {
+        "before": "405fc576a1899252b6000f8758b92f94804ffaa89f26f8d77c868419f2161a8b",
+        "after": "69e22d837c8ff5079ca7f6c21c5fabf7aaee38970c2f8d8bd330e460d9e30e48"
+      },
+      "build/native-windows/Release/ssa_coop_checked_check.exe": {
+        "before": "fc2621c443f34a4b60e961afe88d850aab566aeb9a01d2324d3e6308c118c184",
+        "after": "b0fcad9e5be9bc27ad81e86d8fc960fe9fe78d016e22fa4967018d3edfc22f56"
+      },
+      "build/native-windows/Release/ssa_coop_frontend_check.exe": {
+        "before": "ca5228d9121291278f4afb552cef13ae1f3a59f2aeb7f5e12e336318f4060eae",
+        "after": "7e63cbbf536402caf00ac77b24b4548df818ba2b41acba5bc0e053ecfbf806f2"
+      },
+      "build/native-windows/Release/ssa_multiplayer_win32_check.exe": {
+        "before": "76d49620cf530e305eb01b109782a1cecddd5ae5c27b071829543dbf7648ed73",
+        "after": "ef1228f15100a39a1c7cdfcdd41bab60fa7cf0fd1cede7780d4adec8979cc90b"
+      },
+      "build/native-windows/Release/ssa_native_game.exe": {
+        "before": "5a1c8e0f6679b8178cd322349de32ecb9641d07ae6f831c3b5e1d7a90d7c401a",
+        "after": "c6d094f82713eb9456340d372cffc0bce4afea46b0a37b7acaf594c6ba84051a"
+      },
+      "build/native-windows/Release/ssa_native_settings_check.exe": {
+        "before": "b40e947a08ef58e985ee58874ff06a6de61a70be72f879f4a2cd0787f71b233b",
+        "after": "d3fa7d6005a3c044c3e25e44f97d8a764d32eccc652fe9e58dcafe2039fa9174"
+      },
+      "include/ssa/coop_audio_device.h": {
+        "before": "9873d5b3d55447ba9a1cc088352288fd0250f31bbc18876e7c869628208e1f89",
+        "after": "48305a6a0eebaa5167561a74339dd060d5fb463f0418b5a02d83a989fc09b9e8"
+      },
+      "include/ssa/coop_checked.h": {
+        "before": "7a3be74cd7f07d9b58a617b8bf4704faaab585083db480e4a392e8a8c137e035",
+        "after": "37159a9711f9316d867eb9e165a6be32eb3ac0a953621bdeccf55359ec98f35c"
+      },
+      "include/ssa/native_game.h": {
+        "before": "5d4715bf681122bb220189a110f8ce9b8af1dae8971cc2d88e6ea2e074887e83",
+        "after": "d95157cd4f372b96a73a25147bb5ea819245dbcf098ed828c803ecb7f116ac20"
+      },
+      "platform/win32/coop_audio_win32.c": {
+        "before": "1754efb8eababaf070fc592eabcc581abc39fdfe75cfd649a9c1a170a603986b",
+        "after": "2c63823e9bbb0d291a8fe35476666c37f4d0dd7526d636af3e92dec460b49400"
+      },
+      "platform/win32/coop_audio_win32.h": {
+        "before": "797019503bac2cb363752ab4d293e0c3d9ee3b6c935d2198fd73b2c39b6751b5",
+        "after": "f6cbe2509ecfaf4a6aaf1fa578e90add061684b7f82668286f23ef7f854fa275"
+      },
+      "platform/win32/game_coop.inc": {
+        "before": "b8fe38784723afd7a8708bcc0af3831ce420507c3b083c1bfcef3de2bd7cc888",
+        "after": "85843f238398f89266366e23a1e704c54c3f80c60f31250df40db92ae77c266c"
+      },
+      "src/coop_audio_device.c": {
+        "before": "e1e25961dbcc9174c8a1ba20664bbc8507f0fbf09ed7684b7ebe97ace63d04b8",
+        "after": "48185c6dc51d79c10bd7c5d6bd08d96f7c4f81cbaa953389c076633f95eba2aa"
+      },
+      "src/coop_checked.c": {
+        "before": "00a2af5a5416ee3f216e1788189138c984d9b462cc1ea6d0e9c6c1ae1e5dde23",
+        "after": "da8dc1e3b19aa5c0e3db34ab128a6316b6e1892c216326bc20ca5ac3ba86be2a"
+      },
+      "src/coop_checked_audio.inc": {
+        "before": "d93680819eb22571535424f016196078dfa514028bb07995daf9c13a69d2ee8c",
+        "after": "a3ffac9324ad3e36893d69a032f94efa7f8f2b3d379657c39916cf74f81548d7"
+      },
+      "src/native_settings.c": {
+        "before": "5ee83862316decd4937b79aa6001f7bb5f596d2ec86719fea0db0c6886ce70e8",
+        "after": "253d475f831763702ec83ec53fa2b48d4387b988b960cdeed0e6d83e0cb3949a"
+      },
+      "tests/coop_checked_audio.inc": {
+        "before": "e457ae6099d8a50bc6bb1b3b342eceec91aa5e05f478e10384d2475e3bf384ba",
+        "after": "b3e1926a3bf7ae234eca8bfaad4e9ae676986f5ccb8f35c024f117f5f9fbe109"
+      },
+      "tests/test_coop_audio_queue.c": {
+        "before": "8fa317911be112a0ca94f585a8782764bbd7a976ff894b93e0a9baf64bd49ccc",
+        "after": "f3aaf7418b585bc09a702407eb6d1120979e648c8ad81791fd3c90d865872bc7"
+      },
+      "tests/test_coop_audio_win32_faults.c": {
+        "before": "f68389ece52504862d0a8799f9ba32ada8d60416d618b7905b201ad5f98163ff",
+        "after": "41df6713a15c7cf0e7fdbd2f1fbc2961633e747791847ed43d4a729db75004e1"
+      },
+      "tests/test_coop_frontend.c": {
+        "before": "615f77b2c99c8664b16133612c6207c46ab601467038d761d40d8b7cb26fb2dd",
+        "after": "5dfb6c32e49bcd541ea5e826c058ae3d082507d36d1d30faf84e703a4d26f36a"
+      },
+      "tests/test_multiplayer_win32.c": {
+        "before": "8bff54ce9bf2210d4cafbfa51638954829040b3b264964b3cf5c7524e57bd90c",
+        "after": "a9252a15ccd493449dce39bf2d172bb5661206edb7a87e84cc13af1dfd1fde98"
+      },
+      "tests/test_native_settings.c": {
+        "before": "e56ab31124bd25d23e96a5a4d26dbee9a6475d1c66367dba58a31fed66c3ffd4",
+        "after": "7087744e963eeb0b5d09bafc5b7fb166e47e58d0c8325e22452e2c790ea4130c"
+      }
+    },
+    "protected_unchanged": 524,
+    "before_copies": 25,
+    "cmake_unchanged": true
+  },
+  "behavior": {
+    "coop_visual_settings": "observer-local shared visual settings; host rules unchanged",
+    "multiplayer_audio": "local transport; co-op refills during ordinary checksum waits; deathmatch local worker retained",
+    "frontend_queue_ms": 120,
+    "legacy_default_queue_ms": 30,
+    "simulated_poll_stall_max_ms": 110
+  },
+  "results": {
+    "coop_renderer_checks": [
+      84,
+      56
+    ],
+    "resident_coop_frames": 112,
+    "borrowed_world_checks": [
+      350,
+      98
+    ],
+    "native_settings_checks_per_build": 1351,
+    "checked_pcm_frames_per_build": [
+      134400,
+      147360
+    ],
+    "withheld_verification_ms": 800,
+    "deathmatch_local_audio_frames_per_build": 96000,
+    "queue_cases": 33,
+    "queue_pumps": 6000,
+    "queue_compared_frames": 2356354,
+    "queue_reentry_probes": 24192,
+    "cadence_cases": 6,
+    "cadence_48k_elapsed_frames": 552960,
+    "cadence_48k_legacy_gaps": 279744,
+    "cadence_48k_new_gaps": 0
+  },
+  "limits": [
+    "No physical listening or LAN validation",
+    "Queue reserve is bounded, not protection against arbitrary long blocking",
+    "Sanitizers cover the portable queue component, not the full engine",
+    "No new full campaign or universal FPS claim"
+  ],
+  "current_binaries": {
+    "build/native-windows/Release/ssa_native_game.exe": "c6d094f82713eb9456340d372cffc0bce4afea46b0a37b7acaf594c6ba84051a",
+    "build/native-windows/Release/ssa_coop_frontend_check.exe": "7e63cbbf536402caf00ac77b24b4548df818ba2b41acba5bc0e053ecfbf806f2",
+    "build/native-windows/Release/ssa_native_settings_check.exe": "d3fa7d6005a3c044c3e25e44f97d8a764d32eccc652fe9e58dcafe2039fa9174",
+    "build/native-windows/Release/ssa_coop_audio_win32_faults_check.exe": "69e22d837c8ff5079ca7f6c21c5fabf7aaee38970c2f8d8bd330e460d9e30e48",
+    "build/native-windows/Release/ssa_coop_checked_check.exe": "b0fcad9e5be9bc27ad81e86d8fc960fe9fe78d016e22fa4967018d3edfc22f56",
+    "build/native-windows/Release/ssa_coop_audio_device_check.exe": "b57f7e84370efe4c439c72c6ccd8a0fb2ed074509d0da39854642df3047499c5",
+    "build/native-windows/Release/ssa_multiplayer_win32_check.exe": "ef1228f15100a39a1c7cdfcdd41bab60fa7cf0fd1cede7780d4adec8979cc90b"
+  }
+}

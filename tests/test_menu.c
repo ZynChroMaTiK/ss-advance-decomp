@@ -38,6 +38,23 @@ int main(int argc,char **argv)
         m->draw_page=SSA_MENU_MAIN;CHECK(ssa_menu_draw(m,pixels+1,38400)==1);
         CHECK(memcmp(m->canvas.background,saved->canvas.background,sizeof(m->canvas.background))!=0);
     }
+    {SsaModBrowser *catalog=calloc(1,sizeof *catalog);CHECK(catalog);catalog->arena_count=1;
+        for(unsigned arenas=0;arenas<2;++arenas)for(unsigned vk=0;vk<2;++vk){
+            m->mods=arenas?catalog:NULL;m->vulkan_available=vk;m->settings.renderer=SSA_RENDER_SOFTWARE;
+            m->page=m->draw_page=SSA_MENU_MULTIPLAYER;m->selection=2+arenas;
+            SsaMultiplayerConfig rules=m->multiplayer;SsaCoopSetup coop=m->coop;
+            step(m,SSA_MENU_DOWN,pixels);CHECK(m->selection==2+arenas);
+            step(m,SSA_MENU_UP,pixels);step(m,SSA_MENU_DOWN,pixels);CHECK(m->selection==2+arenas);
+            step(m,SSA_MENU_RIGHT,pixels);step(m,SSA_MENU_LEFT,pixels);CHECK(m->settings.renderer==SSA_RENDER_SOFTWARE);
+            CHECK(!ssa_menu_pointer(m,120,arenas?144:128,1));
+            for(unsigned row=0;row<3+arenas;++row){int top=(arenas?48:56)+(int)row*24;
+                CHECK(ssa_menu_pointer(m,120,top+2,1)==SSA_MENU_CONFIRM && m->selection==row);
+                CHECK(!ssa_menu_pointer(m,120,top+18,1));}
+
+            CHECK(!memcmp(&rules,&m->multiplayer,sizeof rules) && !memcmp(&coop,&m->coop,sizeof coop));
+        }
+        m->mods=NULL;free(catalog);
+    }
     for(language=0;language<3;++language)for(difficulty=0;difficulty<3;++difficulty)for(music=0;music<2;++music){
         memset(m,0,sizeof(*m));CHECK(ssa_menu_init(m,rom,0x800000,music)==1);
         *saved=*m;CHECK(ssa_menu_init(m,rom,0x800000,music)==-1 && !memcmp(m,saved,sizeof(*m)));
@@ -49,10 +66,14 @@ int main(int argc,char **argv)
         for(i=0;i<20;++i)step(m,0,pixels);
         CHECK(m->offset==0 && m->logo_y==8);
         step(m,SSA_MENU_DOWN,pixels);step(m,SSA_MENU_CONFIRM,pixels);
-        CHECK(m->unsupported==3 && m->page==SSA_MENU_MAIN);
+        CHECK(!m->unsupported && m->page==SSA_MENU_MULTIPLAYER);
+        step(m,SSA_MENU_BACK,pixels);step(m,SSA_MENU_DOWN,pixels);
         step(m,SSA_MENU_DOWN,pixels);step(m,SSA_MENU_CONFIRM,pixels);CHECK(m->page==SSA_MENU_OPTIONS);
         CHECK(m->selection==4 && m->music_enabled==music);
         step(m,SSA_MENU_UP,pixels);CHECK(m->selection==4 && m->commands[0]==17);
+        step(m,SSA_MENU_DOWN,pixels);CHECK(m->selection==7);
+        step(m,SSA_MENU_CONFIRM,pixels);CHECK(m->page==SSA_MENU_CONTROLS);
+        step(m,SSA_MENU_BACK,pixels);CHECK(m->page==SSA_MENU_OPTIONS && m->selection==7);
         step(m,SSA_MENU_DOWN,pixels);CHECK(m->selection==6);
         step(m,SSA_MENU_CONFIRM,pixels);CHECK(m->page==SSA_MENU_GRAPHICS);
         step(m,SSA_MENU_BACK,pixels);CHECK(m->page==SSA_MENU_OPTIONS && m->selection==6);
@@ -64,17 +85,18 @@ int main(int argc,char **argv)
         step(m,SSA_MENU_UP,pixels);
         step(m,SSA_MENU_UP,pixels);
         step(m,SSA_MENU_UP,pixels);
+        step(m,SSA_MENU_UP,pixels);
         step(m,SSA_MENU_CONFIRM,pixels);CHECK(m->page==SSA_MENU_SETTINGS);
         step(m,SSA_MENU_LEFT,pixels);CHECK(m->language==2 && m->page==SSA_MENU_SETTINGS);
         step(m,SSA_MENU_RIGHT,pixels);CHECK(!m->language && !m->selection && m->music_enabled==music);
-        for(i=0;i<3;++i){unsigned click=ssa_menu_pointer(m,120,28,1);
+        for(i=0;i<3;++i){unsigned click=ssa_menu_pointer(m,120,44,1);
             CHECK(click==SSA_MENU_CONFIRM);step(m,click,pixels);
             CHECK(m->language==(i+1)%3 && m->page==SSA_MENU_SETTINGS && !m->selection && m->music_enabled==music);
         }
         for(i=0;i<language;++i)step(m,SSA_MENU_RIGHT,pixels);
         CHECK(m->language==language && m->canvas.language==language);
         step(m,SSA_MENU_BACK,pixels);CHECK(m->page==SSA_MENU_OPTIONS && m->selection==4);
-        for(i=0;i<4;++i)step(m,SSA_MENU_DOWN,pixels);
+        for(i=0;i<5;++i)step(m,SSA_MENU_DOWN,pixels);
         CHECK(m->selection==1 && m->music_enabled==music);
         step(m,SSA_MENU_CONFIRM,pixels);
         CHECK(m->page==SSA_MENU_CREDITS && !m->unsupported);
@@ -89,7 +111,7 @@ int main(int argc,char **argv)
         step(m,0,pixels);CHECK(m->page==SSA_MENU_OPTIONS && m->selection==4 && m->marker==65535);
         if(!difficulty && !music){
             step(m,SSA_MENU_DOWN,pixels);step(m,SSA_MENU_DOWN,pixels);step(m,SSA_MENU_DOWN,pixels);
-            step(m,SSA_MENU_DOWN,pixels);
+            step(m,SSA_MENU_DOWN,pixels);step(m,SSA_MENU_DOWN,pixels);
             step(m,SSA_MENU_CONFIRM,pixels);
             for(i=0;i<2000 && m->page==SSA_MENU_CREDITS;++i)held_step(m,0,SSA_MENU_DOWN,pixels);
             CHECK(m->page==SSA_MENU_OPTIONS && m->credits_done && m->credits_lines==88);
@@ -187,11 +209,11 @@ int main(int argc,char **argv)
         CHECK(ssa_menu_pointer(m,-1,100,1)==0 && ssa_menu_pointer(m,240,100,1)==0);
         CHECK(ssa_menu_pointer(m,120,114,1)==SSA_MENU_CONFIRM && m->selection==2);
         step(m,SSA_MENU_CONFIRM,pixels);CHECK(m->page==SSA_MENU_OPTIONS);
-        CHECK(ssa_menu_pointer(m,120,82,1)==0); /* Don't click through old page. */
-        step(m,0,pixels);CHECK(ssa_menu_pointer(m,120,82,1)==SSA_MENU_CONFIRM && m->selection==4);
+        CHECK(ssa_menu_pointer(m,120,68,1)==0); /* Don't click through old page. */
+        step(m,0,pixels);CHECK(ssa_menu_pointer(m,120,68,1)==SSA_MENU_CONFIRM && m->selection==4);
         /* Quit is a distinct terminal result, never a new-game handoff. */
         m->page=m->draw_page=SSA_MENU_MAIN;m->selection=0;m->offset=0;
-        for(i=0;i<4;++i)step(m,SSA_MENU_DOWN,pixels);
+        for(i=0;i<5;++i)step(m,SSA_MENU_DOWN,pixels);
         CHECK(m->selection==4 && !m->quit_requested && !m->done);
         step(m,SSA_MENU_DOWN,pixels);CHECK(m->selection==4 && m->commands[0]==17);
         step(m,SSA_MENU_CONFIRM,pixels);CHECK(m->page==SSA_MENU_QUIT && m->selection==1 && !m->quit_requested);

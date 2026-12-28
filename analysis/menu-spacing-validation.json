@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "main_and_no_vulkan_games_rebuilt": true,
+  "checks_per_build": {
+    "native_menu": 77018,
+    "controls_menu": 1024,
+    "controls_frontend": 95,
+    "settings": 46217,
+    "settings_win32": 23905
+  },
+  "multiplayer_and_arena_menu_suites": "pass",
+  "presentation_checks": {
+    "main": 1288,
+    "no_vulkan": 784
+  },
+  "cross_build_menu_capture_matches": 333,
+  "prior_sealed_artifacts_unchanged": 2108,
+  "full_suite_run": false,
+  "evidence": "build/menu-spacing-2026-12-26"
+}

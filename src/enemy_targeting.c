@@ -12,6 +12,7 @@ static int nearest(const SsaEntity *source, SsaEntity *const *ordered,
                    size_t count, SsaEntity **out, int pickup) {
     SsaEntity *best = NULL;
     int32_t distance = INT32_MAX;
+    int64_t wide_distance=INT64_MAX;
     size_t i;
     if (!source || !out || count > 100 || (count && !ordered)) return -1;
     for (i = 0; i < count; ++i) if (!ordered[i]) return -1;
@@ -23,6 +24,10 @@ static int nearest(const SsaEntity *source, SsaEntity *const *ordered,
             if (e->type != 0xe1) continue;
         } else if (e->type < 0xcd || e->type > 0xd6 ||
                    (e->body.flags & 0x20)) continue;
+        if(source->owner && source->owner->collision.map->wide_coordinates){
+            int64_t dx=((int64_t)e->body.x-source->body.x)/65536,dy=((int64_t)e->body.y-source->body.y)/65536;
+            int64_t d=dx*dx+dy*dy;if(d<wide_distance){wide_distance=d;best=e;}continue;
+        }
         x = whole_difference(e->body.x, source->body.x);
         y = whole_difference(e->body.y, source->body.y);
         squared = signed_bits((uint32_t)(x * x) + (uint32_t)(y * y));

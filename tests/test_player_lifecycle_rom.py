@@ -282,7 +282,7 @@ s, g = native(state()); before = get_native(s, g)
 for args in ((None, C.byref(g), C.byref(ops)), (C.byref(s), None, C.byref(ops)), (C.byref(s), C.byref(g), None)):
     for name in ('ssa_player_death_step', 'ssa_player_respawn'):
         assert getattr(lib, name)(*args) == -1; report['native_guards'] += 1
-for n, value in (('player_count', 0), ('player_count', 5), ('local_player', 4)):
+for n, value in (('player_count', 0), ('player_count', 17), ('local_player', 4)):
     saved = getattr(g, n); setattr(g, n, value)
     snapshot = get_native(s, g)
     assert lib.ssa_player_death_step(C.byref(s), C.byref(g), C.byref(ops)) == -1

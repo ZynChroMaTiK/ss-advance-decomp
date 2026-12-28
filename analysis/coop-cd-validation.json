@@ -1,0 +1,49 @@
+{
+  "result": "pass",
+  "date": "2026-11-09",
+  "status": "entry17 partial: original CD enemy traversal; 17 of18 delivered",
+  "native": "PASS co-op original CD: 44 observer/map views, 30800 single-player baseline steps, 44 explosions, 44 corpse releases, 3 real blast fatal/retry cases, pause/rejection and Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "baseline_steps": 30800,
+  "explosions": 44,
+  "corpse_releases": 44,
+  "fatal_retry_cases": 3,
+  "target_tie_reselection_cases": 22,
+  "same_tick_dead_target_cases": 22,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_cd.c": "c45afec9ff5506f7f9b50c4e730cd6235624becad2d1900fce2212df905b1ea0",
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_pickups.c": "dbcb3102a65403e4936eeef9fae1bb48a0b3ecf0b1645495fa6fd921b69b68b8",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "src/native_custom.inc": "e55469516a12be6309ab644de1a54db38d24792574d5e825d5b9a4bf89c1b484",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "tests/test_coop_cd.c": "b8630313c53cfc3019371e11e79a1fa029d77f7f9673766642c6752c4b13be1a",
+    "scripts/test-coop-cd.py": "7e1ef073c1253d93f934637523f80373c2c780a851ad07de860f952b16123b71"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_cd_check.exe": "3adcceb28c879df74e4ef47d19d90580ae00d4b923b0d73fe1d2df3cfd8418b4",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private original CD (thing9) only, in authored order after players and before movers. Nearest living teammate at 1/256-unit XY precision; lowest slot breaks ties. Original activation/navigation/contact/explosion/corpse rules and authored health override. Other enemies, conversion, kill prerequisites, weapon firing/projectile dispatch, team/self-damage policy, individual player death/respawn, carry/progression, audio, network authority, launch and playable co-op remain unfinished."
+}

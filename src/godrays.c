@@ -10,21 +10,42 @@ static int64_t min64(int64_t a,int64_t b){return a<b?a:b;}
 static int64_t max64(int64_t a,int64_t b){return a>b?a:b;}
 static int64_t ratio16(int64_t n,int64_t d){return (n/d)*65536+(n%d)*65536/d;}
 int ssa_godray_palette(SsaGodrayPalette *p,const uint16_t colors[256]){
-    unsigned i,j,s,k,light[3]={0};
+    unsigned i,j,s,k,type,light[3]={0},warm[3];
     if(!p || !colors)return -1;
     if(p->loaded && !memcmp(p->colors,colors,sizeof p->colors))return 1;
     memcpy(p->colors,colors,sizeof p->colors);
+    memcpy(p->tint_colors,colors,sizeof p->tint_colors);p->tint_valid=p->tint_next=0;
     for(i=0;i<256;++i)for(k=0;k<3;++k){unsigned c=(colors[i]>>(5*k))&31;if(c>light[k])light[k]=c;}
+    for(k=0;k<3;++k)warm[k]=(colors[35]>>(5*k))&31;
     light[2]=light[2]*7/8;
-    for(i=0;i<256;++i){p->blend[0][i]=(uint8_t)i;
+    for(type=0;type<2;++type)for(i=0;i<256;++i){
+        uint8_t (*blend)[256]=type?p->lava_blend:p->blend;blend[0][i]=(uint8_t)i;
         for(s=1;s<=SSA_GODRAY_STEPS;++s){unsigned target[3],best=i,error=UINT_MAX;
             for(k=0;k<3;++k){unsigned b=(colors[i]>>(5*k))&31;
-                target[k]=b+(light[k]>b?((light[k]-b)*42*s+800)/1600:0);}
+                if(type){int delta=(int)warm[k]-(int)b;
+                    target[k]=(unsigned)((int)b+(delta*42*(int)s+(delta>=0?800:-800))/1600);
+                }else target[k]=b+(light[k]>b?((light[k]-b)*42*s+800)/1600:0);}
             for(j=0;j<256;++j){unsigned e=0;for(k=0;k<3;++k){int d=(int)((colors[j]>>(5*k))&31)-(int)target[k];e+=(unsigned)(d*d);}
                 if(e<error || (e==error && j==i)){best=j;error=e;}}
-            p->blend[s][i]=(uint8_t)best;
+            blend[s][i]=(uint8_t)best;
         }}
     p->loaded=1;return 1;
+}
+const uint8_t (*ssa_godray_lava_table(SsaGodrayPalette *p,unsigned color))[256]{
+    unsigned slot,i,j,k,shade;
+    if(color==35 || color>=256)return p->lava_blend;
+    for(slot=0;slot<4;++slot)if((p->tint_valid&(1u<<slot)) && p->tint_keys[slot]==color)return p->lava_tints[slot];
+    slot=p->tint_next++&3;p->tint_keys[slot]=color;p->tint_valid|=1u<<slot;
+    for(i=0;i<256;++i){p->lava_tints[slot][0][i]=(uint8_t)i;
+        for(shade=1;shade<=SSA_GODRAY_STEPS;++shade){unsigned best=i,error=UINT_MAX;int target[3];
+            for(k=0;k<3;++k){int base=(p->tint_colors[i]>>(5*k))&31;
+                int delta=(int)((p->tint_colors[color]>>(5*k))&31)-base;
+                target[k]=base+(delta*42*(int)shade+(delta>=0?800:-800))/1600;}
+            for(j=0;j<256;++j){unsigned e=0;
+                for(k=0;k<3;++k){int delta=(int)((p->tint_colors[j]>>(5*k))&31)-target[k];e+=(unsigned)(delta*delta);}
+                if(e<error || (e==error && j==i)){best=j;error=e;}}
+            p->lava_tints[slot][shade][i]=(uint8_t)best;}}
+    return p->lava_tints[slot];
 }
 unsigned ssa_godray_sample(int64_t q,int64_t vq,uint32_t *depth){
     int64_t level;
@@ -77,7 +98,7 @@ static int64_t distance(const SsaGodrayCamera *c,Vertex p,unsigned plane){
     }
 }
 static int64_t orient(Projected a,Projected b,int64_t x,int64_t y){return (b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x);}
-static int triangle(const SsaGodrayCamera *c,const SsaGodrayOps *ops,Vertex a,Vertex b,Vertex d,unsigned line,int bottom,int top){
+static int triangle(const SsaGodrayCamera *c,const SsaGodrayOps *ops,Vertex a,Vertex b,Vertex d,unsigned line,int bottom,int top,unsigned upward,unsigned tint){
     Vertex p[3]={a,b,d};Projected t[3];unsigned i;int y,first,last;int64_t area;
     for(i=0;i<3;++i){t[i].x=(int64_t)c->width*8+p[i].x*c->focal_x/(p[i].z*16);
         t[i].y=(int64_t)c->height*8-p[i].y*c->focal_y/(p[i].z*16);
@@ -96,7 +117,7 @@ static int triangle(const SsaGodrayCamera *c,const SsaGodrayOps *ops,Vertex a,Ve
         left=(int)max64(0,(lo+7)/16);right=(int)min64(c->width,(hi+7)/16);
         if(left<right){int64_t px=(int64_t)left*16+8,wa=orient(t[1],t[2],px,py),wb=orient(t[2],t[0],px,py);
             int64_t da=-(t[2].y-t[1].y)*16,db=-(t[0].y-t[2].y)*16;
-            SsaGodraySpan span={(unsigned)left,(unsigned)y,(unsigned)(right-left),line,bottom,top,0,0,0,0,0,0};
+            SsaGodraySpan span={(unsigned)left,(unsigned)y,(unsigned)(right-left),line,bottom,top,0,0,0,0,0,0,upward,tint};
             span.q=t[2].q+(ratio16(wa,area)*(t[0].q-t[2].q)+ratio16(wb,area)*(t[1].q-t[2].q))/65536;
             span.vq=t[2].vq+(ratio16(wa,area)*(t[0].vq-t[2].vq)+ratio16(wb,area)*(t[1].vq-t[2].vq))/65536;
             span.uq=t[2].uq+(ratio16(wa,area)*(t[0].uq-t[2].uq)+ratio16(wb,area)*(t[1].uq-t[2].uq))/65536;
@@ -108,25 +129,51 @@ static int triangle(const SsaGodrayCamera *c,const SsaGodrayOps *ops,Vertex a,Ve
             ops->span(ops->context,&span);}}
     return 1;
 }
+static int lava_sector(const SsaMapAssets *m,const SsaGodrayMaterials *materials,unsigned sector){
+    if(!materials || sector>=m->sector_count)return 0;
+    if(materials->surfaces)return materials->surfaces[sector]==2;
+    return materials->lava_color && m->data[m->sectors+sector*20+10]==materials->lava_color;
+}
 int ssa_godrays_draw(const SsaMapAssets *m,const SsaGodrayCamera *c,const SsaGodrayOps *ops){
-    unsigned line;int triangles=0;
+    unsigned line,upward;int triangles=0;
     if(!m || !m->data || !c || !ops || !ops->span || !c->width || !c->height ||
        c->width>16384 || c->height>16384 || c->focal_x<=0 || c->focal_y<=0 ||
        c->focal_x>16777216 || c->focal_y>16777216)return -1;
     if(m->lines>m->size || m->line_count>(m->size-m->lines)/40 ||
        m->vertices>m->size || m->vertex_count>(m->size-m->vertices)/4 ||
        m->sectors>m->size || m->sector_count>(m->size-m->sectors)/20)return -1;
-    for(line=0;line<m->line_count;++line){const uint8_t *l=m->data+m->lines+line*40,*s,*roof,*a,*b;
+    if(c->materials && ((c->materials->surfaces && c->materials->count!=m->sector_count) ||
+       c->materials->lava_color>255))return -1;
+    for(line=0;line<m->line_count;++line)for(upward=0;upward<2;++upward){const uint8_t *l=m->data+m->lines+line*40,*s,*roof,*a,*b;
         unsigned front=rd(l+12),back=rd(l+14),i,plane,n=4;int bottom,top,draw_bottom,vbottom;int64_t ax,ay,bx,by,dx,dy,scale,ua,ub;
         Vertex polygon[12],out[12];
-        if(!(rd(l+26)&4) || front==back || front>=m->sector_count || back>=m->sector_count)continue;
-        s=m->data+m->sectors+front*20;roof=m->data+m->sectors+back*20;
-        if(s[11] && !roof[11]){const uint8_t *swap=s;s=roof;roof=swap;}
-        else if(s[11] || !roof[11])continue;
-        bottom=sd(s);top=sd(roof+2);
-        if(top<=bottom+SSA_GODRAY_GAP || sd(s+2)<=top || sd(roof)>=top)continue;
-        bottom=(int)max64(bottom+SSA_GODRAY_GAP,top-SSA_GODRAY_HEIGHT);
-        draw_bottom=c->clip?(int)max64(bottom,c->clip_z):bottom;
+        if(front>=m->sector_count)continue;
+        if((rd(l+26)&4) && back>=m->sector_count)continue;
+        s=m->data+m->sectors+front*20;
+        roof=(rd(l+26)&4) && back<m->sector_count?m->data+m->sectors+back*20:NULL;
+        if(upward){
+            unsigned lf=(unsigned)lava_sector(m,c->materials,front);
+            unsigned lb=roof?(unsigned)lava_sector(m,c->materials,back):0;
+            if(lf==lb)continue; /* No curtain through the middle of a lava pool. */
+            if(lb){const uint8_t *swap=s;s=roof;roof=swap;}
+            /* Mirror sky rays at a ceiling edge: the ledge is the origin
+             * of both geometry and full-strength fade, not the lava below. */
+            bottom=roof?(int)max64(sd(s),sd(roof)):sd(s);
+            draw_bottom=bottom;top=bottom+SSA_GODRAY_HEIGHT;
+            /* Sky is not a solid cap. Solid roofs bound the visible opening. */
+            if(s[11])top=(int)min64(top,sd(s+2)-SSA_GODRAY_GAP);
+            if(roof && roof[11])top=(int)min64(top,sd(roof+2)-SSA_GODRAY_GAP);
+            if(top<=draw_bottom)continue;
+        }else{
+            if(!roof || front==back)continue;
+            if(s[11] && !roof[11]){const uint8_t *swap=s;s=roof;roof=swap;}
+            else if(s[11] || !roof[11])continue;
+            bottom=sd(s);top=sd(roof+2);
+            if(top<=bottom+SSA_GODRAY_GAP || sd(s+2)<=top || sd(roof)>=top)continue;
+            bottom=(int)max64(bottom+SSA_GODRAY_GAP,top-SSA_GODRAY_HEIGHT);
+            draw_bottom=bottom;
+        }
+        draw_bottom=c->clip?(int)max64(draw_bottom,c->clip_z):draw_bottom;
         if(draw_bottom>=top)continue;
         vbottom=(int)((int64_t)(draw_bottom-bottom)*65536/(top-bottom));
         if(rd(l)>=m->vertex_count || rd(l+2)>=m->vertex_count)return -1;
@@ -153,7 +200,7 @@ int ssa_godrays_draw(const SsaMapAssets *m,const SsaGodrayCamera *c,const SsaGod
                     if(!plane)v.z=16;
                     out[count++]=v;}}
             n=count;memcpy(polygon,out,n*sizeof(*out));}
-        for(i=1;i+1<n;++i)triangles+=triangle(c,ops,polygon[0],polygon[i],polygon[i+1],line,bottom,top);
+        for(i=1;i+1<n;++i)triangles+=triangle(c,ops,polygon[0],polygon[i],polygon[i+1],line,bottom,top,upward,upward?s[10]:0);
     }
     return triangles;
 }

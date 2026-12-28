@@ -1,0 +1,9 @@
+{
+  "date": "2026-10-25",
+  "result": "pass",
+  "native": "PASS: XM decode, exact PCM, pause/resume, volume, mute, independent effects, persistence, campaign and linked package validation",
+  "malformed_packages": 7,
+  "native_launches": 3,
+  "source_cache_reused": true,
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+}

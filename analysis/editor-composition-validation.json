@@ -1,0 +1,399 @@
+{
+  "result": "pass",
+  "date": "2026-11-06",
+  "edits": [
+    {
+      "editor": "package",
+      "path": null,
+      "container": "folder",
+      "changed": [
+        "mod.json"
+      ]
+    },
+    {
+      "editor": "family",
+      "path": "definitions/family/main.family.json",
+      "container": "folder",
+      "changed": [
+        "definitions/family/main.family.json",
+        "resources/textures/ANIWALL.png",
+        "resources/textures/SWON.png"
+      ]
+    },
+    {
+      "editor": "material",
+      "path": "definitions/material/animated.material.json",
+      "container": "folder",
+      "changed": [
+        "definitions/material/animated.material.json",
+        "resources/textures/ANIWALL.png"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/map/second.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/second.map.json"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/sky/panorama.sky.json",
+      "container": "folder",
+      "changed": [
+        "definitions/sky/panorama.sky.json"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "atlas",
+      "path": "definitions/sprite/prop.sprite.json",
+      "container": "folder",
+      "changed": [
+        "definitions/sprite/prop.sprite.json"
+      ]
+    },
+    {
+      "editor": "sprite",
+      "path": "definitions/object/prop.object.json",
+      "container": "folder",
+      "changed": [
+        "definitions/animation/prop.animation.json",
+        "definitions/object/prop.object.json",
+        "definitions/sprite/prop.sprite.json",
+        "images/scenery/prop.png",
+        "mod.json"
+      ]
+    },
+    {
+      "editor": "actor",
+      "path": "definitions/object/prop.object.json",
+      "container": "folder",
+      "changed": [
+        "definitions/object/prop.object.json"
+      ]
+    },
+    {
+      "editor": "actor",
+      "path": "definitions/enemy/guard.enemy.json",
+      "container": "folder",
+      "changed": [
+        "definitions/enemy/guard.enemy.json"
+      ]
+    },
+    {
+      "editor": "actor",
+      "path": "definitions/pickup/supply.pickup.json",
+      "container": "folder",
+      "changed": [
+        "definitions/pickup/supply.pickup.json"
+      ]
+    },
+    {
+      "editor": "control",
+      "path": "definitions/map/second.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/second.map.json"
+      ]
+    },
+    {
+      "editor": "encounter",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/music/theme.music.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/music/theme.music.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/sound/shot.sound.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/sound/shot.sound.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/emitter/hum.emitter.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/emitter/hum.emitter.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/map/first.map.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "mod.json",
+      "container": "GRO",
+      "changed": [
+        "mod.json"
+      ]
+    },
+    {
+      "editor": "story",
+      "path": "definitions/cutscene/intro.cutscene.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/cutscene/intro.cutscene.json"
+      ]
+    },
+    {
+      "editor": "story",
+      "path": "definitions/campaign/main.campaign.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/campaign/main.campaign.json"
+      ]
+    },
+    {
+      "editor": "exit",
+      "path": "definitions/map/first.map.json",
+      "container": "GRO",
+      "changed": [
+        "definitions/map/first.map.json",
+        "maps/first.udmf"
+      ]
+    },
+    {
+      "editor": "graphics",
+      "path": null,
+      "container": "GRO",
+      "changed": [
+        "mod.json"
+      ]
+    },
+    {
+      "editor": "material",
+      "path": "definitions/material/newwall.material.json",
+      "container": "folder",
+      "changed": [
+        "definitions/material/newwall.material.json"
+      ]
+    },
+    {
+      "editor": "family",
+      "path": "definitions/family/next.family.json",
+      "container": "folder",
+      "changed": [
+        "definitions/family/next.family.json"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "atlas",
+      "path": "definitions/sprite/prop.sprite.json",
+      "container": "folder",
+      "changed": [
+        "definitions/sprite/prop.sprite.json"
+      ]
+    },
+    {
+      "editor": "actor",
+      "path": "definitions/object/prop.object.json",
+      "container": "folder",
+      "changed": [
+        "definitions/object/prop.object.json"
+      ]
+    },
+    {
+      "editor": "sprite",
+      "path": "definitions/object/prop.object.json",
+      "container": "folder",
+      "changed": [
+        "definitions/animation/prop.animation.json",
+        "definitions/object/prop.object.json",
+        "definitions/sprite/prop.sprite.json",
+        "images/scenery/prop.png",
+        "mod.json"
+      ]
+    },
+    {
+      "editor": "actor",
+      "path": "definitions/enemy/guard.enemy.json",
+      "container": "folder",
+      "changed": [
+        "definitions/enemy/guard.enemy.json"
+      ]
+    },
+    {
+      "editor": "actor",
+      "path": "definitions/pickup/supply.pickup.json",
+      "container": "folder",
+      "changed": [
+        "definitions/pickup/supply.pickup.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/music/theme.music.json",
+      "container": "folder",
+      "changed": [
+        "definitions/music/theme.music.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/sound/shot.sound.json",
+      "container": "folder",
+      "changed": [
+        "definitions/sound/shot.sound.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/emitter/hum.emitter.json",
+      "container": "folder",
+      "changed": [
+        "definitions/emitter/hum.emitter.json"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/sky/panorama.sky.json",
+      "container": "folder",
+      "changed": [
+        "definitions/sky/panorama.sky.json"
+      ]
+    },
+    {
+      "editor": "entry",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "story",
+      "path": "definitions/cutscene/intro.cutscene.json",
+      "container": "folder",
+      "changed": [
+        "definitions/cutscene/intro.cutscene.json"
+      ]
+    },
+    {
+      "editor": "exit",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json",
+        "maps/first.udmf"
+      ]
+    },
+    {
+      "editor": "story",
+      "path": "definitions/campaign/main.campaign.json",
+      "container": "folder",
+      "changed": [
+        "definitions/campaign/main.campaign.json"
+      ]
+    },
+    {
+      "editor": "encounter",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    },
+    {
+      "editor": "audio",
+      "path": "definitions/map/first.map.json",
+      "container": "folder",
+      "changed": [
+        "definitions/map/first.map.json"
+      ]
+    }
+  ],
+  "cross_editor_stale_rejected": true,
+  "runtime_capabilities": [
+    "indexed-world-v1",
+    "static-maps-v1",
+    "linear-campaign-v1",
+    "original-xm-v1",
+    "original-sounds-v1",
+    "campaign-sounds-v1",
+    "ambient-emitters-v1",
+    "campaign-replacements-v1",
+    "original-graphics-v1",
+    "xm-music-v1",
+    "event-music-v1",
+    "campaign-presentation-v1",
+    "material-animation-v1",
+    "decorative-sprites-v1",
+    "region-events-v1",
+    "convex-cells-v1",
+    "architecture-v1",
+    "original-gameplay-v1",
+    "static-sprites-v1",
+    "sector-teleports-v1",
+    "use-switches-v1",
+    "sector-movers-v1"
+  ],
+  "native": {
+    "result": "pass",
+    "helper": "ssa_sounds_check --admit",
+    "scope": "combined runtime admission and cancellation at every checkpoint",
+    "output": ""
+  },
+  "compiled_geometry_unchanged": true,
+  "authored_art_and_palettes_preserved": true,
+  "source_geometry_and_placements_preserved": true,
+  "unrelated_resources_preserved_each_edit": true,
+  "folder_gro_roundtrip": true,
+  "runtime_export": true,
+  "reexport_byte_identical": true,
+  "linked_declaration_profile_export": true,
+  "linked_native": "PASS: campaign carry=1, 104 native walk frames, next-map handoff, entry resume, completion, checkpoint and package rejection\n",
+  "creation_from_templates": {
+    "result": "pass",
+    "inspector_edits": 18,
+    "raw_definition_edits": false,
+    "animation_created_by_timeline": true,
+    "native_runtime_admission": true,
+    "source_roundtrip": true
+  },
+  "installed_packs_changed": false,
+  "rom_and_saves_changed": false,
+  "manual_editor_session": false,
+  "full_manual_playthrough": false
+}

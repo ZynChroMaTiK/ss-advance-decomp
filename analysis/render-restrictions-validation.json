@@ -1,0 +1,104 @@
+{
+  "result": "pass",
+  "scope": "Audit only. Native Windows clock/deadline probe plus source review. No new full-game FPS benchmark or production changes.",
+  "clock_samples": [
+    {
+      "high_resolution_wait": false,
+      "seconds": 1.001118,
+      "polls": 11860869,
+      "tick_transitions": 64,
+      "tick_clock_deadlines": 65,
+      "tick_clock_16ms_deadlines": 41,
+      "qpc_deadlines": 249,
+      "tick_step_ms": {
+        "15": 24,
+        "16": 40
+      }
+    },
+    {
+      "high_resolution_wait": true,
+      "seconds": 1.001131,
+      "polls": 660,
+      "tick_transitions": 64,
+      "tick_clock_deadlines": 65,
+      "tick_clock_16ms_deadlines": 41,
+      "qpc_deadlines": 218,
+      "tick_step_ms": {
+        "15": 24,
+        "16": 40
+      }
+    },
+    {
+      "high_resolution_wait": false,
+      "seconds": 1.000015,
+      "polls": 12918552,
+      "tick_transitions": 64,
+      "tick_clock_deadlines": 65,
+      "tick_clock_16ms_deadlines": 41,
+      "qpc_deadlines": 250,
+      "tick_step_ms": {
+        "15": 24,
+        "16": 40
+      }
+    },
+    {
+      "high_resolution_wait": true,
+      "seconds": 1.001142,
+      "polls": 652,
+      "tick_transitions": 64,
+      "tick_clock_deadlines": 65,
+      "tick_clock_16ms_deadlines": 41,
+      "qpc_deadlines": 217,
+      "tick_step_ms": {
+        "15": 24,
+        "16": 40
+      }
+    },
+    {
+      "high_resolution_wait": false,
+      "seconds": 1.000015,
+      "polls": 14319861,
+      "tick_transitions": 64,
+      "tick_clock_deadlines": 65,
+      "tick_clock_16ms_deadlines": 41,
+      "qpc_deadlines": 250,
+      "tick_step_ms": {
+        "15": 24,
+        "16": 40
+      }
+    },
+    {
+      "high_resolution_wait": true,
+      "seconds": 1.001483,
+      "polls": 664,
+      "tick_transitions": 64,
+      "tick_clock_deadlines": 65,
+      "tick_clock_16ms_deadlines": 41,
+      "qpc_deadlines": 218,
+      "tick_step_ms": {
+        "15": 24,
+        "16": 40
+      }
+    }
+  ],
+  "prior_validation_unchanged": true,
+  "sha256": {
+    "scripts/check-render-clock.ps1": "79db1d3f5f1e45341c8e1dd071bdbfa5083f942975dba697e2e7418f9641ca3f",
+    "analysis/render-restrictions-2026-12-23.md": "e4af1a4c059fccfcbb730c5c9eb19f07852a9687112d48aaf634df494cfe5acf",
+    "build/render-restrictions-2026-12-23/clock-probe-with-ui.jsonl": "d7618c81142206e0b05b40d8a6509a600bfeb1b4e15ba483f555ae98109ddd08",
+    "build/render-restrictions-2026-12-23/clock-probe.jsonl": "b0fae6eff53a0020c4235673ec7903f39c5f3662e60eec3115a81f6a7a29cf16",
+    "analysis/screen-effects-validation.json": "20716adf205f9294bb10fa7d5d26ef66cc485f7a2cd2a2027ea727c11cbc807e",
+    "build/screen-effects-2026-12-22/menu-presentation-validation.json": "0facd10e1eeeeee4d621b7f0447b6c470ed5e54b92a476989b325e990700e862",
+    "platform/win32/game.c": "5c00006d376c0cc35d6891df343c1471e7626ea23bc78dfa3c118f59c5cfb8dd",
+    "platform/win32/game_coop.inc": "bc3451608dfe372b399ef7984ce031b3f10cc125ae8715e9a83fed7b6df3184e",
+    "platform/win32/game_arena.inc": "6393b083c9dbef5bac3dceda72810bf7d63b57fc046fe1e9e514266204b78e27",
+    "platform/win32/game_multiplayer.inc": "4b09f921f15c80963795baa2a50305fa88419bb5a7d04e85a0d44997a871b6ee",
+    "platform/win32/vulkan_present.inc": "551d8a9673fe36a0feb62d59d41cf56ee2bc7d6174e710a5a590fb88e8e1de03",
+    "platform/win32/vulkan_effects.inc": "d6cefb3fd73ec55b7f84042b19b8c9b015edfc564db996dc405446fe6677fe44",
+    "platform/win32/vulkan_renderer.c": "84c46426e22bed39e74bfdaa98b6498852bea70be647d22c8ffb986af77f4e72",
+    "src/coop_checked_frame.inc": "7099e14abb52471d8357d584784b2a633b1c23415793893b32b56fc502f2ec29",
+    "src/pc_scene.c": "4868d21093373034d6324d779ed05d885dc375a8caa0fe964066fcaf7a90f070",
+    "src/pc_renderer.c": "dbef09bd7a1a09fb67372d8bb6dbfa4706e6c9e55dd5a1621b83d446467a7543",
+    "build/native-windows/Release/ssa_native_game.exe": "34c8ded839585dc5ff9e8fa1e60ceff07c4e177336e06adce07523cdcb17ed6b"
+  }
+}

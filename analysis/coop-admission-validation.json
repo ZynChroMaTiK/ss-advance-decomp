@@ -1,0 +1,37 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry17 partial: explicit team spawn compilation and native campaign admission; 17 of18 delivered",
+  "source_tests": ".........\n----------------------------------------------------------------------\nRan 9 tests in 151.020s\n\nOK",
+  "unit_timeout_seconds": 900,
+  "native": [
+    {
+      "players": 2,
+      "profile": "bsp",
+      "malformed": 21,
+      "output": "PASS co-op admission: owned unchanged campaign, canonical starts, changed-heading identity, single-player/arena isolation, atomic rejection, 9 cancellation checkpoints; 21 malformed previews; no active game"
+    },
+    {
+      "players": 4,
+      "profile": "convex-cells",
+      "malformed": 25,
+      "output": "PASS co-op admission: owned unchanged campaign, canonical starts, changed-heading identity, single-player/arena isolation, atomic rejection, 9 cancellation checkpoints; 25 malformed previews; no active game"
+    },
+    {
+      "players": 16,
+      "profile": "wide convex-cells",
+      "malformed": 21,
+      "output": "PASS co-op admission: owned unchanged campaign, canonical starts, changed-heading identity, single-player/arena isolation, atomic rejection, 9 cancellation checkpoints; 21 malformed previews; no active game"
+    }
+  ],
+  "source_plan_and_gro_preserved": true,
+  "folder_gro_exports_identical": true,
+  "singleplayer_campaign_bytes_unchanged": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_preview_check.exe": "da8789e8e90f19edf782dfbf684349331a53575c593bfaeeb43a315b4da66561",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Private admission preview only; no co-op game initialization, simulation, combat, progression, death/retry, networking, editor controls or runtime mod kind. No saves, live co-op reload or showcase."
+}

@@ -1,0 +1,225 @@
+{
+  "status": "pass",
+  "date": "2026-12-26",
+  "production_files": [
+    "include/ssa/achievements.h",
+    "src/achievements.c",
+    "src/achievement_icons.inc",
+    "platform/win32/achievements_win32.c"
+  ],
+  "test_files": [
+    "tests/test_achievements.c",
+    "tests/test_achievement_storage.c",
+    "tests/test_achievement_frontend_win32.c"
+  ],
+  "removed": [
+    {
+      "id": 4,
+      "name": "Groovy!"
+    },
+    {
+      "id": 5,
+      "name": "Sam I Am"
+    },
+    {
+      "id": 22,
+      "name": "You May Be Big, But I'm Serious"
+    },
+    {
+      "id": 24,
+      "name": "Another Serious Encounter"
+    }
+  ],
+  "added": [
+    {
+      "id": 28,
+      "name": "Sand, Sweat and Shells",
+      "condition": "Complete all six original Egypt levels.",
+      "mask": "base_levels & 0x03f",
+      "icon": "pyramid"
+    },
+    {
+      "id": 29,
+      "name": "When in Rome...",
+      "condition": "Complete all six original Rome levels.",
+      "mask": "base_levels & 0xfc0",
+      "icon": "Roman arch"
+    },
+    {
+      "id": 30,
+      "name": "No More Riddles",
+      "condition": "Defeat the Syrian Sphinx. Co-op team kills count.",
+      "mask": "enemy_types bit 10",
+      "icon": "sphinx headdress"
+    },
+    {
+      "id": 31,
+      "name": "Bad Dog!",
+      "condition": "Defeat Wolfiator. Co-op team kills count.",
+      "mask": "enemy_types bit 11",
+      "icon": "armored wolf"
+    }
+  ],
+  "active_count": 16,
+  "active_ids_in_menu_order": [
+    0,
+    2,
+    3,
+    28,
+    29,
+    6,
+    7,
+    8,
+    9,
+    14,
+    15,
+    30,
+    31,
+    23,
+    25,
+    27
+  ],
+  "original_reference": {
+    "labels_file": "original-enemy-labels.json",
+    "chapter_boundary": "src/campaign_story.c: level 0/6/12, plus include/ssa/menu.h six-level chapters",
+    "boss_indices": [
+      10,
+      11
+    ]
+  },
+  "profile": {
+    "format": "SSACHV01",
+    "bytes": 64,
+    "retired_bits_preserved": true,
+    "new_awards_use_previously_unused_ids": true,
+    "credit_from_recorded_base_level_and_enemy_type_masks": true,
+    "no_campaign_save_import": true,
+    "open_does_not_write": true,
+    "save_uses_existing_atomic_merge": true,
+    "generic_flags_alone_do_not_credit_new_awards": true,
+    "legacy_total_level_slot_retained_but_not_incremented": true
+  },
+  "builds": {
+    "native-windows": 0,
+    "native-vulkan-disabled": 0
+  },
+  "regressions": {
+    "native-windows": {
+      "achievements": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-chapters-2026-12-26\\native-windows\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-vulkan-disabled": {
+      "achievements": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-chapters-2026-12-26\\native-vulkan-disabled\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "native_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    }
+  },
+  "sanitizers": {
+    "scope": "Linux achievement/menu components; ASan/UBSan/leaks",
+    "tracker_checks": 2169,
+    "menu_checks": 1119754,
+    "menu_capture_checks": 3155060,
+    "status": "pass"
+  },
+  "captures": {
+    "exact_linux_main_no_vulkan_triplets": 53,
+    "unchanged_other_12_achievement_detail_toast_images": 36,
+    "new_badges": 4,
+    "native_badge_size": [
+      16,
+      16
+    ],
+    "shared_palette_colors": 8,
+    "detail_montage_note": "Existing test fixture sets unlock flags without counters; icon-only preview omits its artificial zero progress."
+  },
+  "protected_inputs": {
+    "checked": 527,
+    "changed": []
+  },
+  "prior_archives_unchanged": {
+    "achievement-prune-2026-12-26": 239,
+    "achievement-transparency-2026-12-26": 324,
+    "achievement-layout-2026-12-26": 330,
+    "achievements-2026-12-26": 535
+  },
+  "scope_limits": {
+    "full_ctest": false,
+    "campaign_playthrough": false,
+    "physical_display_or_input": false,
+    "fps_benchmark": false
+  },
+  "source_sha256": {
+    "include/ssa/achievements.h": "89ff9d6aeae5da1e6507e9cd103315e29d3a03b4eb4593571c70005c13170db6",
+    "src/achievements.c": "646906c57ce406c2b4291e24d949b1a5398099ff4b35e606bdca57ab09911ad9",
+    "src/achievement_icons.inc": "db044b7d41728e171889833d2bec01d6b8260d200544292b23f7464bcbae92a2",
+    "platform/win32/achievements_win32.c": "527b45f9be9b9807e17f858d1060213517c4ca58a485be955546746a371e3ca0",
+    "tests/test_achievements.c": "f98b93565e4d348e155092786a1355df6e0b7abc9943d2989bbece8c871d44dc",
+    "tests/test_achievement_storage.c": "fc0863eb38e422e18abef06c5e6ad2882b6a3129724b6ab26df439a5b1c05237",
+    "tests/test_achievement_frontend_win32.c": "c820ecf26ea5a0a89d35867728fe2c6b9e07ef1f8d1d06e6927fbeec6d30af0d",
+    "README.md": "5d75e2b486c7e8ed078a9917bc1dce9e5734c4eb76d6c7f5275ee3653705bab0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "result": "pass",
+  "default_campaign": "Karnak Advance 0.6.0",
+  "authored_campaign": "Asterion Signal",
+  "log": "PASS 1 default extended original skies and 6 intact authored panoramas\n",
+  "original_renderer_framing_unchanged": true,
+  "legacy_full_gameplay_harness_note": "The older general gameplay harness still expects instant lava death at line 41, conflicting with the existing gradual-lava policy; dedicated sky checks passed all seven maps."
+}

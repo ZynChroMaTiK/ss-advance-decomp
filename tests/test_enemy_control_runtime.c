@@ -61,7 +61,7 @@ int main(int argc,char **argv) {
         CHECK(ssa_projectile_runtime_init(&projectiles,&combat,&math)==0);
         CHECK(ssa_enemy_queries_init(&queries,&f.spawn,&math,reserved,1)==0);
         CHECK(ssa_enemy_control_runtime_init(&c.runtime,&combat,&projectiles,&queries,&math,&walks,rom,(size_t)size)==0);
-        c.ops=(SsaEnemyControlRuntimeOps){&cops,generic_event,&c};c.frame=(SsaEnemyCdFrame){1,speeds[type-0xcd],0,0};
+        c.ops=(SsaEnemyControlRuntimeOps){&cops,generic_event,&c};c.frame=(SsaEnemyCdFrame){1,speeds[type-0xcd],0,0,0};
         CHECK(ssa_enemy_control_runtime_init(&c.runtime,&combat,&projectiles,&queries,&math,&walks,rom,(size_t)size)==-1);
         CHECK(ssa_enemy_control_runtime_step(&c.runtime,100,&c.frame,&c.ops)==-1);
         CHECK(ssa_enemy_control_runtime_step(&c.runtime,1,&c.frame,&c.ops)==-1);guards+=3;

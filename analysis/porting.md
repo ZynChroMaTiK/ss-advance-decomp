@@ -1,5 +1,481 @@
 # Native port findings
 
+Heritage0.11.0 (2026-10-26): Egypt and Rome sky compositions now follow the
+original combined panoramas, including upper extensions. A fixed-layout art
+atlas preserves landmark placement; both bank pairs are split from continuous
+paintings and Rome retains its original pale-blue tint. Only four sky targets
+change from0.10.0. See heritage-art-validation.json and the pack comparison.
+
+
+Heritage0.9.0 (2026-10-26): six wall atlases restore deeper tones/local contrast
+and remove painted texture-perimeter rims. Seven base materials received
+individual seam repairs. Egypt sky is now one contiguous120-row painting split
+into runtime banks without middle-row flattening/blending. Other graphics and
+the ROM remain unchanged. See heritage-art-validation.json and the pack guide.
+
+
+Sky extensions (2026-10-26): original and Heritage Egypt/Rome backgrounds add60
+rows above the existing60 visible rows, retaining horizon, scale and palettes.
+Original GBA sampling windows remain unchanged. Shared native sampling includes
+reflections; custom skies retain their prior behavior. Heritage0.8.0 adds editable
+sky upper targets. See sky-extensions.md.
+
+
+GRO archives (2026-10-26): editable mod ZIPs now use .gro with root mod.json;
+.ssm remains a compatibility alias. Game scanning/direct loading, SLADE UI,
+exports/generators, installed packs and documentation are updated. Renaming
+preserves logical identity; embedded readme updates leave both playable runtime
+packages byte-identical. See modding-source-mods.md and
+gro-migration-validation.json.
+
+Heritage0.7.0 (2026-10-26): revised six wall plates and bounded atlas-gutter
+extraction reduce measured horizontal edge contrast by30% across666 wall/mip
+images. Gunrilla resource141 now uses the walking animation color ranges for all
+nine firing images/mips.101 Boink glyphs have newly authored red/yellow shading
+with unchanged original shapes, metrics and palettes. Pack includes3,572 targets
+(3,323 changed);62 font/background/grid exclusions remain. See the pack guide,
+`heritage-art-validation.json` and `heritage-graphics-validation.json`.
+
+Mod loading progress (2026-10-26): animated startup now shows the current mod,
+source count and progress bar/percentage. Resource counts stay internal. Preparation
+and native admission remain on the worker; the UI consumes locked snapshots.
+Cached and invalid sources retain correct progress, and no gameplay ticks run.
+See `mod-browser.md` for progress stages and resource-count semantics.
+
+Ordered mods (2026-10-26): Options > Mods now saves load order and resolves
+graphics per target, with later entries winning. Heritage alongside Asterion supplies
+its shared weapon/enemy/HUD art and decals, preserving custom world assets and
+gameplay. Initial entry/retry/advance use the same layer policy; arenas stay
+isolated. SSAMODS1 preferences migrate on write to SSAMODS2 with order records.
+See `mod-browser.md` and `mod-stacking-validation.json` for scope and tests.
+
+Lava godrays (2026-10-26): original Praetorian Fort pits are256 units below
+their banks, so upward rays start at full strength at the ledge and extend96
+units above it, mirroring downward sky rays at ceiling edges. Previously the
+whole shaft ended below the rim and was discarded. Unmodified original sectors69
+and75 now have visible-pixel regressions for GBA, software and Vulkan.
+Upward warm shafts share the existing Godrays
+toggle and fixed-point renderer, including GBA and reflections. Original Rome
+lava and custom lava material tags qualify; black death pits do not. Lava under
+sky supports both upward and downward shafts, with separate GBA clipping.
+Windows focused checks, Vulkan comparisons and ARM7TDMI compilation pass.
+See `lava-godrays-validation.json` for validation scope and sanitizer limitations.
+
+Heritage Graphics (2026-10-26): `mods/heritage-graphics.gro` is a real artwork
+pack, with 3,213 changed original targets across walls/mips, actors, weapons/HUD,
+skies, menus, NETRICSA and story art. Version 0.6.0 includes nine floor/ceiling/water
+decal sheets (3,471 included targets,3,222 changed). Floors and ceilings share
+one set of four stain banks, with wider soft shoulders. Dry edge tiles now have
+32 rows spanning64 world units; old16-row mod sheets convert on load. Stains use15 cells:
+eight convex/concave corners, four edges, full, empty and noise. Both defaults
+and the pack omit narrow/junction/small pieces; legacy sheets convert on load. The pack still
+omits 163 original-font/background/grid targets. All six wall sheets have revised
+outer edges and atlas-fringe cropping; internal architectural trim remains. The
+25 original-image art plates plus seven decal sheets, prompts, coverage and rebuild script are retained.
+Original dimensions, masks, palettes and gameplay remain unchanged. See
+[the pack guide](../assets/heritage-graphics/README.md) and
+`heritage-graphics-validation.json` for actual checks and limits.
+
+Editor workflow (2026-10-26): one New Mod menu now offers starting templates;
+Import Original Assets extends saved .gro archives or folders with references or
+replacement targets, preserving authored content. Reference imports leave campaign
+compilation unchanged. Mixed campaign/original replacements remain unsupported.
+See [the import workflow](modding-original-graphics.md#import-into-an-existing-mod).
+
+Mod-format scope clarified (2026-10-26): the intended .gro format covers all
+modding, including additions, replacements and combinations under one manifest.
+Texture/graphics consolidation is one implemented subset. Campaign and original
+replacement consumers are still separate; combined packages remain pending.
+See [the unified design and actual support boundary](modding-formats.md).
+
+Graphics consolidation (2026-10-26): texture-only imports and full original
+graphics now use one editable .gro manifest and prepared graphics consumer.
+Legacy texture sources compile to it automatically; optional conversion preserves
+source files and exact mip pixels. Existing compiled texture formats retain their
+validators/identity. Chapter-specific packs can coexist, shared graphics conflict
+with both. See [the graphics guide](modding-original-graphics.md).
+
+Original graphics replacements (2026-10-25): the editable .gro workflow now
+admits fixed-size/palette original world actors, weapon/HUD sprites, skies,
+menus/fonts, NETRICSA and story images, plus both wall families. Native v2
+validation, startup discovery, toggling and isolated CLI loading use the existing
+cache and ownership contracts. See [the graphics guide](modding-original-graphics.md).
+This adds asset replacement support; imported originals are not enhanced artwork.
+
+Asterion0.8.0 (2026-10-25): all six base layouts are approximately45% larger
+in XY, with wider basin routes and dedicated Egypt/Rome panorama art. Their
+640x120 indexed textures tile horizontally and use uniform top/bottom rows for
+the existing clamped background extension. Original episode palettes remain
+unchanged. Custom GBA godrays now share the world's1.5 vertical projection scale.
+Architecture admission alone permits8192-unit spans; legacy4096 bounds remain.
+See `asterion-spacious-validation.json` for focused checks; no full playthrough.
+
+Plant grounding (2026-10-25): garden_art registers the final indexed silhouette
+after alpha thresholding, preserving alpha during placement. Crop only the exposed
+root tails below the authored soil line and bottom-align the visible trunk/root
+flare. All eight plant images contact their planter floor; geometry, collision,
+palette and sprite dimensions are unchanged. See tree-grounding-validation.json.
+
+Asterion courtyards (2026-10-25):0.7.0 replaces floating/billboard furnishings
+with geometric columns, gallery pilasters and seven raised soil planters per map.
+Only trunks/foliage remain sprites. All six maps have shallow-water courts and
+separate lava chambers with dry rims, plus floor/ceiling color inlays. The optional
+architecture-v1 capability expands validated geometry and explicit surface roles;
+GBA display uses the shared indexed renderer without the recovered100-wall pass.
+See modding-architecture.md and asterion-courtyards-validation.json.
+
+Asterion galleries (2026-10-25): revision0.6.0 adds three-tread exit staircases,
+recessed painting bays, paired gallery columns and cornice/skirting wall textures
+to all six maps. Four128x128 paintings and two128x128 trimmed walls retain exact
+original Egypt/Rome palettes. Geometry stays within the existing16-sector profile;
+interior stair risers are16 units and tested with native walking in both directions.
+Narrow stairs use non-blocking urns rather than obstructive columns. No engine,
+format or original campaign changes. See asterion-galleries-validation.json.
+
+Custom palette effects (2026-10-25): authored maps now run the original effect
+countdown for hurt, UMT and special flashes. SsaCustomPaletteEffect selects the
+matching Egypt/Rome reference (exact original colors/timing), or transfers channel
+deltas to arbitrary authored colors, restoring the authored base without drift.
+Automap transitions use the same adapter without advancing time. Renderers and
+HUD palette separation remain unchanged. See custom-palette-validation.json.
+
+Custom switches/texture grid (2026-10-25): Asterion0.5.0 adds an entrance E-use
+switch per map, unlocking its door and arming a delayed defender. Original Use,
+prompt, texture swap and sound are reused; a custom trigger callback isolates
+authored actions from ROM scripts. Optional SSASWCH1, scene/gameplay bit4 and exact
+use-switches-v1 admit bounded mover/encounter targets. Geometry now follows a
+64-unit masonry grid with continuous cardinal wall UVs and whole switch panels.
+See modding-gameplay.md for format and lifecycle contracts.
+
+Asterion architecture/completion (2026-10-25): brighter original-palette walls,
+32x32 trims/steps/jambs/friezes, deliberate prop placement and floor-anchored short
+fences are installed as example 0.4.0. Short fences use optional v4 scene bit 3,
+line flag 16 and exact `bottom-pegged-fences-v1` capability; movement remains a
+whole-line barrier. Custom gameplay exits now run original score counting and
+greeting before chapter/next-map transitions, preserving awarded score without
+writing original profiles. See modding-gameplay.md and modding-masked-portals.md.
+
+Authored campaign gameplay (2026-10-25): map-preview v4 admits bounded original
+enemy/pickup definitions, encounters, loadouts, tactical/strategic NETRICSA text
+and custom skies. The six-map Asterion example spans Egypt/Rome palettes, has
+moving doors/lifts and a final ankh gate; custom briefings go straight into gameplay. Gameplay checkpoints retain discoveries;
+legacy static checkpoints are unchanged. Original controllers remain authoritative,
+with authored health applied immediately after activation. See modding-gameplay.md
+and custom-gameplay-validation.json. Focused tests are not a full playthrough.
+
+Main-game mods (2026-10-25): animated startup discovery/preparation, Options Mods
+checkboxes and Single Player Custom campaigns/level lists now use the validated
+source cache. Unlocks are separate, content-bound and persisted in save.dat.mods.
+Custom play/retry/pause return and original-wall activation are integrated into
+the same frontend, with original profile isolation and unchanged arena protocol.
+Clear Data is Settings ID9; lower Settings rows move up one tile and boolean
+Graphics/Extras/Mods values use square-dot checkboxes. See mod-browser.md.
+
+Editable mod loading (2026-10-25): .gro now serves both editor and game, with
+root mod.json and no immutable source checksum index. Native --mod accepts
+archives, folders and linked profiles, prepares changed source automatically,
+and reuses validated cached output on subsequent loads. Cache keys include
+source/dependency bytes, compiler code and pinned ROM; timestamps do not decide
+freshness. Missing/corrupt cached data rebuilds; bad edits never fall back.
+SLADE supports direct entry/map saves in .gro, with folder authoring retained for
+structural operations. Legacy source/runtime loading and arena protocol remain
+unchanged. See modding-source-mods.md and its validation reports.
+
+Mod iteration (2026-10-25): runtime exports now use flat v2 packages with ordinary
+content/map folders; v1 remains supported with unchanged identity. All existing
+consumer validation stays mandatory through a bounded in-memory adapter.
+play-mod.cmd compiles saved source folders, packed source snapshots or linked
+profiles and immediately launches a fresh isolated test session. No manual
+intermediate export or nested-archive editing is required. See
+modding-runtime-packages.md for format, compatibility and recommended next steps.
+
+Memory setup recovery (2026-10-24): original03348 now matches as60 bytes of C
+through decomp.wtf. Readable unsigned high allocator03444 also matches its
+already-exact machine draft; it is not an additional recovered function.
+All56,832 UBSan ROM comparisons pass across the seven arena helpers, including
+512 initialized sequences allocating/checkpointing/restoring both ends. Original
+alignment, untouched header bytes and unsigned wraparound are retained. These
+files recover GBA loading support, not the native Windows heap. See
+memory-arena.md and memory-setup-matching-validation.json.
+
+Low memory checkpoint recovery (2026-10-24): original03384 is now byte-matched
+C through decomp.wtf. A verified catalogue addition exposed an importer boundary
+bug: it omitted alignment and a referenced constant after the return. The
+reproducible upstream patch includes that tail conservatively and passes seven
+actual-importer tests. All32,000 memory helper ROM comparisons pass with UBSan,
+including512 nested low checkpoint/allocation/restore sequences. This advances
+original-code recovery, not Windows gameplay. See memory-arena.md and
+memory-low-checkpoint-matching-validation.json.
+
+Masked portal walls (2026-10-24): map-preview/3 admits shared-palette index0
+fences on paired two-sided middles, at most16 lines. Full opening, repeat UV,
+zero Y offset; flags4/5 mean passable/blocking only under the host masked_portals
+flag. Version3 scene offset50 bit0 marks optional static sprites. Runtime caps
+masked-portals-v1 and static-sprites-v1 must exactly match nested content.
+Software/Vulkan use depth-tested masks and sprites; Original display uses the
+shared software world renderer at its indexed viewport for fence maps only.
+ROM/older profiles retain recovered rendering/contact behavior. No per-texel
+collision or hitscan masking. See analysis/modding-masked-portals.md.
+
+
+Static custom sprites (2026-10-24): map-preview/2 carries up to16 single-frame
+billboards, shared palette/index0 transparency, and optional bounded cylinder
+movement collision. Campaign .ssamod requires static-sprites-v1 iff used. Sprite/
+object source definitions and overrides link through SLADE; original WOD things,
+recovered contacts, animation tables and arena protocol0x5353410F are unchanged.
+Props are not platforms, damageable targets or hitscan cover. See
+analysis/modding-static-sprites.md and its validation report.
+
+
+Runtime mod delivery (2026-10-24): SLADE Export Runtime Mod emits .ssamod with a
+strict ssa.runtime-mod manifest and compiled content.zip. --mod admits existing
+static-campaign and original-wall consumers after ROM/hash/capability checks.
+Original profiles stay disabled; campaign checkpoints bind outer package identity,
+independent of outer ZIP metadata/order. Legacy previews remain compatible.
+This is delivery profile v1, not runtime asset-registry/stacking support. See
+modding-runtime-packages.md and its validation JSON.
+
+Original wall texture previews (2026-10-24): SLADE imports one Egypt/Rome family
+from the pinned ROM into indexed PNGs and compiles only changed textures.
+--texture-overrides applies exact-dimension, exact-palette replacements before
+the first frame of an explicit original campaign level. Original profiles remain
+disabled; geometry/gameplay, texture metadata/pointers and palette effects are
+unchanged. This is a bounded ZIP preview, not general .ssamod. See
+modding-texture-overrides.md and its validation JSON.
+
+Package resolution (2026-10-24): Link Campaign Profile builds static campaigns
+from explicit directory/.ssaproj sources with exact dependencies and declared
+custom-asset overrides. Profile conflict winners are mandatory; payloads retain
+their owner. Version 2 preview bundles embed a lock and use logical-entry content
+identity; v1 identities remain unchanged. The game validates compiled maps and
+does not interpret the source graph. Base targets are outside this linker;
+general .ssamod loading remains pending. See modding-package-resolution.md.
+
+Custom campaign preview (2026-10-24): SLADE Compile Campaign Preview now builds
+linear static-map campaigns with named sector exits. --campaign-preview uses
+content-bound, atomic map-entry checkpoints separate from original profiles;
+--campaign-new explicitly restarts. One shared world palette, 1..16 maps; all
+maps validate before entry. Full .ssamod resolution and media/actor/script
+adapters remain pending. See modding-campaign-preview.md and its validation JSON.
+Original ROM gameplay and arena protocol 0x5353410F remain unchanged.
+
+Static custom-map preview (2026-10-24): SLADE's Compile Map Preview emits WOD0
+for connected convex sectors, portals and height changes, with integer BSP
+splitting and a bounded native validator. Use --map-preview; previous room-preview
+ZIPs remain supported. No original map scripts/movers/placements or campaign
+progress are inherited. This is a development profile, not full .ssamod loading.
+See modding-map-preview.md and modding-map-preview-validation.json. Original
+gameplay and arena compatibility remain unchanged.
+
+Arena vertical mouse range (2026-10-24): large or accumulated vertical motion
+previously failed network submission and could end a match. Local commands now
+saturate pitch to the existing signed16 wire range, preserving direction and
+the native aiming limits. Ordinary inputs, yaw wrapping, GBA auto-aim and packet
+compatibility0x5353410F are unchanged. See multiplayer.md and
+multiplayer-mouse-validation.json; this is PC input integration, not ROM recovery.
+
+Arena lobby admission (2026-10-24): an unfinished UDP handshake could occupy
+the first transport slot and cause a genuine second player to be rejected from
+an otherwise available two-player lobby. Admission now uses accepted-player
+count, and lobby snapshots densely number display rows independently of network
+slots. Final roster compaction still runs at match start. Protocol0x5353410F,
+simulation and fixed-roster CLI admission are unchanged. See multiplayer.md and
+multiplayer-admission-validation.json.
+
+Arena queued weapon selection (2026-10-24): rapid wheel, Colt hotkey and Q
+events now compose using the valid unsent choice. Unavailable weapon hotkeys
+leave that choice intact. Gameplay still changes only on the agreed tick;
+campaign selection and protocol0x5353410F are unchanged. This is native input
+integration, not new original-code recovery. See multiplayer.md and
+multiplayer-queued-selection-validation.json.
+
+Arena failure diagnostics (2026-10-24): connection loss, player departure,
+stalled input and checksum disagreement now retain distinct local reasons and
+reach the Windows menu/CLI. First-failure retention prevents the packet wrapper
+from masking a desync. This is native multiplayer presentation/diagnostics;
+wire format, timers, gameplay and compatibility0x5353410F are unchanged.
+See multiplayer.md and multiplayer-diagnostics-validation.json.
+
+Memory arena recovery (2026-10-24): low allocation080033D8 and high checkpoint
+push080033FC now match byte-for-byte (36+32 bytes) through decomp.wtf. Low/high
+restore candidates are behaviorally checked but remain nonmatching and excluded
+from exact totals. All20,992 isolated original-ROM comparisons pass with UBSan,
+including512 nested checkpoint sequences. Native host allocation/gameplay and
+protocol0x5353410F are unchanged. See memory-arena.md and its validation reports.
+
+Visibility C recovery (2026-10-24): original covered-span query08000CEC now
+matches byte-for-byte (72 bytes), using the actual decomp.wtf compiler/judge.
+The native counterpart already exists in world_visibility.c; no rendering or
+multiplayer behavior changes were needed. Enemy health-drain and CE hurt-resume
+candidates improved to82.0% and98.2%, respectively, but remain nonmatching and
+excluded from exact totals. Original visibility, secondary coverage and enemy
+lifecycle/ranged differential suites pass. See visibility-matching-validation.json
+and world-visibility.md for scope and rebuild evidence.
+
+Solo arena respawn countdown (2026-10-24): the original frame wrapper gated its
+early multiplayer countdown on player_count>1. Solo practice already used arena
+respawns, so it remained untargetable afterward. An explicit arena frame entry
+point now runs that countdown with the true one-player roster. Original/campaign
+callers retain their recovered path. Tests compare exact timer/flag behavior and
+actual hitscan eligibility after respawn at1/2/16 players. Compatibility is
+0x5353410F; this is native integration, not new byte-matched recovery.
+
+Arena weapon-selector feedback (2026-10-24): remote firing no longer dismisses
+the observer's Classic selector. The HUD previously observed match-wide shot
+statistics and read the unused campaign input sample for arena clicks. It now
+uses the local agreed command and a presentation-only per-weapon-runtime attack
+serial, covering immediate clicks and later buffered commits. Original shot
+statistics, gameplay, checksums and compatibility0x5353410E stay unchanged.
+Paired16-player views reproduce the old failure and verify independent feedback.
+
+Arena focus/pause isolation (2026-10-24): local input callbacks previously
+cleared shared shot buffers before other peers consumed the corresponding
+disabled input, reproducing a checksum mismatch with an accepted Colt tap.
+Arena cancellation now runs in the agreed input-distribution stage on all
+peers. Older commands already in flight retain their normal ordering; disabled
+commands cancel pending shots without replaying them on return. Campaign
+still cancels immediately. Compatibility is0x5353410E. This fixes native
+multiplayer integration and adds no exact-C recovery coverage.
+
+Arena projectile exhaustion (2026-10-24): a full100-entity pool previously
+propagated a fatal allocation failure when Rocket, Prion or Cannon shots
+committed. The ordered arena adapter now completes a silent firing gesture
+without ammo/stat changes or a queued delayed shot. Once capacity returns,
+fresh input fires normally. Independent16-player worlds with local views0/15
+exercise simultaneous attempts with all three weapons and subsequent recovery.
+Compatibility is0x5353410D. Original controller/campaign behavior and exact-C
+recovery coverage are unchanged.
+
+Arena consistency checks (2026-10-24): expanded the shared checksum to detect
+differences in projectile source/speed/credit and Time Strike clocks, automatic
+weapon cadence, pickup respawn schedules, future allocation order and mutable
+level state. References use stable IDs across independently allocated games;
+cosmetic/audio state and unused storage remain excluded. Regression mutations
+reproduce the previous missed differences and verify detection after the fix.
+Compatibility is0x5353410C. This improves native multiplayer diagnostics, not
+recovered ROM coverage or gameplay rules.
+
+Arena hurt feedback (2026-10-24): remote players now emit positional original
+hurt cues. Previously only the observer's own player could pass the recovered
+damage sound gate. Each victim has an independent presentation cooldown, using
+the original palette timing; the observer's flash is restored after remote
+damage, including callback errors. Tests cover simultaneous targets0/1/15,
+matching cooldowns across local views0/15, zero/protected hits and real Colt
+duels. Gameplay/checksums and compatibility0x5353410B are unchanged. This is
+native presentation integration, not additional byte-matched recovery.
+
+Arena cannon damage attribution (2026-10-24): direct cannonball penetration now
+awards the shooter a frag, including the winning kill. Previously only the
+later explosion installed owner credit. The fix is scoped to arena_authority;
+recovered/campaign callers retain incoming-credit semantics. Actual-fire tests
+cover both shooter IDs and independent local views, penetrating projectiles,
+respawn without duplicate credit, and the frag-limit finish. Compatibility is
+0x5353410B. This advances native multiplayer integration, not byte matching.
+
+Arena movement/audio integration (2026-10-24): each player's agreed command now
+owns the original movement slot instead of leaving it fixed at0. This corrects
+non-host players turning/jumping but failing to move horizontally. The regression
+requires actual XY movement for every player, not just agreeing checksums.
+Remote footsteps, takeoff and landing now use spatial player sources; local
+audio stays centered. Death/respawn and grounded-motion filters prevent false
+cues. Compatibility is0x5353410A. This is a native integration fix, not new
+byte-matched C recovery.
+
+Arena Time Strike integration (2026-10-24): the campaign-only target filter now
+admits living multiplayer opponents, while retaining the original enemy-only
+freeze flag. Falling objects preserve the shooter's owner ID for delayed kill
+credit. Paired simulations cover both aiming modes, both shooter IDs, silent
+empty gestures, ammo, firing/impact cues and100/200HP outcomes. Compatibility
+is now0x53534109. Campaign behavior and exact-C recovery are unchanged.
+
+Multiplayer match finalization (2026-10-24): pending deaths now enter final
+standings before the winning frame freezes gameplay. Already-counted corpses
+and repeated results ticks do not add deaths. Frozen door loops stop without
+an endpoint cue; match music continues. Native arena regressions reproduce both
+issues and cover respawns,16 players and both ends of the player-ID range.
+The shared compatibility ID is now0x53534108; all peers need the same build.
+This changes native integration, not exact-C recovery coverage.
+
+PC UDP multiplayer (2026-10-23): current source builds expose experimental
+host/join competitive play for1–16 players on all four original arenas. Original
+loadouts, pickups, death/respawn and frag limits run through the native runtime.
+The host relays ordered commands; consistency hashes detect diverged state.
+Usernames and a hold-Tab/N NETRICSA scoreboard show color, kills and deaths.
+Separate Windows processes and packet-loss/reordering tests pass; physical
+LAN/Internet play still needs manual validation. No new exact-C match or release
+is implied. See [multiplayer](multiplayer.md) for commands, rules and limits.
+
+Enemy death-entry C recovery (2026-10-23): `08012D5C` now matches all64 bytes
+through decomp.wtf. All83 exported C functions rebuild the original ROM
+identically without fallbacks. The rerun lifecycle and movement suites pass
+15,031 and88,226 ROM comparisons respectively, plus4,096 native world frames.
+Live matching progress is83/526 functions and3,114/87,648 catalogued bytes
+(3.55% of an incomplete catalogue). Walking and corpse-update candidates remain
+explicitly nonmatching, with claims released and compiler differences recorded.
+The PC runtime is unchanged in this C-recovery pass. See
+[enemy lifecycle](enemy-lifecycle.md) and `enemy-death-matching-validation.json`.
+
+Enemy floor-hazard C recovery (2026-10-23): `0800354C` now matches all92 bytes
+through decomp.wtf. The exported82 C functions rebuild the full original ROM
+identically with no fallbacks. Enemy-motion validation passes88,226 ROM
+comparisons and4,096 native world frames again. Live exact recovery is82/526
+functions,3,050/87,648 catalogued bytes (3.48% of the incomplete catalogue).
+The turning helper's best candidate reached92.2% and remains explicitly
+nonmatching; its claim was released with notes. This pass advances C recovery;
+the existing PC gameplay implementation is unchanged. See
+[enemy motion](enemy-motion.md) and `enemy-floor-matching-validation.json`.
+
+Enemy facing/distance C recovery (2026-10-23): `0800456C` and `080045C4`
+now compile byte-for-byte identically through decomp.wtf, replacing another
+78 bytes of assembly with C. All81 exported C functions rebuild the complete
+original ROM identically, without C-to-assembly fallbacks. The existing native
+behavior is unchanged;88,226 ROM comparisons and4,096 native world frames pass.
+Live matching progress is81/526 functions and2,958/87,648 catalogued bytes
+(3.37% of an incomplete catalogue, not whole-game port coverage). See
+[enemy motion](enemy-motion.md) and `enemy-motion-matching-validation.json`.
+
+Prion attachment C recovery (2026-10-23): `080113E4` now compiles byte-for-byte
+identically through decomp.wtf. Its 64-byte C implementation replaces another
+assembly routine in the export. All 79 exported C functions rebuild the full
+original ROM identically, with no C-to-assembly fallbacks. Native attachment
+behavior already existed; its 8,192 ROM comparisons were rerun successfully.
+Live matching progress is now 79/526 functions and 2,880/87,648 catalogued bytes
+(3.29% of an incomplete catalogue). This pass changes decompilation coverage,
+not gameplay. See [attached effects](projectile-effect.md) and
+`projectile-effect-matching-validation.json`.
+
+Single-player wave-envelope follow-up (2026-10-23): the wave channel now uses
+original CgbSound countdowns, seven-step sustain refresh and the extra driver
+step every15 sound frames. Silent sustained waves remain alive for later volume
+changes instead of being permanently retired.31668 original-driver comparisons
+and six-rate render/pause/buffering regressions cover this recovery; see
+[audio recovery](audio.md). Exact matching remains78/526 functions and3.21%
+of the incomplete catalogue's bytes, separate from native behavior recovery.
+
+Single-player sampled-instrument follow-up (2026-10-23): original080C3D84
+frequency tables, interpolation and integer product rounding replace the
+floating pitch approximation. PCM pitch no longer stops at note127; each voice
+caches its playback step between control changes.14336 original-routine
+comparisons and13387 sample-step checks cover62 PCM instruments at six output
+rates, including retained PCM in the hybrid music modes. See [audio recovery](audio.md).
+Live decomp.wtf status remains78/526 functions,2816/87648 catalogued bytes
+(3.21% of an incomplete catalogue); native behavior recovery is separate.
+
+Single-player modulation follow-up (2026-10-23): original vibrato/tremolo/pan
+now advance at sequence tempo with original delayed/undelayed note resets,
+signed integer depth and command behavior. Original audio, SoundFont and MIDI
+share that state.23008 ROM comparisons and18 native clock/pause/buffering cases
+cover the recovery; see [audio recovery](audio.md). Matching-C totals below are
+unchanged; this is native behavior recovery.
+
+Single-player audio follow-up (2026-10-23): noise-channel sound effects now use
+the ROM's actual pitch table and hardware clock divisors, replacing approximate
+pitch and a one-step-per-sample limit. Four effect-bank instruments are covered
+by1280 original-routine comparisons and2,359,296 sample-state checks. Existing
+music/effect balance and concurrency are retained. See [audio recovery](audio.md).
+Matching progress is unchanged: live decomp.wtf status is78/526 functions and
+2816/87648 catalogued bytes (3.21%); the catalogue is incomplete.
+
 Sprite shadows (2026-10-21): Graphics now offers independent size-scaled
 player/enemy/item billboard sprites, Off by default, in all three renderers.
 Each shadow is drawn immediately behind its subject with wall silhouette

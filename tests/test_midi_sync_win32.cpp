@@ -80,7 +80,7 @@ int main(int argc,char **argv){
         }
         Sleep(1);
     }
-    ssa_win32_midi_close(backend);
+    if(!ssa_win32_midi_close(backend))return 1;
     waveOutReset(wave);for(unsigned i=0;i<3;++i)waveOutUnprepareHeader(wave,&headers[i],sizeof(WAVEHDR));waveOutClose(wave);client->Stop();
     std::vector<double> left,right;
     UINT64 left_last=0,right_last=0;

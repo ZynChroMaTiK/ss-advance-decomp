@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/weapon_loadout.h"
 #include <limits.h>
 #include <string.h>
@@ -20,7 +21,7 @@ int ssa_weapon_loadout_initialize(SsaWeaponLoadout *state,SsaWeaponLoadoutPlayer
     unsigned setting,uint8_t god_mode,const SsaWeaponLoadoutOps *ops) {
     unsigned i,j;
     int result=-1;
-    if(!state || state->updating || count>4 || (count && !players) || !loadouts ||
+    if(!state || state->updating || count>SSA_MAX_PLAYERS || (count && !players) || !loadouts ||
        !loadouts->loaded || !rules || setting>SSA_WEAPON_LOADOUT_ROWS || !ops || !ops->allocate) return -1;
     for(i=0;i<count;++i) {
         if(!players[i].control) return -1;
@@ -53,7 +54,7 @@ int ssa_weapon_loadout_initialize(SsaWeaponLoadout *state,SsaWeaponLoadoutPlayer
         if(ssa_weapon_cycle(p->inventory,p->control,-1)<0) goto done;
         p->control->current=p->control->requested;
         if(ssa_weapon_animation_set(object,(uint16_t)(p->control->current-1u),3)!=1) goto done;
-        p->cooldowns[i]=0;
+        p->cooldowns[i<4?i:0]=0;
     }
     result=1;
 done:

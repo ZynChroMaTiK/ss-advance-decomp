@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-26",
+  "result": "pass",
+  "revision": 4,
+  "builds": {
+    "build-main": 0,
+    "blast-main": 0,
+    "build-no-vulkan": 0,
+    "blast-no-vulkan": 0
+  },
+  "native": {
+    "balance-main": 0,
+    "corpses-main": 0,
+    "frontend-main": 0
+  },
+  "blast_checks_per_build": 4896,
+  "balance_main_checks": 4378353,
+  "corpse_checks": 10086,
+  "frontend_counts": {
+    "renderer": 84,
+    "resident": 140,
+    "borrowed_world": 686
+  },
+  "sanitizers": {
+    "asan": true,
+    "ubsan": true,
+    "leaks": true,
+    "blast_checks": 4896,
+    "balance_checks": 4378353
+  },
+  "measurements": [
+    {
+      "type": "cd",
+      "radius": 32,
+      "height": 120,
+      "speed": 38.599,
+      "travel": 308.676
+    },
+    {
+      "type": "ce",
+      "radius": 64,
+      "height": 140,
+      "speed": 16.543,
+      "travel": 132.227
+    },
+    {
+      "type": "cf",
+      "radius": 48,
+      "height": 152,
+      "speed": 20.316,
+      "travel": 162.402
+    },
+    {
+      "type": "d0",
+      "radius": 25,
+      "height": 90,
+      "speed": 65.876,
+      "travel": 526.891
+    },
+    {
+      "type": "d1",
+      "radius": 50,
+      "height": 140,
+      "speed": 21.175,
+      "travel": 169.269
+    },
+    {
+      "type": "d2",
+      "radius": 70,
+      "height": 170,
+      "speed": 12.456,
+      "travel": 99.533
+    },
+    {
+      "type": "d3",
+      "radius": 48,
+      "height": 210,
+      "speed": 14.705,
+      "travel": 117.521
+    },
+    {
+      "type": "d4",
+      "radius": 56,
+      "height": 180,
+      "speed": 14.705,
+      "travel": 117.521
+    },
+    {
+      "type": "d5",
+      "radius": 32,
+      "height": 66,
+      "speed": 70.181,
+      "travel": 561.319
+    },
+    {
+      "type": "d6",
+      "radius": 90,
+      "height": 138,
+      "speed": 11.934,
+      "travel": 95.351
+    }
+  ],
+  "evidence": "build/classic-blast-size-2026-12-26",
+  "source_sha256": {
+    "AGENTS.md": "fd3278d62b3914fdd5b5d3ee6175b041a93c155d8fe49c6943cc0fdd8ebbbafa",
+    "analysis/classic-blast-size-2026-12-26.md": "e6761de03252c0946a9fa4b8d753e894a83707088066cf4c8251abbc0b67a015",
+    "include/ssa/coop_preview.h": "35b8b519c9687051cbe480dcda19fb5a2c1b2b78e944a8f10e2495969762b752",
+    "include/ssa/enemy_balance.h": "17f20440f1eb90d65df77c6413b91107f259c8d838545720d5b5dbf18d3c5300",
+    "include/ssa/world.h": "174a4742d3e5fd52a144238e17d542209763d20704e44b6ed5b808e2f388061e",
+    "platform/win32/game_coop_catalog.inc": "34b05846cc6cf012170ffae3b2b2fc489ff5aa8e933868385a8c9d73982e5353",
+    "src/combat_runtime.c": "c62d12ef1376cbb781cefb32eeca3c792988ea04d810d416451837338c4094d4",
+    "src/coop_catalog_package.inc": "dc0812b831c1ace77520f12b19231cfba023d790b6603a25c2889d400b6df610",
+    "src/coop_digest.c": "c832d139b619b43d9fbc20639b2e2a3a324d86d329545c26a4b1fa88a569fc33",
+    "src/coop_original_package.inc": "abada1072264abf06b48a281b4854c3243b0b6f2242b0d0283539f63b2fbe309",
+    "src/coop_preview.c": "fcbeed6f38d03921fe95ad3e4312057f7d5bff8ee511737cd87d9708642399b1",
+    "src/native_balance.inc": "2fe70b5b649069ef05726ddcb45e034abb685808c1f92679613d7ba24b545d69",
+    "src/world.c": "98c1c50f848b01e1a4abf551827f7e5c29955ee6cddd649d36efad5c8d7c8973",
+    "tests/test_classic_blast.c": "d86f367d13a2243b9594dc1f7e6d6ce0d9370cc090500a5155d559b81e599f7d",
+    "tests/test_coop_frontend.c": "ed6e8108a9bd9d22388a588086c9e434f84d6ba9fb147fb3ac9e52c8bf48f71d"
+  },
+  "limitations": [
+    "Size-derived mass and unit mapping are Advance adaptations, not an exact SE1 solver port",
+    "No full-engine sanitizer/physical display/LAN/listening/FPS/whole-campaign acceptance claim",
+    "No-Vulkan broad balance/frontend fixtures rebuilt; main build ran those broader fixtures"
+  ]
+}

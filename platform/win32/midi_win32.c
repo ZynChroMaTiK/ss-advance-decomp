@@ -65,13 +65,11 @@ static void release(void *context,unsigned track){
     send(m,0x80|(unsigned)ch,(unsigned)key,0);
 }
 static void control(void *context,unsigned track,const SsaAudioTrack *t){
-    SsaWin32Midi *m=context;int ch=m->channels[track],volume,pan,pitch;double mod=0,bend;
+    SsaWin32Midi *m=context;int ch=m->channels[track],volume,pan,pitch;double bend;
     if(ch<0)return;
-    if(t->mod_depth && !t->lfo_wait){int p=(int)t->lfo_phase;
-        mod=(p<64?p:p<192?128-p:p-256)*(double)t->mod_depth/4096.0;}
-    volume=clamp((int)(t->volume*(t->mod_type==1?1+mod:1)*MIDI_INSTRUMENT_VOLUME_GAIN),127);
-    pan=clamp((int)(t->pan+(t->mod_type==2?mod*127:0)),127);
-    bend=t->bend*(double)t->bend_range/64.0+t->tune/64.0+(t->mod_type==0?mod:0);
+    volume=clamp((int)(t->volume*(t->mod_type==1?1+t->modulation/128.0:1)*MIDI_INSTRUMENT_VOLUME_GAIN),127);
+    pan=clamp((int)(t->pan+(t->mod_type==2?t->modulation/2.0:0)),127);
+    bend=ssa_audio_track_pitch(t);
     pitch=clamp((int)(8192+bend*8192/24),16383);
     if(volume!=m->volumes[ch]){send(m,0xb0|(unsigned)ch,7,(unsigned)volume);m->volumes[ch]=volume;}
     if(pan!=m->pans[ch]){send(m,0xb0|(unsigned)ch,10,(unsigned)pan);m->pans[ch]=pan;}
@@ -110,18 +108,24 @@ SsaWin32Midi *ssa_win32_midi_open(SsaAudio *mixer){
         if(midiOutGetDevCapsW(i,&caps,sizeof(caps))!=MMSYSERR_NOERROR ||
            wcscmp(caps.szPname,L"Microsoft GS Wavetable Synth"))continue;
         m=calloc(1,sizeof(*m));if(!m)return NULL;
-        if(midiOutOpen(&m->device,i,0,0,CALLBACK_NULL)!=MMSYSERR_NOERROR){free(m);continue;}
         m->mixer=mixer;memcpy(m->name,caps.szPname,sizeof(m->name));
         m->music_delay=calloc((size_t)mixer->sample_rate*SSA_MIDI_MAX_DELAY_MS/1000*2,sizeof(double));
-        if(!m->music_delay){midiOutClose(m->device);free(m);return NULL;}
+        if(!m->music_delay){free(m);return NULL;}
+        if(midiOutOpen(&m->device,i,0,0,CALLBACK_NULL)!=MMSYSERR_NOERROR){free(m->music_delay);free(m);continue;}
         (void)ssa_win32_midi_set_delay(m,SSA_MIDI_DELAY_MS);reset(m);
-        if(m->error){ssa_win32_midi_close(m);return NULL;}return m;
+        /* An initialization error disables selection but still returns the
+         * owned handle so the audio owner can retry a failed close. */
+        return m;
     }
     return NULL;
 }
-void ssa_win32_midi_close(SsaWin32Midi *m){
-    if(!m)return;
-    reset(m);midiOutReset(m->device);midiOutClose(m->device);free(m->music_delay);free(m);
+int ssa_win32_midi_close(SsaWin32Midi *m){MMRESULT result;
+    if(!m)return 1;
+    result=midiOutReset(m->device);
+    if(result!=MMSYSERR_NOERROR){m->error=result;return 0;}
+    result=midiOutClose(m->device);
+    if(result!=MMSYSERR_NOERROR){m->error=result;return 0;}
+    free(m->music_delay);free(m);return 1;
 }
 SsaAudioSynth ssa_win32_midi_synth(SsaWin32Midi *m){
     SsaAudioSynth synth={m,reset,note,release,control,sample,mix_music};return synth;

@@ -1,0 +1,92 @@
+﻿{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "matching_engine":  "decomp.wtf compile_and_diff",
+    "new_exact":  [
+                      {
+                          "function":  "sub_08003384",
+                          "score":  0,
+                          "bytes":  32
+                      }
+                  ],
+    "export":  {
+                   "path":  "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/decomp/serious-sam-3/source",
+                   "identical":  true,
+                   "matched":  87,
+                   "functions":  527,
+                   "fallback":  [
+
+                                ],
+                   "log":  "disassembling your copy (luvdis)\nidentical: build/game.gba matches baserom.gba byte for byte (87 of 527 functions in C)\n"
+               },
+    "original_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "rebuilt_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "catalogue":  {
+                      "matched":  87,
+                      "functions":  527,
+                      "matched_bytes":  3286,
+                      "bytes":  87680,
+                      "percent_bytes":  3.74771897810219,
+                      "complete_code_coverage":  false
+                  },
+    "validation":  {
+                       "scope":  "Recovered GBA C, not native Windows heap integration",
+                       "rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+                       "rom_comparisons":  {
+                                               "08003384":  6400,
+                                               "080033D8":  6400,
+                                               "080033FC":  6400,
+                                               "080033A4":  6400,
+                                               "0800341C":  6400
+                                           },
+                       "nested_high_checkpoint_sequences":  512,
+                       "nested_low_checkpoint_sequences":  512,
+                       "ubsan":  true,
+                       "total_rom_comparisons":  32000,
+                       "source_sha256":  {
+                                             "recovered/memory_arena_checkpoint_low.c":  "8c4d162c110e2adc129cb26d7e2d88ba078f2c6941502bca7fa558e8e2227df8",
+                                             "recovered/memory_arena_allocate_low.c":  "1185b1c7ecc8ae843c027812a57f409299f3194b323e401a09cd49906eb0b41e",
+                                             "recovered/memory_arena_checkpoint_high.c":  "678605bb5f1c66c7b38918ece14cefeeb8d2dcdacedab4a2c96360ae079663bc",
+                                             "recovered/memory_arena_restore_low.c":  "033f5bacc50605d8811a17e6c00f7c4980bb34daee55924ebe10eea821b791b7",
+                                             "recovered/memory_arena_restore_high.c":  "1d35f0b60041af42f17869b2455fb9417c2779e73d8cf7c28c5ad2d399e49a9b",
+                                             "tests/test_recovered_memory_arena_rom.py":  "24aecd4f31ab8a665d2b3c68c80423f24e59a1841c5d2d14a435980a75fb4afd"
+                                         }
+                   },
+    "importer":  {
+                     "regressions":  7,
+                     "result":  "pass",
+                     "previous_target_bytes":  26,
+                     "correct_target_bytes":  32,
+                     "previous_score":  300,
+                     "patch":  "patches/decomp-wtf-gba-literal-padding.patch",
+                     "repair":  "scripts/repair_memory_checkpoint_catalogue.py",
+                     "repair_marks_match":  false
+                 },
+    "nonmatching":  [
+                        {
+                            "function":  "sub_080033A4",
+                            "best_score":  45,
+                            "additional_attempts":  4,
+                            "claim_released":  true
+                        },
+                        {
+                            "function":  "sub_0800341C",
+                            "best_score":  50
+                        }
+                    ],
+    "logs":  [
+                 "build/net-check/memory-low-rom.log",
+                 "build/net-check/memory-low-importer.log",
+                 "build/net-check/memory-low-export.log",
+                 "build/net-check/memory-low-status.json"
+             ],
+    "source_sha256":  {
+                          "recovered/memory_arena_checkpoint_low.c":  "8c4d162c110e2adc129cb26d7e2d88ba078f2c6941502bca7fa558e8e2227df8",
+                          "tests/test_recovered_memory_arena_rom.py":  "24aecd4f31ab8a665d2b3c68c80423f24e59a1841c5d2d14a435980a75fb4afd",
+                          "tests/test_gba_candidate_literal_pool.py":  "179d90af6c92e0368765026aabf7e65a46854586594a2dee55747d9477363ad0",
+                          "scripts/repair_memory_checkpoint_catalogue.py":  "086dc9c8ad708c14df77fd4ff6830e1f5bbfb21cdd5f303251de4655c7eb31cb",
+                          "scripts/patch_luvdis.py":  "f5b1638aeb4625c66779f61c9b0029abedb24f216e20d8e9258d6a0dce176863",
+                          "patches/decomp-wtf-gba-literal-padding.patch":  "5cc7f7329c4ea902e1cbe5330905769aad4f62538092178e077488de682bc301"
+                      },
+    "limits":  "Original GBA C recovery only; no native gameplay or multiplayer change, Windows rebuild, campaign playthrough, release, commit or push."
+}

@@ -8,6 +8,8 @@ typedef struct SsaPickupRespawnRuntime {
     const SsaPickupRespawnData *data;
     SsaPickupRespawn state;
     unsigned pending_slot,updating;
+    /* 0 uses the original level; admitted custom arenas select ROM row 12..15. */
+    unsigned arena_schedule;
 } SsaPickupRespawnRuntime;
 typedef struct SsaPickupRespawnRuntimeOps {
     /* Observe only. World/pool/player mutation or reentry is prohibited. */

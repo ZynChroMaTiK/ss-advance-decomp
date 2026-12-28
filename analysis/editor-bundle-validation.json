@@ -1,0 +1,266 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "scope": "Generated SLADE backend refresh and launcher maintenance",
+  "cause": "Game CMake deploys mod-tools on builds; the editor bundle was only deployed by full editor packaging.",
+  "changes": "Backend-only refresh before either repository launcher; exact-byte no-op, atomic per-file replacement and changed-module bytecode invalidation.",
+  "production_files": [
+    "editors/slade-ssa/package.py",
+    "scripts/launch-slade-ssa.ps1"
+  ],
+  "documentation": [
+    "editors/slade-ssa/README.md"
+  ],
+  "new_tests": [
+    "editors/slade-ssa/tests/test_packaging.py"
+  ],
+  "native_test_repair": "editors/slade-ssa/overlay/src/MainEditor/SSA/SSAIntegration.cpp",
+  "generated_test_source": "tools/slade-ssa/src/MainEditor/SSA/SSAIntegration.cpp",
+  "native_test_repair_reason": "Old and refreshed bundles both failed: self-test expected seven types while the unchanged shipped config has eight. The corrected test requires all eight explicit IDs.",
+  "source_sha256": {
+    "editors/slade-ssa/package.py": "d9c24b81d5bbc455332d974e0d30ff03cb8ab5c04e363eb4acf14ca0e08f48e1",
+    "scripts/launch-slade-ssa.ps1": "ddf9f8b02b1b2f5430387ad321c834ab19b08bc9db718eb009ccb09ad86cc430",
+    "editors/slade-ssa/README.md": "fd3c4d030d25a917b159bb13569150eae2a65eb597b30dd9a5d5a60e858030ef",
+    "editors/slade-ssa/tests/test_packaging.py": "b60810d172bfb6bad3d6e0924d1ed8256832613fc6df16edf531f9ba31aa7cb2",
+    "editors/slade-ssa/overlay/src/MainEditor/SSA/SSAIntegration.cpp": "46f1d9e14aef7f4d853fa8ad4a78543025c73673ad5bb342dc6de07de73bf4d3",
+    "tools/slade-ssa/src/MainEditor/SSA/SSAIntegration.cpp": "46f1d9e14aef7f4d853fa8ad4a78543025c73673ad5bb342dc6de07de73bf4d3"
+  },
+  "checks": {
+    "packaging": {
+      "result": "pass",
+      "full_package_exact_files": 98,
+      "replaced_files": [
+        "build/slade-ssa/bin/Release/ssa/asset_cache.py",
+        "build/slade-ssa/bin/Release/ssa/base_graphics.py",
+        "build/slade-ssa/bin/Release/ssa/campaign_compiler.py",
+        "build/slade-ssa/bin/Release/ssa/decal_defaults.bin.z",
+        "build/slade-ssa/bin/Release/ssa/map_compiler.py",
+        "build/slade-ssa/bin/Release/ssa/mod_browser.py",
+        "build/slade-ssa/bin/Release/ssa/original_music.py",
+        "build/slade-ssa/bin/Release/ssa/sound_compiler.py",
+        "build/slade-ssa/bin/Release/ssa/source_mod.py",
+        "build/slade-ssa/bin/Release/ssa/ssa_tool.py"
+      ],
+      "added_files": [
+        "build/slade-ssa/bin/Release/ssa/loading_progress.py"
+      ],
+      "invalidated_bytecode": [
+        "build/slade-ssa/bin/Release/ssa/__pycache__/asset_cache.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/base_graphics.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/campaign_compiler.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/map_compiler.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/original_music.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/sound_compiler.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/source_mod.cpython-313.pyc",
+        "build/slade-ssa/bin/Release/ssa/__pycache__/ssa_tool.cpython-313.pyc"
+      ],
+      "deployed_files_match": 66,
+      "noop_bytes_and_timestamps_unchanged": true,
+      "executable_resources_licenses_unchanged": true
+    },
+    "python-backend": {
+      "result": "pass",
+      "modules": [
+        "test_asset_cache",
+        "test_loading_progress",
+        "test_source_mod",
+        "test_prepared_cache",
+        "test_campaign_compiler",
+        "test_coop_compiler"
+      ],
+      "tests": 50,
+      "skipped": 1
+    },
+    "native-editor": {
+      "result": "pass",
+      "checks": {
+        "result.txt": "PASS: SSA configuration, native indexed save/load, all indices, duplicate colors, opaque/masked zero, partial-alpha and palette-change rejection",
+        "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\project-38420\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nNative campaign link bridge: PASS\nLinked campaign: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-linked-preview.zip\nPackage order: campaign, patch\nRun with --campaign-preview. Embedded content.lock.json records ownership and selected overrides.\n\n\nRuntime campaign export bridge: PASS\nExported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-campaign.ssamod\ncampaign 0.1.0: campaign. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-campaign.ssamod\". Original profiles stay disabled.\n\n\nNative original texture bridge: PASS\nCompiled original wall texture overrides: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-texture-preview.zip\nRun with --texture-overrides \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-texture-preview.zip\" --level N. This preview never writes campaign progress.\n\n\nRuntime texture export bridge: PASS\nExported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-textures.ssamod\ntextures 0.1.0: graphics. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\native-textures.ssamod\". Original profiles stay disabled.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\editor-bundle-2026-12-24\\native-editor-02\\ssa-selftest\\gro-reopened-38420\n\n\nEditable GRO open/save/reopen: PASS\nImported 4 images; preserved 0 existing images. Mode: references. Existing edits and content retained.\n\n\nUnified New Mod menu and existing GRO asset import: PASS",
+        "zip-safety.txt": "PASS: 25 ZIP safety checks (write, close, backup, publish, copy, Save As, lazy snapshot, nested archive and malformed inputs)"
+      },
+      "png_indices_and_mask_exact": true,
+      "portable_copy": true,
+      "executable_sha256": "f2cf1ea149a2be1fa55f0fc8189e4c12fd79b7e81152d9b769bc0390c45dd1eb",
+      "resource_sha256": "be88e04aced2c49121ef2bf46faaa7f32963f749854d29ee1163800479ceab02",
+      "manual_display_or_listening": "not performed"
+    },
+    "fresh-custom-advance": {
+      "result": "pass",
+      "date": "2026-12-24",
+      "status": "fresh compatibility fixture replay; original assertions unchanged",
+      "native": "PASS co-op advancement: 44 observer/campaign cases, 44 single-player inventory baselines, 44 atomic advances, 44 accepted-entry retries, 44 terminal completions, 220 cancellations, 6 construction failures, 2 unsupported-destination rejections; 44 friendly-fire policy lifecycle cases and 176 policy cancellations; carry/reset, pending settlement, stale tokens, fatal/paused guards and Original/Software/Vulkan",
+      "profiles": [
+        "BSP",
+        "sector-tree",
+        "wide sector-tree"
+      ],
+      "player_counts": [
+        2,
+        4,
+        16
+      ],
+      "inventory_policies": [
+        "reset",
+        "carry"
+      ],
+      "maps_per_campaign": 2,
+      "observer_cases": 44,
+      "single_player_inventory_baselines": 44,
+      "advances": 44,
+      "retries": 44,
+      "terminal_completions": 44,
+      "cancellations": 220,
+      "construction_failures": 6,
+      "unsupported_destination_rejections": 2,
+      "friendly_fire_lifecycle_cases": 44,
+      "policy_cancellations": 176,
+      "renderers": [
+        "Original",
+        "Software",
+        "Vulkan"
+      ],
+      "source_preserved": true,
+      "backend_files": 55,
+      "backend_distributions_identical": true,
+      "source_sha256": {
+        "src/coop_session.c": "b9c264ece6c1ff1787ae9771514b6b2973abf968ecb917075a8b8520bc478278",
+        "src/coop_motion.c": "4a9d1d1b83bf95b2d941bfadcf2fb7664b03c354b21f532633d828e694f5e92c",
+        "src/coop_pickups.c": "5e0a53ebe4fbbbfc7cc7465e09da10f778bdd3d7422fabd908a87ea1b60c9fdf",
+        "src/coop_weapons.c": "fdac91e472e8a6a83c7f921ef5f3bd12490d7197397104c98a82cf088d9c2d08",
+        "include/ssa/coop_session.h": "e6ba88cbcf6af02af6b3fc453fa0fee71ea1b67bae687dbcb4f2047e1cae1412",
+        "src/campaign_preview.c": "3d0cbd4a0692581287290ba0415c1c51119954d05c6d7dfe20b144de7a548276",
+        "src/weapon_progress.c": "051e71b45298bdb6d502176a1a20d576de66925ca07ba7767db44ac2b2cff662",
+        "src/weapon_select.c": "0feae94092e9a7d2539725e7937e7341e0832eae88fc7d3edc9d7d815d2e6a1a",
+        "tests/test_coop_advance.c": "ace86ba07526addb55b588ccb5dc8b4709aa058f7bfb601a3829f3037a141b04",
+        "scripts/test-coop-advance.py": "837386c036f5c35c8f5a170a476a5f862dfa7a868dcbe821d7afdf255eb37418"
+      },
+      "executable_sha256": {
+        "build\\native-windows\\Release\\ssa_coop_advance_check.exe": "c6bc2f31154fbd8a241481cdf691728a9ecc7a3e40d18dc2327e9580be9bafad",
+        "build\\native-windows\\Release\\ssa_native_game.exe": "84b1ae3ccfb2fba6cd1bafc8ed6e3e938b0f819ca5d747864b844557eaded3dc",
+        "build\\native-windows\\Release\\ssa_control_editor_check.exe": "adef1abbf608f035a8f6057190f98edc5b9f19f9e4aaff77f9400420eacc88b9",
+        "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7f31519e066119b778a66d00606fbb651a1d50ae1fb9df1603d4cbf90695534f"
+      },
+      "limitations": "Private explicit session operations only; no automatic exit, progression UI, team vote, network admission/messages, saves or new objectives. Honor existing carry/reset inventory policy, shared score and per-player view; no completion bonuses or journal presentation. Other enemy/fire/projectile/individual-lifecycle/audio gaps remain. Controlled inventory/pending-queue/player-position and test-owned ROM/void-floor fault injection, not a full uninterrupted campaign playthrough."
+    },
+    "preservation": {
+      "result": "pass",
+      "source_and_historical_reports": {
+        "files": 2154,
+        "matching": 2153,
+        "intentional_changes": [
+          "scripts/launch-slade-ssa.ps1"
+        ]
+      },
+      "game_executables": {
+        "files": 478,
+        "matching": 478,
+        "intentional_changes": []
+      },
+      "protected_inputs": {
+        "files": 524,
+        "matching": 524,
+        "intentional_changes": []
+      },
+      "prior_playthrough_seal": {
+        "files": 3832,
+        "matching": 3832,
+        "intentional_changes": []
+      }
+    },
+    "linux-packaging": {
+      "result": "pass",
+      "command": [
+        "wsl",
+        "--exec",
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/editors/slade-ssa/tests",
+        "-p",
+        "test_packaging.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 5,
+      "skipped": 0,
+      "test_seconds": 0.149,
+      "evidence": "Observed tool output; all five named packaging tests passed, including redirected bytecode directory rejection."
+    },
+    "launcher-parse": {
+      "result": "pass",
+      "file": "scripts/launch-slade-ssa.ps1",
+      "method": "System.Management.Automation.Language.Parser.ParseFile",
+      "parse_errors": 0,
+      "interactive_launcher_run": false
+    },
+    "preservation-final": {
+      "result": "pass",
+      "source_and_historical_reports": {
+        "files": 2154,
+        "matching": 2153,
+        "intentional_changes": [
+          "scripts/launch-slade-ssa.ps1"
+        ]
+      },
+      "game_executables": {
+        "files": 478,
+        "matching": 478,
+        "intentional_changes": []
+      },
+      "protected_inputs": {
+        "files": 524,
+        "matching": 524,
+        "intentional_changes": []
+      },
+      "prior_playthrough_seal": {
+        "files": 3832,
+        "matching": 3832,
+        "intentional_changes": []
+      }
+    },
+    "final_deployment": {
+      "result": "pass",
+      "changed_existing_files": [
+        "build/slade-ssa/bin/Release/SLADE-SSA.exe",
+        "build/slade-ssa/bin/Release/ssa/asset_cache.py",
+        "build/slade-ssa/bin/Release/ssa/base_graphics.py",
+        "build/slade-ssa/bin/Release/ssa/campaign_compiler.py",
+        "build/slade-ssa/bin/Release/ssa/decal_defaults.bin.z",
+        "build/slade-ssa/bin/Release/ssa/map_compiler.py",
+        "build/slade-ssa/bin/Release/ssa/mod_browser.py",
+        "build/slade-ssa/bin/Release/ssa/original_music.py",
+        "build/slade-ssa/bin/Release/ssa/sound_compiler.py",
+        "build/slade-ssa/bin/Release/ssa/source_mod.py",
+        "build/slade-ssa/bin/Release/ssa/ssa_tool.py"
+      ],
+      "native_source_changes_only_exact_selftest_repair": true,
+      "resource_archives_config_licenses_unchanged": true
+    }
+  },
+  "editor_executable_before": "ef43f2f38497993f6dc9d882c984f1485f4d30328ea05019e7e2990f647285c5",
+  "editor_executable_after": "f2cf1ea149a2be1fa55f0fc8189e4c12fd79b7e81152d9b769bc0390c45dd1eb",
+  "windows_packaging_tests": {
+    "run": 5,
+    "passed": 4,
+    "skipped": 1,
+    "skip_reason": "Directory symlink creation unavailable"
+  },
+  "preservation_timing": "All 3,832 prior sealed files matched before adding this milestone to AGENTS.md. Its prior bytes remain in before/AGENTS.md; the new seal binds the new instructions.",
+  "diagnostics_preserved": [
+    "interrupted-snapshot.json",
+    "package-equivalence.stderr.log",
+    "validate-first-diagnostic.py",
+    "native-editor.stderr.log",
+    "native-diagnostic-validation.json",
+    "selftest-before.json"
+  ],
+  "backup_scope": "Verified scoped snapshot: 148 installed files plus four sources/instructions. Earlier interrupted broad copy and installed historical self-test tree are left intact; no complete hash inventory of those trees is claimed.",
+  "limitations": [
+    "Direct executable launches bypass the repository launcher refresh.",
+    "Native editor checks use a hidden portable copy; no manual editing/display/listening claim.",
+    "Only the editor was rebuilt for its self-test repair; no game rebuild, new rendering benchmark, full-engine sanitizer or new network acceptance run.",
+    "Full twelve-level original co-op input-only acceptance remains pending as recorded in coop-playthrough-2026-12-24.md."
+  ]
+}

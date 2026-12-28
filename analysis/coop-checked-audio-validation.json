@@ -1,0 +1,588 @@
+{
+  "result": "pass",
+  "date": "2026-12-19",
+  "source_sha256": {
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16",
+    "scripts/test-coop-checked-audio.py": "290b34cf94d7eb1bbdc3dec138e5687c5bdcabbdfafe7b85fb14ffcdc6c0c06d",
+    "scripts/test-coop-checked.py": "73d9041401ce09fb9b628cc8e8d63d9b6311aac9e84260bd11bec19847d73011",
+    "tests/coop_checked_audio.inc": "e457ae6099d8a50bc6bb1b3b342eceec91aa5e05f478e10384d2475e3bf384ba",
+    "tests/test_coop_checked.c": "f67ec54ef2f838ce540000b103a0e58100f91129a06bcd4b65565d54ff520c52",
+    "tests/test_coop_selection.c": "8c6c4324f42011381d65ac023e37653acdd758f950bda657298dafe7d6ab4c03",
+    "src/coop_checked.c": "fd233abe950e01273936ba7292db5668dc931616c019f9675f2ed8ed7156a025",
+    "src/coop_checked_audio.inc": "d93680819eb22571535424f016196078dfa514028bb07995daf9c13a69d2ee8c",
+    "src/coop_checked_frame.inc": "7099e14abb52471d8357d584784b2a633b1c23415793893b32b56fc502f2ec29",
+    "src/coop_checked_transition.inc": "0eb587aa710b694d21c0600cea7c99219e6c734ae4fa535d55f94d86b1626e0a",
+    "src/coop_audio_device.c": "e1e25961dbcc9174c8a1ba20664bbc8507f0fbf09ed7684b7ebe97ace63d04b8",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_music.inc": "13d6fb61691df3e2fa7c2795a91747f6c2af4cf8822bb5b65883c2ae7b9b3521",
+    "src/audio.c": "020f3e1a17bb76e683af25e8bc56ef149abb4b2d204e03b5a6a6a68ff810f599",
+    "platform/win32/coop_audio_win32.h": "797019503bac2cb363752ab4d293e0c3d9ee3b6c935d2198fd73b2c39b6751b5",
+    "platform/win32/coop_audio_win32.c": "1754efb8eababaf070fc592eabcc581abc39fdfe75cfd649a9c1a170a603986b",
+    "include/ssa/coop_audio_device.h": "9873d5b3d55447ba9a1cc088352288fd0250f31bbc18876e7c869628208e1f89",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "include/ssa/coop_checked.h": "58ad2b277835fcc9f7218e2fa926f3fd4510f90cfa14fa354bdaf3c3cc48bb6e",
+    "src/coop_damage_sounds.inc": "ff33061bb6bbe31ab56ed69219b589f58cb9ea4a878e19ad980783ff80c74838",
+    "src/coop_effect_sounds.inc": "ddc7e063c949fc9f24ecdae580f110a5c52d03c6f4dc6528dcb3db03e08eef25",
+    "src/coop_enemy_sounds.inc": "7039b7275367ad303c8671bcb7ca9bf07e8482d6364edd2035dd82a31b46813f",
+    "src/coop_mover_sounds.inc": "d85ba089962ddbdfe7c2eacc05d475717b40f5cc6b84b9be2b3f92fe8fb2bd85",
+    "src/coop_player_sounds.inc": "4ab7a70548460855c6776b78e21ab5fd78edd97b2a50fff5ee93088a78389a75",
+    "src/coop_sounds.inc": "9f068fd69dbc0f761b6f652cb1c2571baf0fd697108c3207e5de9b56b3c8bf9c"
+  },
+  "executable_sha256": {
+    "build/native-windows/Release/ssa_coop_checked_check.exe": "8c950cf0c72a63054235a378182e919c6c93c2b1cd29058b241b7ac2b1794d27"
+  },
+  "input_sha256": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "build/coop-audio-device/output-1-0.zip": "90e81cb0ecef2aa1d9afdb8fb137c08637c775da52bc5d58cd54ee9f1abfd52f",
+    "build/coop-audio-device/output-1-3.zip": "f24a6724ec1f9a9c80ef2e546d03a3ba30c63c6b5d0a5206f88ff559cc5fe060",
+    "build/coop-gameplay-music/network-2-0.zip": "3fefc8739717037aed5b2e22d763cca9f178f0c61eea643901f3fbd8f63d3f61",
+    "build/coop-gameplay-music/network-2-1.zip": "e8d48ce40db62257c56c8714accffcc63467a10f322308d4aa66df0b1a3db354",
+    "build/coop-gameplay-music/network-4-0.zip": "82c6d9a6a462d7afda55bf130fe76e9b047cfbc02b6a0ef532facf753f4c79f8",
+    "build/coop-gameplay-music/network-4-1.zip": "d56c8587adee3b4e93720367d59a025e7646287d77ec1b6e26c1a39c943a1081",
+    "build/coop-gameplay-music/network-16-0.zip": "70a047526b05824ac8ee13116a78712bb22917ff82bb45264784a20a9ecb5e7b",
+    "build/coop-gameplay-music/network-16-1.zip": "657f1ec57f3765fb6f7107b6710953ee98a8f0b33b2d1a697c1e7697b3f4c6ef"
+  },
+  "comparisons": [
+    {
+      "package": "output-1-0.zip",
+      "frames": 96480,
+      "footsteps": 11,
+      "player": 2,
+      "effects": 0,
+      "replacement": 0
+    },
+    {
+      "package": "output-1-3.zip",
+      "frames": 96480,
+      "footsteps": 11,
+      "player": 1,
+      "effects": 3,
+      "replacement": 0
+    },
+    {
+      "package": "network-2-0.zip",
+      "frames": 96480,
+      "footsteps": 11,
+      "player": 1,
+      "effects": 3,
+      "replacement": 0
+    },
+    {
+      "package": "network-2-1.zip",
+      "frames": 96480,
+      "footsteps": 11,
+      "player": 1,
+      "effects": 3,
+      "replacement": 1
+    }
+  ],
+  "processes": [
+    {
+      "players": 2,
+      "friendly_fire": 0,
+      "tick": 306,
+      "generation": 3,
+      "digest": "c4c9f8882a95266ac929e02353de5015c56706c8f0f5f49c40da3726f9c075b2",
+      "completed_tick": 1,
+      "completed_generation": 6,
+      "completed_digest": "6985f03102b22d8d2c2a22245832322bf473dc3b2b85736210994418ef1bab62"
+    },
+    {
+      "players": 2,
+      "friendly_fire": 1,
+      "tick": 306,
+      "generation": 4,
+      "digest": "f8b7f0efc48413aa28784d0c51eb9ee5fca93ff6fca10d45b4dc5aba3d30801c",
+      "completed_tick": 1,
+      "completed_generation": 7,
+      "completed_digest": "29c64b9857c54c825e273675d025554e3239c364c88a486c083ba83c45ee2436"
+    },
+    {
+      "players": 4,
+      "friendly_fire": 0,
+      "tick": 9,
+      "generation": 3,
+      "digest": "16c57331c5d8a603d410a13be643489778235314cd304ab70e49bbc02bf81e92",
+      "completed_tick": 1,
+      "completed_generation": 6,
+      "completed_digest": "277fe95ce7e14c3a77a9cdaa01346fe5f845871edfae26f500d75a5e7c0132d6"
+    },
+    {
+      "players": 4,
+      "friendly_fire": 1,
+      "tick": 9,
+      "generation": 4,
+      "digest": "fe24a0150db67e77633eadcb46b5effb75a616d606ac3b36c9f5df52666b162c",
+      "completed_tick": 1,
+      "completed_generation": 7,
+      "completed_digest": "659eda35b45273b16993e64245036d682499e8bb5526e0fd2ef6f87d795c7bca"
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "tick": 9,
+      "generation": 3,
+      "digest": "1e926da59904176d8ea52f01fff5d52c13e7bc0b68ff52cd67de3281f0650ca5",
+      "completed_tick": 1,
+      "completed_generation": 6,
+      "completed_digest": "4c90e4d34d0df413c12e231f0314df6b11ca3d74afd3791b1349e281b0a95c84"
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "tick": 9,
+      "generation": 4,
+      "digest": "8101e7c32dc574fd8a43decf260e40453ec0c6b586d9018acca3af1fd2c1535f",
+      "completed_tick": 1,
+      "completed_generation": 7,
+      "completed_digest": "e970cf2b1cb14bd79b604fd4af822b3b8504d72318396dd6916d17ebe9849023"
+    }
+  ],
+  "devices": [
+    {
+      "players": 2,
+      "friendly_fire": 0,
+      "slot": 0,
+      "rate": 8000,
+      "submitted": 1293,
+      "recycled": 1281,
+      "resets": 4,
+      "peak": 25007
+    },
+    {
+      "players": 2,
+      "friendly_fire": 0,
+      "slot": 1,
+      "rate": 8000,
+      "submitted": 1271,
+      "recycled": 1259,
+      "resets": 4,
+      "peak": 30579
+    },
+    {
+      "players": 2,
+      "friendly_fire": 1,
+      "slot": 0,
+      "rate": 8000,
+      "submitted": 1261,
+      "recycled": 1249,
+      "resets": 4,
+      "peak": 9869
+    },
+    {
+      "players": 2,
+      "friendly_fire": 1,
+      "slot": 1,
+      "rate": 8000,
+      "submitted": 1262,
+      "recycled": 1250,
+      "resets": 4,
+      "peak": 19246
+    },
+    {
+      "players": 4,
+      "friendly_fire": 0,
+      "slot": 0,
+      "rate": 44100,
+      "submitted": 46,
+      "recycled": 34,
+      "resets": 4,
+      "peak": 25832
+    },
+    {
+      "players": 4,
+      "friendly_fire": 0,
+      "slot": 1,
+      "rate": 44100,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 24888
+    },
+    {
+      "players": 4,
+      "friendly_fire": 0,
+      "slot": 2,
+      "rate": 44100,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 25193
+    },
+    {
+      "players": 4,
+      "friendly_fire": 0,
+      "slot": 3,
+      "rate": 44100,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 32055
+    },
+    {
+      "players": 4,
+      "friendly_fire": 1,
+      "slot": 0,
+      "rate": 44100,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 12798
+    },
+    {
+      "players": 4,
+      "friendly_fire": 1,
+      "slot": 1,
+      "rate": 44100,
+      "submitted": 46,
+      "recycled": 34,
+      "resets": 4,
+      "peak": 11211
+    },
+    {
+      "players": 4,
+      "friendly_fire": 1,
+      "slot": 2,
+      "rate": 44100,
+      "submitted": 46,
+      "recycled": 34,
+      "resets": 4,
+      "peak": 10557
+    },
+    {
+      "players": 4,
+      "friendly_fire": 1,
+      "slot": 3,
+      "rate": 44100,
+      "submitted": 46,
+      "recycled": 34,
+      "resets": 4,
+      "peak": 19525
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 0,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 25866
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 1,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 25527
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 2,
+      "rate": 48000,
+      "submitted": 41,
+      "recycled": 29,
+      "resets": 4,
+      "peak": 25224
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 3,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 24950
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 4,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 25847
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 5,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 25512
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 6,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 25211
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 7,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 23852
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 8,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 25789
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 9,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 25465
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 10,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 25172
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 11,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 24908
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 12,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 25697
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 13,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 25390
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 14,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 25111
+    },
+    {
+      "players": 16,
+      "friendly_fire": 0,
+      "slot": 15,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 32760
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 0,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 11338
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 1,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 10840
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 2,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 10372
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 3,
+      "rate": 48000,
+      "submitted": 40,
+      "recycled": 28,
+      "resets": 4,
+      "peak": 9966
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 4,
+      "rate": 48000,
+      "submitted": 41,
+      "recycled": 29,
+      "resets": 4,
+      "peak": 12159
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 5,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 11222
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 6,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 10662
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 7,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 10118
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 8,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 12241
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 9,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 11547
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 10,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 11063
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 11,
+      "rate": 48000,
+      "submitted": 44,
+      "recycled": 32,
+      "resets": 4,
+      "peak": 10348
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 12,
+      "rate": 48000,
+      "submitted": 42,
+      "recycled": 30,
+      "resets": 4,
+      "peak": 12563
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 13,
+      "rate": 48000,
+      "submitted": 41,
+      "recycled": 29,
+      "resets": 4,
+      "peak": 11784
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 14,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 10837
+    },
+    {
+      "players": 16,
+      "friendly_fire": 1,
+      "slot": 15,
+      "rate": 48000,
+      "submitted": 43,
+      "recycled": 31,
+      "resets": 4,
+      "peak": 20009
+    }
+  ],
+  "scope": "Real checked loopback owners. Direct PCM uses a separate native session with the same mixer. Windows waveOut gain zero with pre-gain peak checks. Controlled placement, inventory, floors, inputs and larger-team death timers. No listening test, physical LAN, launcher or uninterrupted campaign.",
+  "regression_evidence_sha256": {
+    "analysis/coop-visuals-validation.json": "9c83c0873389d483943eb1f590b65a7c79528c660d285a035875b830f0314924",
+    "analysis/coop-gameplay-music-validation.json": "cfc5cfaaf5470096e5a21ea2b4d7f080a920afe90349a100ce7e23a052edad58"
+  }
+}

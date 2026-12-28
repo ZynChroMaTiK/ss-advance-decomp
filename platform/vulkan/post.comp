@@ -2,14 +2,23 @@
 layout(local_size_x=8,local_size_y=8) in;
 layout(std430,binding=0) readonly buffer Input {uint source[];};
 layout(std430,binding=1) buffer Work {uint image[];};
-layout(push_constant) uniform Post {uint width,height,flags,pass;float focal,previousFocal,exposure,padding;vec4 previous[3];} p;
+#ifdef SSA_POST_IMAGE
+layout(rgba32f,binding=2) readonly uniform image2D sampleImage;
+#else
+layout(std430,binding=2) readonly buffer Samples {uvec4 samples[];};
+#endif
+layout(push_constant) uniform Post {uint width,height,flags,pass;float focal,previousFocal,exposure;uint sampleOffset;vec4 previous[3];} p;
 uint count(){return p.width*p.height;}
 uint address(ivec2 q){q=clamp(q,ivec2(0),ivec2(p.width,p.height)-1);return uint(q.y)*p.width+uint(q.x);}
 vec3 unpackColor(uint c){return vec3((c>>16)&255u,(c>>8)&255u,c&255u)/255.0;}
 uint packColor(vec3 c){uvec3 b=uvec3(clamp(c,0.0,1.0)*255.0+0.5);return (b.r<<16)|(b.g<<8)|b.b;}
-vec4 rawSurface(ivec2 q){uint at=((count()+3u)&~3u)+4u*address(q);
-    vec4 s=uintBitsToFloat(uvec4(source[at],source[at+1u],source[at+2u],source[at+3u]));
-    return s;}
+vec4 rawSurface(ivec2 q){
+#ifdef SSA_POST_IMAGE
+    return imageLoad(sampleImage,clamp(q,ivec2(0),ivec2(p.width,p.height)-1));
+#else
+    return uintBitsToFloat(samples[p.sampleOffset+address(q)]);
+#endif
+}
 vec4 surface(ivec2 q){vec4 s=rawSurface(q);
     // The retained GPU attachment is unmodified. Match the former CPU mask.
     if((uint(s.w)&(1024u|2048u))!=0u)s.z=uintBitsToFloat(0x7f7fffffu);
@@ -76,6 +85,28 @@ float occlusion(ivec2 q){
     }
     return clamp(1.0-shade*(1.5/16.0),0.65,1.0);
 }
+// Neighboring pixels of a magnified texel often choose the same AO sample.
+// Reuse that pure calculation within this workgroup only. Hash collisions
+// compare the full coordinate and fall back to the ordinary calculation.
+shared ivec2 aoCoordinates[64];
+shared uint aoOwners[64];
+shared float aoValues[64];
+float groupedOcclusion(ivec2 q,bool inside){
+    uint lane=gl_LocalInvocationIndex;
+    ivec2 at=inside?texelSample(q):ivec2(-1);
+    aoCoordinates[lane]=at;aoOwners[lane]=0xffffffffu;
+    barrier();
+    uint bucket=(uint(at.x)*73856093u^uint(at.y)*19349663u)&63u;
+    if(inside)atomicMin(aoOwners[bucket],lane);
+    barrier();
+    uint owner=inside?aoOwners[bucket]:lane;
+    bool reuse=inside && all(equal(aoCoordinates[owner],at));
+    float value=1.0;
+    if(inside && (!reuse || owner==lane))value=occlusion(at);
+    aoValues[lane]=value;
+    barrier();
+    return reuse?aoValues[owner]:value;
+}
 // AA reads the AO intermediate only when AO ran; otherwise read input directly.
 vec3 colorAt(ivec2 q){uint at=address(q);return unpackColor((p.flags&4u)!=0u?image[at]:source[at]);}
 vec3 linearColor(vec2 q){ivec2 a=ivec2(floor(q));vec2 f=fract(q);
@@ -120,10 +151,17 @@ uint motionBlur(ivec2 q){
 }
 void main(){
     ivec2 q=ivec2(gl_GlobalInvocationID.xy);
-    if(q.x>=int(p.width) || q.y>=int(p.height))return;
+    bool inside=q.x<int(p.width) && q.y<int(p.height);
+    // Rounded-up dispatch lanes must still participate in all AO barriers.
+    // The pass is uniform across the workgroup; AA/blur need no shared cache.
+    if(p.pass==0u){
+        float shade=groupedOcclusion(q,inside);
+        if(inside){uint at=address(q);image[at]=packColor(unpackColor(source[at])*shade);}
+        return;
+    }
+    if(!inside)return;
     uint at=address(q);
-    if(p.pass==0u)image[at]=packColor(unpackColor(source[at])*occlusion(texelSample(q)));
-    else if(p.pass==1u)image[((p.flags&4u)!=0u?count():0u)+at]=packColor(antialias(q));
+    if(p.pass==1u)image[((p.flags&4u)!=0u?count():0u)+at]=packColor(antialias(q));
     // Blur reads the preceding region; with AO+AA it can reuse region zero.
     else image[((p.flags&5u)==1u || (p.flags&5u)==4u?count():0u)+at]=motionBlur(q);
 }

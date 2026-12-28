@@ -1,0 +1,71 @@
+{
+  "result": "pass",
+  "timestamp_utc": "2026-11-05T14:22:29.723229+00:00",
+  "broad_python_run": {
+    "tests": 198,
+    "passed": 197,
+    "failed": 1,
+    "failure": "test_every_asset_template_registers_and_has_schema still expected no optional map properties",
+    "resolution": "Added the optional musicEvents, soundEvents and ambientEmitters fields to the schema expectation; all 36 focused authoring/sound/regression tests passed afterward. Full broad suite not repeated."
+  },
+  "focused_python_tests": 36,
+  "native_audio_checks": 716288,
+  "native_build": "Full Windows Release build plus final changed targets passed",
+  "slade_build": "Passed; all packaged backend Python and schema JSON files match source",
+  "reports": [
+    "sounds-validation.json",
+    "original-music-validation.json",
+    "event-music-validation.json",
+    "xm-music-validation.json"
+  ],
+  "logs": [
+    "build/sounds-python-tests.log",
+    "build/sounds-final-python.log",
+    "build/sounds-windows-build.log",
+    "build/sounds-slade-build.log"
+  ],
+  "game_sha256": "de889f1787683b3dfdae3507a516b0ea80ccf64dc28ba3462cb5585872b3a73a",
+  "roadmap": {
+    "completed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      11,
+      12
+    ],
+    "partial": [
+      9,
+      14,
+      15
+    ],
+    "unimplemented": [
+      7,
+      8,
+      10,
+      13,
+      16,
+      17,
+      18
+    ]
+  },
+  "installed_mods_changed": false,
+  "rom_changed": false,
+  "saves_changed": false,
+  "manual_playthrough": false,
+  "replacement_showcase_complete": false,
+  "map_reference_followup": {
+    "tests": 14,
+    "result": "pass",
+    "modules": [
+      "test_map_references",
+      "test_architecture",
+      "test_custom_switches",
+      "test_extended_movers"
+    ],
+    "scope": "Stable sector references only; editor structural retargeting remains partial",
+    "log": "build/map-reference-tests.log"
+  }
+}

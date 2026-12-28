@@ -1,0 +1,66 @@
+#version 450
+#extension GL_ARB_gpu_shader_fp64 : require
+layout(local_size_x=8,local_size_y=8) in;
+layout(std430,binding=0) buffer Pixels {uint pixels[];};
+layout(std430,binding=1) readonly buffer Samples {vec4 samples[];};
+layout(std430,binding=2) buffer Masks {uint masks[];};
+layout(std430,binding=3) buffer Planes {uint planes[];};
+layout(std430,binding=4) readonly buffer Info {uint info[];};
+layout(std430,binding=5) buffer Main {uint destination[];};
+layout(push_constant) uniform View {uint width,height,mode,key,first,end;} view;
+double real(uint at){return packDouble2x32(uvec2(info[at],info[at+1u]));}
+shared uint commonKey,firstPixel,lastPixel;
+uint maskAt(uint at,uint y){
+        uint code=uint(samples[at].w);
+        if((code&196608u)!=196608u)return 0u;
+        precise double depth=double(samples[at].z),eye=real(256u);
+        if(depth<0.0 || depth>=768.0)return 0u;
+        precise double scale;
+        if(view.key!=0u){uint row=131072u+y*2u;scale=packDouble2x32(uvec2(planes[row],planes[row+1u]));}
+        else scale=(double(view.height)*0.5-double(y)-0.5)/real(262u)*real(258u)+real(260u);
+        precise double z=eye+scale*depth;int height=int(floor(z+0.5));
+        if(height< -32768 || height>32767 || eye<=double(height))return 0u;
+        precise double fade=1.0;
+        if(depth>384.0){fade=(768.0-depth)/384.0;fade=fade*fade*(3.0-2.0*fade);}
+        uint coverage=uint(fade*255.0+0.5);if(coverage==0u)return 0u;
+        return (uint(height)&65535u)|((code&255u)<<16)|(coverage<<24);
+}
+void main(){
+    uvec2 p=gl_GlobalInvocationID.xy;p.y+=view.first;
+    if(view.mode==3u){
+        if(p.x==0u && p.y<view.height){
+            // Same GPU double arithmetic as the per-pixel reference. No CPU
+            // approximation or change to plane rounding and coverage.
+            precise double scale=(double(view.height)*0.5-double(p.y)-0.5)/real(262u)*real(258u)+real(260u);
+            uvec2 bits=unpackDouble2x32(scale);uint row=131072u+p.y*2u;
+            planes[row]=bits.x;planes[row+1u]=bits.y;
+        }
+        return;
+    }
+    bool valid=p.x<view.width && p.y<view.end;uint at=p.y*view.width+p.x;
+    if(view.mode==0u){
+        if(gl_LocalInvocationIndex==0u){commonKey=0xffffffffu;firstPixel=0xffffffffu;lastPixel=0u;}barrier();
+        uint mask=valid?maskAt(at,p.y):0u;if(valid)masks[at]=mask;
+        if((mask>>24)!=0u)atomicMin(commonKey,mask&65535u);barrier();
+        if((mask>>24)!=0u){uint key=mask&65535u;
+            if(key==commonKey){atomicMin(firstPixel,at);atomicMax(lastPixel,at);}
+            else {atomicMin(planes[key],at);atomicMax(planes[65536u+key],at);}}
+        barrier();
+        if(gl_LocalInvocationIndex==0u && commonKey!=0xffffffffu){atomicMin(planes[commonKey],firstPixel);atomicMax(planes[65536u+commonKey],lastPixel);}
+        return;
+    }
+    if(!valid)return;
+    if(view.mode==2u){uint color=pixels[at];
+        if((color>>24)!=0u){uint strength=255u-(color>>24),resolved=0u;
+            for(uint c=0u;c<24u;c+=8u)resolved|=((((color>>c)&255u)*strength+127u)/255u)<<c;
+            pixels[at]=resolved;}
+        return;
+    }
+    uint to=(view.height-1u-p.y)*view.width+p.x,mask=masks[to],fade=mask>>24;
+    if(fade==0u || (mask&65535u)!=view.key)return;
+    uint color=pixels[at],base=info[(mask>>16)&255u],divisor=(base&65536u)!=0u?1275u:510u,blend=0u;
+    for(uint c=0u;c<3u;++c){uint a=(base>>(c*5u))&31u,b=(color>>(19u-c*8u))&31u;
+        uint value=(a*(divisor-fade)+b*fade+divisor/2u)/divisor;
+        blend|=((value<<3u)|(value>>2u))<<(16u-c*8u);}
+    destination[to]=blend|(destination[to]&0xff000000u);
+}

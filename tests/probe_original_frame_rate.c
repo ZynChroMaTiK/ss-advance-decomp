@@ -11,7 +11,7 @@ int main(int argc,char **argv){
     struct mCore *c;unsigned i,state,previous=~0u,frames=0,last=0,started=0;
     unsigned weapon=argc>2?(unsigned)atoi(argv[2]):4,ammo=300;uint32_t player=0;struct mLogger logger={log_errors,NULL};
     color_t *pixels=calloc(256*256,sizeof(*pixels));
-    if(argc<2 || (weapon!=1 && weapon!=4 && weapon!=5) || !pixels)return 2;
+    if(argc<2 || weapon<1 || weapon>10 || !pixels)return 2;
     mLogSetDefaultLogger(&logger);
     c=mCoreFind(argv[1]);if(!c || !c->init(c))return 2;
     mCoreConfigInit(&c->config,"ssa-timing");

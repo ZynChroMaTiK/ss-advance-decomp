@@ -1,10 +1,11 @@
 /* Host presentation ownership. Original mover/enemy controllers stay intact. */
+static int world_sound(SsaNativeGame *,unsigned,const SsaEntity *);
 static unsigned audio_u16(const uint8_t *p){return p[0]|(unsigned)p[1]<<8;}
 static int audio_s16(const uint8_t *p){unsigned n=audio_u16(p);return n<32768?(int)n:(int)n-65536;}
 static void audio_listener(SsaNativeGame *g){
-    if(g->audio_ops.listen){const SsaBody *b=&g->players[0].entity.body;int32_t sine,cosine;
+    if(g->audio_ops.listen){const SsaBody *b=&g->players[g->local_player].entity.body;int32_t sine,cosine;
         SsaAudioListener listener={{b->x,b->y,g->player.camera.eye_z},0,0};
-        ssa_sincos(&g->math,g->players[0].motion.movement.heading,&sine,&cosine);
+        ssa_sincos(&g->math,g->players[g->local_player].motion.movement.heading,&sine,&cosine);
         listener.right_x=cosine;listener.right_y=-sine;
         g->audio_ops.listen(g->audio_ops.context,&listener);
     }
@@ -21,33 +22,38 @@ static void audio_netricsa_cancel(SsaNativeGame *g){
 }
 static void audio_netricsa_start(SsaNativeGame *g){
     audio_netricsa_cancel(g);
-    if(g->hud_style!=SSA_HUD_CLASSIC || g->players[0].inventory.health<=0 || g->finished)return;
+    if(g->hud_style!=SSA_HUD_CLASSIC || g->players[g->local_player].inventory.health<=0 || g->finished)return;
     if(g->audio_ops.source){
         g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_CUE_TWICE,0x0b,1,NULL);
         g->hud_netricsa_repeat=2;g->last_sound=0x0b;++g->sound_serial;
     }else{g->hud_netricsa_repeat=1;(void)sound(g,0x0b);}
 }
-static void audio_player_begin(SsaNativeGame *g){
-    g->audio_player_before=g->players[0].entity.body;
-    g->audio_player_health=g->players[0].inventory.health;
-    g->audio_player_flags=g->players[0].motion.movement.flags;
-    g->audio_jump_held=g->player.jump.was_down;
+static void audio_player_begin(SsaNativeGame *g){unsigned i;
+    for(i=0;i<g->player_count;++i){
+        g->audio_player_before[i]=g->players[i].entity.body;
+        g->audio_player_health[i]=g->players[i].inventory.health;
+        g->audio_player_flags[i]=g->players[i].motion.movement.flags;
+        g->audio_jump_held[i]=(ssa_native_player_runtime_const(g,i))->jump.was_down;
+    }
 }
-static void audio_player_motion(SsaNativeGame *g){
-    const SsaBody *before=&g->audio_player_before,*body=&g->players[0].entity.body;
+static void audio_player_motion(SsaNativeGame *g){unsigned i;
+    for(i=0;i<g->player_count;++i){
+    const SsaBody *before=&g->audio_player_before[i],*body=&g->players[i].entity.body;
+    const SsaPlayerRuntime *player=ssa_native_player_runtime_const(g,i);
     int32_t floor=(int32_t)body->floor*65536,old_floor=(int32_t)before->floor*65536;
-    if(g->audio_player_health<=0 || g->players[0].inventory.health<=0 ||
-       (g->audio_player_flags&SSA_PLAYER_CONTROL_LOCK) ||
-       (g->players[0].motion.movement.flags&SSA_PLAYER_CONTROL_LOCK) ||
-       (body->flags&SSA_BODY_NO_GRAVITY) || body->hover_offset)return;
+    if(g->audio_player_health[i]<=0 || g->players[i].inventory.health<=0 ||
+       (g->audio_player_flags[i]&SSA_PLAYER_CONTROL_LOCK) ||
+       (g->players[i].motion.movement.flags&SSA_PLAYER_CONTROL_LOCK) ||
+       (body->flags&SSA_BODY_NO_GRAVITY) || body->hover_offset)continue;
     /* Observe the native jump without changing original motion/physics.
      * A consumed fresh edge must actually lift the body, including a short
      * jump that immediately touches a low ceiling. A ledge drop is not a jump. */
-    if(!g->audio_jump_held && g->player.jump.was_down && before->z==old_floor &&
+    if(!g->audio_jump_held[i] && player->jump.was_down && before->z==old_floor &&
        before->velocity_z<=0 && body->z>before->z && body->z>floor)
-        (void)sound(g,14); /* Non-vocal bootstep for takeoff, not a hurt grunt. */
+        (void)world_sound(g,14,&g->players[i].entity); /* Non-vocal takeoff. */
     if(before->z>old_floor && before->velocity_z<0 && body->z==floor && body->velocity_z<=0)
-        (void)sound(g,13); /* Local boot impact, also when landing stationary. */
+        (void)world_sound(g,13,&g->players[i].entity); /* Stationary landings too. */
+    }
 }
 static void stop_sound(SsaNativeGame *g,unsigned id){
     if(g->audio_ops.source)g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_STOP,id,1,NULL);
@@ -72,15 +78,16 @@ static int weapon_sound(SsaNativeGame *g,unsigned id){
 /* Boss battle19 and post-boss20 are gameplay, including the postlude's
  * automatic return to level music inside the mixer. */
 static int audio_gameplay(const SsaNativeGame *g)
-{return g->music_mode==2 || g->music_mode==19 || g->music_mode==20;}
+{/* A frozen match keeps its music, but cannot sustain moving-world loops. */
+ return !g->finished && (g->music_mode==2 || g->music_mode==19 || g->music_mode==20);}
 static void audio_weapon_sync(SsaNativeGame *g){
     unsigned weapon=g->gameplay.weapon.current,id=0;
     if(g->audio_ops.play && audio_gameplay(g) && !(g->frame_game.flags&1) && g->input.focused && g->input.enabled &&
        g->input_runtime.controls_enabled && g->gameplay.life_game.input_state!=3 &&
-       g->players[0].inventory.health>0 && !(g->players[0].motion.movement.flags&8) &&
+       g->players[g->local_player].inventory.health>0 && !(g->players[g->local_player].motion.movement.flags&8) &&
        weapon==g->gameplay.weapon.requested && (g->gameplay.weapon.flags&0x400) &&
        (g->weapon.controller.held&1) && (weapon==1 || weapon==4 || weapon==5) &&
-       g->players[0].inventory.ammo[weapon-1]!=0)
+       g->players[g->local_player].inventory.ammo[weapon-1]!=0)
         id=weapon==1?0x12:weapon==4?0x16:0x19;
     if(g->audio_weapon_loop && g->audio_weapon_loop!=id)stop_sound(g,g->audio_weapon_loop);
     if(id && !g->audio_weapon_loop)(void)weapon_sound(g,id);
@@ -108,15 +115,22 @@ static uint64_t audio_entity_source(SsaNativeGame *g,unsigned slot){
     return g->audio_entity_sources[slot];
 }
 static uint64_t audio_source_for(SsaNativeGame *g,const SsaEntity *e){unsigned i;
+    if(e && g->arena_mode && (e->body.flags&0x10) && e->player_index<g->player_count &&
+       e==&g->players[e->player_index].entity)return 32u+e->player_index;
     if(!e || e->type<0xcd || e->type>0xd8)return 0;
     for(i=0;i<100;++i)if(e==&g->spawn.actors[i].entity && g->spawn.actors[i].owned)return audio_entity_source(g,i);
     return 0;
 }
 static int world_sound(SsaNativeGame *g,unsigned id,const SsaEntity *source){
     SsaAudioPoint p;uint64_t identity;
-    if(!source || source==&g->players[0].entity)return sound(g,id);
+    if(!source || source==&g->players[g->local_player].entity)return sound(g,id);
     audio_listener(g);identity=audio_source_for(g,source);p=audio_entity_point(source);
     if(g->audio_ops.source && identity){unsigned loop=id==0x3a || id==0x3d || id==0x4e || id==0x51 || id==0x5f;
+        if(identity>=32 && identity<32+SSA_MAX_PLAYERS){
+            loop=id==0x12 || id==0x16 || id==0x19;
+            if(id==0x13 || id==0x1a)g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_STOP,id==0x13?0x12:0x19,identity,NULL);
+            if(loop)g->audio_remote_weapon[identity-32]=id;
+        }
         g->audio_ops.source(g->audio_ops.context,loop?SSA_AUDIO_SOURCE_ENEMY_LOOP:SSA_AUDIO_SOURCE_ENEMY_PLAY,id,identity,&p);}
     else if(g->audio_ops.play_at){
         /* Legacy sinks retain their original snapshot contract. */
@@ -174,6 +188,18 @@ static int mover_sound(void *p,unsigned id){SsaNativeGame *g=p;
 }
 static void audio_world_sync(SsaNativeGame *g){unsigned i;
     audio_weapon_sync(g);
+    if(g->arena_mode && g->audio_ops.source)for(i=0;i<g->player_count;++i)if(i!=g->local_player){
+        const SsaWeaponRuntime *w=g->game.weapons[i];unsigned weapon=w->player->weapon.current,id=0;
+        SsaAudioPoint p=audio_entity_point(&g->players[i].entity);
+        if(audio_gameplay(g) && !(g->frame_game.flags&1) && g->players[i].inventory.health>0 &&
+           weapon==w->player->weapon.requested && (w->player->weapon.flags&0x400) && (w->controller.held&1) &&
+           (weapon==1 || weapon==4 || weapon==5) && g->players[i].inventory.ammo[weapon-1])id=weapon==1?0x12:weapon==4?0x16:0x19;
+        if(g->audio_remote_weapon[i] && g->audio_remote_weapon[i]!=id)
+            g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_STOP,g->audio_remote_weapon[i],32+i,NULL);
+        g->audio_remote_weapon[i]=id;
+        g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_MOVE,0,32+i,&p);
+        if(id)g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_ENEMY_LOOP,id,32+i,&p);
+    }
     audio_movers_sync(g,1);
     for(i=0;i<100;++i){SsaScriptActor *a=&g->spawn.actors[i];
         if(!a->owned || a->entity.type<0xcd || a->entity.type>0xd8){audio_retire(g,i);continue;}
@@ -203,6 +229,7 @@ static void audio_unbind(SsaNativeGame *g){unsigned i;
     audio_netricsa_cancel(g);
     if(g->audio_weapon_loop)stop_sound(g,g->audio_weapon_loop);
     if(g->audio_ops.source){g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_STOP,SSA_AUDIO_SONGS,1,NULL);
+        for(i=0;i<g->player_count;++i)g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_STOP,SSA_AUDIO_SONGS,32+i,NULL);
         for(i=0;i<25;++i)g->audio_ops.source(g->audio_ops.context,SSA_AUDIO_SOURCE_STOP,SSA_AUDIO_SONGS,2+i,NULL);}
     for(i=0;i<100;++i)audio_retire(g,i);
     memset(g->audio_movers,0,sizeof(g->audio_movers));

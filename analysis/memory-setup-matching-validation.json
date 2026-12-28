@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-24",
+  "result": "pass",
+  "matching_engine": "decomp.wtf compile_and_diff",
+  "new_exact": [
+    {
+      "function": "sub_08003348",
+      "score": 0,
+      "bytes": 60,
+      "attempts_this_pass": 9
+    }
+  ],
+  "already_exact_verified": [
+    {
+      "function": "sub_08003444",
+      "score": 0,
+      "bytes": 32,
+      "counted_as_new": false
+    }
+  ],
+  "export": {
+    "path": "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/decomp/serious-sam-3/source",
+    "identical": true,
+    "matched": 88,
+    "functions": 527,
+    "fallback": [],
+    "log": "disassembling your copy (luvdis)\nidentical: build/game.gba matches baserom.gba byte for byte (88 of 527 functions in C)\n"
+  },
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "rebuilt_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "catalogue": {
+    "matched": 88,
+    "functions": 527,
+    "matched_bytes": 3346,
+    "bytes": 87680,
+    "percent_bytes": 3.8161496350364965,
+    "complete_code_coverage": false
+  },
+  "validation": {
+    "scope": "Recovered GBA C, not native Windows heap integration",
+    "rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "rom_comparisons": {
+      "08003348": 4608,
+      "08003384": 8704,
+      "080033D8": 8704,
+      "080033FC": 8704,
+      "080033A4": 8704,
+      "0800341C": 8704,
+      "08003444": 8704
+    },
+    "nested_high_checkpoint_sequences": 512,
+    "nested_low_checkpoint_sequences": 512,
+    "initialized_mixed_checkpoint_sequences": 512,
+    "ubsan": true,
+    "total_rom_comparisons": 56832,
+    "source_sha256": {
+      "recovered/memory_arena_initialize.c": "c4356b6d2b26390e25dca756619d7caa6abf6288015c8c3304f471c096f8dd0c",
+      "recovered/memory_arena_checkpoint_low.c": "8c4d162c110e2adc129cb26d7e2d88ba078f2c6941502bca7fa558e8e2227df8",
+      "recovered/memory_arena_allocate_low.c": "1185b1c7ecc8ae843c027812a57f409299f3194b323e401a09cd49906eb0b41e",
+      "recovered/memory_arena_checkpoint_high.c": "678605bb5f1c66c7b38918ece14cefeeb8d2dcdacedab4a2c96360ae079663bc",
+      "recovered/memory_arena_restore_low.c": "033f5bacc50605d8811a17e6c00f7c4980bb34daee55924ebe10eea821b791b7",
+      "recovered/memory_arena_restore_high.c": "1d35f0b60041af42f17869b2455fb9417c2779e73d8cf7c28c5ad2d399e49a9b",
+      "recovered/memory_arena_allocate_high.c": "451a989f6e8dddb45b8211a142d98f7d42a618004db96558b95ad88a3ed21252",
+      "tests/test_recovered_memory_arena_rom.py": "1d7b5dc8cf22ad62b3baaa3ceb90e7e81327f5b1f445d79bf0495129a8602af0"
+    }
+  },
+  "nonmatching": [
+    {
+      "function": "sub_080033A4",
+      "best_score": 45
+    },
+    {
+      "function": "sub_0800341C",
+      "best_score": 50
+    }
+  ],
+  "logs": [
+    "build/net-check/memory-init-match-9.log",
+    "build/net-check/memory-init-variants.log",
+    "build/net-check/memory-init-rom.log",
+    "build/net-check/memory-init-export.log",
+    "build/net-check/memory-init-status.json"
+  ],
+  "source_sha256": {
+    "recovered/memory_arena_initialize.c": "c4356b6d2b26390e25dca756619d7caa6abf6288015c8c3304f471c096f8dd0c",
+    "recovered/memory_arena_allocate_high.c": "451a989f6e8dddb45b8211a142d98f7d42a618004db96558b95ad88a3ed21252",
+    "tests/test_recovered_memory_arena_rom.py": "1d7b5dc8cf22ad62b3baaa3ceb90e7e81327f5b1f445d79bf0495129a8602af0"
+  },
+  "limits": "Original GBA C recovery only; no native gameplay or arena protocol changes, Windows rebuild, campaign playthrough, release, commit or push."
+}

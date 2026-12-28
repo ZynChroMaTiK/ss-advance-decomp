@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/projectile_motion.h"
 #include <limits.h>
 static int32_t bits(uint32_t v) { return v<=INT32_MAX?(int32_t)v:-1-(int32_t)~v; }
@@ -8,7 +9,7 @@ static int32_t fixed(int32_t a,int32_t b) {
     return bits((uint32_t)q);
 }
 static int motion(SsaProjectile *p,SsaProjectileMotionGame *g,
-                          const SsaMathTables *tables,const SsaProjectileMotionOps *ops,int unlimited) {
+                          const SsaMathTables *tables,const SsaProjectileMotionOps *ops,int unlimited,int boss_prion) {
     SsaEntity *e,*other=NULL;
     int32_t saved[6],x,y,s,c,forward,side,zoff;
     int16_t target_health,difference;
@@ -16,7 +17,7 @@ static int motion(SsaProjectile *p,SsaProjectileMotionGame *g,
     if(!p || !p->entity || p->updating || !g || !tables || !ops || !ops->move ||
        !ops->vertical || !ops->blocker || !ops->health || !ops->damage ||
        !ops->freeze || !ops->unlink || !ops->insert || !ops->bounce ||
-       g->player_count>4 || p->owner>g->player_count ||
+       g->player_count>SSA_MAX_PLAYERS || p->owner>g->player_count ||
        (p->owner && !g->players[p->owner-1]) ||
        (p->entity->owner && p->entity->owner->query_active)) return -1;
     p->updating=1; e=p->entity;
@@ -62,7 +63,12 @@ static int motion(SsaProjectile *p,SsaProjectileMotionGame *g,
             result=1;
         } else if(e->type==0x69) {
             result=0;
-            if((uint16_t)(other->type-0xcd)>9 || (other->body.flags&0x400)) goto done;
+            unsigned boss=(uint16_t)(other->type-0xd7)<=1;
+            if(((uint16_t)(other->type-0xcd)>9 && !(boss_prion && boss && p->owner)) || (other->body.flags&0x400)) goto done;
+            if(boss){
+                if(ops->health(ops->context,other,&target_health)<0){result=-1;goto done;}
+                if(target_health<=0 || (other->body.flags&0x20))goto done;
+            }
             other->body.flags|=0x400;
             if(ops->freeze(ops->context,p,other)<0) result=-1;
         } else if(e->type==0x67) {
@@ -92,9 +98,13 @@ done:
 }
 int ssa_projectile_motion(SsaProjectile *p,SsaProjectileMotionGame *g,
     const SsaMathTables *tables,const SsaProjectileMotionOps *ops) {
-    return motion(p,g,tables,ops,0);
+    return motion(p,g,tables,ops,0,0);
 }
 int ssa_projectile_motion_unlimited(SsaProjectile *p,SsaProjectileMotionGame *g,
     const SsaMathTables *tables,const SsaProjectileMotionOps *ops) {
-    return motion(p,g,tables,ops,1);
+    return motion(p,g,tables,ops,1,0);
+}
+int ssa_projectile_motion_classic(SsaProjectile *p,SsaProjectileMotionGame *g,
+    const SsaMathTables *tables,const SsaProjectileMotionOps *ops,unsigned unlimited) {
+    return unlimited>1?-1:motion(p,g,tables,ops,(int)unlimited,1);
 }

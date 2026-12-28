@@ -1,4 +1,5 @@
 #include "ssa/enemy_control_runtime.h"
+#include "ssa/enemy_balance.h"
 #include "ssa/enemy_ranged.h"
 #include "projectile_runtime_internal.h"
 #include "enemy_contact_internal.h"
@@ -68,11 +69,13 @@ static SsaEnemyMotion motion(Call *c) {
 }
 static int turn(void *ctx,SsaEnemyNavigation *n,int32_t rate,int32_t *delta) {
     Call *c=ctx;SsaEnemyMotion m=motion(c);(void)n;
-    if(rate!=65536 || ssa_enemy_turn(&m,c->frame->ticks,delta)) return -1;
+    if(rate!=65536 || ssa_enemy_turn_scaled(&m,c->frame->ticks,c->frame->frame_counter,c->r->game.turn_percent,delta)) return -1;
     c->r->controllers[c->slot].activation->facing=m.facing;return 0;
 }
 static int move(void *ctx,SsaEnemyNavigation *n,int32_t *result) {
     Call *c=ctx;SsaEnemyMotion m=motion(c);int moved;(void)n;
+    if(c->r->combat->damage->alternate_balance)
+        m.speed=ssa_enemy_balance_speed(m.speed,ssa_enemy_balance(c->r->combat->damage->alternate_balance,ssa_combat_difficulty(c->r->combat->damage)).movement);
     if(c->hold_range)m.speed=0; /* Still run vertical physics and contact queries. */
     moved=c->r->crowd_slide?
         ssa_enemy_walk_world_sliding(&m,c->r->math,c->frame->ticks,c->r->walk_count,
@@ -122,11 +125,17 @@ static int event(void *ctx,const SsaEnemyControl *v,const SsaEnemyControlEvent *
         return ssa_projectile_runtime_enemy_scoped(c->r->projectiles,c->scope,&q,target,args[5]);
     }
     case SSA_ENEMY_CONTROL_KNOCKBACK:
+        /* Classic werebull damage already queues size-scaled body momentum,
+         * including fatal hits. Do not also apply the legacy player shove. */
+        if(source->type==0xce && ssa_balance_werebull(c->r->combat->damage->alternate_balance) &&
+           !c->r->combat->arena_authority)return 0;
         for(i=0;i<c->r->combat->player_count;++i) {
             SsaPlayerSpawn *p=c->r->combat->players[i]->player;
             if(&p->entity==ev->other) {
                 p->motion.movement.impulse_heading=(uint16_t)args[1];
-                p->motion.movement.impulse=args[0];return 0;
+                p->motion.movement.impulse=args[0];
+                if(c->r->combat->coop_campaign)c->r->combat->players[i]->contact_impulse=args[0]>0;
+                return 0;
             }
         }
         return -1;
@@ -134,11 +143,19 @@ static int event(void *ctx,const SsaEnemyControl *v,const SsaEnemyControlEvent *
         if(a->group_released || !ssa_level_script_release(&s->level->script,a->script.trigger))return -1;
         a->group_released=1;return 0;
     case SSA_ENEMY_CONTROL_SCRIPT:
-        return ssa_level_script_queue(&s->level->script,&s->level->data,s->level->level,(unsigned)args[0])?0:-1;
+        if(c->r->boss_script)return c->r->boss_script(c->r->boss_context,c->slot,(unsigned)args[0]);
+        return ssa_level_runtime_enqueue(s->level,(unsigned)args[0]);
     case SSA_ENEMY_CONTROL_DESTROY: return 0;
     case SSA_ENEMY_CONTROL_ANIMATION:
         c->r->bosses[c->slot].animation_index=0;
         a->animation=(uint16_t)args[0];a->animation_ticks=(uint8_t)args[1];
+        /* Boss attacks/summons are animation-driven. Keep every event/frame
+         * and the authored death/pain timing; change only live phase duration. */
+        if(c->r->combat->damage->alternate_balance && source->type>=0xd7 && source->type<=0xd8 &&
+           a->activation.health>0 && a->activation.state>=1 && a->activation.state<=5){
+            unsigned ticks=ssa_enemy_balance_period(a->animation_ticks,ssa_enemy_balance(c->r->combat->damage->alternate_balance,ssa_combat_difficulty(c->r->combat->damage)).interval);
+            a->animation_ticks=(uint8_t)(ticks>255?255:ticks);
+        }
         a->animation_frame=a->animation_counter=a->animation_flags=0;break;
     default:break;
     }
@@ -183,8 +200,16 @@ static int run(void *ctx,SsaCombatScope *scope) {
     SsaEnemyControlOps ops={&nav,aim,event,c};int result;int32_t speed=c->frame->speed_factor;
     c->scope=scope;r->game.blocking_entity=s->world->blocking_entity;
     r->game.prion_targets=r->converted_combat;
+    r->game.contact_player_knockback=r->combat->coop_campaign;
     v->animation_done=a->animation_flags;v->drain_period=a->parameter34;v->drain_countdown=a->parameter36;
     if(a->activation.state==1 && a->activation.health>0 && prion_tactics(c,&speed)<0)return -1;
+    unsigned kind=a->entity.type-0xcd;uint16_t period=r->game.attack_period[kind];
+    unsigned saved_turn=r->game.turn_percent;uint32_t saved_counter=r->game.frame_counter;
+    r->game.turn_percent=ssa_balance_classic(r->combat->damage->alternate_balance)?
+        ssa_enemy_balance(SSA_ENEMY_BALANCE_SE1,ssa_combat_difficulty(r->combat->damage)).movement:0;
+    r->game.frame_counter=c->frame->frame_counter;
+    if(r->combat->damage->alternate_balance)
+        r->game.attack_period[kind]=(uint16_t)ssa_enemy_balance_period(period,ssa_enemy_balance(r->combat->damage->alternate_balance,ssa_combat_difficulty(r->combat->damage)).interval);
     if(a->entity.type>=0xd7){
         SsaEnemyBossOps boss_ops={&ops,boss_create,boss_commit,c};
         r->bosses[c->slot].animation_index=a->animation_frame;
@@ -193,6 +218,8 @@ static int run(void *ctx,SsaCombatScope *scope) {
     }else if(a->entity.type>=0xcf && a->entity.type<=0xd2)
         result=ssa_enemy_basic_step(v,&r->game,r->math,c->frame->ticks,speed,&ops);
     else result=ssa_enemy_ranged_step(v,&r->game,r->math,c->frame->ticks,speed,&ops);
+    r->game.attack_period[kind]=period;
+    r->game.turn_percent=saved_turn;r->game.frame_counter=saved_counter;
     a->script.flags=a->entity.body.flags;a->script.timer=a->activation.timer;
     a->script.variant=a->activation.state;a->script.facing=a->activation.facing;
     a->animation_flags=v->animation_done;a->parameter34=v->drain_period;a->parameter36=v->drain_countdown;
@@ -220,6 +247,7 @@ int ssa_enemy_control_runtime_step(SsaEnemyControlRuntime *r,unsigned slot,
     } else if(v->activation!=&a->activation || v->navigation!=&r->navigation[slot] ||
               v->navigation->entity!=&a->entity || v->destroy_requested)return -1;
     c.hazards.frame_counter=frame->frame_counter;c.hazards.level_counter=frame->level_counter;
+    c.hazards.floor_policy=frame->floor_policy;
     c.hazards.hazard_count=s->level->movers.hazard_count;
     for(i=0;i<c.hazards.hazard_count;++i)s->level->hazard_sectors[i]=(int32_t)s->level->movers.hazard_sectors[i];
     c.hazards.hazard_sectors=s->level->hazard_sectors;

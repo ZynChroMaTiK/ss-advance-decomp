@@ -1,0 +1,202 @@
+{
+  "status": "pass",
+  "date": "2026-12-26",
+  "production_files": [
+    "include/ssa/achievements.h",
+    "src/achievements.c",
+    "src/achievement_icons.inc",
+    "src/menu_achievements.inc",
+    "platform/win32/game_achievements.inc"
+  ],
+  "test_files": [
+    "tests/test_achievements.c",
+    "tests/test_achievement_storage.c",
+    "tests/test_achievement_menu.c",
+    "tests/test_achievement_frontend_win32.c"
+  ],
+  "removed": [
+    "All Kleer!",
+    "Minor Setback",
+    "Frequent Dier",
+    "Enough Lead for Everyone",
+    "Maximum Pleasure",
+    "One HP and a Dream",
+    "Aggressive Pacifist",
+    "Health Insurance",
+    "Walking Safe",
+    "I Meant to Do That",
+    "The Second Encounter",
+    "Ready for Battle!"
+  ],
+  "remaining": [
+    "The First Encounter",
+    "Large Numbers",
+    "Mental's Guest List",
+    "Groovy!",
+    "Sam I Am",
+    "Serious Company",
+    "Who Wants Some?",
+    "You Da Man!",
+    "Seriously Serious",
+    "Double the Gun, Double the Fun",
+    "Just What I Always Wanted",
+    "You May Be Big, But I'm Serious",
+    "No Time for This",
+    "Another Serious Encounter",
+    "Participation Trophy",
+    "Party of One"
+  ],
+  "active_count": 16,
+  "stable_saved_ids": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    14,
+    15,
+    22,
+    23,
+    24,
+    25,
+    27
+  ],
+  "profile": {
+    "format": "SSACHV01",
+    "bytes": 64,
+    "old_all_28_unlock_fixture_roundtrips_exactly": true,
+    "legacy_bits_preserved_but_not_displayed_counted_or_notified": true,
+    "legacy_shot_death_counters_no_longer_incremented": true,
+    "health_armor_shot_death_observation_removed": true,
+    "alive_boolean_retained_for_completion_eligibility": true
+  },
+  "builds": {
+    "native-windows": 0,
+    "native-vulkan-disabled": 0
+  },
+  "regressions": {
+    "native-windows": {
+      "achievements": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-prune-2026-12-26\\native-windows\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-vulkan-disabled": {
+      "achievements": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-prune-2026-12-26\\native-vulkan-disabled\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "native_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    }
+  },
+  "sanitizers": {
+    "scope": "Linux achievement and menu components; ASan/UBSan/leaks",
+    "tracker_checks": 1588,
+    "menu_checks": 1119750,
+    "menu_capture_checks": 3155056,
+    "status": "pass"
+  },
+  "captures": {
+    "exact_linux_main_no_vulkan_triplets": 53,
+    "remaining_toasts_exact_to_previous": 16,
+    "remaining_detail_icons_exact_to_previous": 32,
+    "full_detail_backgrounds": "Not exact historical oracles: shorter navigation changes background animation phase."
+  },
+  "protected_inputs": {
+    "checked": 527,
+    "changed": []
+  },
+  "sealed_prior_archives": {
+    "achievement-transparency-2026-12-26": 324,
+    "achievement-layout-2026-12-26": 330,
+    "achievements-2026-12-26": 535
+  },
+  "diagnostics_preserved": [
+    "PowerShell sanitizer-flag parse error; rerun using subprocess arguments.",
+    "Initial menu identifier typo corrected before Windows builds.",
+    "Legacy fixture restored its consistent unlocked mask before repeated observation assertions.",
+    "Historical detail comparison recorded different animated-background phase; full toast and opaque icon comparisons pass."
+  ],
+  "scope_limits": {
+    "full_ctest": false,
+    "campaign_playthrough": false,
+    "physical_display_or_input": false,
+    "fps_benchmark": false
+  },
+  "source_sha256": {
+    "include/ssa/achievements.h": "5259594ad68e4aab531c6034fd85e316d46a44ec5320de9041b6864ebf855989",
+    "src/achievements.c": "307caad08ae1679579fe9c22235d7b94bb9b6cbb132c7ddbbfec75938f12fb44",
+    "src/achievement_icons.inc": "3478eeaef3b2b1adadd2cfeaac29567c30576a6423e1df55e99224138a8e25de",
+    "src/menu_achievements.inc": "583cc054d8de4a439e9059ccaf1abc045d0eaad90c8b865799e649745edf04c4",
+    "platform/win32/game_achievements.inc": "46d902e4a816f83760beda468e1d86fb4c53efd20f1049bbbe94d19fdfe1166c",
+    "tests/test_achievements.c": "19ed42c4b039c36ad1753c2e920a7b59dc27863aacc66402ed14e024e6b86dbb",
+    "tests/test_achievement_storage.c": "b6377750343bc23366f11dfddfd8819e187699ef9fa82f3e8422c0c0788aa636",
+    "tests/test_achievement_menu.c": "82d314af16c6d852838553b81ba90bca24673400a44075d77a94126c3c214340",
+    "tests/test_achievement_frontend_win32.c": "500560aea05d9aa193a014b55c2c97301972ca69c62b2167373935a30dd45002",
+    "README.md": "84c9df8b7aed3fe1b04f86ac7a080dc16c4d7f766ce71864d358bcdcacc090ad"
+  }
+}

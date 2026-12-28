@@ -1,0 +1,165 @@
+/* Controlled checked-owner loopback. Render a committed snapshot twice, with
+ * and without the detached layer, and exercise all three output paths. */
+#include "ssa/settings.h"
+#include "../src/coop_internal.h"
+#include "../src/coop_visuals.inc"
+#undef CHECK
+#define CHECK(x) do{if(!(x)){fprintf(stderr,"visual line %d: %s\n",__LINE__,#x);exit(1);}}while(0)
+static unsigned visual_ticks,visual_frames,visual_pixels[3],visual_teams,visual_slots;
+static void visual_draw(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRenderer *vk,unsigned check_weapon){
+    uint32_t hash[2][3];unsigned count=g->coop_visuals.count;
+    uint32_t gameplay=state(g);
+    SsaEntityPool pool=g->spawn.pool;
+    SsaWeaponObject weapon=g->weapon.object;
+    for(unsigned pass=0;pass<2;++pass){
+        g->coop_visuals.count=pass?count:0;
+        CHECK(ssa_native_game_draw(g)==1);
+        if(check_weapon && !g->oam.count)fprintf(stderr,"weapon slot %u tick%u hp%d type%u flags%x owner%u anim%u frame%u index%u x%d y%d third%u\n",
+            g->local_player,g->frame_game.counter,g->hud.health,weapon.type,weapon.flags,weapon.owner,weapon.animation,weapon.frame,weapon.frame_index,weapon.x,weapon.y,g->player.pose.third_person);
+        if(check_weapon)CHECK(g->oam.count && g->hud.health==g->players[g->local_player].inventory.health);
+        for(unsigned mode=0;mode<3;++mode){
+            uint32_t h=2166136261u;
+            if(!mode)bytes(&h,g->rgb555,sizeof g->rgb555);
+            else{
+                r->hardware=mode==2?ssa_vulkan_backend(vk):NULL;
+                CHECK(ssa_pc_renderer_draw(r,g)==1);
+                bytes(&h,r->pixels,r->width*r->height*sizeof *r->pixels);r->hardware=NULL;
+            }
+            hash[pass][mode]=h;++visual_frames;
+        }
+        CHECK(state(g)==gameplay && !memcmp(&weapon,&g->weapon.object,sizeof weapon) &&
+              !memcmp(&pool,&g->spawn.pool,sizeof pool));
+    }
+    for(unsigned mode=0;mode<3;++mode){
+        if(hash[0][mode]!=hash[1][mode])++visual_pixels[mode];
+        else if(check_weapon==2){fprintf(stderr,"unchanged mode %u tick %u\n",mode,g->frame_game.counter);CHECK(0);}
+    }
+}
+static void visual_team(SsaCoopConnectionConfig cfg,unsigned count,SsaPcRenderer *r,SsaVulkanRenderer *vk){
+    SsaCoopChecked *peer[16]={0};unsigned seen[16]={0},observed[16]={0},gen=2+cfg.friendly_fire;
+    unsigned done=0,held=0;
+    for(unsigned i=0;i<count;++i){
+        cfg.observer=i;
+        CHECK(ssa_coop_checked_open(&peer[i],&cfg,i?"127.0.0.1":NULL,i?ssa_coop_checked_port(peer[0]):0,0,NULL)==1);
+        SsaNativeGame *g=ssa_coop_checked_game(peer[i]);
+        CHECK(g->coop_visuals.enabled && !g->coop_visuals.count && !g->hud_suppressed && g->hud_style==SSA_HUD_CLASSIC);
+        int x=g->plan.player_starts[0].x-128;
+        g->damage.god_mode=1;
+        for(unsigned j=0;j<count;++j)place(g,j,x+128+(int)(j%4)*128,x+128+(int)(j/4)*128,0);
+        place(g,0,x+1408,x+200,0);place(g,1,x+1536,x+600,0);
+        ++visual_slots;
+    }
+    for(unsigned now=0;now<90000 && done<count;now+=2){
+        done=0;
+        for(unsigned k=count;k;--k){
+            unsigned i=k-1;SsaCoopChecked *c=peer[i];
+            CHECK(ssa_coop_checked_poll(c,now)==0);
+            SsaCoopCheckedInfo a=info(c);if(a.state!=SSA_CHECKED_INPUT)continue;
+            unsigned t=a.current.tick;
+            CHECK(a.current.generation==gen && a.verification.state==SSA_COOP_VERIFY_MATCHED);
+            SsaNativeGame *g=ssa_coop_checked_game(c);
+            if(t==350){
+                if(!(seen[i]&1) || !(seen[i]&16))fprintf(stderr,"missing burst slot%u mask%x shots%u/%u\n",i,seen[i],g->weapon_game.shots[2],g->weapon_game.shots[5]);
+                CHECK((seen[i]&17)==17 && (seen[i]&(3u<<11))==(i==1?3u<<11:0));
+                CHECK(!g->coop_visuals.count && !g->coop_visuals.dropped && !g->coop_visuals.flash);
+                CHECK(g->spawn.pool.active_count==count);
+                CHECK(!!observed[i]==(i==1));++done;continue;
+            }
+            if(!a.submitted){
+                unsigned mask=0;
+                for(unsigned j=0;j<g->coop_visuals.count;++j){
+                    const SsaCoopParticle *p=&g->coop_visuals.particles[j];
+                    CHECK(!p->entity.owner && p->entity.type==0x96 && p->id<16 &&
+                          p->animation.animation==g->particle_rules.animation[p->id]);
+                    if(p->entity.body.flags&0x2000)CHECK(i==1 && (p->id==11 || p->id==12));
+                    mask|=1u<<p->id;
+                }
+                if(t==36){
+                    CHECK(!g->coop_weapon_controls && !g->coop_weapon_attacks && g->weapon.object.y==0xa000);
+                    visual_draw(g,r,vk,1);
+                }
+                if(mask&~seen[i]){
+                    unsigned muzzle=(mask&~seen[i])&((1u<<11)|(1u<<12));
+                    visual_draw(g,r,vk,muzzle?2:0);
+                    if(muzzle){
+                        g->player.pose.third_person=1;
+                        CHECK(ssa_native_game_prepare_view(g)==1 && !g->oam.count);
+                        unsigned start=g->spawn.pool.active_count+g->static_prop_count+g->corpse_count;
+                        for(unsigned j=0;j<g->coop_visuals.count;++j)CHECK(!(g->sources[start+j].flags&0x2000));
+                        g->player.pose.third_person=0;
+                    }
+                }
+                if(g->coop_visuals.flash){CHECK(i==1);++observed[i];}
+                seen[i]|=mask;
+                SsaCoopMoveCommand cmd={0};cmd.controls_enabled=1;
+                if(i==1){
+                    cmd.weapon=t==100?6:t==205?8:0;
+                    cmd.fire_pressed=t==40 || t==165 || t==270;
+                    cmd.fire_held=cmd.fire_pressed || (t>40 && t<55);
+                }
+                CHECK(ssa_coop_checked_submit(c,gen,t,&cmd,now)==1);
+            }
+            if(!i && t==41 && held++<12)continue;
+            int rc=ssa_coop_checked_step(c,gen,t,now);CHECK(rc==0 || rc==1);
+            if(rc)++visual_ticks;
+        }
+    }
+    CHECK(done==count);
+    for(unsigned i=0;i<count;++i)CHECK(ssa_coop_checked_close(&peer[i])==1);
+    ++visual_teams;
+}
+/* Inject a burst through the native creator, then retire it through normal
+ * session steps. Exercise both the per-tick and live presentation bounds. */
+static void visual_capacity(SsaCoopConnectionConfig cfg,SsaPcRenderer *r,SsaVulkanRenderer *vk){
+    SsaCoopSession *s=NULL;SsaCoopDigest before,after;
+    CHECK(ssa_coop_session_open(&s,cfg.package,cfg.package_size,0,0,cfg.rom,cfg.rom_size,NULL)==1);
+    SsaNativeGame *g=ssa_coop_session_game(s);
+    CHECK(visuals_open(g)==1 && ssa_coop_session_digest(s,1,0,&before)==1);
+    SsaCoopMoveCommand cmd[2]={{0}};
+    SsaCoopEffectSounds batch={0};SsaCoopDamageSounds damage={0};
+    const SsaBody *body=&g->players[1].entity.body;
+    g->coop_effect_sounds=&batch;
+    for(unsigned i=0;i<101;++i)ssa_coop_effect_particle(g,i<16?i:0,body->x,body->y,body->z);
+    g->coop_effect_sounds=NULL;
+    CHECK(batch.particle_count==100 && batch.dropped==1 && batch.count==93 && !batch.error);
+    visuals_tick(g,&batch,&damage,cmd,g->gameplay.weapon.requested,g->weapon.shot_serial);
+    CHECK(g->coop_visuals.count==100 && g->coop_visuals.dropped==1);
+    for(unsigned i=0;i<16;++i){
+        const SsaCoopParticle *p=&g->coop_visuals.particles[i];
+        CHECK(p->id==i && p->animation.animation==g->particle_rules.animation[i] &&
+              !!(p->entity.body.flags&0x2000)==(i>=8 && i<=12));
+    }
+    visuals_emit(g,&batch);
+    CHECK(g->coop_visuals.count==100 && g->coop_visuals.dropped==102);
+    SsaCoopVisuals frozen=g->coop_visuals;
+    g->frame_game.flags|=1;
+    CHECK(ssa_coop_session_step(s,1,0,cmd,2)==0);
+    g->frame_game.flags&=~1u;
+    CHECK(ssa_coop_session_step(s,1,1,cmd,2)==-1);
+    visual_draw(g,r,vk,0);
+    CHECK(!memcmp(&frozen,&g->coop_visuals,sizeof frozen) &&
+          ssa_coop_session_digest(s,1,0,&after)==1 && !memcmp(&before,&after,sizeof before));
+    for(unsigned t=0;t<180 && g->coop_visuals.count;++t)CHECK(ssa_coop_session_step(s,1,t,cmd,2)==1);
+    CHECK(!g->coop_visuals.count && g->coop_visuals.dropped==102 && ssa_coop_session_close(&s)==1);
+    puts("PASS 16 particle types 100 live 102 dropped 93 sound cues");
+}
+static int visual_gate(PathChar **argv){
+    size_t rn,n;uint8_t *rom=readfile(argv[1],&rn);
+    SsaPcRenderer r={0};CHECK(ssa_pc_renderer_resize(&r,320,240)==1);
+    SsaVulkanRenderer *vk=ssa_vulkan_open();CHECK(vk);
+    for(unsigned k=0;k<3;++k){
+        unsigned count=k==0?2:k==1?4:16;
+        uint8_t *data=readfile(argv[k+2],&n);
+        for(unsigned ff=0;ff<2;++ff){
+            SsaCoopConnectionConfig cfg={data,n,rom,rn,0,0,ff};
+            if(!k && !ff)visual_capacity(cfg,&r,vk);
+            visual_team(cfg,count,&r,vk);
+        }
+        free(data);
+    }
+    CHECK(!ssa_vulkan_validation_errors(vk));ssa_vulkan_close(vk);
+    ssa_pc_renderer_free(&r);free(rom);
+    printf("PASS checked visuals %u teams %u observers %u steps %u draws %u original %u software %u Vulkan differences\n",
+           visual_teams,visual_slots,visual_ticks,visual_frames,visual_pixels[0],visual_pixels[1],visual_pixels[2]);
+    return 0;
+}

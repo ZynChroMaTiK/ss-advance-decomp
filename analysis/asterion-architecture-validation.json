@@ -1,0 +1,199 @@
+{
+  "result": "pass",
+  "release": "0.4.0",
+  "installed": "mods\\asterion-signal.ssm",
+  "installed_sha256": "dde6907e7e44df5aa436b4f43895a555a231ce61a8629180e7cdc1db969a700e",
+  "backup": "build\\asterion-architecture\\previous-0.3.1.ssm",
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "authoring_tests": 117,
+  "custom_gameplay": {
+    "result": "pass",
+    "source_sha256": "dde6907e7e44df5aa436b4f43895a555a231ce61a8629180e7cdc1db969a700e",
+    "maps": 6,
+    "episodes": 2,
+    "malformed_packages": 25,
+    "source_cache": true,
+    "linked": true,
+    "native": [
+      "PASS custom gameplay: 14223 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS custom gameplay: 14073 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS campaign presentation: 18331 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "PASS campaign presentation: 18343 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "{\"result\":\"pass\",\"frames\":180,\"health\":82,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+    ],
+    "full_playthrough": false,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "tested_source_sha256": "9b8eac4332a6ce57bdf7152da9f6dad3fe2bb1820c3a1a8da7c4993b6df0ba4b",
+    "post_test_documentation_refresh": "README filename/grammar corrections only; all compiled campaign entries byte-identical"
+  },
+  "masked_portals_report": "analysis/modding-masked-portals-validation.json",
+  "textures": [
+    {
+      "file": "images\\sandstone.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "9b22cde42d8863ab0b0333a22ac460801ebdf0c2b32d341c8282ceaf765d296c"
+    },
+    {
+      "file": "images\\teal.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "b02d07aed3c1e1234b8da19eee5483f7017bc321b855e15a0d9b5c7e5cd7e71a"
+    },
+    {
+      "file": "images\\machine.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "c597f1b1b8e4b4ead78fbe4b0d1304944ea2cb8ed5a1f81c7f93c3efd10ee514"
+    },
+    {
+      "file": "images\\stars.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "b9680044a45b495cc7c1d02466b83dfe8d864e7f4d9c99f60a451da16b8e934c"
+    },
+    {
+      "file": "images\\trim.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "28baa4e5ff9a5b84902dfdb86ee53c5dc447259c2503eb6b09ef9b2613d93cff"
+    },
+    {
+      "file": "images\\step.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "9870307cda0480a2042a368d15c89905766d17d98f2d56092c0f0d88ad8e66f1"
+    },
+    {
+      "file": "images\\jamb.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "f451ecc96d3a448129c090c865740d0724cdca76ee5377e85dd94dd03e965ebb"
+    },
+    {
+      "file": "images\\frieze.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "5e7ee4643ef567eaa7595c58c4f3760811a403425e0278c564101a6c7a77652a"
+    },
+    {
+      "file": "images\\lowfence.png",
+      "size": [
+        128,
+        32
+      ],
+      "sha256": "345c17a37418220fd286e96cf32b3b321c73a39067b0a7595c64732ebc21e4c5"
+    },
+    {
+      "file": "images\\rome-sandstone.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "4cb7b4c1c1aea1ca1c6cf08f89a0126bbf184b18dfa729d0673083d3efe9f999"
+    },
+    {
+      "file": "images\\rome-teal.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "dd351242f1556ae629e880c2b60e8595750547c7414b28281e94002e64f35f41"
+    },
+    {
+      "file": "images\\rome-machine.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "50cf07dbc15bdea8690f7da666929066efb3d72bb0ee78f8c26cc1c5228ed049"
+    },
+    {
+      "file": "images\\rome-stars.png",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "e806f4528fd807a736fb411db2887edd33d8a7c9a538be8c26d4a4c77b2150d5"
+    },
+    {
+      "file": "images\\rome-trim.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "b8704781c2d60d11b73d390fad3802dd7d81cab40ae75ffc69d1ba9985d17d36"
+    },
+    {
+      "file": "images\\rome-step.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "49480f82c478ae6062bc135c14b8ae99cd983672b367cc60913133f51ccc2f85"
+    },
+    {
+      "file": "images\\rome-jamb.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "8cc9fad009b382d4dd8b75897e189fe23fb6b432095ff63e4434bdc64eb5f834"
+    },
+    {
+      "file": "images\\rome-frieze.png",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0af4a6104cccca2f5f0ebde3f0d1afb4f7cb07eae2b56dffb5b4e4b5631d7736"
+    },
+    {
+      "file": "images\\rome-lowfence.png",
+      "size": [
+        128,
+        32
+      ],
+      "sha256": "6496a7a8a0df08db8023342448ec24df7a51c17e7af88fff516da1d95876ff51"
+    }
+  ],
+  "features": [
+    "eight revised 64x64 walls",
+    "eight new 32x32 architectural detail textures",
+    "two new 128x32 short fence textures",
+    "ten deliberate props per map including raised display crystals",
+    "original bonus tally and greeting before chapter and next-map transitions"
+  ],
+  "renderers": [
+    "Software",
+    "GBA indexed display",
+    "Vulkan NVIDIA RTX 4060 Laptop GPU"
+  ],
+  "visual_review": [
+    "map0-software.bmp",
+    "low-fence0-software.bmp",
+    "low-fence3-software.bmp",
+    "low-fence3-gba.bmp",
+    "low-fence0-vulkan.bmp",
+    "complete0-6.bmp",
+    "complete1-6.bmp"
+  ],
+  "full_playthrough": false,
+  "note": "Focused controlled fixtures exercise all six maps; no full campaign playthrough. Short fences retain whole-line collision."
+}

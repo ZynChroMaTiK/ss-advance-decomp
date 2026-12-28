@@ -1,0 +1,27 @@
+{
+  "result": "pass",
+  "date": "2026-11-06",
+  "roadmap_entry_7": "partial",
+  "profile-editor-result.txt": "PASS: new/existing profile controls, package scan, campaign choices, conflict/invalid winner rejection, validated save/reopen and stale rejection",
+  "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-41124\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-41124\n\n\nEditable GRO open/save/reopen: PASS",
+  "native": [
+    "PASS: campaign carry=1, 104 native walk frames, next-map handoff, entry resume, completion, checkpoint and package rejection",
+    "PASS: campaign carry=1, 104 native walk frames, next-map handoff, entry resume, completion, checkpoint and package rejection"
+  ],
+  "editor_sha256": "b74d896959738b15fe7ce666b854ec28f6d650e1b7d1c9cbb46df29632a0330d",
+  "backend_files": 49,
+  "backend_copies": [
+    "build\\slade-ssa\\bin\\Release\\ssa",
+    "build\\native-windows\\Release\\mod-tools"
+  ],
+  "new_folder_and_existing_gro_profiles": true,
+  "source_packages_unchanged": true,
+  "folder_gro_compiled_equivalence": true,
+  "exact_selected_wall_indices": true,
+  "compiled_geometry_unchanged": true,
+  "package_declarations_readonly": true,
+  "installed_packs_changed": false,
+  "rom_and_saves_changed": false,
+  "manual_editor_session": false,
+  "full_manual_playthrough": false
+}

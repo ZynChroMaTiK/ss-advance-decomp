@@ -1,0 +1,18 @@
+{
+  "result": "pass",
+  "date": "2026-12-16",
+  "native": "PASS connection owner: 48 legacy cases, 64 live cases, 312 rejected reentry probes, 18 native step calls, 104 released worlds, 68 released transports; service doubles for construction, cancellation, exact-once steps, postconditions, fatal/error and failed-close retention",
+  "scope": "Actual frozen/live owner with detached native-session, agreement and relay doubles. Ownership/reentry/exact-once/postcondition/terminal cleanup checks; not native gameplay or network execution.",
+  "source_sha256": {
+    "include/ssa/coop_connection.h": "bc2c45d46c7a8bdc4acc5ddd5cad6993311e88929d120b7573fd4289e2bd3f1e",
+    "src/coop_connection.c": "c2f4e6cd2a1ff60fab6d8db1d5604548fa390458bb3b44fc910dc11859938a6b",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "include/ssa/coop_agreement.h": "edcc6edc67e872568550ddbd29ba4442fffc6abe5b6e017e29a809ce0fb6b7da",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "include/ssa/load_control.h": "0a804a89b1614afeb85752d30ec0865a62429d92b6549333d70c222d96997a00",
+    "tests/test_coop_connection_owner.c": "6b6cdf787da90f0342a5956d6c7d4a61efbb4386b8d63d535c5b3c5ac5fc88d6",
+    "tests/test_coop_connection_owner.py": "385476461a24f50ed1c4ec9e590e52efc82ee6bf5dbeead176bb93ae4971528c",
+    "include/ssa/coop_relay.h": "7f469d478a64ede891db4f8741f8547d4f5cba74c70516a00f19a348a77def3f",
+    "include/ssa/coop_commands.h": "7acb64d3cadce0118aab6eb61c576acdb37e8cb4f933afdab0ece787260b9aed"
+  }
+}

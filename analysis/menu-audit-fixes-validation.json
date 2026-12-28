@@ -1,0 +1,138 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "scope": "First audit stage: two menu defects",
+  "production_files": [
+    "include/ssa/multiplayer_config.h",
+    "src/multiplayer_config.c",
+    "src/menu_multiplayer.inc",
+    "platform/win32/game_multiplayer.inc"
+  ],
+  "tests": {
+    "final-main-build": {
+      "code": 0,
+      "seconds": 61.07614180000019
+    },
+    "final-no-vulkan-build": {
+      "code": 0,
+      "seconds": 31.970516299999872
+    },
+    "main-menu": {
+      "code": 0,
+      "seconds": 0.22360499999922467
+    },
+    "main-frontend": {
+      "code": 0,
+      "seconds": 15.976964399997087
+    },
+    "main-presentation": {
+      "code": 0,
+      "seconds": 2.2100323000013304
+    },
+    "main-custom-arena-02": {
+      "code": 0,
+      "seconds": 27.002966100000776
+    },
+    "main-content": {
+      "code": 0,
+      "seconds": 1.7186261999995622
+    },
+    "no-vulkan-menu": {
+      "code": 0,
+      "seconds": 0.213761599999998
+    },
+    "no-vulkan-frontend": {
+      "code": 0,
+      "seconds": 17.824018600000272
+    },
+    "no-vulkan-presentation": {
+      "code": 0,
+      "seconds": 0.2669342000008328
+    },
+    "ctest": {
+      "code": 0,
+      "seconds": 52.76998449999519
+    }
+  },
+  "ctest_count": 38,
+  "preserved": {
+    "baseline_unchanged": 1254,
+    "protected_inputs": 524,
+    "previous_evidence_checked": 392
+  },
+  "captures": {
+    "player-config-footer": {
+      "changed_bounds": [
+        65,
+        140,
+        174,
+        148
+      ]
+    },
+    "arena-footer": {
+      "changed_bounds": [
+        65,
+        140,
+        174,
+        148
+      ]
+    },
+    "arena-title-control": {
+      "changed_bounds": null
+    }
+  },
+  "retained_diagnostics": {
+    "menu-fixture-reset-failure.log": "New test reused an initialized menu; reset its fixture before initialization.",
+    "main-custom-arena.log": "Old fixture failed admission; freshly compiled fixtures pass with unchanged production admission checks."
+  },
+  "limits": [
+    "No FPS claim or rendering changes",
+    "Hidden native windows and UDP loopback only",
+    "No new full campaign acceptance or sanitizer run"
+  ],
+  "evidence": {
+    "build/menu-audit-fixes-2026-12-23/capture-build.log": "a88673ff29d77b8800b1c7eb2bb5fb5c229f698022421635305e86823d022e8e",
+    "build/menu-audit-fixes-2026-12-23/capture-configure.log": "9c925f6dd3b22c6312bd41327b38b819ea124057c05d140fd013b05eb76e1591",
+    "build/menu-audit-fixes-2026-12-23/ctest.log": "00d0c2b099388be0b1d64e561cd62095cc5ebda7dfb794793c79d7d1e7f9fe80",
+    "build/menu-audit-fixes-2026-12-23/final-main-build.log": "6c58a31ef2c7e836dc63af2114d157dcd64e9674e7a6985f9d02730532fdeff5",
+    "build/menu-audit-fixes-2026-12-23/final-no-vulkan-build.log": "c298c339d94e8395e192f0a40499a44a73dd0d892345b10ccc4aa8f7139165e0",
+    "build/menu-audit-fixes-2026-12-23/main-build.log": "f8709f2e5de1c084ead3556eacb86a15bbad4f139bb591bbbbf0faadc65a15e9",
+    "build/menu-audit-fixes-2026-12-23/main-content.log": "7b2b7460e51105a293fc1a978c597a809fcdba2fce7c41c0baf35dc83a82f08e",
+    "build/menu-audit-fixes-2026-12-23/main-custom-arena-02.log": "ce7600e7517cec82406f62adfcc42d2fa4bef8bd4f0b05ec57366670fff11e45",
+    "build/menu-audit-fixes-2026-12-23/main-custom-arena.log": "731bb5783bb64ba257720f8dfe75798d23106d3a9ae7f3c471e92e84ca636d99",
+    "build/menu-audit-fixes-2026-12-23/main-frontend.log": "f8d55e019cc0ac7b2f0d297c5810174a5a2203a18d66fbed19f66e19869027df",
+    "build/menu-audit-fixes-2026-12-23/main-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/menu-audit-fixes-2026-12-23/main-presentation.log": "8b652b23ad0b1791e16fec6d76c7cecfae8e86064e3a16c0ca2713d2127a6c9c",
+    "build/menu-audit-fixes-2026-12-23/menu-check-02.log": "d1b0935dc1cd9e54bcf2ff9295495509feb25c13920e650ea32f60fc05fb7b8d",
+    "build/menu-audit-fixes-2026-12-23/menu-fixture-reset-failure.log": "7cd5828f75eb178f48acc25b9eeb0a472b5a94b9f10f7a90eb0e62b5a6935193",
+    "build/menu-audit-fixes-2026-12-23/menu-rebuild.log": "d835f9f73f94e054b6c97fb72e18cdbd13e1a51136b528a1dccc4ccb2a940b11",
+    "build/menu-audit-fixes-2026-12-23/no-vulkan-build.log": "34092e7ea4a72221b4d7bdffb1f3de8abc65ec2f5540913cda40da84d9ef04fe",
+    "build/menu-audit-fixes-2026-12-23/no-vulkan-configure-build.log": "74695a32aca1b595318605776cd94a41bcf9f37dca60a1a0c7843d9e2260bb00",
+    "build/menu-audit-fixes-2026-12-23/no-vulkan-frontend.log": "37566997ec53e5aada5de0d705f921c556695fc44b804e9788b94a46843c14d0",
+    "build/menu-audit-fixes-2026-12-23/no-vulkan-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/menu-audit-fixes-2026-12-23/no-vulkan-presentation.log": "5a8032764b379910c4c52ab326cb637e82f63e121a096fa89cc74d2bedb1e5e1",
+    "build/menu-audit-fixes-2026-12-23/capture-comparison.json": "745fa140d8144e77dc292ad332366b97f3b8d19c7821e87c93179a494e444bff",
+    "build/menu-audit-fixes-2026-12-23/capture-result.json": "7fc484a143988ef1032b32e316fd32621a560523394a8ecdd6f56908e2578c43",
+    "build/menu-audit-fixes-2026-12-23/footer-before-after.png": "8c3d5f14a3727108b73504983b9218ee7876ac72cad0cdf8ac66a832433a3473",
+    "build/menu-audit-fixes-2026-12-23/production.diff": "52633d424a19a887166dbaf8f2fbb241b0649258c040b1341f60bffe52eaf0ce",
+    "build/menu-audit-fixes-2026-12-23/before/AGENTS.md": "5f42bd9012890635a0f63864f608511cb870c2bc0ae419e3596366e8fe200f22",
+    "build/menu-audit-fixes-2026-12-23/before/src/menu_multiplayer.inc": "82d39188778e2c2b9efe3527dae2a1e2d34891ad0e3d34d1d21ffab54bebffdc",
+    "build/menu-audit-fixes-2026-12-23/before/src/multiplayer_config.c": "8c92d2d819b0266aa7ecc32a1cb57123e6496b2538bf1cbd12219dfa4f103525",
+    "build/menu-audit-fixes-2026-12-23/before/tests/test_menu_multiplayer.c": "9814c929910bd480e302070fab2e4affe8bf12fc1048d3d2078d84ed9b7445d6",
+    "build/menu-audit-fixes-2026-12-23/before/tests/test_multiplayer_win32.c": "6d32224482bb50bc486d560dc908f1c70a32459ab61eac4eda54925b6126c579",
+    "build/menu-audit-fixes-2026-12-23/before/platform/win32/game_multiplayer.inc": "2692be3100adea9e0207818e89f7893591ee5006cdda567728c67b58860bd5d9",
+    "build/menu-audit-fixes-2026-12-23/before/include/ssa/multiplayer_config.h": "eb9c197ec039c5da5c4f24c536ba70f7095763960530fa89973ec8deb07c5bee",
+    "build/menu-audit-fixes-2026-12-23/before/build/native-windows/Release/ssa_menu_multiplayer_check.exe": "a1b13decbcf7479801a1e17c029b5bcd3ab1422c9ece4f042bfc613444c8bae6",
+    "build/menu-audit-fixes-2026-12-23/before/build/native-windows/Release/ssa_multiplayer_win32_check.exe": "1cc393fc12dc2b3f4b74ed1cfe2c9905a5f233ebdc0396328311314ca93417b5",
+    "build/menu-audit-fixes-2026-12-23/before/build/native-windows/Release/ssa_native_game.exe": "7225b2fc67022d24a2128a74941a363fada983e09c2ed6acffbc0d6697c7d064",
+    "include/ssa/multiplayer_config.h": "1c593d6f4a4386746fc8234faedcf41e260ce885f459507d517066ba45d8d8cc",
+    "src/multiplayer_config.c": "cc0901a4f96d046fa6eabe43f4fd7f926b9e81824be04390ca70333262d02316",
+    "src/menu_multiplayer.inc": "e43eca78839f397d72d7529d6bc144ef4765ade570f4567d6d8ecc14ac9a908a",
+    "platform/win32/game_multiplayer.inc": "c1d535bc3712dfa7b2c58d27544dd2596ee8c40cbecdf467e84a581653b22957",
+    "tests/test_menu_multiplayer.c": "37a8abb2d0af10ad0a2c16ebf5f657fd2e4bff71a8a34a2930465e258f3bc9ae",
+    "tests/test_multiplayer_win32.c": "8bff54ce9bf2210d4cafbfa51638954829040b3b264964b3cf5c7524e57bd90c",
+    "build/native-windows/Release/ssa_native_game.exe": "923c84fec711346b8571c3ffb222031b8dd4653a880eaf634bdda0b397d9df5a",
+    "analysis/menu-audit-fixes-2026-12-23.md": "369149c52f7caf1a9fa351f49be4abbe24a879b19f54ed81720cdc2e490eefdb",
+    "AGENTS.md": "932c27399e3319633e268c9b227a2892263dba87b6563adcf9295ee189c6151d"
+  }
+}

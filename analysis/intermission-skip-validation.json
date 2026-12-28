@@ -1,0 +1,83 @@
+{
+  "result": "pass",
+  "behavior": "Fresh mouse/Enter/Space after 60 fully visible final-message ticks bypasses active completion music. Automatic advance still requires 180 visible ticks and finished music. Held input does not dismiss.",
+  "production_changes": [
+    "src/intermission.c",
+    "include/ssa/intermission.h"
+  ],
+  "checks": [
+    {
+      "name": "ssa_native_intermission_check",
+      "result": "pass",
+      "checks": 1537887,
+      "completion_starts": 36,
+      "tally_frames": 69917,
+      "languages": 3,
+      "pause_paths": 6
+    },
+    {
+      "name": "ssa_native_intermission_win32_check",
+      "result": "pass",
+      "checks": 582857,
+      "completion_routes": 6,
+      "music_skips": 6,
+      "pause_paths": 12,
+      "main_menu_quits": 6,
+      "renderers": 2,
+      "languages": 3,
+      "hidden_window": true
+    }
+  ],
+  "final_checks": [
+    {
+      "mode": "skip",
+      "result": "pass",
+      "checks": 583184,
+      "completion_routes": 6,
+      "music_skips": 9,
+      "pause_paths": 12,
+      "main_menu_quits": 6,
+      "renderers": 2,
+      "languages": 3,
+      "hidden_window": true
+    },
+    {
+      "mode": "capture",
+      "result": "pass",
+      "checks": 1792935,
+      "completion_routes": 0,
+      "music_skips": 0,
+      "pause_paths": 0,
+      "main_menu_quits": 0,
+      "renderers": 2,
+      "languages": 3,
+      "hidden_window": true
+    }
+  ],
+  "source_sha256": {
+    "src/intermission.c": "68024a453b3fff13745583c4ab5dcc08290cb6443ea7daef11d2e422257060a5",
+    "include/ssa/intermission.h": "a7bd271431e40f88411acbfdc4d9cb375528db6fa4e7b46b86b4dd4100ca5ca2",
+    "tests/test_intermission.c": "61f4f7c84e0fe1c462632fde916b8e22f258a75875e7ecfd3a4f622d8d6fda72",
+    "tests/test_intermission_win32.c": "c518ad8cfa191006565f26c4cecc47b7ebb13bd1f94c99fa84db700d2d5e12c2"
+  },
+  "binary_sha256": {
+    "build/native-windows/Release/ssa_native_game.exe": "36d5968aaad3292b946209eb846bef2ff77281d10b5f412245269d2914accd54",
+    "build/native-windows/Release/ssa_native_intermission_check.exe": "bcf17dc5537b2f2ff37a8d5362b5cb201a11f90159b559af2258a41c3f5ae429",
+    "build/native-windows/Release/ssa_native_intermission_win32_check.exe": "18a3aa6263a8ed060af4b93be1010545bcf142f8177314b9f11619cb93a6c639"
+  },
+  "baseline_entries": 433,
+  "protected_inputs_unchanged": 523,
+  "protected_input_differences": [
+    {
+      "path": "multiplayer.dat",
+      "before": "113d2a6d9975a4060052e49d08773723270788ea8bb4a9dd84578719837f43dd",
+      "current": "d66902076905ab107c5fca3707a5a7d8ab0ada48faa2153bd660609050d27ecc"
+    }
+  ],
+  "prior_rendering_artifacts_unchanged": 437,
+  "unchanged_completion_controller_sha256": "180040ccd9d34f62a6859c45deb57788288319a654806692bf6b3e60f01f8063",
+  "build_note": "Initial link failed to open the output executable; retry succeeded. No process terminated.",
+  "limitations": [
+    "Controlled hidden-window completion fixtures; no uninterrupted campaign, physical input/audio listening, new full renderer gate or sanitizer claim."
+  ]
+}

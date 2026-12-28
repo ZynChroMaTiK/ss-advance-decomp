@@ -1,0 +1,9 @@
+{
+  "result": "pass",
+  "native": "PASS graphics frontend: 5515 checks, ordered layers, campaign preservation, saved order, toggles and renderers",
+  "legacy_and_canonical_sources": true,
+  "egypt_rome_coexist": true,
+  "chapter_selection": true,
+  "normal_save_and_rom_unchanged": true,
+  "shared_graphics_coexist": true
+}

@@ -1,0 +1,95 @@
+{
+  "exit_ticks": {
+    "1": [
+      1002,
+      1270,
+      1191
+    ],
+    "2": [
+      1002,
+      1270,
+      1191
+    ],
+    "4": [
+      944,
+      1270,
+      1191
+    ],
+    "16": [
+      972,
+      1241,
+      1155
+    ]
+  },
+  "coop_loopback": [
+    2,
+    4,
+    16
+  ],
+  "arena_loopback": {
+    "dry-dock.ssamod": [
+      "Arena peer0: 120 synchronized simulation ticks, frags 0/0/0/0",
+      "Arena peer1: 120 synchronized simulation ticks, frags 0/0/0/0"
+    ],
+    "copper-tide-originals.ssamod": [
+      "Arena peer0: 120 synchronized simulation ticks, frags 0/0/0/0",
+      "Arena peer1: 120 synchronized simulation ticks, frags 0/0/0/0"
+    ]
+  },
+  "combined_launch_frames": 130,
+  "browser": {
+    "sources": 2,
+    "choices": 3,
+    "identical_cache_hit": true,
+    "sky_edit": {
+      "hits": 487,
+      "misses": 1,
+      "pruned": 0,
+      "mapHits": 2,
+      "mapMisses": 1,
+      "materialHits": 108,
+      "materialMisses": 0,
+      "imageHits": 247,
+      "imageMisses": 0,
+      "graphicsHits": 1,
+      "graphicsMisses": 0,
+      "spriteHits": 79,
+      "spriteMisses": 0,
+      "waveHits": 18,
+      "waveMisses": 0,
+      "xmHits": 29,
+      "xmMisses": 0,
+      "presentationHits": 3,
+      "presentationMisses": 0
+    },
+    "cleanup": {
+      "generations": 0,
+      "bytes": 0,
+      "pinned": 0,
+      "preserved": 0
+    }
+  },
+  "result": "pass",
+  "sha256": {
+    "build/native-windows/Release/ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build/tide-check/Release/copper_tide_check.exe": "8a3bebd1f48bd7ffb5ff35df0f736b9490b1ac0839afb1530eff102a590267ed",
+    "build/copper-tide/exports/campaign.zip": "f39b4445d58d4a604cf21a6dfe7c6da205a56115c6889eb99d8a433b950c8e6c",
+    "build/copper-tide/exports/copper-tide-16p.zip": "802f1a120b3c74b9bcf4148e503b60ab7e5c54e60ea18fdf6b17b5cca0167310",
+    "build/copper-tide/exports/copper-tide-2p.zip": "78105e453a052e17e3eb49269c8bf0547ce81a2bdc9aaa80e939ac5d33aba77c",
+    "build/copper-tide/exports/copper-tide-4p.zip": "4fb92d41dab3cb5e32e6424d6d0cadb6ba992aae8bb73978900f23bbf31c0975",
+    "build/copper-tide/exports/copper-tide-originals.ssamod": "765e06bf0472647db6c6b327d3f0660b2309a93c01ddcb1eb8b8547aa02a4ab3",
+    "build/copper-tide/exports/copper-tide.gro": "5d2d6771b8934fd621ee570a442c05728a924dc24b7c98a9217b50c84c6286c9",
+    "build/copper-tide/exports/copper-tide.ssamod": "077520796bbe3612e09ca07594ac96942659193eb4b59310b2458a14aec6ed4f",
+    "build/copper-tide/exports/dry-dock.gro": "db7405cb94f23643f3bac6219adc067fe8b3a985863bf33969ff2a4bbc5389d7",
+    "build/copper-tide/exports/dry-dock.ssamod": "bd12b2fcc253d9f0c2b4b9ec48cf36687c6e02db0c7cea201080951a8fbf7312",
+    "editors/slade-ssa/examples/copper-tide/art.py": "00e3e9e9ef0178624d0fceb3af69011d13e72814e5992a1f6e0b874b6e3ef7fe",
+    "editors/slade-ssa/examples/copper-tide/create.py": "d1efa9f3310eebb209655e32932771c704e6ea977c2362a31093a8f0d2fc5f17",
+    "editors/slade-ssa/examples/copper-tide/levels.py": "3108024c5513efecb0067c7224440241ab381a5d2b6662fb44f25adfc499636d",
+    "editors/slade-ssa/examples/copper-tide/score.py": "f57d7a04246e2dc52a0b7de28fe459a939688fb6d06496cd8b0b0e406f94fea7",
+    "editors/slade-ssa/examples/copper-tide/verify.py": "4cc96ebf8b4954271dc885c647f7bae1ece7962e6f85b486f9020ee65f075344",
+    "editors/slade-ssa/examples/copper-tide/playtest.c": "087c5e510f6cfd954e612aeda632dab8fc555de167b90885345396f3cde28a83",
+    "editors/slade-ssa/examples/copper-tide/CMakeLists.txt": "927d518cf504ce62cc166eb6cebb2205f915dc6bd6c9ec400c855e4c236ab9de",
+    "editors/slade-ssa/examples/copper-tide/README.md": "9cc5c643c1ec4901c426650cc1694d671291d17f2634954fd446c9e6dba8c2fc"
+  },
+  "limits": "Scripted routes with one active player. Independent checked co-op peers in one process use UDP loopback, accelerated clocks, neutral teammates and Friendly fire off. Competitive arenas use two local processes. No manual play, remote LAN or listening test."
+}

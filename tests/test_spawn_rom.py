@@ -33,7 +33,7 @@ class World(C.Structure): pass
 EP=C.POINTER(Entity)
 Entity._fields_=[('body',Body),('radius',C.c_int32),('type',C.c_uint16),('player_index',C.c_uint8),
  ('leaf',C.c_int),('sector',C.c_int),('cell',C.c_size_t),('owner',C.POINTER(World))]+[
- (n,EP) for n in ('block_next','block_previous','sector_next','sector_previous')]
+ (n,EP) for n in ('block_next','block_previous','sector_next','sector_previous')]+[(n,C.c_int32) for n in ('blast_x','blast_y')]
 World._fields_=[('collision',Collision)]+[(n,C.POINTER(EP)) for n in ('cells','sectors','special_contacts')]+[
  (n,C.c_size_t) for n in ('entity_count','capacity','special_count')]+[(n,C.c_int32) for n in ('origin_x','origin_y')]+[
  ('width',C.c_uint),('height',C.c_uint),('blocking_entity',EP),('observe_special',C.c_void_p),('contact_context',C.c_void_p),

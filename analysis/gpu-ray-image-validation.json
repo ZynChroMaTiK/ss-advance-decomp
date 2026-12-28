@@ -1,0 +1,2500 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "scope": "Current-baseline validation of direct attachment reads for Vulkan godrays; historical continuation chain remains failed",
+  "historical_chain_result": "fail_preexisting_baseline_mismatch",
+  "historical_control": {
+    "result": "preexisting_historical_mismatch",
+    "command": [
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\gpu-pass-2026-12-23\\before\\build\\native-windows\\Release\\ssa_vulkan_bench.exe",
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+      "60",
+      "1920",
+      "1080",
+      "vulkan",
+      "0"
+    ],
+    "current_before_sha256": "34e10b62928c27d4b7b6d956ecb6386858a11c026fb1242106a2a08c9c9b3bb0",
+    "current_before_matches_candidate": true,
+    "fields": [
+      "depth_hash",
+      "water_hash",
+      "actor_pixels",
+      "wall_pixels",
+      "pixel_hash"
+    ],
+    "differences": [
+      {
+        "case": 1,
+        "scene": "start",
+        "fields": {
+          "pixel_hash": {
+            "historical": "7274dadd98c727f8",
+            "current_before": "147af4323df0285f",
+            "candidate": "147af4323df0285f"
+          }
+        }
+      },
+      {
+        "case": 3,
+        "scene": "pool",
+        "fields": {
+          "pixel_hash": {
+            "historical": "048d60593a0ffe85",
+            "current_before": "d39209bf12888aa6",
+            "candidate": "d39209bf12888aa6"
+          }
+        }
+      },
+      {
+        "case": 4,
+        "scene": "pool-shadows",
+        "fields": {
+          "pixel_hash": {
+            "historical": "348cc7deaf1514e9",
+            "current_before": "6d49a90ea7b96f6a",
+            "candidate": "6d49a90ea7b96f6a"
+          }
+        }
+      },
+      {
+        "case": 5,
+        "scene": "godrays",
+        "fields": {
+          "pixel_hash": {
+            "historical": "d0a9e9b57df0b44b",
+            "current_before": "47ac35b41880fdc3",
+            "candidate": "47ac35b41880fdc3"
+          }
+        }
+      }
+    ],
+    "note": "The original historical continuation assertion remains failed and unchanged. The preserved executable from before this optimization fails the same historical comparisons and exactly matches the candidate in all compared fields. No historical image or predicate was replaced."
+  },
+  "modified_production_files": [
+    "CMakeLists.txt",
+    "platform/vulkan/rays.comp",
+    "platform/win32/vulkan_renderer.c",
+    "platform/win32/vulkan_effects.inc",
+    "platform/win32/vulkan_compose.inc"
+  ],
+  "checks": {
+    "main-build": {
+      "code": 0,
+      "seconds": 70.47953959999995
+    },
+    "no-vulkan-configure": {
+      "code": 0,
+      "seconds": 15.159475900000075
+    },
+    "no-vulkan-build": {
+      "code": 0,
+      "seconds": 83.78094479999993
+    },
+    "main-menu": {
+      "code": 0,
+      "seconds": 0.22204520000002503
+    },
+    "main-native-menu": {
+      "code": 0,
+      "seconds": 2.100353499999983
+    },
+    "main-arena-menu": {
+      "code": 0,
+      "seconds": 0.05005500000004304
+    },
+    "main-frontend": {
+      "code": 0,
+      "seconds": 14.656426900000042
+    },
+    "main-presentation": {
+      "code": 0,
+      "seconds": 1.6366196000000173
+    },
+    "main-coop": {
+      "code": 0,
+      "seconds": 58.768135099999995
+    },
+    "main-frame": {
+      "code": 0,
+      "seconds": 0.057097600000020066
+    },
+    "main-schedule": {
+      "code": 0,
+      "seconds": 0.03556360000004588
+    },
+    "main-hud-cache": {
+      "code": 0,
+      "seconds": 0.4685439000000997
+    },
+    "main-effects-pause": {
+      "code": 0,
+      "seconds": 1.7149038999999675
+    },
+    "main-effects-images": {
+      "code": 0,
+      "seconds": 1.55449509999994
+    },
+    "main-effects-clock": {
+      "code": 0,
+      "seconds": 3.2106593999999404
+    },
+    "main-effects-death-clock": {
+      "code": 0,
+      "seconds": 4.327515600000083
+    },
+    "main-compose": {
+      "code": 0,
+      "seconds": 5.201010999999994
+    },
+    "main-effects": {
+      "code": 0,
+      "seconds": 5.4978432999999995
+    },
+    "main-pipeline": {
+      "code": 0,
+      "seconds": 2.143292499999916
+    },
+    "no-vulkan-menu": {
+      "code": 0,
+      "seconds": 0.1849826000000121
+    },
+    "no-vulkan-native-menu": {
+      "code": 0,
+      "seconds": 1.9697552999999743
+    },
+    "no-vulkan-arena-menu": {
+      "code": 0,
+      "seconds": 0.057369699999981094
+    },
+    "no-vulkan-frontend": {
+      "code": 0,
+      "seconds": 18.17988509999998
+    },
+    "no-vulkan-presentation": {
+      "code": 0,
+      "seconds": 0.2248352999999952
+    },
+    "no-vulkan-coop": {
+      "code": 0,
+      "seconds": 48.49186629999997
+    },
+    "no-vulkan-frame": {
+      "code": 0,
+      "seconds": 0.07635279999999511
+    },
+    "no-vulkan-schedule": {
+      "code": 0,
+      "seconds": 0.05681619999995746
+    },
+    "no-vulkan-hud-cache": {
+      "code": 0,
+      "seconds": 0.4795335999999679
+    },
+    "no-vulkan-effects-pause": {
+      "code": 0,
+      "seconds": 0.3266519999999673
+    },
+    "no-vulkan-effects-images": {
+      "code": 0,
+      "seconds": 0.3720877000000655
+    },
+    "no-vulkan-effects-clock": {
+      "code": 0,
+      "seconds": 5.108993899999973
+    },
+    "no-vulkan-effects-death-clock": {
+      "code": 0,
+      "seconds": 7.232954600000085
+    },
+    "ctest": {
+      "code": 0,
+      "seconds": 45.708349800000065
+    }
+  },
+  "steps": {
+    "ray-matrix-final": {
+      "code": 0,
+      "seconds": 44.829673100000036
+    },
+    "current-checks": {
+      "code": 0,
+      "seconds": 402.20074569999997
+    },
+    "acceptance-build": {
+      "code": 0,
+      "seconds": 36.3478973
+    },
+    "full-gate": {
+      "code": 1,
+      "seconds": 873.9145110999999
+    }
+  },
+  "remaining_checks": {
+    "paired-final": {
+      "code": 0,
+      "seconds": 127.78551709999988
+    },
+    "effects-tail": {
+      "code": 0,
+      "seconds": 147.3608707999997
+    },
+    "extra-screens": {
+      "code": 0,
+      "seconds": 84.82800659999975
+    }
+  },
+  "capability_images": [
+    {
+      "result": "pass",
+      "checks": 2876,
+      "draws": 337,
+      "pixels": 137715712,
+      "device_reflections": 96,
+      "godray_spans": 518397,
+      "reflected_godray_spans": 2815,
+      "validation_errors": 0
+    },
+    {
+      "result": "pass",
+      "checks": 2876,
+      "draws": 337,
+      "pixels": 137715712,
+      "device_reflections": 96,
+      "godray_spans": 518397,
+      "reflected_godray_spans": 2815,
+      "validation_errors": 0
+    },
+    {
+      "result": "pass",
+      "checks": 2876,
+      "draws": 337,
+      "pixels": 137715712,
+      "device_reflections": 96,
+      "godray_spans": 518397,
+      "reflected_godray_spans": 2815,
+      "validation_errors": 0
+    },
+    {
+      "result": "pass",
+      "checks": 2876,
+      "draws": 337,
+      "pixels": 137715712,
+      "device_reflections": 96,
+      "godray_spans": 518397,
+      "reflected_godray_spans": 2815,
+      "validation_errors": 0
+    }
+  ],
+  "capability_modes": [
+    {
+      "mode": 0,
+      "image": 174,
+      "plain": 150,
+      "reflected": 24,
+      "retained": 120,
+      "buffer": 120,
+      "copies": 0,
+      "format_queries": 21,
+      "image_queries": 21
+    },
+    {
+      "mode": 1,
+      "image": 0,
+      "plain": 0,
+      "reflected": 0,
+      "retained": 120,
+      "buffer": 294,
+      "copies": 144,
+      "format_queries": 21,
+      "image_queries": 0
+    },
+    {
+      "mode": 2,
+      "image": 0,
+      "plain": 0,
+      "reflected": 0,
+      "retained": 120,
+      "buffer": 294,
+      "copies": 144,
+      "format_queries": 21,
+      "image_queries": 21
+    },
+    {
+      "mode": 3,
+      "image": 0,
+      "plain": 0,
+      "reflected": 0,
+      "retained": 120,
+      "buffer": 294,
+      "copies": 144,
+      "format_queries": 21,
+      "image_queries": 21
+    }
+  ],
+  "post_image_resident_draws": 3072,
+  "buffer_shader_sha256": "4e40b29b5abbf2673ff15af2aab7423c144dc10d0605aa24c4415eb39430c316",
+  "initial_paired": [
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 1.2805,
+          "after_ms": 1.0430000000000001,
+          "reduction_percent": 18.54744240531041
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 1.28,
+          "after_ms": 1.089,
+          "reduction_percent": 14.921875000000007
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 1.121,
+          "after_ms": 1.0845,
+          "reduction_percent": 3.256021409455845
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 3.9639999999999995,
+          "after_ms": 3.92,
+          "reduction_percent": 1.1099899091826293
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 4.2895,
+          "after_ms": 4.4605,
+          "reduction_percent": -3.986478610560651
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 2.306,
+          "after_ms": 1.5775,
+          "reduction_percent": 31.591500433651355
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 3.2675,
+          "after_ms": 3.3449999999999998,
+          "reduction_percent": -2.3718439173679995
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 3.327,
+          "after_ms": 3.3465,
+          "reduction_percent": -0.5861136158701541
+        }
+      ]
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 2.1260000000000003,
+          "after_ms": 1.976,
+          "reduction_percent": 7.055503292568222
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 2.516,
+          "after_ms": 2.3114999999999997,
+          "reduction_percent": 8.127980922098587
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 2.822,
+          "after_ms": 2.676,
+          "reduction_percent": 5.173635719347979
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 6.9265,
+          "after_ms": 6.65,
+          "reduction_percent": 3.99191510864072
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 7.101,
+          "after_ms": 6.896000000000001,
+          "reduction_percent": 2.886917335586525
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 4.504,
+          "after_ms": 3.224,
+          "reduction_percent": 28.419182948490217
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 4.590999999999999,
+          "after_ms": 4.6255,
+          "reduction_percent": -0.7514702679154883
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 4.734999999999999,
+          "after_ms": 4.687,
+          "reduction_percent": 1.0137275607180363
+        }
+      ]
+    },
+    {
+      "resolution": "2560x1440",
+      "mask": 0,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 2.3884999999999996,
+          "after_ms": 2.173,
+          "reduction_percent": 9.022398995185243
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 2.5244999999999997,
+          "after_ms": 2.252,
+          "reduction_percent": 10.794216676569611
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 2.448,
+          "after_ms": 2.4295,
+          "reduction_percent": 0.7557189542483633
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 8.795000000000002,
+          "after_ms": 8.783,
+          "reduction_percent": 0.13644115974987825
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 8.7675,
+          "after_ms": 8.7335,
+          "reduction_percent": 0.38779583689764197
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 5.127,
+          "after_ms": 3.347,
+          "reduction_percent": 34.718158767310314
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 6.589,
+          "after_ms": 6.5545,
+          "reduction_percent": 0.5235999392927626
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 6.812,
+          "after_ms": 6.8774999999999995,
+          "reduction_percent": -0.9615384615384581
+        }
+      ]
+    },
+    {
+      "resolution": "2560x1440",
+      "mask": 7,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 4.2305,
+          "after_ms": 4.358499999999999,
+          "reduction_percent": -3.0256470866327767
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 4.282,
+          "after_ms": 4.622,
+          "reduction_percent": -7.940214852872485
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 4.5975,
+          "after_ms": 4.6655,
+          "reduction_percent": -1.4790647090810127
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 10.9465,
+          "after_ms": 10.7915,
+          "reduction_percent": 1.4159777097702553
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 10.878,
+          "after_ms": 11.152999999999999,
+          "reduction_percent": -2.528038242323949
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 7.9030000000000005,
+          "after_ms": 5.3855,
+          "reduction_percent": 31.85499177527521
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 7.8555,
+          "after_ms": 7.817,
+          "reduction_percent": 0.49010247597225387
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 8.3645,
+          "after_ms": 8.270499999999998,
+          "reduction_percent": 1.1237969992229258
+        }
+      ]
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 5.428,
+          "after_ms": 5.3115,
+          "reduction_percent": 2.1462785556374375
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 5.4635,
+          "after_ms": 5.351,
+          "reduction_percent": 2.0591196119703503
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 5.4325,
+          "after_ms": 5.295,
+          "reduction_percent": 2.5310630464795203
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 19.512,
+          "after_ms": 19.192999999999998,
+          "reduction_percent": 1.634891348913503
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 19.528,
+          "after_ms": 19.163,
+          "reduction_percent": 1.8691110200737326
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 12.4925,
+          "after_ms": 8.45,
+          "reduction_percent": 32.35941564938963
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 14.0545,
+          "after_ms": 14.1145,
+          "reduction_percent": -0.4269095307552595
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 14.0705,
+          "after_ms": 13.996,
+          "reduction_percent": 0.5294765644433319
+        }
+      ]
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 9.283000000000001,
+          "after_ms": 9.321,
+          "reduction_percent": -0.4093504255089808
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 9.3745,
+          "after_ms": 9.350999999999999,
+          "reduction_percent": 0.25068003626860236
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 9.9805,
+          "after_ms": 9.92,
+          "reduction_percent": 0.6061820550072539
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 22.485500000000002,
+          "after_ms": 22.1845,
+          "reduction_percent": 1.3386404571835264
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 24.837,
+          "after_ms": 26.2115,
+          "reduction_percent": -5.5340822160486525
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 16.4015,
+          "after_ms": 11.7055,
+          "reduction_percent": 28.631527604182537
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 17.016,
+          "after_ms": 18.2885,
+          "reduction_percent": -7.478255759285379
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 18.588,
+          "after_ms": 17.131500000000003,
+          "reduction_percent": 7.835700451904448
+        }
+      ]
+    }
+  ],
+  "final_paired": [
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 1.2225000000000001,
+          "after_ms": 1.127,
+          "reduction_percent": 7.811860940695303
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 1.2774999999999999,
+          "after_ms": 1.1465,
+          "reduction_percent": 10.254403131115442
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 1.1625,
+          "after_ms": 1.1055000000000001,
+          "reduction_percent": 4.903225806451605
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 4.4670000000000005,
+          "after_ms": 4.547,
+          "reduction_percent": -1.790911126035355
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 4.399,
+          "after_ms": 4.853,
+          "reduction_percent": -10.320527392589218
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 2.218,
+          "after_ms": 1.766,
+          "reduction_percent": 20.37871956717764
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 2.7615,
+          "after_ms": 2.773,
+          "reduction_percent": -0.4164403403947192
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 2.7664999999999997,
+          "after_ms": 2.7885,
+          "reduction_percent": -0.7952286282306265
+        }
+      ]
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 2.057,
+          "after_ms": 2.0860000000000003,
+          "reduction_percent": -1.4098201263976762
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 2.12,
+          "after_ms": 2.207,
+          "reduction_percent": -4.103773584905657
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 2.6535,
+          "after_ms": 2.9355,
+          "reduction_percent": -10.627473148671562
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 6.188000000000001,
+          "after_ms": 5.838,
+          "reduction_percent": 5.6561085972850815
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 6.9745,
+          "after_ms": 5.720000000000001,
+          "reduction_percent": 17.98695246971108
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 4.2275,
+          "after_ms": 3.3365,
+          "reduction_percent": 21.076286221170903
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 4.4190000000000005,
+          "after_ms": 4.7285,
+          "reduction_percent": -7.003847024213616
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 4.446,
+          "after_ms": 4.443,
+          "reduction_percent": 0.06747638326586314
+        }
+      ]
+    },
+    {
+      "resolution": "2560x1440",
+      "mask": 0,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 2.273,
+          "after_ms": 2.6125,
+          "reduction_percent": -14.936207655081368
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 2.274,
+          "after_ms": 2.7504999999999997,
+          "reduction_percent": -20.954265611257682
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 2.6765,
+          "after_ms": 2.7875,
+          "reduction_percent": -4.147207173547551
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 8.2595,
+          "after_ms": 9.538499999999999,
+          "reduction_percent": -15.485198861916572
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 10.227,
+          "after_ms": 10.0855,
+          "reduction_percent": 1.3835924513542652
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 6.0565,
+          "after_ms": 4.169,
+          "reduction_percent": 31.16486419549245
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 7.874,
+          "after_ms": 8.141,
+          "reduction_percent": -3.390906781813574
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 7.9945,
+          "after_ms": 7.9445,
+          "reduction_percent": 0.6254299831134014
+        }
+      ]
+    },
+    {
+      "resolution": "2560x1440",
+      "mask": 7,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 5.5085,
+          "after_ms": 5.2315000000000005,
+          "reduction_percent": 5.0285921757284076
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 5.6705000000000005,
+          "after_ms": 5.143,
+          "reduction_percent": 9.302530641036954
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 5.8085,
+          "after_ms": 5.84,
+          "reduction_percent": -0.5423086855470327
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 12.95,
+          "after_ms": 12.897,
+          "reduction_percent": 0.40926640926640667
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 13.195,
+          "after_ms": 12.943000000000001,
+          "reduction_percent": 1.9098143236074172
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 10.1,
+          "after_ms": 6.413500000000001,
+          "reduction_percent": 36.499999999999986
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 10.3735,
+          "after_ms": 9.3725,
+          "reduction_percent": 9.649587892225375
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 9.5835,
+          "after_ms": 11.6935,
+          "reduction_percent": -22.0170083998539
+        }
+      ]
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 6.1505,
+          "after_ms": 6.310499999999999,
+          "reduction_percent": -2.6014145191447735
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 6.856,
+          "after_ms": 6.447,
+          "reduction_percent": 5.965577596266036
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 6.327,
+          "after_ms": 5.869,
+          "reduction_percent": 7.238817765133554
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 20.1565,
+          "after_ms": 21.6765,
+          "reduction_percent": -7.540991739637337
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 21.4165,
+          "after_ms": 21.163,
+          "reduction_percent": 1.183666798963412
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 13.52,
+          "after_ms": 8.339,
+          "reduction_percent": 38.32100591715976
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 16.121000000000002,
+          "after_ms": 18.309,
+          "reduction_percent": -13.57235903479932
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 18.3135,
+          "after_ms": 16.549500000000002,
+          "reduction_percent": 9.632238512572687
+        }
+      ]
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "cases": [
+        {
+          "case": 0,
+          "scene": "start",
+          "before_ms": 11.4845,
+          "after_ms": 12.445,
+          "reduction_percent": -8.363446384257035
+        },
+        {
+          "case": 1,
+          "scene": "start",
+          "before_ms": 11.329,
+          "after_ms": 12.7035,
+          "reduction_percent": -12.132580104157476
+        },
+        {
+          "case": 2,
+          "scene": "pool",
+          "before_ms": 12.3225,
+          "after_ms": 13.014,
+          "reduction_percent": -5.611685940353017
+        },
+        {
+          "case": 3,
+          "scene": "pool",
+          "before_ms": 28.346,
+          "after_ms": 29.164,
+          "reduction_percent": -2.88576871516264
+        },
+        {
+          "case": 4,
+          "scene": "pool-shadows",
+          "before_ms": 28.1755,
+          "after_ms": 26.7205,
+          "reduction_percent": 5.164060974960504
+        },
+        {
+          "case": 5,
+          "scene": "godrays",
+          "before_ms": 20.434,
+          "after_ms": 14.8585,
+          "reduction_percent": 27.28540667514927
+        },
+        {
+          "case": 6,
+          "scene": "crowded",
+          "before_ms": 22.292,
+          "after_ms": 24.1705,
+          "reduction_percent": -8.426789879777496
+        },
+        {
+          "case": 7,
+          "scene": "crowded",
+          "before_ms": 21.941000000000003,
+          "after_ms": 22.0365,
+          "reduction_percent": -0.4352581924251364
+        }
+      ]
+    }
+  ],
+  "all_effects_frontend_fps": {
+    "1920x1080": {
+      "before": 119.07389693026226,
+      "after": 118.28863347287718
+    },
+    "2560x1440": {
+      "before": 81.58426020450537,
+      "after": 81.83068121228538
+    },
+    "3840x2160": {
+      "before": 44.0599051976443,
+      "after": 43.54453720941328
+    }
+  },
+  "transfer_checks": [
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 0,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 1,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 2,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 3,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 4,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 5,
+      "transfers_before": 3.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 6,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 0,
+      "case": 7,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 0,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 1,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 2,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 3,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 4,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 5,
+      "transfers_before": 3.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 6,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "repeat": 1,
+      "case": 7,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 0,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 1,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 2,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 3,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 4,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 5,
+      "transfers_before": 4.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 6,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 0,
+      "case": 7,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 0,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 1,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 2,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 3,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 4,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 5,
+      "transfers_before": 4.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 6,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "repeat": 1,
+      "case": 7,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 0,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 1,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 2,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 3,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 4,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 5,
+      "transfers_before": 3.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 6,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 0,
+      "case": 7,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 0,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 1,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 2,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 3,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 4,
+      "transfers_before": 7.0,
+      "transfers_after": 7.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 5,
+      "transfers_before": 3.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 6,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "repeat": 1,
+      "case": 7,
+      "transfers_before": 2.0,
+      "transfers_after": 2.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 0,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 1,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 2,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 3,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 4,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 5,
+      "transfers_before": 4.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 6,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 0,
+      "case": 7,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 0,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 1,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 2,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 3,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 4,
+      "transfers_before": 8.0,
+      "transfers_after": 8.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 5,
+      "transfers_before": 4.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 6,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "repeat": 1,
+      "case": 7,
+      "transfers_before": 3.0,
+      "transfers_after": 3.0
+    }
+  ],
+  "preservation": {
+    "modified_baseline_files": [
+      "platform/vulkan/rays.comp",
+      "platform/win32/vulkan_compose.inc",
+      "platform/win32/vulkan_effects.inc",
+      "platform/win32/vulkan_renderer.c",
+      "tests/vulkan_profile/backend.c",
+      "tests/vulkan_profile/CMakeLists.txt"
+    ],
+    "unchanged_baseline_files": 2050,
+    "protected_files": 524,
+    "prior_archived_files": 1473,
+    "original_before_files": 28
+  },
+  "prerequisite_reports": {
+    "build/gpu-pass-2026-12-23/gate/composition-validation.json": "bbc2d26f5476c0610d5a0731530a34cab3344028b42570d714c7fc626b9889fb",
+    "build/gpu-pass-2026-12-23/effects-tail/validation.json": "351f6246414cd57a5d93aad4cf6e14d8853b7711c8071ec6f6581f077d206bea"
+  },
+  "limitations": [
+    "Historical December 19 continuation baseline still fails; preserved pre-change control reproduces it",
+    "Local paired throughput, no universal 120 FPS or physical scanout claim",
+    "Injected unsupported capabilities on supported hardware",
+    "CPU component sanitizers, not full-engine/GPU sanitization",
+    "Heavy water/sprite optimization and broader menu/base-coop work remain separate"
+  ],
+  "source": {
+    "CMakeLists.txt": "3e151276c30c9164df13396b2ce7a509a62b2ac9aa08aed91a543002e1579a94",
+    "platform/vulkan/rays.comp": "6665eabd418b219576de57db88de5cbde81b1c921e9cabf6a8b2c28a068a9022",
+    "platform/win32/vulkan_renderer.c": "a1ee3d73e7ac464fb303a881722dffb6642084045235b41414eeb1693d686df0",
+    "platform/win32/vulkan_effects.inc": "a149aefbe1f5af714e15a97042e1db7fb93af3170cf95dbcbe5bf3d4fbd0fd45",
+    "platform/win32/vulkan_compose.inc": "fc3ce8fe5895c7d8df120af4236a07c2b8034aa9c8685bef1d6b8c6d666026da",
+    "tests/vulkan_profile/CMakeLists.txt": "aaf4cc85551daf46568f75d8e27e40d3cb6fc84b396a833f7b60c6f3f2c9d2e8",
+    "tests/vulkan_profile/backend.c": "aa996021d29bf618450a856f84897119f2b9a5640951d6ecfb240f7d14c656a9",
+    "tests/vulkan_ray_image/backend.c": "ef64684ed4e699dd6709c1363535a04b8f698d10181c8fdb3f9bf08c7870f5de",
+    "tests/vulkan_ray_image/CMakeLists.txt": "c4682b39f14d83d58966a5c6d253ef218bf4ed88073effe927aeaaedba710281",
+    "tests/vulkan_ray_image/matrix.c": "b1f732173d87ecc5f1746bbfaa0947867b7dc3fb38d53f6b3871399955c9a5fa",
+    "tests/vulkan_ray_image/README.md": "0a67b675fadbf1fc1cf95fb1e055ed09ee1d53d124794f3bb5cd7d8dbd8fcea3",
+    "AGENTS.md": "c6298e55126ee72295844c5ae10e945d424fb624a17de833e12d8cc0384c7f25",
+    "analysis/gpu-ray-image-2026-12-24.md": "0350a66588df7f367f284124ca2c18a4db559e26080a5d45c3e8e0bb5dc1d13f"
+  },
+  "binaries": {
+    "build/native-windows/Release/ssa_native_game.exe": "99f194806ae397871beff000c4d34dbdc666711c1b6d75d37029408631abd563",
+    "build/native-windows/Release/ssa_vulkan_bench.exe": "df28af47548f4d4f077067e413e3ef8ced27f8e1130146009c9ccd2bb37c1764",
+    "build/coop-acceptance/native/Release/ssa_coop_acceptance.exe": "f2dafcb6f22d0d724fa1f953a110da7ec6f9591e542384b6c5a49943e17aa2d9",
+    "build/gpu-pass-2026-12-23/gate/no-vulkan/Release/ssa_native_game.exe": "0a3f6b939000374397e88466bc50e206c06922b9d45fb13ae2b08917672e7272",
+    "build/gpu-pass-2026-12-23/profile-native/Release/ssa_vulkan_profile.exe": "a4e310bf95a8dd55f9ad074969af7ac17fc6c40e151245f87718dad46f8ccb9f",
+    "build/gpu-pass-2026-12-23/profile-native/engine/Release/ssa_vulkan_bench.exe": "70a433d05d82f9543620f8201c8bb3827404e652b2190de258957372be7baf9b",
+    "build/gpu-pass-2026-12-23/profile-native/ray-check/Release/ssa_vulkan_ray_image.exe": "add7d3ae012f6d97f7f52df6376b85df4d2eced5c0549a240723832983ea9ab4",
+    "build/gpu-pass-2026-12-23/profile-native/image-check/Release/ssa_vulkan_post_image.exe": "ce38c674765e4e6dbd7f81a9d396c8fa662aa5dda31e3251ee3e32285f5c821c"
+  },
+  "evidence": {
+    "build/gpu-pass-2026-12-23/acceptance-build-console.log": "ac01cd167761c7d486b379e04f745c7e3d96218558d9b52340aee88399a94ede",
+    "build/gpu-pass-2026-12-23/baseline.json": "07cc2d7a61834debad56815fc9acd5baec99ded26e8aa0b2057a3041d7cd182a",
+    "build/gpu-pass-2026-12-23/before.json": "7128e59133e22e59a0bbe531c0a05ac1cd35e2553721274710ced1f3734d0b15",
+    "build/gpu-pass-2026-12-23/bootstrap.py": "43e51e828203a6f6bb164c0c5b51df8bb8d73a654b78d2b9d10d92c974ee5fc5",
+    "build/gpu-pass-2026-12-23/build-candidate-01.log": "b9f86f9907c584b393bdd8fc32a9bef3dc6aa09aae89b1501152642ec0e650d1",
+    "build/gpu-pass-2026-12-23/build-profile.log": "5e13b77cb4b697b41223ca5d06240507e7c8b7999d48302381f1dae6d32cc06a",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation-console.log": "2b5fa754e95760b96b1c4134ec15ce5bea1ca4994a0f8351a88ec6ba1857f909",
+    "build/gpu-pass-2026-12-23/check-historical-baseline.py": "f3599b55349fd7a23dbf0efc13f72c6748f7d174452780b0e1408054429638d0",
+    "build/gpu-pass-2026-12-23/checks.json": "ef12a512a968c6c2fbd7af7151044a8f831590a7740621216a81a49a76ab8264",
+    "build/gpu-pass-2026-12-23/compare-final.py": "d7415dd51c14818ee3bf1eca0d2aa9d25a25aad1b6ca5b55aba394782a0db33a",
+    "build/gpu-pass-2026-12-23/compare.py": "804fbf7a562a6475d085e0f82701ea1b6697975e981cc7b1a7745ff5a54751dd",
+    "build/gpu-pass-2026-12-23/configure-profile.log": "d3ad4f7ac0e43b3eb0326afcec66fc4c6d7bb5c8f65dbced7b8b38da6430b355",
+    "build/gpu-pass-2026-12-23/ctest.log": "1a2b7d59ba3cf384078425ccb12477e924e1d565652d1ab4aa689bf9ec1ab0db",
+    "build/gpu-pass-2026-12-23/current-checks-console.log": "d48c3a2397bc9189df74cd5a597782a2a1ecb583594b3377022488eb5cb8d289",
+    "build/gpu-pass-2026-12-23/effects-tail-console.log": "c186c33ed8135d36dbc2c7877d91f49e3e6dddfc6eced59d0e322a7fe2ed248a",
+    "build/gpu-pass-2026-12-23/effects-tail.py": "0e30513c2a9c208089605912d8ac59093bdb290756f2219b1091bdce5514cccd",
+    "build/gpu-pass-2026-12-23/extra-screens-console.log": "87b11e5a4f4972bec50163246d92b62710162f728ff3fe2f38e4a7ef2de19f94",
+    "build/gpu-pass-2026-12-23/extra-screens.py": "9279a754a54a474922e1b5a427750e46de62fb3b4fe7810b2e9338b09f339f76",
+    "build/gpu-pass-2026-12-23/finish-validation.py": "e9f87013194ae8daafe9407d59fdbfdddfabd9353231e5af7dd3bade14a2f409",
+    "build/gpu-pass-2026-12-23/full-gate-console.log": "1f08357f61015de9f78ad4928cad70d90447c608d0e0d117ab47e91b9de97a2a",
+    "build/gpu-pass-2026-12-23/initial-checks.json": "a59e206537cacef91b9f0c27f69525b3ff76235c4ecb4fa9340b8e653f7d185b",
+    "build/gpu-pass-2026-12-23/initial-checks.py": "113c7239967085a334c1623301fd821ce400e67296be2cd453fdb0a078834751",
+    "build/gpu-pass-2026-12-23/main-arena-menu.log": "b4a11a757f7b287876bfdc6f2a40c14690956cf2f9a088d55a91fd7ed42bda19",
+    "build/gpu-pass-2026-12-23/main-build.log": "6711b0adb8c26888bd18ecfccc2c686e7059d4d792bad53ccb8fe814beb5e744",
+    "build/gpu-pass-2026-12-23/main-compose.log": "5e979b00b7eaee453166422c48d695a40e4b017bf59c2aea974104fedae2ee66",
+    "build/gpu-pass-2026-12-23/main-coop.log": "5ef81a9b0e0ca1bbf2bbd96ff619782ab908aad958c8f70391a37a9ec88f2881",
+    "build/gpu-pass-2026-12-23/main-effects-clock.log": "d3c7e2e2ef1d0ce5a0436da7c014631cb1bc837c1b67387b242485037bb098e5",
+    "build/gpu-pass-2026-12-23/main-effects-death-clock.log": "4fa37810a82194e61c5807ea70c913c3f0516be06f1ded1d447dfdb945dfad0b",
+    "build/gpu-pass-2026-12-23/main-effects-images.log": "dae7c4d98022777701850cc998871d1bf390b16cfcc9610e062607e59f9d96f9",
+    "build/gpu-pass-2026-12-23/main-effects-pause.log": "d0f5ecabff2420790f842797c423083e867f832f556346aefed5d17c5c3298a8",
+    "build/gpu-pass-2026-12-23/main-effects.log": "4421464af70f7bedef3b39a5bd6e88c5c9e32a7ede3cd5ddb9e6b7d9e3e9709b",
+    "build/gpu-pass-2026-12-23/main-frame.log": "772fe1f4e30584fefaa6a2f7de6ecf453e2ae8cee3a7eaee0656b6c19a0697cf",
+    "build/gpu-pass-2026-12-23/main-frontend.log": "3bf8b754b614ae22c73b95a6a73322e1e82035feb51a2bf1713577aec996a454",
+    "build/gpu-pass-2026-12-23/main-hud-cache.log": "d3934255e04a019def2febc649707e8fa5c8acdebfbb96240b34a1b8ec1a7677",
+    "build/gpu-pass-2026-12-23/main-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/gpu-pass-2026-12-23/main-native-menu.log": "39c9486d85856cff4181fd628450b12f1a13a12fa80f6e9e90ce6a524acaa4aa",
+    "build/gpu-pass-2026-12-23/main-pipeline.log": "8f09027fbb2a3615a27d82bca970337d5891558927ad501b28fbea8859fc9a01",
+    "build/gpu-pass-2026-12-23/main-presentation.log": "b50142ff25a99581ef22143299fbaec6bd5457b9cefc644f93ffd9ab847cba15",
+    "build/gpu-pass-2026-12-23/main-schedule.log": "74d51fe309457b80a6cc38e67ad2528649062aaf403684384146c7461f96144f",
+    "build/gpu-pass-2026-12-23/no-vulkan-arena-menu.log": "b4a11a757f7b287876bfdc6f2a40c14690956cf2f9a088d55a91fd7ed42bda19",
+    "build/gpu-pass-2026-12-23/no-vulkan-build.log": "8be10d829a18d48efcba7f85f7437a1d5e470f43b21afc18f8cb268fca9f8c1a",
+    "build/gpu-pass-2026-12-23/no-vulkan-configure.log": "7c0a492bf4e9ff080ac8c153c8d846942a4c4884f9704994d2abeeb818bdfce1",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop.log": "918273dc9d15442c1c8ecf999f22776dfdc77872abced0318787f38470a5619d",
+    "build/gpu-pass-2026-12-23/no-vulkan-effects-clock.log": "ab002269be807801c31aa3128d7089c76b21acfc4f86e5d3965566a29e9bcd85",
+    "build/gpu-pass-2026-12-23/no-vulkan-effects-death-clock.log": "16a889b5cddedba096da61c4369811bf555657056a15f76ce3398e0e7656dc2f",
+    "build/gpu-pass-2026-12-23/no-vulkan-effects-images.log": "420b17afdbced65101eed888bf6dd87d22f055163d3f3e3be62a2531d211d739",
+    "build/gpu-pass-2026-12-23/no-vulkan-effects-pause.log": "b6cebd82d8c48d4b3ee598a76d136fbcf4e2f87c6db55df75a60f1aae425db0e",
+    "build/gpu-pass-2026-12-23/no-vulkan-frame.log": "772fe1f4e30584fefaa6a2f7de6ecf453e2ae8cee3a7eaee0656b6c19a0697cf",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend.log": "37566997ec53e5aada5de0d705f921c556695fc44b804e9788b94a46843c14d0",
+    "build/gpu-pass-2026-12-23/no-vulkan-hud-cache.log": "d3934255e04a019def2febc649707e8fa5c8acdebfbb96240b34a1b8ec1a7677",
+    "build/gpu-pass-2026-12-23/no-vulkan-menu.log": "c2bf817e1c8af27388dcac61c142c2472e38bec206de2f2ffe5ae939f5473460",
+    "build/gpu-pass-2026-12-23/no-vulkan-native-menu.log": "39c9486d85856cff4181fd628450b12f1a13a12fa80f6e9e90ce6a524acaa4aa",
+    "build/gpu-pass-2026-12-23/no-vulkan-presentation.log": "43ce08e02c97669250a14a469246d5ced669bb853e42058de75db7807e496225",
+    "build/gpu-pass-2026-12-23/no-vulkan-schedule.log": "74d51fe309457b80a6cc38e67ad2528649062aaf403684384146c7461f96144f",
+    "build/gpu-pass-2026-12-23/paired-console.log": "d3ee3163b104cadef601aa5abef8c809ad9dc9204e9cefc0d66021100cd5cecf",
+    "build/gpu-pass-2026-12-23/paired-final-console.log": "145030677b62e73a82e9f696fbb0a093d98ef51a3e9ba191627636bc90e9e281",
+    "build/gpu-pass-2026-12-23/performance-summary.json": "c664c3da87136f5a1dd31b770ea13bf9db2ea9de56569c850e5351a30a9991fe",
+    "build/gpu-pass-2026-12-23/post-fallback-console.log": "40a200aaab109ad837140c8e35a1842a3f78665623450009e17d23d214ace08d",
+    "build/gpu-pass-2026-12-23/prepare-validation.py": "c01ec39f8a8fafe9a5c4ce3c67dccf6319d223dab52c7baa68c567ac6440652d",
+    "build/gpu-pass-2026-12-23/preservation.json": "c89a292850183625d1997aab5fc313074e26fa3ad4c8a0b8a660437389ba95a3",
+    "build/gpu-pass-2026-12-23/profile-after-console.log": "39faf9fb6339c8e0fd1252d02f62aa7c5175288962b5e8700947b4a9febd396c",
+    "build/gpu-pass-2026-12-23/profile-before-run.log": "db8dab3ce823587c82a86fac5a1c9219f1afddde6401feecbcf522ef3b3f7d34",
+    "build/gpu-pass-2026-12-23/profile-validation-run.log": "4d70ae3a3c3089adf7e1d7c22732fdcb4b2ea0ba4e9d34191cb2d0c1716df79d",
+    "build/gpu-pass-2026-12-23/ray-matrix-01.log": "80c9a3e76767ad134389461a9156ae11dc18c35e1f9d58dc38644c45ada61553",
+    "build/gpu-pass-2026-12-23/ray-matrix-final-console.log": "c5b7e7a1e71e8d8c8cef52c0e917783099f4d5bb039efeb568a478a5378adc3a",
+    "build/gpu-pass-2026-12-23/remaining-checks.json": "b5172a992d25b35aef03e77f3e7a061daa01de21dfc133eeddaf807d4de9e81e",
+    "build/gpu-pass-2026-12-23/report.md.in": "ddea657ea75c02743e539d13c774c7ab73cbeeb283f99ddf003d6feab6886c71",
+    "build/gpu-pass-2026-12-23/run-validation.py": "23e936d96c1e1b956e4166cdd989f1ffc442ca19b0a390bdeadfa5bf5c5c371d",
+    "build/gpu-pass-2026-12-23/seal.py": "d7badd94f83bde6307afddc562df3c17f02406e481bd5ce1d709e087f2bd2671",
+    "build/gpu-pass-2026-12-23/summarize.py": "dabcd5e395c6e0bfdf3fd75ffb033788260f39a1bb236e10614d04418f34b07c",
+    "build/gpu-pass-2026-12-23/validation-steps.json": "c0a150aa518bfe1a2bb0b2b71cdd0a4ae9200f6b6598b8eefdd8d0a30336f3fc",
+    "build/gpu-pass-2026-12-23/verify.py": "57c0336d93ae86b7ae86d39899b99cff150ed6f87892b4e1e624f48e20b00518",
+    "build/gpu-pass-2026-12-23/before/AGENTS.md": "b02181060a43ad1c6a10382c7a44c34938a2205ddd6bd220899882662e453261",
+    "build/gpu-pass-2026-12-23/before/CMakeLists.txt": "2a44d773b6d218b3678dcf35f44cadcbf218e4d7779ffc3fefebe2d2fbae0136",
+    "build/gpu-pass-2026-12-23/before/ssa_vulkan_profile.exe": "349171c312e74033bc5906f92c2804f3eb1b1b72516a7f844c2720f6bbd1c139",
+    "build/gpu-pass-2026-12-23/before/build/coop-acceptance/native/Release/ssa_coop_acceptance.exe": "29b94f3d8522443195ce17e6088c4974147eb83ab5cf80aa2030f012c7e5c45c",
+    "build/gpu-pass-2026-12-23/before/build/native-windows/Release/ssa_native_game.exe": "ff589eeb5a1d4003919ce2712d0eb11f4976b9a64d54e068214f205de0d936f8",
+    "build/gpu-pass-2026-12-23/before/build/native-windows/Release/ssa_pc_hud_cache_check.exe": "f9a57595d19786f641be90b76d77d521675d6e8df409e5f601a3ee3a5163d3f2",
+    "build/gpu-pass-2026-12-23/before/build/native-windows/Release/ssa_vulkan_bench.exe": "34e10b62928c27d4b7b6d956ecb6386858a11c026fb1242106a2a08c9c9b3bb0",
+    "build/gpu-pass-2026-12-23/before/build/renderer-costs-2026-12-23/native/Release/ssa_render_costs.exe": "3017fb394ab5dc588a06b2982ae2e335a5dd0f02539cd393588b9b61afef7153",
+    "build/gpu-pass-2026-12-23/before/build/renderer-costs-2026-12-23/native/Release/ssa_render_fallback.exe": "0d64cea749d0e99c834fddcd619ef1f524f468f121c1739d0f803f3e49fd64b4",
+    "build/gpu-pass-2026-12-23/before/build/renderer-costs-2026-12-23/native/Release/ssa_render_optimized.exe": "13964cc560c347380fbf682f1546324c3e100814fb7d3bb3222fae72e23ba195",
+    "build/gpu-pass-2026-12-23/before/build/renderer-costs-2026-12-23/native/Release/ssa_render_reference.exe": "b36e36d41927fe0d0379855101b3cbcd0acde2475339f1009ba68148816458e2",
+    "build/gpu-pass-2026-12-23/before/build/renderer-costs-2026-12-23/no-vulkan/Release/ssa_native_game.exe": "f47c1a42b93db394403cb860d94c5b61e2f39ce993449a0b952851f3855ee3ea",
+    "build/gpu-pass-2026-12-23/before/build/renderer-costs-2026-12-23/no-vulkan/Release/ssa_pc_hud_cache_check.exe": "9685591ecd1a2c80b4beffa9e1531fd6909a2932d1c53989fcc7bcd175c0bf24",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/compose.comp": "fc5c3438043157661c4be1a630ede81f44c0d70795c9f74907b543b47ea50f94",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/post.comp": "b3ee8ac4bae899a9f11154f504057718352fda1da9ad3552ecf9706823d559e1",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/rays.comp": "ebaaca6e2835cc53c5b2fcc5ebfa104f40efcf18801c0964fd04438254c83f1b",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/reflection.comp": "c6413251a697fcd317d40f6f0eef6fa0068c287bdbe55cc8f83b0a3aa177faf9",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/scene.frag": "4a2b7c0e023d5510c161f1b202777d5e7c8269314ac2e7a0008b91076d5a41e9",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/scene.vert": "f3602db296dce47ecfe8d491ce2f7e41da2a78f6af841484f1f838ae29ab10a9",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/surfaces.glsl": "f3c5582b887476fcc45093f5329f9b8dae30d2e5c088e43a70ea9b2e0927e819",
+    "build/gpu-pass-2026-12-23/before/platform/vulkan/water_device.comp": "1c47cdf80fc1747b9e982489d694c8f2737fbd18757715d6d74a80b14e4be641",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_compose.inc": "dfef9176289cbc24555009aed3ccb331d7d761fdb4e7f4e55257f880bd5428d0",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_effects.inc": "d6cefb3fd73ec55b7f84042b19b8c9b015edfc564db996dc405446fe6677fe44",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_post.inc": "d52feed214f9be98dedc1cdae37bfdb525d289b5376dea4407287a3ce52f9ff9",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_present.inc": "a94f4d4d32488b950dadb2b75b3a780e2e7f17f149843a4d40a4dc59e2b11812",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_reflections.inc": "5fe5321cf612377bbaa919c3714a47117fb02c4a350f34b53633d04da069ee64",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_renderer.c": "3851ee6a044ef59178110f22ddc1bd1b1356a79f1acd118f8a43de19ae7f70ca",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_renderer.h": "b63ae4c16138dbb7e2eea73709c1d637e58174f51f69fd704420569ec191606f",
+    "build/gpu-pass-2026-12-23/before/platform/win32/vulkan_surfaces.inc": "7b044cee504b8b704517855b89858cd42af418c8f3665026705f8290d6edd53a",
+    "build/gpu-pass-2026-12-23/before/shaders/ssa_rays_comp.h": "4e40b29b5abbf2673ff15af2aab7423c144dc10d0605aa24c4415eb39430c316",
+    "build/gpu-pass-2026-12-23/before/tests/vulkan_profile/backend.c": "9a659110681f7ffe7b286e31cc9b80c3e5716767d073bbe1e15d3e7edc0d3e09",
+    "build/gpu-pass-2026-12-23/before/tests/vulkan_profile/CMakeLists.txt": "c26e048f56cc81f62fdac98915dac4ff911dc925a02cdbd4c5f1286353d5efa3",
+    "build/gpu-pass-2026-12-23/candidate/ssa_rays_comp.h": "4e40b29b5abbf2673ff15af2aab7423c144dc10d0605aa24c4415eb39430c316",
+    "build/gpu-pass-2026-12-23/candidate/ssa_rays_image_comp.h": "7d54a58f6703e9558053a5306bb41ea1cb6739b404f50faea522fb4d49c12201",
+    "build/gpu-pass-2026-12-23/candidate/build/coop-acceptance/native/Release/ssa_coop_acceptance.exe": "f2dafcb6f22d0d724fa1f953a110da7ec6f9591e542384b6c5a49943e17aa2d9",
+    "build/gpu-pass-2026-12-23/candidate/build/gpu-pass-2026-12-23/gate/no-vulkan/Release/ssa_native_game.exe": "0a3f6b939000374397e88466bc50e206c06922b9d45fb13ae2b08917672e7272",
+    "build/gpu-pass-2026-12-23/candidate/build/gpu-pass-2026-12-23/profile-native/engine/Release/ssa_vulkan_bench.exe": "70a433d05d82f9543620f8201c8bb3827404e652b2190de258957372be7baf9b",
+    "build/gpu-pass-2026-12-23/candidate/build/gpu-pass-2026-12-23/profile-native/image-check/Release/ssa_vulkan_post_image.exe": "ce38c674765e4e6dbd7f81a9d396c8fa662aa5dda31e3251ee3e32285f5c821c",
+    "build/gpu-pass-2026-12-23/candidate/build/gpu-pass-2026-12-23/profile-native/ray-check/Release/ssa_vulkan_ray_image.exe": "add7d3ae012f6d97f7f52df6376b85df4d2eced5c0549a240723832983ea9ab4",
+    "build/gpu-pass-2026-12-23/candidate/build/gpu-pass-2026-12-23/profile-native/Release/ssa_vulkan_profile.exe": "a4e310bf95a8dd55f9ad074969af7ac17fc6c40e151245f87718dad46f8ccb9f",
+    "build/gpu-pass-2026-12-23/candidate/build/native-windows/Release/ssa_native_game.exe": "99f194806ae397871beff000c4d34dbdc666711c1b6d75d37029408631abd563",
+    "build/gpu-pass-2026-12-23/candidate/build/native-windows/Release/ssa_vulkan_bench.exe": "df28af47548f4d4f077067e413e3ef8ced27f8e1130146009c9ccd2bb37c1764",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask0-pair0-profile-gpu.csv": "dcf396b96fd2eb9c0a141e5eddae0aef1b0b18c49b4aa22fae385013554d54b6",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask0-pair0-profile.stderr.log": "be3a9dde1ccfaf05d403163fba910dc07bb0eba236b5f34286ad9efa31bcfdd3",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask0-pair0-profile.stdout.log": "67e90228172cc055b0565aee3a83a9b54f089360f081e4c3fa9163b2589d9993",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask0-pair0-reference-gpu.csv": "f1befadba19490fda2d2513226c287065eeb3a0deed8166f4cdec03c8c0f29d7",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask0-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask0-pair0-reference.stdout.log": "1b06b2f6be9d95f0725e9b78de2c9678706df4cbc81cf208a668cbaf2d0d786f",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask7-pair0-profile-gpu.csv": "968e80df999ec006d49312e11ccc844f2f927ee0d68ec0fd5e1174fb9c121144",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask7-pair0-profile.stderr.log": "882ed505d392334cfdd351acf8d3434f3302a25da2dd8db64b4e418bba184f9d",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask7-pair0-profile.stdout.log": "1f7d9ae1999ca1e646c9312edc7cf7cb0befc6107c8171eec4488efd8b01fd3d",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask7-pair0-reference-gpu.csv": "d66738690583a193f1939d32fe2e9bc7238e49e5ff3c150f183151005c46cfb8",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask7-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/321x217-mask7-pair0-reference.stdout.log": "9faa06438c69daacbbbea42f6ba596356cd69bc689115bb4cbcb18028024a7b2",
+    "build/gpu-pass-2026-12-23/candidate-profile-validation/results.json": "af128321611f5a1dd774162eb4397f3a223a60b163faa60e6bc64f42ae515980",
+    "build/gpu-pass-2026-12-23/ctest/CTestTestfile.cmake": "f2593703d355d7d6b91eb305b19e1251f319f43d94fa812a7d997236a56ecb5e",
+    "build/gpu-pass-2026-12-23/ctest/Testing/Temporary/CTestCostData.txt": "20424ab70c2a93e38e5e13b5745a503a70037b4eec7b1c388d032f5a0349292e",
+    "build/gpu-pass-2026-12-23/ctest/Testing/Temporary/LastTest.log": "78532a3bce672e5b73b4ddda428d87ff71245c10fd107a0fe64a951d3b6d2671",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/arena-classic-gba.bmp": "cdd85203222b66ffd79ede157e1e2409e46433b3abd2ee21f88a24a03f737375",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/arena-classic-software.bmp": "533894c13347728b0833fea2cc7f190c7decac08839b1d314a4c322a8cd3ab2c",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/lobby-roster-16.bmp": "6b6a690ad148a399086ff403468c5eb04d75139c4cb7f640a46476f41f4824d3",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/lobby-roster-guest.bmp": "79e2ffa6a21185bb4919551f1fff27d406d3e9cc9d8c4d67d5fedc684e01c5d0",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/lobby-roster-host.bmp": "5ac6ac92dc9b52f06aa245173bae3364b287f34159bcc5127f12068b905a3452",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-countdown.bmp": "5ac6ac92dc9b52f06aa245173bae3364b287f34159bcc5127f12068b905a3452",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-host-settings.bmp": "805aa74db803462a8b43e82a71d3c4377b09efd7c5806e54f21fee7fe5184d4e",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-host.bmp": "d0bfb4b9a09bbda5daec6f73cba17b1dbb7c73ac97f9183117ff39b2bbf940bf",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-join.bmp": "0e0280863de60e6e14a2b6218d467d605235e986c880a9d757cf558dcb41d736",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-lobby.bmp": "d169f7758fa996b82a47605045df5c1ff8ca8c4c58053e13493aafe5ff9d9067",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-player.bmp": "b8f7f244a00e0ceb9ab353d51731fdaff454b1f4bc8f1894c7620a5d33eec888",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-profile-0.dat": "f8e8e6342eeca029d3a1f719f0a06cad7dba872ea80d00a35c6ec386a74bf202",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/menu-profile-1.dat": "e036f5b9f5dc95fd430f8f824c08fe7a55069a8b136d0bba164370fc489a9fb2",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/multiplayer-pause.bmp": "f91a14d2f7c31983dde528f318d980f68ce5dad6ba33898e2f163d283cdddf16",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/multiplayer-results-16.bmp": "f71973e70a514925784c3388026846f70d8d6e51d1c589fdaeed077c0675d771",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/multiplayer-results-gba.bmp": "97d41f5f0162f8d2522ed58155042367453de16cb01f3f5690f7d3cb28b1d021",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/multiplayer-results-software.bmp": "8e6d0041306f609e34362356e00b0e645e5434fbdb06549bc844a1d99d97c5e2",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/multiplayer-results-vulkan.bmp": "1b42da057740e854f416a4d5b9b8407d679dfb9119a889fc76c2ae5004ce5592",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/player-colors.bmp": "d4954ce8d4b8da66f78951e0095e022ad0ec28b61cf1de1f492acd6488abd6be",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/renderer-guest.bmp": "bdbdb3c34396357dc393dd047461fc94ca341f2cb32f824b27c26e892b9061bd",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/renderer-host.bmp": "bdbdb3c34396357dc393dd047461fc94ca341f2cb32f824b27c26e892b9061bd",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/renderer-settings-0.dat": "9f8d8a79f6391709365881c1cc1d7fb684b00a49603f14f247b4a78e504adbb7",
+    "build/gpu-pass-2026-12-23/ctest/work/build/net-check/renderer-settings-1.dat": "4f66baeb6cb0c7165d1c4f05d099d100a98d60df75f8603001da074982e6b275",
+    "build/gpu-pass-2026-12-23/ctest/work/orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "build/gpu-pass-2026-12-23/ctest/work/output/ammo-0.bmp": "400e37b584f0fbaf17806e6b6848c1d648f9492027dd762017c51aa7689ce339",
+    "build/gpu-pass-2026-12-23/ctest/work/output/ammo-1.bmp": "a84a094e78f50b9a2d2b1ab8a1efef141611f5f788369273f539f2313745752d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-ammo-panel-0.bmp": "d59041da1f09a7f3dede759e59958311e8dd2dfd646a71e43c8c9f5cdee2d664",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-ammo-panel-6.bmp": "d59041da1f09a7f3dede759e59958311e8dd2dfd646a71e43c8c9f5cdee2d664",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-analyzing-green-gba-0.bmp": "ccbc3efa95fbca81a017e734d5d8efe4340aa8d159081b942d4262b252a09d49",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-analyzing-green-pc-0.bmp": "4a60f72e36c94bf943d694509e24bb1c4480739a96406b5542b0ba8cedd1be77",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-analyzing-white-gba-0.bmp": "6043ac9735d707731a2e0a04ac4fcb128513439c0c40add8fc52b56e49af1764",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-analyzing-white-pc-0.bmp": "e152735756ae3012732a7afd3321161c2f21c68cfcc8e815ae9d013a5b865ba5",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-crosshair-0.bmp": "787c2a96c8bbbc3ec147269124b37dd537c000e0e37b94c24f074f4500369c0d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-flash-gba-0.bmp": "aa62301ab177269fc724f707c040a73f68581c3800df831fb8c99966c64e2c43",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-flash-gba-6.bmp": "313ffa90d68c5dfc7c4adee4a412b12388d1261c66cf9d300c4c5876b75648b4",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-flash-pc-0.bmp": "3a4e6b2a29fd48964325e7afd38d6fe0fdae744fdd18c476cca8fd9d441f46e6",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-flash-pc-6.bmp": "d33409c63dc91502bdd2e47a4bc535badcd9eb1fa382b0a35a3fc0c048736c58",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-gba-0.bmp": "989cb9e49894d9726433623381ac79e904900015d70297d075717a94b4a2bcbb",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-gba-6.bmp": "7df33338b517ac8659103a82d840aa927d59e08ed22be0121708fdf69ab751c5",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-inbox-center-gba-0.bmp": "f313406aeade0afe8e3b990d6b64347047eef35aae2db3674beb9d0e5aedffff",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-inbox-center-pc-0.bmp": "69f7fb17f599981065bd188445c7aec2cff639ea55d166ec5d503f2d90ba5b73",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-inbox-center-wide-0.bmp": "bbe670003caf521f8bb35e8b9f43fbaacbed0a515b83a5402fcdec71f36292c3",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-bars-gba-0.bmp": "ab3c07c99db979d9d0d9743da27fedb4d890eac49e8453ee5f2003ae804404d8",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-bars-gba-6.bmp": "b3c0924f925bfdad54d40440942fb8f025fe2686e32f70d7c482a0b8cebd95bc",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-bars-pc-0.bmp": "fe5013f18d88e3460ec86d32e8268eae456477c4558e5a11593cd65b08432a69",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-bars-pc-6.bmp": "2819691700c55dc50eaa18b20789a05a73c9ac0841c85a9db69723274982a3c9",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-resources-gba-0.bmp": "0a40afdca667a393cd8e9c6a3a14a4ecadf053a2df4400dce55e291bc3e1411d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-resources-gba-6.bmp": "f4a1d0771c8071cbb91c4466e1b0180b2785b1b3338f2e1e6ce841b6bdf4a8bb",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-resources-pc-0.bmp": "8f5c9652f32927ea0aa27bf4fccb1e12a92424ea7a9ab0f6e7740fa16281090d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-low-resources-pc-6.bmp": "ec60d4adbdea60bc92314fb063a2fae1bc15580420f140c403d8f19b900ba142",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-4by3-0.bmp": "d8c1280e8607cc32831cb82b61a5d2ccba111092d201d1f66c0cfd05d87aeb1d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-4by3-6.bmp": "70619cfb81ea7d68153d614daaff1233fb9407fe863194747bd87083dd47a7f5",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-equipped-gba-0.bmp": "1a1d0a545ea8e22fc5a40e8c89e03496addb95cf61b4a6917a690765747b72be",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-equipped-gba-6.bmp": "df604d2555bdef664c3978d99648bbc9c7b420f5ab33d8b5e22d160c09275264",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-equipped-wide-0.bmp": "864d227c37e6746391d119b2d37eae207e55c9985d7cf853a6ab8550a668c3db",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-equipped-wide-6.bmp": "c464fc5c8dd2764efb0a1083e28717da374ecf8c7e37a3f3b977885dce6d3705",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-lives-gba-0.bmp": "d48df9f0428d7ceb409f8d192f26e1cdedf2d8f013f0ffc0ecb5c2bcf15d03d7",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-lives-gba-6.bmp": "bc12a67309ce7261f55271954e278af8ece0995cab7e1829168c41e86b553ed9",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-lives-pc-0.bmp": "0b98b975ffcc4b8c4f8d2a4dd6d3a3232fb21a5402214211b1ebb16b4f408cc5",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-lives-pc-6.bmp": "f4920e0e5ce62150966051c09baca92a883d2d9a102e8c29e95d7b3a3e33eb01",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-wide-0.bmp": "0968807d2cf9292425ab2bdc5e99ddf6a9a52a433bf4c30be5032ec8f8773d56",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-original-wide-6.bmp": "39605f5790b7cbb37af81a76bd64501ee16278fcb401a7ff9f43b836ba8e189f",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-pc-0.bmp": "bf590d8c40cfdd30e992fb302aaefc4632f43730b410b247d871bf2fcf6fb639",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-pc-6.bmp": "9b597965c9150a15734976ac2aa3282a5ea92b54ec434da0e96b8a51af913367",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-pending-gba-0.bmp": "7333c7aab6618c6fa12eec97446afffcdb5c46087849bfe76001effa44c699f2",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-pending-pc-0.bmp": "cefbbf0ce294cabd56b5843681aa3d83ea32f9602d2c0bdee1429e5873e3b9a9",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-4by3-0.bmp": "b69c1a104e0b3d1a98b0539f60928728838cc58d9337273023302f8ff5b967c1",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-4by3-6.bmp": "5622d91b5624475c6bd854eceb6d0f056b4588f5e7a586eef6fe28f77d451d7c",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-gba-0.bmp": "b10b4ca4e950088977e788c3097cb23ad7f239013bf9765177ee8e2b211b4d51",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-gba-6.bmp": "bf2bf6038b92b725d577a843be3b6cfa22f2ba3695d3ab3c075d5a71b8a00a4d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-pc-0.bmp": "06c02ec2447c21814cdd646449a9ae67e574c869eb9b38615d9a1be85a439978",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-pc-6.bmp": "7514cd909a6b4c7c1c5f3953ada5cba5b358c2d1c0a27cd1989568c38b9a9b87",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-wide-0.bmp": "60c98ce441d5b72506b8d9255fce966c16d7cbdc51f3d0d36cae735bde4ee002",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-reference-wide-6.bmp": "294f867b9610997dd62360cc337107601a4e16368e853d0c563da6947a8f023c",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-settled-gba-0.bmp": "2786e27b059f3275153a72166cfa598baa97415f17387283b3d793ec2d5b9ec7",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-settled-gba-6.bmp": "3c5b763043d98f674adb27e81b2a50931da1a167b22697cba34412f005db63a8",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-settled-pc-0.bmp": "4dce28aef4a58b7a89720f4e9f41f5a7ce12587dc95115bb786a2d5f9e712d73",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-settled-pc-6.bmp": "ddfbbc90aa6a86c8238ae8e3964e36bcf55135269dcfd88630379074467c4e67",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-text-gba-0.bmp": "b327bdfffe9fbb3bb3f064603f00dc5170c88d4e7d9ddd019253941274e4c399",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-text-pc-0.bmp": "bff3cf3316a9268d4c04f8bb77ab2249f75e4055e9cd1026cd2d353e73ffae4a",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-use-gba-1.bmp": "6cdaddce314cccfad068157bacc7889cdf84b1c701cd0420b0cbc60d6a34398e",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-use-pc-1.bmp": "a967086ba70411254d0c992d384ad70a465fe57dc02384657616333d9eb1db32",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-wheel-gba-0.bmp": "b688b7b26cad238ea4aac9c10b350bf81ebc67f8f49cbb1617d6d19c909dd9ea",
+    "build/gpu-pass-2026-12-23/ctest/work/output/classic-wheel-pc-0.bmp": "c4ac51767b12b0a9366e78957bbd2365b53a9379c6d3ef4dd945ee8b57a65199",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud0-family0-0.bmp": "6ce4b66f6c7fe0d9a25fac97869fb23d6cb14887ac68199dc96fc9811443c5bd",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud0-family0-1.bmp": "b8cc4c5085945f56ab9368c066605632c3845dd5e4b047d0eb97c5a4bd72063c",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud0-family0-2.bmp": "31603f05316b7d90fa87cd83eec9a3ba55fb650144fabf3c149b4eadfa0b302e",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud0-family1-0.bmp": "cf844bc693dc8706577ad417ecfdf1c5b49a9bea55e50590c28de8db2cb97408",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud0-family1-1.bmp": "8cde1827372dc466c860072ec62b8243b500d1df7534712acf9f427384702c99",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud0-family1-2.bmp": "a404c3ac205aba372d4a3edd655bf76c0daf8cadafd07df33afa624324ee8b11",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud1-family0-0.bmp": "3135aefe70810b231feea06cd4f24a15007ae7abae45c164a84f00d57312a499",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud1-family0-1.bmp": "f32dbbee5cdeae8655884e0bece2ff86b7bdb794ef74bd2897adf247d9e00290",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud1-family0-2.bmp": "d82179ab6e9884530e93f33674851019ca52652bc4921dfb69252ca7cb0eeee2",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud1-family1-0.bmp": "1550048b0dfff86a5d88860dcad078cab4584b46afa5dbcb67297078d1b6a013",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud1-family1-1.bmp": "b708c1a55eb98c7c9ed07e7ab88f5e01e4a2187cd3b7adee1325d30b5980df14",
+    "build/gpu-pass-2026-12-23/ctest/work/output/completion-hud1-family1-2.bmp": "76d38836e507ef59ccd09bf552a587b19b13bed0e00d02e045492e4ccd7a0e59",
+    "build/gpu-pass-2026-12-23/ctest/work/output/dry-edge-tiles-0.bmp": "677ccb24b513075c5179848876dbc9439f97abe92539e0878e0f6212ed43ffeb",
+    "build/gpu-pass-2026-12-23/ctest/work/output/floor-left-ceiling-right-0.bmp": "0bc52f30408906ca6b115c02b2c0e6fab32fedf66646302085d24b3637cef7be",
+    "build/gpu-pass-2026-12-23/ctest/work/output/floor-left-ceiling-right-6.bmp": "0679566db57fc29fb6297a1e1e21299cb78ad2bc207c0a2d49a64c49acbca863",
+    "build/gpu-pass-2026-12-23/ctest/work/output/gba-0.bmp": "0536036a29fe8dcdcd17763144f2d4898a0632b9e70fc91375095ea0f6f3bcc6",
+    "build/gpu-pass-2026-12-23/ctest/work/output/gba-6.bmp": "16014edf11d22aed15a18235ed25a42fc0b5558ee73d2ddceea0c6dad9e47366",
+    "build/gpu-pass-2026-12-23/ctest/work/output/godrays-inside.bmp": "a42cdbff7b89b9344a56d7181d35ef5ca9724a2bf26e8466ffd2a8f36a82457e",
+    "build/gpu-pass-2026-12-23/ctest/work/output/godrays.bmp": "c1868219b65aef4876713bf41a6a261c2de4c322e7b6d8ee8ec5c6926a3907ab",
+    "build/gpu-pass-2026-12-23/ctest/work/output/lava-0.bmp": "bed8b0b9578f7b1322166d6820e874fab7e16996df8c0429507eb5e1e61d87af",
+    "build/gpu-pass-2026-12-23/ctest/work/output/lava-1.bmp": "aa480d561c40c565fc90e382bfb8dcd69fb8e2d6c60933df01a09db4bb983d37",
+    "build/gpu-pass-2026-12-23/ctest/work/output/lava-reflection-0.bmp": "72eb639286ea8b3f5971018ff8cf45ea713edee43dafcd7a10b42f104ee04ae7",
+    "build/gpu-pass-2026-12-23/ctest/work/output/lava-reflection-1.bmp": "aa480d561c40c565fc90e382bfb8dcd69fb8e2d6c60933df01a09db4bb983d37",
+    "build/gpu-pass-2026-12-23/ctest/work/output/look-down-0.bmp": "1951a48db5c433ab85462dc525b098b5c9df4325fb2460a10bdef0f7addfa755",
+    "build/gpu-pass-2026-12-23/ctest/work/output/look-down-6.bmp": "e9fd5516e5ba89bc10cdbfc72f1179798fb3c108f0f244c6c7a7189305c91947",
+    "build/gpu-pass-2026-12-23/ctest/work/output/main-menu-0.bmp": "ab1cccf1f2061c80a59ef1d54b87647d4a96cacff55b38dc2c852519767dd976",
+    "build/gpu-pass-2026-12-23/ctest/work/output/main-menu-1.bmp": "ab1cccf1f2061c80a59ef1d54b87647d4a96cacff55b38dc2c852519767dd976",
+    "build/gpu-pass-2026-12-23/ctest/work/output/off-0.bmp": "da307076e24d0451bcceac24a2b127519058c7a994564506841fe10f13acb3f4",
+    "build/gpu-pass-2026-12-23/ctest/work/output/off-6.bmp": "15b7f860357c1f3badb59751d1a910d9c041bdef7798aa22126d151c529b0ecb",
+    "build/gpu-pass-2026-12-23/ctest/work/output/on-0.bmp": "01b43c0e1989ed7f9ebbf89bcd685933045d965fc6d6d2ff58b73580cf5db0fb",
+    "build/gpu-pass-2026-12-23/ctest/work/output/on-6.bmp": "fcf1499a87a6e0d592af365c5a3c35f513bd8ef129b0ec4287855c75270142e7",
+    "build/gpu-pass-2026-12-23/ctest/work/output/pause-0.bmp": "f4b624a0236ceb403d4825a129180faea885bd8f1dc9a12bf1a2213ca596af9c",
+    "build/gpu-pass-2026-12-23/ctest/work/output/pause-1.bmp": "49657e9371a119a4cff21b9b9656a64212e7e0094521e46c77a25bddad621985",
+    "build/gpu-pass-2026-12-23/ctest/work/output/pc-chase-original.bmp": "5306b47b950c18d2096ca13e280c039752a1ca0dd584f9bc9990c9e795e1a87f",
+    "build/gpu-pass-2026-12-23/ctest/work/output/pc-chase.bmp": "89ca7476ab88649c5465336d3dfb59b7e4b5a3c96372f1381a34c3562a551e28",
+    "build/gpu-pass-2026-12-23/ctest/work/output/pc-renderer.bmp": "247dd41fc9c66958764399a091b90b7ed87d9ccae763532a841b399cac6618d8",
+    "build/gpu-pass-2026-12-23/ctest/work/output/profile-io.dat": "137a6256930d1cad9df3f19b0d1dc8f41ac2ab6175bb6e0f2991f8ae98870d89",
+    "build/gpu-pass-2026-12-23/ctest/work/output/quit-confirmation-0.bmp": "214a6151758258bb902a3ad9259fdbabf3625738753d33b52ac5f67c5a118a8b",
+    "build/gpu-pass-2026-12-23/ctest/work/output/quit-confirmation-1.bmp": "95367d45d5e25e865719f87df9fe8df0db29693a3d1ed16e8d01c751890c293b",
+    "build/gpu-pass-2026-12-23/ctest/work/output/route-profile.dat": "2463d1126c02019991d6d755d494c0e4f1f1d28f1151cc5c995578c630038c43",
+    "build/gpu-pass-2026-12-23/ctest/work/output/sam-0.bmp": "cf851a31bfe1b216f50424d2380e88273d286ebae6ea207a1618a15559f87b97",
+    "build/gpu-pass-2026-12-23/ctest/work/output/sam-1.bmp": "a3f1144daa0cdc5de2ff377cb4eb8a8d17d32487c1a600986b93827c33faee9e",
+    "build/gpu-pass-2026-12-23/ctest/work/output/sky-up.bmp": "410eeb521ad804e3b2db5538aa106f2902efe498aa8f3380d74899726bc3a675",
+    "build/gpu-pass-2026-12-23/ctest/work/output/slave-pool-flat-3.bmp": "58028ea6b7f3dd230402284a70b3f325449cdff4721306cc6bf624d28f0b9ff3",
+    "build/gpu-pass-2026-12-23/ctest/work/output/slave-pool-pitched-3.bmp": "ff6c2a614233aeab80bf3f9749537be1300e059967c4dea308ce9fb173ef10a0",
+    "build/gpu-pass-2026-12-23/ctest/work/output/stain-clusters-floor-left-ceiling-right-0.bmp": "20dfe7c775682cd5804b1e85492ba4f62c6eac0aa9c2b5c4bb172eff4843fca0",
+    "build/gpu-pass-2026-12-23/ctest/work/output/stain-clusters-floor-left-ceiling-right-6.bmp": "f2233779f0b13fc50258b00c2ad1255d66e18a6df4ba9c25f1ee07b3a74cc012",
+    "build/gpu-pass-2026-12-23/ctest/work/output/stain-tile-library-0.bmp": "368f04c63b0b588463789bedcc626eeb056f6089c27b34c7d5afbde9bacc2ee0",
+    "build/gpu-pass-2026-12-23/ctest/work/output/stain-tile-library-6.bmp": "368f04c63b0b588463789bedcc626eeb056f6089c27b34c7d5afbde9bacc2ee0",
+    "build/gpu-pass-2026-12-23/ctest/work/output/time-0.bmp": "fc396c01a12939ba92f4a8d38cd602e0dc4c2bcb38a2218fb3ccbdee257e0972",
+    "build/gpu-pass-2026-12-23/ctest/work/output/time-1.bmp": "0b190948adcb19f382585627c95922aa3f31490eace7c10321a2b3c354a680c8",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-decals-no-reflections-0.bmp": "2f2156804e567bdc4aea9dd7b0ae94a153b30e56bdacecefaf3ab4cacae81087",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-decals-no-reflections-6.bmp": "962343e3e0ff99cb773f3a8a01ec6ea32acf045e4e3b44906c92054db0f2c10e",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-edge-phases-0.bmp": "5478c27cbe7f7a74e5bd928a8b8cdf1e273666783f640b7c050fe5a75cddf0cf",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-gba-0.bmp": "e0f7bd0e445bc82bc81bed3e414f2ba1a8671a8f83f6a708ce1b2f58eefec145",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-gba-6.bmp": "b0429a9fda98ca487da3dc1b5e7f60097b5f8e8387514e5d279d1bd955af1beb",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-gba-decals-no-reflections-0.bmp": "17a55de6db050bf6b5297c56a7d1b8eed1410c10489d2ebde99dbc4cb63026f1",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-gba-decals-no-reflections-6.bmp": "98a0bb1a86c0687ea4925954917a162ea0ee6fe1b79250d50741749ae9ad15ab",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-glints-0.bmp": "669f44fe53ac859e7ef074f3ef991f1ff2a7f96fb66b81c7578b2bdcd61318e5",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-glints-6.bmp": "f2e7820bfba77668f56f383913410f1c72a71e3e3f9a4d0ce82b7bc31d7fa015",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-reflections-0.bmp": "e56e849b1d3ba09ba501b74d1c7a1ec9ed0607f45933c96dc5a6053350ad9c0d",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-reflections-6.bmp": "1316d3ff77fcd5fc734cbee896344637dd0e0698f4c166df29e88a800097d113",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-ripples-0.bmp": "df262f48eebc1b61736955b55f621e49fa231cf9c437b0cfaeafe5fba626e5b9",
+    "build/gpu-pass-2026-12-23/ctest/work/output/water-ripples-6.bmp": "14a20038e617e476d5500aaf523abbd0ef6023ae73a246f81fa4768dcc454a84",
+    "build/gpu-pass-2026-12-23/effects-tail/effects-resize.bmp": "91ffae41763b3bf035e1c7ac68a61dca6aeba42ffa244b676008d9058e49e52d",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-after-0.log": "b76047fadd88baed6f5539b8704a9a4069d0bcdf3a78ad0eaa4552a35692f47d",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-after-1.log": "94b8fa02ce50989674dd0017cfe148525871c20755cccaa2d7dbd9e2bd288077",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-before-0.log": "96a0024027c9120e272d04f694f92d0b4cbed93bd0220efa3f0fda0c28011a79",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-before-1.log": "b1c2bc7cf16bc81abde922dea19d46292fbe96b2112bd6d9bed3a54ac2dd4cfc",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-after-0.log": "13ffa965a27b663bbf5a21dbec7c0f827179280479e096ca83746b5b28e1c5c6",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-after-1.log": "d4e57a7166d29aced730333afc06a99cf74d52ee7e91eddc0585e74fb29f62b7",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-before-0.log": "f9e59aa5d5db008482203a187183f0ab5ccc28d457cfc64b256572e8dfac6a56",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-before-1.log": "fc5f067efb5cb48af5d119a65f0c8d9166d07ddad6c5b66201900c2f1aaf1526",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-after-0.log": "90a01e7a4d678a8f7ffb23f597acb351d731919d7edfaf2f8b3b66ac39dd6edf",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-after-1.log": "f320fdc4f76942a3a4eb59315c175e38112df8b9608326b40a4ac6f4e17234af",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-before-0.log": "39c7d4b33cc5201e8866c9b3aa4bbdfc00dcf17be7a18ffd3f3163310cda07b7",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-before-1.log": "b4b60ea2946d7541622727902e1ea020d82d4c26bf717e58c3bcf6a3a9d49688",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-resize-validation.log": "e8714e018d007d709895efa6f789a6aa19439d2da6ad3282cf4938822eefa45a",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-after.bmp": "55c5fac9bcdacd47a0b05adfca9167fd6726fa09c5cc0c1902d6ca8793d35d2d",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-after.log": "3fe0f190e413be4f760ae31cb68965243489912abbed2e7554010c863879a602",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-before.bmp": "55c5fac9bcdacd47a0b05adfca9167fd6726fa09c5cc0c1902d6ca8793d35d2d",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-before.log": "7aebba96ce02960e1218e89aacc25260edb34a18ed1a44f7c48c6141a784e86d",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-no-vulkan.bmp": "55c5fac9bcdacd47a0b05adfca9167fd6726fa09c5cc0c1902d6ca8793d35d2d",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-no-vulkan.log": "67f5807baa41eacdfa724b9d1cbeb30546fbf1ac2e553b27516a2cf7e59bee83",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-after.bmp": "007b811a76b37b7f9ff08d70acb075d0002bcdf9e26936e1bed8dbad17319121",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-after.log": "dff3248eb740ebe20df9f666b954db5af1b9e0e71997e96d355ce8e89dbac2de",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-before.bmp": "007b811a76b37b7f9ff08d70acb075d0002bcdf9e26936e1bed8dbad17319121",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-before.log": "e5c4d4548faa22e33694ffb9a71bcc22643b18b71f35da6aea6f7b4107d7c307",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-no-vulkan.bmp": "007b811a76b37b7f9ff08d70acb075d0002bcdf9e26936e1bed8dbad17319121",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-no-vulkan.log": "d258400cf2ecb8623a814654a9ebcf16f6da1ed2da53791558509451f7683791",
+    "build/gpu-pass-2026-12-23/effects-tail/partial.json": "7fe72934033ae2b4c3b6fa77150a613a35ac9e12160216ab266bd5dc3c602a86",
+    "build/gpu-pass-2026-12-23/effects-tail/validation.json": "351f6246414cd57a5d93aad4cf6e14d8853b7711c8071ec6f6581f077d206bea",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-after-0-ks7tw3l8/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-after-1-sbybvpw2/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-before-0-9hht29f9/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-1920x1080-before-1-req5nwke/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-after-0-5grymnyz/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-after-1-_q3cmr9y/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-before-0-q4zhehxw/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-2560x1440-before-1-3mujielb/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-after-0-qpkz7kk9/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-after-1-xftxan7j/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-before-0-db1_ay7d/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-3840x2160-before-1-5ofjyiqv/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/frontend-effects-resize-validation-dyg1_vpf/save.dat.settings": "0420ce62de9b4a4c40e9bc33f8c2092c9bf8e29540c5b47044998d180c5d743c",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-after-78d3rc9n/save.dat.settings": "22c7fc9792d12dfcf541ff0f27f634f91e38bc116b9a88d5092863f2994f4cd7",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-before-ms6uqpo9/save.dat.settings": "22c7fc9792d12dfcf541ff0f27f634f91e38bc116b9a88d5092863f2994f4cd7",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-original-no-vulkan-__anfi3h/save.dat.settings": "22c7fc9792d12dfcf541ff0f27f634f91e38bc116b9a88d5092863f2994f4cd7",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-after-3jlxl5uv/save.dat.settings": "be0d105194cc32075a63e64a376a372bc4d4bef8577f75147d716aa8ca89bbf5",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-before-i55fwe84/save.dat.settings": "be0d105194cc32075a63e64a376a372bc4d4bef8577f75147d716aa8ca89bbf5",
+    "build/gpu-pass-2026-12-23/effects-tail/legacy-effects-software-no-vulkan-c5gmzqua/save.dat.settings": "be0d105194cc32075a63e64a376a372bc4d4bef8577f75147d716aa8ca89bbf5",
+    "build/gpu-pass-2026-12-23/extra-screens/automap.log": "97ddddcf8bf0d3d11efad3bdbbeb9db1c29946cf6ace2c48ca463bfc5abf6a40",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud.log": "acddfdfb15254ba9c87e492d1f5469629e96f4ccb3c681c5dc312e5801afa577",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit.log": "2a700d3c1fb52fa0f2ffb9638326ca63d89aa6df30c7ba0a184c69074cc242b7",
+    "build/gpu-pass-2026-12-23/extra-screens/validation.json": "f7d6b1788dca0feec97e847020350a37b16e94ecca81410f730916cd85cfa767",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-0-0.bmp": "593fa83be7cf07ebec97fb2eed4a7ecb4d99add190670f517fe7cf32c8ade728",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-0-1.bmp": "1d6d4b64c504348233fb53733047dde5104d2c1bc45fdd533efafdc14147671a",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-1-0.bmp": "593fa83be7cf07ebec97fb2eed4a7ecb4d99add190670f517fe7cf32c8ade728",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-1-1.bmp": "1d6d4b64c504348233fb53733047dde5104d2c1bc45fdd533efafdc14147671a",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-default-0-0.bmp": "3937beea5d91a1ebf09ffb9d50d8402d896c2322f43950ad08743998e5bf43f8",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-default-0-1.bmp": "1b9e2894fadaa6b074a8b36906f18ca3b9c52ff20d6fa67d6526c558818855fe",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-default-1-0.bmp": "3937beea5d91a1ebf09ffb9d50d8402d896c2322f43950ad08743998e5bf43f8",
+    "build/gpu-pass-2026-12-23/extra-screens/automap/automap-default-1-1.bmp": "1b9e2894fadaa6b074a8b36906f18ca3b9c52ff20d6fa67d6526c558818855fe",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-completion-0.bmp": "2e31761d7a54c38c97b98409601385080c69ddd7c2ffd7fbab2fecda34aea4b6",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-completion-1.bmp": "ff8a3f7563e35ac442a646e6826d648e0cea0d7dc94e541d18c0a755931a21c3",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-netricsa-0.bmp": "d55aec30ad4889cdbcefe4623e3359b5a492568efa55e3a86b4125b62c5a564e",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-netricsa-1.bmp": "4a54f373e5c202a362ac2fa0bd5528819935c728dbd0cdb6f550f827d9f1dd55",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-pause-0.bmp": "bc0e0cfa0a6a4f34e2adada5a9443974a6226bee6fe11b43125d91540b0a71e9",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-pause-1.bmp": "436088b119bbc37badc30744c3f076c53d4b016e730e18a26d55bdfec01e27cc",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-windows-0.bmp": "e4d2c583f006b414e2c729198b75dcac2409b0006d7a57afba489c5ee341eb0f",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/classic-windows-1.bmp": "7b5ad7a3172920cfd5055e30768d7bdaf1aee85a423ad33898656a378f540883",
+    "build/gpu-pass-2026-12-23/extra-screens/classic_hud/prelevel.settings": "a4d27bc5799ee9945742bc1c15805edd8907ed4f94f6574ab50812f28b5bf831",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-0-0-0.bmp": "cfc615e1fdf9900927acca9009ca9ab481ab254d86af469e31bdef0583d7b392",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-0-0-1.bmp": "9c92ed5c389d3f4e41a96f5cb8a1532678bdee31221cfde8546dd4e88096f1a0",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-0-0-2.bmp": "bb9a968e3c06b1252c0215cdbc019cb172fb96c9583c7f6158ea52ac7c70896b",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-0-1-0.bmp": "cfc615e1fdf9900927acca9009ca9ab481ab254d86af469e31bdef0583d7b392",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-0-1-1.bmp": "9c92ed5c389d3f4e41a96f5cb8a1532678bdee31221cfde8546dd4e88096f1a0",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-0-1-2.bmp": "bb9a968e3c06b1252c0215cdbc019cb172fb96c9583c7f6158ea52ac7c70896b",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-1-0-0.bmp": "cfc615e1fdf9900927acca9009ca9ab481ab254d86af469e31bdef0583d7b392",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-1-0-1.bmp": "9c92ed5c389d3f4e41a96f5cb8a1532678bdee31221cfde8546dd4e88096f1a0",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-1-0-2.bmp": "bb9a968e3c06b1252c0215cdbc019cb172fb96c9583c7f6158ea52ac7c70896b",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-1-1-0.bmp": "cfc615e1fdf9900927acca9009ca9ab481ab254d86af469e31bdef0583d7b392",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-1-1-1.bmp": "9c92ed5c389d3f4e41a96f5cb8a1532678bdee31221cfde8546dd4e88096f1a0",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/death-main-1-1-2.bmp": "bb9a968e3c06b1252c0215cdbc019cb172fb96c9583c7f6158ea52ac7c70896b",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-0-0-0.bmp": "ca58b5e20429aa3192d096ce9372a60887e140d24d3836e81ab1cb341af5d22d",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-0-0-1.bmp": "296f750ad37e57197041efb9cd180b48243aeb81def12c55d7bda5edd0daec6e",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-0-0-2.bmp": "52a9fbc2e6fc3052c889fcff421587c33cf6e5e7896fede51e42c825f7569051",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-0-1-0.bmp": "197b202a849b01b02d7a5cf8d91e8d446951184a4f97bcb0ff1642bc4f043f85",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-0-1-1.bmp": "83d19a55d3fad8bfef5a09c3b2ec7286067eb4656fbabf81a3416740cffc5479",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-0-1-2.bmp": "737123cf45d7a01c7bb4b520517128841324cfc417edcb6a4988cbf5cc50e905",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-1-0-0.bmp": "e648080d033e555fc087961b2f53520a4591c5735cf6a76b6ac6bfaf00f58854",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-1-0-1.bmp": "90e08f5354874f773b1abacbf6d0771166be0648ada9229b69a510dd5d98d082",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-1-0-2.bmp": "ae7a9ced72f3ad8bf19e0c9d59247c5278d3912583af0a8746e2ce8cfd4a9955",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-1-1-0.bmp": "d0329759e936fff043ece1f0c8acd8d44ec50881ad9b45a6b0c8da7b406d33d2",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-1-1-1.bmp": "558f886ec31b2bfc9f02ac50fe6ee639a291de2eaa34eb96dabb9e3563903faf",
+    "build/gpu-pass-2026-12-23/extra-screens/run_exit/gameover-1-1-2.bmp": "c3ad3c6b9f05b38370cd8180e624ec05a9fc3ba22e857be33cc41e5366030a7b",
+    "build/gpu-pass-2026-12-23/gate/composition-gate.log": "d8010a29903c5cd6c1a7bf705b8a5d97e4028abafbdbcb2c3f05a3594622cc13",
+    "build/gpu-pass-2026-12-23/gate/composition-synchronization.log": "133d3d8ea17b5a7a39fc0b14ff4572c8658ba24d979ac2bd328e74a4365746c7",
+    "build/gpu-pass-2026-12-23/gate/composition-validation.json": "bbc2d26f5476c0610d5a0731530a34cab3344028b42570d714c7fc626b9889fb",
+    "build/gpu-pass-2026-12-23/gate/continuation-gate.log": "e449df246b80fc9c408f0915d689254c67a5162acd62eaad99d49bd9e3c7b593",
+    "build/gpu-pass-2026-12-23/gate/ctest.log": "0085b2abc32d142c1a3601b82c1dea3ca9241c637443a8a80e7c956ae3cbb076",
+    "build/gpu-pass-2026-12-23/gate/device-final.bmp": "d8afd520479a8d092bab685360ebb1174bb6f29a9f1b451e2312220570cdfa50",
+    "build/gpu-pass-2026-12-23/gate/effects-synchronization.log": "50cd7b426724188be5a8dda074402037ef7b294f1fee15c9939645a6d85666dc",
+    "build/gpu-pass-2026-12-23/gate/frontend-1920x1080-after-0.log": "1337acb0d0a8f3fc3c3b5cb579ced97597d85ca2a43fadf9d26e8c19e586dc58",
+    "build/gpu-pass-2026-12-23/gate/frontend-1920x1080-after-1.log": "e7e61e831303ab0ce67909f2a1772d5b770a5f43cb325742b3645a1aa3c79de7",
+    "build/gpu-pass-2026-12-23/gate/frontend-1920x1080-before-0.log": "6d07a04142d7913d49fbbf6831165613cced4a35bd3faab3362f705d972e41b2",
+    "build/gpu-pass-2026-12-23/gate/frontend-1920x1080-before-1.log": "b265d69bf155e84b9d5758ec9f95b022a7f14d79555607466e24bc5d332424b1",
+    "build/gpu-pass-2026-12-23/gate/frontend-2560x1440-after-0.log": "b0fafda4c4cae490c9e4b0e32df863cc1f9597a7b3c6836eeaf03511eee5f94f",
+    "build/gpu-pass-2026-12-23/gate/frontend-2560x1440-after-1.log": "bcd16b856638a62689dc0489e08df4ca99f1d6a1da5a8245541b1d45e4add6b0",
+    "build/gpu-pass-2026-12-23/gate/frontend-2560x1440-before-0.log": "aa4e51b6f7a8eeae28ca2854a9de7f8e0cc65c5ab27f23cfbe26a959fee05d06",
+    "build/gpu-pass-2026-12-23/gate/frontend-2560x1440-before-1.log": "a7ac21ad13880ddd207b03c15de2fe713b293bb2290b1bd106565e469bd062a9",
+    "build/gpu-pass-2026-12-23/gate/frontend-3840x2160-after-0.log": "9d2a100f18d6742e7f9165bbe42684a3c086951b26b1223527c32707fa48887f",
+    "build/gpu-pass-2026-12-23/gate/frontend-3840x2160-after-1.log": "dd6cfd22ca49a83631f00b0faf6abebdfe9f3a1ebc6f19a5388cd20737f1764f",
+    "build/gpu-pass-2026-12-23/gate/frontend-3840x2160-before-0.log": "f609d6283fb6fb4dcb489e13266d867670ae2df4fd8fa154735d080cc1f4a78d",
+    "build/gpu-pass-2026-12-23/gate/frontend-3840x2160-before-1.log": "9cfc93d082cd32115b95cc6a445bf35524cfecbafc6943ccd2493e195072b775",
+    "build/gpu-pass-2026-12-23/gate/frontend-device-validation.log": "de54660aa65844facbf89e9c0c631126bcb04bfae3cb8f3b40cec458d40ee954",
+    "build/gpu-pass-2026-12-23/gate/legacy-original-after.bmp": "0689b5ba1db5d31876dbf55df5bb24b8768cbf180a296c6e25b6e3ec9915aca7",
+    "build/gpu-pass-2026-12-23/gate/legacy-original-after.log": "da1d2000e70e4492db25506c0b753ef1b9fd803add2622389c63c032fa9ecadd",
+    "build/gpu-pass-2026-12-23/gate/legacy-original-before.bmp": "0689b5ba1db5d31876dbf55df5bb24b8768cbf180a296c6e25b6e3ec9915aca7",
+    "build/gpu-pass-2026-12-23/gate/legacy-original-before.log": "93a8c0011097c13216abdaceb3228d8b82f1afbec2e788c8f35a23440ace3e66",
+    "build/gpu-pass-2026-12-23/gate/legacy-original-no-vulkan.bmp": "0689b5ba1db5d31876dbf55df5bb24b8768cbf180a296c6e25b6e3ec9915aca7",
+    "build/gpu-pass-2026-12-23/gate/legacy-original-no-vulkan.log": "ea2534c68371563f2f9ec0ec25997f7e04b170f2de1e20d27d44506a19755071",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-after.bmp": "ef459e161bcce82566e53bbcaabb3328b3680d6a1a4bd8f84e11379109f8c703",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-after.log": "1a9bbce4e4bd3571069ea47a3830f01aec3b858cfbe45e58c26db396e88bdf7b",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-before.bmp": "ef459e161bcce82566e53bbcaabb3328b3680d6a1a4bd8f84e11379109f8c703",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-before.log": "b463e87ea07565f0cf4b87d4d1152df94a37ba19821df2a77cdb36dd765826e2",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-no-vulkan.bmp": "ef459e161bcce82566e53bbcaabb3328b3680d6a1a4bd8f84e11379109f8c703",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-no-vulkan.log": "33cf406b4198d9a7598da340c48175775bea09c8c23b0e10c7d3995ad20bfe43",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-after.bmp": "7ddd5e054d478a54887ca672feb060c47b10ef3667b6599c50609f5752f6b162",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-after.log": "4890d47965fe7b94b1a0cce4d9619d4a73a4fbc90a1b1a9da079b7fdc2476367",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-before.bmp": "7ddd5e054d478a54887ca672feb060c47b10ef3667b6599c50609f5752f6b162",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-before.log": "83952b4f4723f505849d284fc1ff22e7b2dc945160f5cab9a37dcbeef2d849c9",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-no-vulkan.bmp": "7ddd5e054d478a54887ca672feb060c47b10ef3667b6599c50609f5752f6b162",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-no-vulkan.log": "fb12e153c9a441bd64ecc168c489fb788c98f0c04405c8cb826f2072209fc62e",
+    "build/gpu-pass-2026-12-23/gate/legacy-vulkan-capture-after.bmp": "bf493fc1995cc7c060cca605015cf79e42cf82c3cffe1b7db6bf72ad6951cb75",
+    "build/gpu-pass-2026-12-23/gate/legacy-vulkan-capture-after.log": "2ad006ca9b001df5e62e08b9b6aabf1eacb2242d8cab7658fb3f208df1b17e0b",
+    "build/gpu-pass-2026-12-23/gate/legacy-vulkan-capture-before.bmp": "bf493fc1995cc7c060cca605015cf79e42cf82c3cffe1b7db6bf72ad6951cb75",
+    "build/gpu-pass-2026-12-23/gate/legacy-vulkan-capture-before.log": "e5e4ae85132d1cbaf4530036ae76a1bb7ac257a6da2971af474b2a5c54f7185b",
+    "build/gpu-pass-2026-12-23/gate/menu-no-vulkan.log": "43ce08e02c97669250a14a469246d5ced669bb853e42058de75db7807e496225",
+    "build/gpu-pass-2026-12-23/gate/menu-synchronization.log": "1501f7f93ea956e5e4fd66111162aa84ccc7504a41a5799f8d49feabb97d05b4",
+    "build/gpu-pass-2026-12-23/gate/no-vulkan-fallback.log": "cea0ec0a369e130c226bee5c5ebecb71b78f18bfed9bbd348d6833a1f17b481e",
+    "build/gpu-pass-2026-12-23/gate/overlay_bins.log": "77a55e58463dcd1c84c331d62dac015add6ae2f2752a38edc247328a928178d2",
+    "build/gpu-pass-2026-12-23/gate/pipeline-synchronization.log": "8bcc427ea717330d9550035c3a1d3606fb12ba729523885aa5ebaff1d0ec5989",
+    "build/gpu-pass-2026-12-23/gate/portable-syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build/gpu-pass-2026-12-23/gate/presentation_values.log": "a11cac2ba6d08c90be823417dc92a261bf609dd15152876581fefd4acfba7e30",
+    "build/gpu-pass-2026-12-23/gate/ray_bins.log": "83e1bb74af022fc78638bd2851d834b36bacf05192167cdd6babae104dec2402",
+    "build/gpu-pass-2026-12-23/gate/ssa_native_game_before.exe": "ff589eeb5a1d4003919ce2712d0eb11f4976b9a64d54e068214f205de0d936f8",
+    "build/gpu-pass-2026-12-23/gate/ssa_native_vulkan_check.log": "deb701eba68a29cf65a681092ccc08b31e45e18fa86a1338e2cb5c80e6512b3e",
+    "build/gpu-pass-2026-12-23/gate/ssa_presentation_check.log": "ea5717bc95594117c24ff5f6d1644b1b122ac57e7e3bc76f7f0d730269090467",
+    "build/gpu-pass-2026-12-23/gate/ssa_vulkan_bench_before.exe": "34e10b62928c27d4b7b6d956ecb6386858a11c026fb1242106a2a08c9c9b3bb0",
+    "build/gpu-pass-2026-12-23/gate/ssa_vulkan_compose_check.log": "133d3d8ea17b5a7a39fc0b14ff4572c8658ba24d979ac2bd328e74a4365746c7",
+    "build/gpu-pass-2026-12-23/gate/ssa_vulkan_effects_check.log": "50cd7b426724188be5a8dda074402037ef7b294f1fee15c9939645a6d85666dc",
+    "build/gpu-pass-2026-12-23/gate/ssa_vulkan_present_check.log": "2b4cc658a4693ca9b3ce25ad94d46471a968f052aec5288a01acd2d5a6c2e216",
+    "build/gpu-pass-2026-12-23/gate/swapchain-synchronization.log": "2b4cc658a4693ca9b3ce25ad94d46471a968f052aec5288a01acd2d5a6c2e216",
+    "build/gpu-pass-2026-12-23/gate/verification-checkpoint.json": "3a320c48218c382eeb56b8e06f5fabaa615891d2175c74e704f096f58c9c8eae",
+    "build/gpu-pass-2026-12-23/gate/continuation/benchmark-acceptance.log": "20314db3b2b3d27d53ec984af232d9e0cd3c122699109144e0e103805ac4a727",
+    "build/gpu-pass-2026-12-23/gate/continuation/ctest.log": "14f322fe3b5e634cfa95fc48d63f327a45fea05591ced407318726507fb688d7",
+    "build/gpu-pass-2026-12-23/gate/continuation/frontend-original.log": "ad67b5ce0f644f38c4771389d32574c9437dd5a72129ef416718a731532c816b",
+    "build/gpu-pass-2026-12-23/gate/continuation/frontend-resize-validation.log": "16c2c178b5ec90f0329829c05cd3755e53f3c8580ce0974ec5dc40158c12436a",
+    "build/gpu-pass-2026-12-23/gate/continuation/frontend-software.log": "40c79dd4aa225ae6907dd0b9e8f9c8a09c1bee3aa987d061927b29fd5ad5d891",
+    "build/gpu-pass-2026-12-23/gate/continuation/frontend-unlocked-1920x1080.log": "38e5f647aeb3729f067ea8f1fddfd2e4e55cbd98d6eca525aa921c65c3550e18",
+    "build/gpu-pass-2026-12-23/gate/continuation/frontend-unlocked-2560x1440.log": "eed5289b149c5729748143ac2b50964eed4579165276a0d595e7db0cd697f983",
+    "build/gpu-pass-2026-12-23/gate/continuation/presentation-final.log": "ea5717bc95594117c24ff5f6d1644b1b122ac57e7e3bc76f7f0d730269090467",
+    "build/gpu-pass-2026-12-23/gate/continuation/presentation-sanitizer.log": "a11cac2ba6d08c90be823417dc92a261bf609dd15152876581fefd4acfba7e30",
+    "build/gpu-pass-2026-12-23/gate/continuation/swapchain-final.log": "2b4cc658a4693ca9b3ce25ad94d46471a968f052aec5288a01acd2d5a6c2e216",
+    "build/gpu-pass-2026-12-23/gate/continuation/vulkan-final.log": "deb701eba68a29cf65a681092ccc08b31e45e18fa86a1338e2cb5c80e6512b3e",
+    "build/gpu-pass-2026-12-23/gate/continuation/benchmark/final-after-1920x1080-effects0.json": "339a84ee3a2890b1814fbc8a6ae38308631907aa3be861ecb26e46146171f8d1",
+    "build/gpu-pass-2026-12-23/gate/continuation/benchmark/final-after-1920x1080-effects0.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/gate/continuation/benchmark/final-before-1920x1080-effects0.json": "59f51ef6b5cbc24d3e0fb19bb000aca4c71c386b69102ea753c8c9665428f883",
+    "build/gpu-pass-2026-12-23/gate/continuation/benchmark/final-before-1920x1080-effects0.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/gate/continuation/software-586od_uv/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/gate/coop/campaign-16.zip": "203891bded1483ec965bc7049c4ad66a8f7a51d97309ae8f98975e3c06396690",
+    "build/gpu-pass-2026-12-23/gate/coop/campaign-2.zip": "2ca779cc2430f6b936e3877220d6a3a89f7e1aa4e1019d4afe2bbf8b2e8ecef6",
+    "build/gpu-pass-2026-12-23/gate/coop/campaign-4.zip": "6973d21f295816151857b9b3cca62f10edcb59852dc0c98f92465c8165a9b057",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/0.log": "3e831663cf079d71076b7edab9826d5d3c93135c4865aca409f240ba1998ebdc",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/1.log": "e9e0af72a6ee9d2c634dd80090e3e7f505d3d5d1456f448eca8906e0885cf875",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/10.log": "e5b395ef0211e6380738f7f8cd67cefb0119f94493e59f397d7c780c419eafc0",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/11.log": "5c608002b582cd103230a0b3c737ba0d67ef351230f54915ba18642e0897444f",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/12.log": "5540f90088e41651533c07e32636c364d853a9cf6ed46afc321081de98fd8214",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/13.log": "ef284c9f74d44395ae03c784381f41e0a71487f50b3103b32fd3802bdb83e3cc",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/14.log": "1d53426bd1fc3a72db217a30899408c0920c7fdcaf5b2905694cbd688b0cf157",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/15.log": "94cab66d16900ff54f0009c871ceca209f0c3590949b58b9183b7d745d370958",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/2.log": "698bce3c8542e0015f583b0ad8b4216c040b3dc422b1401ac86ed27a5c358f86",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/3.log": "cd989daa4b2f65828dff74fe31ae1eb5ed8f762e41b0e7550a53665ddf42db5f",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/4.log": "e132d287490d8bf909d9ba4b5a22e0fb424b21bfaa273bf0693ecc72d52fcffa",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/5.log": "b4fe8187b1f3a9a36c1ea947ff28f02a89f197c30da0d876d61bf2f8cdf58cd1",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/6.log": "cf81c21c2fc3f1bb4ec6a65681581750435e15690ab12e2277e3a437e9150f14",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/7.log": "32e4a6b1b84d8f4d8f8978fd4fd594375db925775d3c035790f863defeae3938",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/8.log": "c62009a45e73edb8754f7c9939ce2a6ba063a97ee96579ab3d1a2ed6de70d600",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-0/9.log": "76306ae15cfa10fa54b399113d1c5185ac2063372dc0cc8e1d68265ac126190e",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/0.log": "25b8c87f42cf1149b6fb17e8acd664b786abb512b07b5ea0cb952c5be82410b7",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/1.log": "8ac4f0b84ce24ee9eb2a53264bb2b7e5ac26421a1a4dc226dd1e62d0f71068ba",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/10.log": "d668215765a64c20f4253efeaae6753de4390b991e09d2d791fd47962ec4b5f6",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/11.log": "d9e58c57347095ff57b0761a2e26b4f862d4d53b54f0c9697fda5085fda1292d",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/12.log": "ed608a1ef36c55182ec9d84fb1a3bff7ac11cdb5fe15536356c3305ec4e6909f",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/13.log": "1ba146030ad7d9590365ed910d7b88620446f2c99b742947c54d6532f61f848f",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/14.log": "6db971b8e07d22fe8930bf144af4a0b10dcaa17c2d3aa2ed4e882d63e0ab0642",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/15.log": "296c702b6b6e1a85148e8155a1ded433daea6254ad6a77e7a13a9f57c246399d",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/2.log": "7345217ee23ac9713492feacb689c6f6d4fb4c467537acc3d97d49b21e5942c6",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/3.log": "26922439518c6e3899b16cd57de4e681c7cfe0a4aaea340e293075af76cc8d8d",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/4.log": "2aef6f1efaa330d9baabd9e0de21acd0a5cd2d1b0fc4ba6be338ffa38da2618f",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/5.log": "449c7729b170e9b08fc52bc86bf4a6c1b37c615a2ab08e6dc22b9ef76b7d0a83",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/6.log": "04a5e3c572082da160ac7d6d7b46078cea85b5c4c20647b46f44e7362db4a7c7",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/7.log": "ed756ae0f1ab217533bb8a25ace4c9e2d8bf599511ec761aba8ac46dd5af1e2a",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/8.log": "a03f2b682555e01a2d3b5739d82429756fe6caddd699049144a9064f63d1f354",
+    "build/gpu-pass-2026-12-23/gate/coop/team-16-1/9.log": "e2cf21b4b3425b98a5015ae95941752d43dbe972b67823c389711a4d1f071478",
+    "build/gpu-pass-2026-12-23/gate/coop/team-2-0/0.log": "0a9dbdaaf23406a4b52288ffac3364508c8f8a083aebcc0e63ad57b50bb549c2",
+    "build/gpu-pass-2026-12-23/gate/coop/team-2-0/1.log": "f720f4e8ee6a3a18b3c7e17c7cf399b604e8d3fae0ef8f70d018e8a7a5691e5a",
+    "build/gpu-pass-2026-12-23/gate/coop/team-2-1/0.log": "15ef86a5baa134b088172e8cf93f55dc76c0e7d91cd622ff6eb1ffb177124606",
+    "build/gpu-pass-2026-12-23/gate/coop/team-2-1/1.log": "c7f45d4dc1f19bf8fe367a7f10a33780c11e6c8bb65e07f2b87e2a153e26b187",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-0/0.log": "918415f0b7110b26ff62d81c6caaf7a50fecb4e6d82f8d9a355f528ac1daae0a",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-0/1.log": "ad6967fedc540fbcf49b518abe1e8f9662f1ebb59d07fe11cb1791d72fc71272",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-0/2.log": "804d1e0e2ca23dac708972a709d2d42b7bbc705cf06a240268542df22081f09c",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-0/3.log": "98386fa7c11a58339597dcdd1e5de1beb46b590afe31fdddc27acd218815848e",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-1/0.log": "5bbe724b8511ee2bdb4876aa1472e30315eaa9ab2c5da1600ffcde272228f1ed",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-1/1.log": "b2f0bfb5feafa29719a1984d66bd39593eed8f4746bed71ed0d5641fc54d5877",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-1/2.log": "0596e37b5b2258bd6582d87c70260a5a0f3f6f128f7ce28f537d47b460494ccd",
+    "build/gpu-pass-2026-12-23/gate/coop/team-4-1/3.log": "237069b5b6105aa74dac67f28aa701966186c260dcff04c16de444f603278802",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-after-3g4rmpo8/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-before-0s2i1ghu/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-no-vulkan-8yswq_n5/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-after-nc7f34fr/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-before-7tun9pa8/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/gate/legacy-software-wide-no-vulkan-lw4hq758/save.dat.settings": "9f0f4a0285f359b34ab1378c1ee156ca30accfd8bdd00bdb03ba5ba574e278c6",
+    "build/gpu-pass-2026-12-23/historical-control/current-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/historical-control/current-before.stdout.log": "ec9430493d3393debabd7bdfc1f05eb3c42a355a9b0bc543746c2cbfab2a713e",
+    "build/gpu-pass-2026-12-23/historical-control/validation.json": "521eb11805d18674b906c8970fada5e61017c37eb2d6c42bc29abc6e366c9047",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp": "519da4a5c1d9ad64639b59aaaa9e214b624fc3453d83c9b8da466d0db41d5553",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.advance-bottom.bmp": "38a372d17ba48e47c244beb13dc2c5bfa34e57e9f0d10bd7837286364e83f85c",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.advance-middle.bmp": "1380f0c1dc07a4cda5650671af1187e73cef899988235ef208d9f5a829b6ee1c",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.advance-top.bmp": "e61d1b86b7d65b6feb39259dbecd5c6af199475a69fdbe250e9939cd80fa3b11",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.campaigns.bmp": "87ea693d9c0eb79d65481164a8faf2819f236ade75c031caabb53a863870ba72",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.coop-settings.bmp": "328aa9015fce03a41e6e1130de6b5a6dc2075284f5e4e8ba00df7a6f91e4dd9f",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.guest-lobby.bmp": "a42c9b2fe6a40d8190225640468831915095ee5b8632c75fd86c54a7708251ce",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.host-coop.bmp": "644847961751a8ad5fab433cc93ab78b009841cd2c4831578da7df31180df57c",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.host-lobby.bmp": "62e072b3aa3ea620e0e077381155fca53607011530debda0bcee078829d22d6e",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.host-mode.bmp": "f01bd3124ad3dbcc67af1721198db191f086b69db7011e791768336931a09606",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.levels.bmp": "0b7776e4b3b594e4580b9c5f87b9d56274c0e180666a12d4a0657697253d12d4",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.renderer-guest.bmp": "f460fa972ae565a0e6cb0cc88523bc9ef7d0392faf0f5a74432776457c517c20",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.renderer-host.bmp": "99f9adcdeaaeac9fa93b1392633a55c481494a8d9294f62dd2e213e9a9cbdc7f",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.rules-off.bmp": "53933917a2e427b85d67cdfe930e0536bac0abcdb9aa809c3786a7afe2f9ab98",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.rules-on.bmp": "fb9d404ee077a92c30a1c23e87cc1d988e2d129d217a337e4055aa0908c4db07",
+    "build/gpu-pass-2026-12-23/main-coop/setup.bmp.selected-level-host.bmp": "eb8f6e4dea7615e04b862648c1826d21c5611ce383162e05be64b80c31d84934",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/arena-classic-gba.bmp": "cdd85203222b66ffd79ede157e1e2409e46433b3abd2ee21f88a24a03f737375",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/arena-classic-software.bmp": "533894c13347728b0833fea2cc7f190c7decac08839b1d314a4c322a8cd3ab2c",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/lobby-roster-16.bmp": "6b6a690ad148a399086ff403468c5eb04d75139c4cb7f640a46476f41f4824d3",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/lobby-roster-guest.bmp": "79e2ffa6a21185bb4919551f1fff27d406d3e9cc9d8c4d67d5fedc684e01c5d0",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/lobby-roster-host.bmp": "5ac6ac92dc9b52f06aa245173bae3364b287f34159bcc5127f12068b905a3452",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-countdown.bmp": "5ac6ac92dc9b52f06aa245173bae3364b287f34159bcc5127f12068b905a3452",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-host-settings.bmp": "805aa74db803462a8b43e82a71d3c4377b09efd7c5806e54f21fee7fe5184d4e",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-host.bmp": "d0bfb4b9a09bbda5daec6f73cba17b1dbb7c73ac97f9183117ff39b2bbf940bf",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-join.bmp": "0e0280863de60e6e14a2b6218d467d605235e986c880a9d757cf558dcb41d736",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-lobby.bmp": "d169f7758fa996b82a47605045df5c1ff8ca8c4c58053e13493aafe5ff9d9067",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-player.bmp": "b8f7f244a00e0ceb9ab353d51731fdaff454b1f4bc8f1894c7620a5d33eec888",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-profile-0.dat": "f8e8e6342eeca029d3a1f719f0a06cad7dba872ea80d00a35c6ec386a74bf202",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/menu-profile-1.dat": "e036f5b9f5dc95fd430f8f824c08fe7a55069a8b136d0bba164370fc489a9fb2",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/multiplayer-pause.bmp": "f91a14d2f7c31983dde528f318d980f68ce5dad6ba33898e2f163d283cdddf16",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/multiplayer-results-16.bmp": "f71973e70a514925784c3388026846f70d8d6e51d1c589fdaeed077c0675d771",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/multiplayer-results-gba.bmp": "97d41f5f0162f8d2522ed58155042367453de16cb01f3f5690f7d3cb28b1d021",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/multiplayer-results-software.bmp": "8e6d0041306f609e34362356e00b0e645e5434fbdb06549bc844a1d99d97c5e2",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/multiplayer-results-vulkan.bmp": "1b42da057740e854f416a4d5b9b8407d679dfb9119a889fc76c2ae5004ce5592",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/player-colors.bmp": "d4954ce8d4b8da66f78951e0095e022ad0ec28b61cf1de1f492acd6488abd6be",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/renderer-guest.bmp": "bdbdb3c34396357dc393dd047461fc94ca341f2cb32f824b27c26e892b9061bd",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/renderer-host.bmp": "bdbdb3c34396357dc393dd047461fc94ca341f2cb32f824b27c26e892b9061bd",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/renderer-settings-0.dat": "9f8d8a79f6391709365881c1cc1d7fb684b00a49603f14f247b4a78e504adbb7",
+    "build/gpu-pass-2026-12-23/main-frontend/build/net-check/renderer-settings-1.dat": "4f66baeb6cb0c7165d1c4f05d099d100a98d60df75f8603001da074982e6b275",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp": "07e17f78ba4aaea51d79c1677d9c171d9c36f4f5b2d84ba4cd774f3836d9b87a",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.advance-bottom.bmp": "38a372d17ba48e47c244beb13dc2c5bfa34e57e9f0d10bd7837286364e83f85c",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.advance-middle.bmp": "1380f0c1dc07a4cda5650671af1187e73cef899988235ef208d9f5a829b6ee1c",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.advance-top.bmp": "51da002cc6648f6cc58b49a6bdcbe67f1963f38b4e24665c3fc76207fd113c7f",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.campaigns.bmp": "87ea693d9c0eb79d65481164a8faf2819f236ade75c031caabb53a863870ba72",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.coop-settings.bmp": "328aa9015fce03a41e6e1130de6b5a6dc2075284f5e4e8ba00df7a6f91e4dd9f",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.guest-lobby.bmp": "a42c9b2fe6a40d8190225640468831915095ee5b8632c75fd86c54a7708251ce",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.host-coop.bmp": "a04f25435d2fd7e1a0f203134dd244c6a848c8b1436852d5f77a403629a310db",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.host-lobby.bmp": "62e072b3aa3ea620e0e077381155fca53607011530debda0bcee078829d22d6e",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.host-mode.bmp": "f01bd3124ad3dbcc67af1721198db191f086b69db7011e791768336931a09606",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.levels.bmp": "0b7776e4b3b594e4580b9c5f87b9d56274c0e180666a12d4a0657697253d12d4",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.renderer-guest.bmp": "f460fa972ae565a0e6cb0cc88523bc9ef7d0392faf0f5a74432776457c517c20",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.renderer-host.bmp": "99f9adcdeaaeac9fa93b1392633a55c481494a8d9294f62dd2e213e9a9cbdc7f",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.rules-off.bmp": "53933917a2e427b85d67cdfe930e0536bac0abcdb9aa809c3786a7afe2f9ab98",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.rules-on.bmp": "fb9d404ee077a92c30a1c23e87cc1d988e2d129d217a337e4055aa0908c4db07",
+    "build/gpu-pass-2026-12-23/no-vulkan-coop/setup.bmp.selected-level-host.bmp": "eb8f6e4dea7615e04b862648c1826d21c5611ce383162e05be64b80c31d84934",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/arena-classic-gba.bmp": "87c50c105239099eb23e4e57bc9339722e74c0b5e1e6987dcd7c740e40cc2933",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/arena-classic-software.bmp": "1380724a095ef3000d26ad37092a5e9067ce8eb1d13119bad53ef723e6631d58",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/lobby-roster-16.bmp": "6b6a690ad148a399086ff403468c5eb04d75139c4cb7f640a46476f41f4824d3",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/lobby-roster-guest.bmp": "79e2ffa6a21185bb4919551f1fff27d406d3e9cc9d8c4d67d5fedc684e01c5d0",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/lobby-roster-host.bmp": "5ac6ac92dc9b52f06aa245173bae3364b287f34159bcc5127f12068b905a3452",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-countdown.bmp": "5ac6ac92dc9b52f06aa245173bae3364b287f34159bcc5127f12068b905a3452",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-host-settings.bmp": "805aa74db803462a8b43e82a71d3c4377b09efd7c5806e54f21fee7fe5184d4e",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-host.bmp": "d0bfb4b9a09bbda5daec6f73cba17b1dbb7c73ac97f9183117ff39b2bbf940bf",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-join.bmp": "a1a5bfa38fc7e75445b16dc525413c2f356c17540d710ce39b3e05bf92b10a53",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-lobby.bmp": "d169f7758fa996b82a47605045df5c1ff8ca8c4c58053e13493aafe5ff9d9067",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-player.bmp": "97b32c509c704c4e13f0c78a9676b5c32c7f0ebe13b0393c01d59a40c04da55c",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-profile-0.dat": "f8e8e6342eeca029d3a1f719f0a06cad7dba872ea80d00a35c6ec386a74bf202",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/menu-profile-1.dat": "e036f5b9f5dc95fd430f8f824c08fe7a55069a8b136d0bba164370fc489a9fb2",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/multiplayer-pause.bmp": "75b11cf4f11ba4bb83c708ca0bdc2d4f0ad62ef451ea009fb6151e2175605da7",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/multiplayer-results-16.bmp": "f71973e70a514925784c3388026846f70d8d6e51d1c589fdaeed077c0675d771",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/multiplayer-results-gba.bmp": "97d41f5f0162f8d2522ed58155042367453de16cb01f3f5690f7d3cb28b1d021",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/multiplayer-results-software.bmp": "8e6d0041306f609e34362356e00b0e645e5434fbdb06549bc844a1d99d97c5e2",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/player-colors.bmp": "d4954ce8d4b8da66f78951e0095e022ad0ec28b61cf1de1f492acd6488abd6be",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/renderer-guest.bmp": "bdbdb3c34396357dc393dd047461fc94ca341f2cb32f824b27c26e892b9061bd",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/renderer-host.bmp": "bdbdb3c34396357dc393dd047461fc94ca341f2cb32f824b27c26e892b9061bd",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/renderer-settings-0.dat": "9f8d8a79f6391709365881c1cc1d7fb684b00a49603f14f247b4a78e504adbb7",
+    "build/gpu-pass-2026-12-23/no-vulkan-frontend/build/net-check/renderer-settings-1.dat": "4f66baeb6cb0c7165d1c4f05d099d100a98d60df75f8603001da074982e6b275",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair0-before-gpu.csv": "87065012810fc074eb11407ea2e1e492fddbe91b035c5c261ccadaf85c4522d6",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair0-before.stdout.log": "15d5bc009b3422f1b179a29e0c734fd0aa5f549435bd01a96b000df2b8355cb9",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair0-candidate-gpu.csv": "2e3e76e302cd4d25723a4f6c862442ae2507cc5b4d19a14de92001f0864307ec",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair0-candidate.stdout.log": "a2edab48dde595c07bbade916794a8688b784dc154487accc6801ce20c773d0c",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair1-before-gpu.csv": "88edc3267a7a1cd887191aef6ea10b8138c11564e7bbf3de830e15018b2c38ed",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair1-before.stdout.log": "94270d59f474cf894bb054d5c312519020b7835272170fb0c278bd081846920e",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair1-candidate-gpu.csv": "e2d772de57668e8beefb82c093dc9b86dbc6f85497404df1c20b4dab085da5d1",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask0-pair1-candidate.stdout.log": "ef782c1e76e08739bc9c31a499be67331e13ac95bbfc643dc7c93acca023eeba",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair0-before-gpu.csv": "5940087e6619949667b83e20e82a0ff15d4f8180f501d8102c719380a6bc3a6a",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair0-before.stdout.log": "235cb13c79b7f0a7472350cd1a5a0e99be1bf0922382e6eb0cd483053aef2206",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair0-candidate-gpu.csv": "c4deacdbb124877a721deef294763fd63c4cbb00656dfb7fc08c57d5247f315a",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair0-candidate.stdout.log": "0db533dd69ce7519d54831b8d5b8fac57cb4a3e3c0bd0e1a0778c2b773e2422e",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair1-before-gpu.csv": "aa2bb463377d4348eafbe89dc26b6efffca261e09b9210368b2b6509eceeec02",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair1-before.stdout.log": "368969dc652d1523d2e3ee336ae69cfa3b58389aeb0ebb9fb8f4e8675595bd63",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair1-candidate-gpu.csv": "2052afbf060ba1793c0845f85e86054a692363f52a3563429330819da81cf0b7",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/1920x1080-mask7-pair1-candidate.stdout.log": "04d4007304b0bb78607a381a07584891825942648442730d09b0402eaa5c4550",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair0-before-gpu.csv": "44d39fb7190161e15e48fa288a544c0e27e67b5c211e1e6cbc5129d8261f1419",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair0-before.stdout.log": "d51a31f4e0c4c19ccb2bb6ce5004fe30567ea64eeaf91914f114efb62b1dd764",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair0-candidate-gpu.csv": "cd4c1a522131e26726720c9ffa1c8e3e22bd807f3e3aaddeb40171776967a470",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair0-candidate.stdout.log": "7793eecedafe6118f606e2de498595b339b577f6c82c96f27d29e758777b173e",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair1-before-gpu.csv": "fde20571e44dbc093ffa3052bcfdb69b280556f4661aae257e760a941cff655a",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair1-before.stdout.log": "ede5532b099595615d1414f5f52a0e4a5fdc95cb672a10a8e3180e0024791cc0",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair1-candidate-gpu.csv": "117b55fd6189420654af1e94af9c321f693216cbe88ad1c0a7be1b46d1715945",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask0-pair1-candidate.stdout.log": "29e76b2f69e54ca6bc411c7a670e057c0da46f6c40a7314f7188518f133db73f",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair0-before-gpu.csv": "a1913904ed6f4e3b12652811ab8fc361e4a232bf6032c603c08f2417f78d235e",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair0-before.stdout.log": "e678d5377002d2dac7420b0ef5bd9a3556e36969b11521d324fb0f6e12f99216",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair0-candidate-gpu.csv": "94bdbc8ed790aad23ac62463da846651802f26807643e2d3d0d0edc3c3ed4283",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair0-candidate.stdout.log": "5760b8a62d19d96df8f709e3849c90dcf003ac71777c2a2e73c8ac70e9317f0f",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair1-before-gpu.csv": "fcc49a0676983c39a516e6932cf75b3a2336759d8037b83f80e779d4dd50fa4f",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair1-before.stdout.log": "b4b29ac3905143a90b3f99959755a4f90de36396d980315d59dd27cf400daed9",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair1-candidate-gpu.csv": "f9a88fe3dd4980739cfc75d056410501aa5b59ed44c25678e55552434e233425",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/2560x1440-mask7-pair1-candidate.stdout.log": "3637a2945aa4f4b188479c222920fe582241840a0097f70dcf45077a959779d0",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair0-before-gpu.csv": "473b430439ba52bbea7c50d597f55259e007967d0d97c7894df4f7ab845fc562",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair0-before.stdout.log": "93f68df0feb8a77aa3c7e416ce919a6a5c447a8328ef4141964c77cf02e44d8e",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair0-candidate-gpu.csv": "9344ec20440b3b63c66e5cf698a8c6fb5412c8f243ae1c78d85bb635bc9b883b",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair0-candidate.stdout.log": "5d609ea29abed1e1594f69c904baac11244fca9792db477215dfaa7ba915c8b0",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair1-before-gpu.csv": "8e995fd8ff6e97aed8d145320f7a278318fe4e79687512a5207df8877a6f861a",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair1-before.stdout.log": "fd8ae87a915f2ab9e1dbf881251851be18bfd1c50986ae0c6cb15a04345cfbff",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair1-candidate-gpu.csv": "9e1402ea72259f0e002f0f5ce62dfca83587a1ce18ba00fee387a99d05de30e9",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask0-pair1-candidate.stdout.log": "ad90974561f78886fc971502df1e8c2e78c07277c7def2769089d0beb8b04291",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair0-before-gpu.csv": "99163157898963dc7e69ed2c953013140f7e5e4a851f34e291123d6a08d2d1ea",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair0-before.stdout.log": "aed81429ed5b44f25a9556c91da27ff9c2c2b7fd8a30eae490b2d41f6027e7af",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair0-candidate-gpu.csv": "f465cee2d8a6bffec3d672a5d5dc4915e132fcd96bdb784f885a59f8a5b92002",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair0-candidate.stdout.log": "ba29860cc6c7bc342e7a3f32d3f24a14d6ad9f987fcac0cfb912baa9b07d9965",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair1-before-gpu.csv": "80dd4c3702e3f4f99266ec21b27c3c25e36354a4c273434afba3a5f9a0210c84",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair1-before.stdout.log": "c1c596b2f1d5ff41cbb90133fa693ca5e86a0268f5643aacc57f2bb0d8e2a510",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair1-candidate-gpu.csv": "2f48f9cea8fcbd1902138d7e9e42f07f5cbc5bd5a05f0262a0caa5f37ca4490f",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired/3840x2160-mask7-pair1-candidate.stdout.log": "12042651851360a5ab4aa55484ba95ec0e1c3ceee7a431f89a6b50b1916b0565",
+    "build/gpu-pass-2026-12-23/paired/results.json": "115993d784a652d101442aa7d340eb1478ecfe58b3b1ae08dd60a5157292301f",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair0-before-gpu.csv": "f73335ef94467c3f8d0b8868d2c03e7d9bc53c314a9f7ec518e56be274939287",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair0-before.stdout.log": "43cf6baf816febdfb5c0247e23b011b279ecc2b49c72e7473c7f7c4e2cea51a2",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair0-candidate-gpu.csv": "d4e57570fc870d5c123a1e4740e8c4949c41032bceeba47089f2eec2847faec0",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair0-candidate.stdout.log": "2e4bf127ebb8155f5cfae7b07f92f3c9b83794cd5b804d01d9dd6c7921477ac8",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair1-before-gpu.csv": "8421c1375492264bccce010d0f6b6d0698a6d682df7af8195cdc59f4f6950a9d",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair1-before.stdout.log": "6e69ab2ad9f7a58bc9dcb7463953c979c02f4c8cba02a1179698738b9eb52f10",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair1-candidate-gpu.csv": "7a90441a20c22150c51ff64a0f6e3375b39d5dcdfae3dc3b3c745167f41c01d3",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask0-pair1-candidate.stdout.log": "9a49281a4dbaaffe0ea28b1ce17a9064526a5d6f314349d8d527bebee896bceb",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair0-before-gpu.csv": "5f22e298fb5ef67760ba578e4526421d4f9b7815e4e2563e8088cd800005890c",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair0-before.stdout.log": "f96c9935426d89d2279d403921926a17150852b8889e0b4377113e05bbb1a1a0",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair0-candidate-gpu.csv": "52fc60d6fe9765b6eadafba141621a6fb8352d32039847250f82d1655ac72c98",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair0-candidate.stdout.log": "dbc024b2d0b64cb6cebdcf83634e951a62b2b9e9db65dc06a42810345f2ac258",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair1-before-gpu.csv": "6de41c911f6e22977750628c4a9c702fe81b292536a95bdc17a9eb9a07e9d3fc",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair1-before.stdout.log": "3c2611bb057ed1042120ec53417c4fa36e086e11056970244c6227786875f8df",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair1-candidate-gpu.csv": "7d80c3a50ff4c2ec91bcf46e8cae50e90f85742d6bc9c323cea8889dfaede907",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/1920x1080-mask7-pair1-candidate.stdout.log": "64d6b96dd211450ed15650e6df865be8f50d13883fd77c2385906eea568e3337",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair0-before-gpu.csv": "a59ea28024be68595540fa6706b0f66ae2ac20a00b062c468bf975b18a042960",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair0-before.stdout.log": "03f75f5217297c2f053aae445bc9786b57ed9934e6520374585f3bdc5528b871",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair0-candidate-gpu.csv": "e9ba9dbd5913236d5d6956e78f53d2e38cf14452e50a98d48c35ce57bed0467f",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair0-candidate.stdout.log": "818e79536d0c49a1df2423d9f47c1118368e577adda68ad7b8e3ae68b82cb9ef",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair1-before-gpu.csv": "f10504b686f48ba0fb2cf258c041b630eaec44cbcd49993c33f7d61fab58ae5d",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair1-before.stdout.log": "87b1ac288c276b7df594479c8aeae15b283fb636d24cf2fb11a4129815722926",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair1-candidate-gpu.csv": "ad489a79d907593cdaa2dba44694a71a4eac69ea7fe0e757735fbca3abf4ca9c",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask0-pair1-candidate.stdout.log": "97ff236322eaef9993505e47ac6532e1f4807c43078d85a968a035282464d5ef",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair0-before-gpu.csv": "181807271c19c2dcc0370e2af469dfc7536caef03860d3588b895a312a1e6230",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair0-before.stdout.log": "0f1e7dcaa996657ce5e98cabe61bc9e5137e00831e870a0595e0ddb096cfd81d",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair0-candidate-gpu.csv": "37df7c49fa0369d01665ac709fd5eb367f4bd5c0570bcd0692c5c32d983d7bbb",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair0-candidate.stdout.log": "f8f71e61f9c99ebf444f338b24c0e0573ec38bd8ee218c70daf6bf0e5d61019f",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair1-before-gpu.csv": "3ea3c9375bfb8c5646cc03c7758b8afd02c61302e0baa52f3a7c5be4f5fc4955",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair1-before.stdout.log": "391561c3bf71870533aeb920ec9df9c7051c902c75750ec3dbee459a497a987c",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair1-candidate-gpu.csv": "954c9e2865c541659f45d2888ca4dd683750190812cd761452b0f247dfb5c90f",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/2560x1440-mask7-pair1-candidate.stdout.log": "4e39ade92c6c66e8994516ffa6de0865da74eb6232d62ae46027fb1bba244501",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair0-before-gpu.csv": "59f9e1791be2be4b0831a4d6c809beba54e1a2ec93fe676b901ce59490e29f64",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair0-before.stdout.log": "5608a788e3a57f525950e05fe900cc7ff3305615faa797d93b2c44d578f027aa",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair0-candidate-gpu.csv": "6f5c5b0a3db6a7ed7fc891f67968bf7ff627a118e97142497f36ec2cc88b3bac",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair0-candidate.stdout.log": "7e2def35cc55d689747f5ad391a22ee1579e2648a8e408a9f9500cd62f6ec515",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair1-before-gpu.csv": "51988943350ec53580c8704bda08412e94decb7203730610c4d22150a5154910",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair1-before.stdout.log": "d3fcb28f313b6af7bd7f36eb4808ed7d6f146b665e12dea79a77236a258dc778",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair1-candidate-gpu.csv": "5a20bcbafcdc0e0a7b8c2b4b97d5faaf45f31b58e0b5fd803c43362dc826806d",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask0-pair1-candidate.stdout.log": "0e06428091d3233dc6d2cc1818390d7920b121e1f234d0416eccbe2d0dbe81dd",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair0-before-gpu.csv": "9d18898245d80eb94e5f025ceebfb4f5025ae50e6ff256142c2af450de3a67ec",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair0-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair0-before.stdout.log": "6db68670dfebf297c3462ba921cf6b6b26a79d75fae5c7ae7635c263e551ac4f",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair0-candidate-gpu.csv": "982a2a816464de08fbb3cbad75990c9d27156ffb2486cd2c5e00df1fc6608ed1",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair0-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair0-candidate.stdout.log": "e0d03c654d762d6d5c45f82986090dc50ad2da1eec8bda27ce61a92018c58b68",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair1-before-gpu.csv": "d32197aaae558b90cf5ede3a37fa8a4a948a6cf07b011bd5d227a75c570701fa",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair1-before.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair1-before.stdout.log": "0151836600b175f598eccfdc32a00689b5395ef448b4d8967d2c18a0adaa12cf",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair1-candidate-gpu.csv": "e1421befb5b5b7c96a289ef0eb04b03d17e33e98bd9fdf74e1f75d13eeb6a38b",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair1-candidate.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/paired-final/3840x2160-mask7-pair1-candidate.stdout.log": "f15c15a5d8d20dff9668f1e3b208dc1c6fd6cf6311fd3709e60bb4ed32bdbf23",
+    "build/gpu-pass-2026-12-23/paired-final/results.json": "841e74238250fb63df03576785d72d403871884002724b053831bf363da7843c",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair0-profile-gpu.csv": "ce295972293f3fd92b40028da112cdd36f6275d4be1cecb8489e74797b02a37e",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair0-profile.stderr.log": "d7e8635caf43b0b300b9bd83b5d82d72ccd700527d87f62df793b7f42c03d366",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair0-profile.stdout.log": "c3c39ee373e21aa9f002fbc840c3e66008cc732d229ecb1f229d75d1cac248c0",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair0-reference-gpu.csv": "4fd4624c64b73ade471e81912fac16ddbcc6586592159ccde2a07b6b0e5fd687",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair0-reference.stdout.log": "2d21470b08982edf7947e8bb76f6da260930bb76ac4dbe39535eeb91c5a23633",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair1-profile-gpu.csv": "7616e394ca618d06de812dcc90c60d3ff092dd5be83ed9865ac76e11b09963c5",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair1-profile.stderr.log": "84cb9c8c3daa5a484699a93e2e6bf720969d3735094b87a8760d1f2ff5f2be4c",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair1-profile.stdout.log": "113b6f7ca21ad1032dc4f12f7a03dcb7ae1aaa6689ed40dadde1b0ee4b36e41b",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair1-reference-gpu.csv": "707e95feb27ecc35e1de8bf3d44af1fa5c669f5de47d50e7f0597d6a969b4ad0",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask0-pair1-reference.stdout.log": "22894243e943f33723e2d2f2ea08172cdfc4afb0ffa183ec21c23df8556527ef",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair0-profile-gpu.csv": "84011b3ef75f7a0468f0e7aa90fc3be13295373a370841c6389883b8cc214f6f",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair0-profile.stderr.log": "79ada0357c02bae0ee34e81edfc52e8b24458d3e51c61e880d022f5d6d494b07",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair0-profile.stdout.log": "de1079c29a52e864e90acc4d55b3943b8861f1bc7af2408500431979d49b4e73",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair0-reference-gpu.csv": "08cf72ecd2313d009af960eb43603790f8b8313528f47dbc3aea3fea8f3fd5ab",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair0-reference.stdout.log": "5098b25138f98b36303f7d5d36dc2e881244fffdcc7afe743ebfa24fc496d5a1",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair1-profile-gpu.csv": "efb8fc44ac8c2dada3c1782f9c4eabfa9cad7828c530d203549d359884883fcc",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair1-profile.stderr.log": "652502e772283c125423631965cffdc9bd8a450e3bba0c6cc23fa4021e53d28b",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair1-profile.stdout.log": "b9807a933f9f073213706e8b1437aaa92ad599a8b4f6b9e57f52385ba5e1f47c",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair1-reference-gpu.csv": "36889fe5d6c2c39895fd1f1daa7a8837fa1c2e2de5511eacd0b8e5bc9fb4005a",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/1920x1080-mask7-pair1-reference.stdout.log": "7cc70ba9edfde6042f4a2bad348f7c90b49f682387b741347c5b419bab54e2dd",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair0-profile-gpu.csv": "6a09dea5447c118adebc2e47b6aa56d925239ccb10af4e942591f7b3161626cf",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair0-profile.stderr.log": "3ec59750d8c4e29ab1e4c95333466e40231e1aaade22026187f2a6d85e532575",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair0-profile.stdout.log": "7bacd148424e28d087c794f77a9edf18080161bbf5566f14dcf77850276d131b",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair0-reference-gpu.csv": "f8ec3253c7edc3425cdedb1ed0b65daa2539ea62d1780349c5825506527d7cc2",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair0-reference.stdout.log": "cfc2d7b90498d00c8744515ac3b16db01f3f1e20d01ce9cbd6a53cb0b92a07aa",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair1-profile-gpu.csv": "db7cf6ead555f86b8fe91a6443304fb30123bc57a1d518c1ff0b86041a8522ba",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair1-profile.stderr.log": "27c89cdc6ea82638e39029bdc3e1044e9efc1e63ee6f8af175e965e33506c29a",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair1-profile.stdout.log": "606e9c4f07c18fd2758f6c182abb43f5b3dfe6a3d92795d8343e5b423c7383f8",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair1-reference-gpu.csv": "4cc6ad75d9b410202f705c9a60520c659ec38ace514cbcc49d6bd866e6ef06ca",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask0-pair1-reference.stdout.log": "fcf8f4837017b987e0f90102bc44e279fbfd8878699ec2493dcefe18204f0556",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair0-profile-gpu.csv": "1495ffc162c4db8bc5e7b22649254ddfd3630abee096d5aac6467df73228e247",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair0-profile.stderr.log": "bb2edcc4419fae19881d50e63f14ad2429926c3dd4f715c2124f25c731e638f5",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair0-profile.stdout.log": "3eabbbd154d1eb261f85663559dfd7357878dbe6744371425f12b52504afef96",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair0-reference-gpu.csv": "bd37143b801e29e9172725a56be39d6370dc5492064d7f643ccb4f87353630a1",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair0-reference.stdout.log": "9b2b32267c4ea3efdbc959604d5903332f6fe2058a86f6a615d6663e881a4845",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair1-profile-gpu.csv": "18710391bfc59242aedea16c025b4e7a1bae1f9d9b4a0554556400341237e5c8",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair1-profile.stderr.log": "8d6f319d35636a02d6f1ea5cacb3a1b987605772ec2c4dadc50acb1b064de8ce",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair1-profile.stdout.log": "f98af73d4b3f2f25093a48ebe28e62dd97a0af5cfcd03eee68d5b42bd97161a3",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair1-reference-gpu.csv": "6a81bdc5e24002eed8dcc5cb22759be9275a7a8e4d0239ce84e9510127d6b228",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-after/3840x2160-mask7-pair1-reference.stdout.log": "e1b616ffda4cf7c51f490486f99a725b351bc0e1de0e6197cc6947f6170bd367",
+    "build/gpu-pass-2026-12-23/profile-after/results.json": "6301056fa4d0226c4a1f4e8a46d53ce4dc1f64f586cd7888205b723327529beb",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair0-profile-gpu.csv": "ad9a13d678c0a2485735140ae8b57928b02001b21960697dbbe6ba7fd3a77887",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair0-profile.stderr.log": "0755bd8ca826e3991e283349ed211a7fd21afa9b2bd336918562ad03c318e00e",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair0-profile.stdout.log": "9a28e1620279875b457e07dde8d5a267da062dd944357853820e51424064381e",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair0-reference-gpu.csv": "73ea09f1ad6a7949ecb9a127e53a218d588196614cd16287178b2f958dc6efd9",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair0-reference.stdout.log": "8eb0185ff2561ca61ca5a0033defecfd7ae74302cc8829041fe29c43834697e1",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair1-profile-gpu.csv": "05e72179cb478fe59322ca82153aabfc89012356bee0bcb09ea7ee0ae93f92ea",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair1-profile.stderr.log": "29a88bec411350e70a239d8c56899062e1b811ee26a042b569b2a0020f1f3e9f",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair1-profile.stdout.log": "2896bfaa2256994d9bc3d9016b7e1d2050e8ed880285b7465fdf49b9f04c166c",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair1-reference-gpu.csv": "996fa106140f7442e7b60b9771c6c43f50fdb025d60ec5158572a6b2f1e5308f",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask0-pair1-reference.stdout.log": "e2c88ec16d59eb3ae3f13ea478cf6c918bc5aea5f8530d6737cfd4e1b28d2707",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair0-profile-gpu.csv": "2219536f9fcb4e91dffc43744486e286a65fc32e283447fb75c285c863a3b14a",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair0-profile.stderr.log": "349b00b87bdfad61fbb5fe1a605650457dff8b916d47d7191e6896e2434db3a4",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair0-profile.stdout.log": "57a4880055270381f935ebd9eb1e6b84846e730b68a6836336b078c59529014e",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair0-reference-gpu.csv": "b556fdf62f818bbc50e8d1b0afb4e25d17fa295a1e562be9ade3a5b3b3797c9b",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair0-reference.stdout.log": "f830c9254946b1ab30bede9be744701210e3f6f143e70a70662365726e8583fb",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair1-profile-gpu.csv": "a6a31282f1031678a26606345c7c720223a8294d9750666af8e3a3a0dbbce05d",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair1-profile.stderr.log": "bf67e273f15e1d3f6087eb49126279ab208a199c050678577449e181219e2176",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair1-profile.stdout.log": "e4066a866248a21ea0e83832b6289241143fe8d8e4f92bbc4f3bd9f5a09bd1e5",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair1-reference-gpu.csv": "ffa6e7502c2a96632b179ce7c685b011db10c0619485fbb18b2a3dd31188a482",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/1920x1080-mask7-pair1-reference.stdout.log": "3cd71c545ef8598cf9fafc8300dab30b2b993085a7d6a18f2571634a01ba3c1d",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair0-profile-gpu.csv": "e9ca835e7fb29c2a58968e11fb92f709dd5dd0192fb56a865ba2bbb27752a92c",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair0-profile.stderr.log": "807abf207f20194b31310e774d35274f913e6f12faf119236fee3dfdb8fe2cb4",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair0-profile.stdout.log": "36f0169d250c7ad8793b57569ffc66122558c0554b7630bea00b652eb1889a13",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair0-reference-gpu.csv": "c5e584c8f0ac6281b2efa7ff5d07b2d9780441113398b38eec7fc97fc672d4a7",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair0-reference.stdout.log": "dbc7437c0d9b19dfeb4e3c2ec78474939e3ae769ba99f1ff630e94c7322b79ee",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair1-profile-gpu.csv": "58e0054f33a6fe423a0f14334450f1de0fd8f2479e317c7b72b127468e564727",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair1-profile.stderr.log": "4e96678c27b7b6825a9ca24c6205355e2fed020924cc6c9018db44198b1e2397",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair1-profile.stdout.log": "548b2daf81dc681a34c491923220751ff163eca91d75d3c34f10afb1b161bb16",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair1-reference-gpu.csv": "a1486142981d5496ed1c19d90055252335410e75614434dd02f21bc96c40f2ff",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask0-pair1-reference.stdout.log": "d03993453cbd52fc5b48d296da45fd71ed08091771329d9f32ccddfcdd56d1e5",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair0-profile-gpu.csv": "aac490de706336c25bd14da195fa6b5b9037a6b909b60215ff52acdc9f13df5c",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair0-profile.stderr.log": "9973aef0088b69141ae3e7d962e0998067608dd30e094adfac9c7c411d5d443b",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair0-profile.stdout.log": "392fcb7d207b6553f31dd2b204c735c23f6073a3f00a571f8d26a6e66dd63c6f",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair0-reference-gpu.csv": "1b2bb2aad3628e2da206e696c2e28511b0b950e37eb6ac9f6c111293d574052c",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair0-reference.stdout.log": "cf28d2b260d1c3b9865e812b4cf39ab7b4c11662f449c9d5e9e1e13ef29e8758",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair1-profile-gpu.csv": "388f820baf0ea9e8eeb04a96ba92c6784d9eaa2284e7b4b7c953cd5c1d5aafac",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair1-profile.stderr.log": "add42a6f1b1da769822217b573b0efa021fedb7fb2857da46de4cbbd804df91b",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair1-profile.stdout.log": "b955ee59f1aede8453fa14a2a679d7f6866fc4e5b2e005b5b591bc26ab0a4533",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair1-reference-gpu.csv": "5fed931847fb890de16e0fde18a805f1c8e85044e2b7f7a552432a3d2edc5c85",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair1-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-before/3840x2160-mask7-pair1-reference.stdout.log": "415679d1c0d5cd76f09535039462b5dda30fc127a83b709309b5e999725f6fe2",
+    "build/gpu-pass-2026-12-23/profile-before/results.json": "3f4095da7c995acceef49309979b87f146d526cfcd60242b20f5b974bf70c742",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask0-pair0-profile-gpu.csv": "a01d26d40765a45dd4545c251b72fe4c52134c42490c0d89ec6b42b8d23cf7b4",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask0-pair0-profile.stderr.log": "4a9c1cdd59426a8653834f6137b30fc21c96e042554f620d384ae86b8e6ddd56",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask0-pair0-profile.stdout.log": "eb404da6b78bd71447563c26be9210b12be1ef200e43239019683e5af6c3730c",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask0-pair0-reference-gpu.csv": "45cb312b650310a917932586484518714e7d147122ffc2747cb5327b76eb9bb7",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask0-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask0-pair0-reference.stdout.log": "f4d8efb3fea73d38336bd15227d4d1a2ae9f51d7bfc375dcf7b5619949978756",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask7-pair0-profile-gpu.csv": "da93c9049dfbe5647adc56636b5292063ca461b796b273b614e9c682002e6abf",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask7-pair0-profile.stderr.log": "531b5996bbe5904038888c0b2d6601d3293b35837093fd6c296e786101720bee",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask7-pair0-profile.stdout.log": "e42d433fbfa54d25c8aedb31102dc0e70a0c0a1689ba92406066195e8e91d5c7",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask7-pair0-reference-gpu.csv": "ea592a4939f066f6c1854e4257385e08b66e2643b60c8fa81aa986b45efb1fda",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask7-pair0-reference.stderr.log": "682fc386295ea47a525de1eca20be0cf65daf414ed25ec8cc11847c89ca2e991",
+    "build/gpu-pass-2026-12-23/profile-validation/321x217-mask7-pair0-reference.stdout.log": "2231abc997039553f0644b060adb2f1e124e0b5f59bf507fbfaa46b02c7b0d02",
+    "build/gpu-pass-2026-12-23/profile-validation/results.json": "1ce020a7ebb52d8549a3e5ded8ea43f7a934af54fbe5d04cf9cce6dd895e3fd7"
+  }
+}

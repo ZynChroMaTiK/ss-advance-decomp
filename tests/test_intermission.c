@@ -22,6 +22,29 @@ static void menu_colors(const uint32_t *pixels,unsigned top,unsigned bottom,unsi
     }
     CHECK(!bad && (!want_green || green>10) && (!want_white || white>10));
 }
+static void completion_backdrop(SsaNativeGame *g,const SsaIntermission *s,uint32_t *back){
+    SsaSpriteOam saved=g->oam;uint16_t palette[256];unsigned suppressed=g->hud_suppressed,i;
+    size_t table=g->level<6?0x44a8ec:0x44a964,at=0;
+    for(i=0;i<4;++i)at|=(size_t)g->rom[table+29*4+i]<<(i*8);at-=0x08000000;
+    for(i=0;i<256;++i)CHECK(s->background_palette[i]==(unsigned)(g->rom[at+2*i]|g->rom[at+2*i+1]<<8));
+    memcpy(palette,g->palette_effect.colors,sizeof palette);
+    memcpy(g->palette_effect.colors,s->background_palette,sizeof palette);g->hud_suppressed=1;
+    g->oam.count=g->oam.affine_count=0;
+    for(i=0;i<128;++i)g->oam.entries[i].attribute0=0x200;
+    CHECK(ssa_native_game_draw(g)==1);memcpy(back,g->rgb888,38400*sizeof(*back));
+    for(i=0;i<38400;++i){unsigned c=back[i];CHECK((c&255)==((c>>8)&255) && (c&255)==((c>>16)&255));}
+    memcpy(g->palette_effect.colors,palette,sizeof palette);g->oam=saved;g->hud_suppressed=suppressed;
+}
+static void authored_completion_palette(SsaNativeGame *g,SsaIntermission *s){
+    SsaCustomPaletteEffect custom=g->preview_effect;SsaPaletteEffect visible=g->palette_effect,before;
+    uint16_t base[256];unsigned preview=g->room_preview,i;uint32_t request=g->damage.hurt_flash;
+    memcpy(base,visible.colors,sizeof base);base[250]=(uint16_t)(12|(26<<5)|(8<<10));
+    CHECK(ssa_palette_effect_custom_init(&g->preview_effect,&g->palette_effect,g->rom,g->rom_size,base)==1);
+    g->room_preview=1;before=g->palette_effect;CHECK(ssa_intermission_init(s,g,0,1)==1);
+    for(i=0;i<256;++i){unsigned c=s->background_palette[i];CHECK((c&31)==((c>>5)&31) && (c&31)==((c>>10)&31));}
+    CHECK(!memcmp(&before,&g->palette_effect,sizeof before) && g->damage.hurt_flash==request);
+    g->room_preview=preview;g->preview_effect=custom;g->palette_effect=visible;
+}
 int main(int argc,char **argv){
     uint8_t *rom=malloc(0x800000);FILE *f;unsigned lang,map,i,t;char path[512];
     SsaNativeGame *g=calloc(1,sizeof(*g)),*before=malloc(sizeof(*g));SsaIntermission *s=calloc(1,sizeof(*s));
@@ -93,7 +116,9 @@ int main(int argc,char **argv){
             g->finished=1;g->gameplay.life_game.input_state=3;g->score=1234;g->damage.difficulty=(uint8_t)(map%3);
             g->frame_game.elapsed=60*(map%2?1000:30);
             for(i=2;i<10;++i)g->players[0].inventory.ammo[i]=2;
+            if(!lang && !map)authored_completion_palette(g,s);
             memcpy(before,g,sizeof(*g));CHECK(ssa_intermission_init(s,g,lang,1)==1);++starts;
+            CHECK(!memcmp(before,g,sizeof(*g)));completion_backdrop(g,s,back);memcpy(before,g,sizeof(*g));
             expected=1234+1600*(map%3+1)*(map%3+1);
             if(!(map%2))expected+=(s->tally.par_seconds-30)*1000*(map%3+1);
             for(t=0;t<20000;++t){unsigned stage=s->tally.stage;
@@ -117,7 +142,7 @@ int main(int argc,char **argv){
             if(!map){uint32_t score,pending;
                 /* Fast skip must retain every point (including score wrap),
                  * then a fresh final confirm may dismiss only after the
-                 * readable minimum AND original music completion. */
+                 * readable minimum, even while original music is playing. */
                 CHECK(ssa_intermission_init(s,g,lang,1)==1);
                 CHECK(ssa_intermission_step(s,0,0,1)==1 && s->tally.stage==1);
                 s->tally.score=UINT32_MAX-50;score=s->tally.score;pending=s->tally.pending;
@@ -126,9 +151,9 @@ int main(int argc,char **argv){
                 CHECK(ssa_intermission_step(s,0,1,1)==1 && s->tally.stage==5 && !s->tally.pending);
                 for(i=0;i<300 && s->final_visible_ticks<60;++i)CHECK(ssa_intermission_step(s,1,1,1)==1);
                 CHECK(i<300 && s->final_visible_ticks==60);
-                CHECK(ssa_intermission_step(s,1,1,0)==1); /* Music still active. */
-                CHECK(ssa_intermission_step(s,1,0,1)==1); /* Held is not confirm. */
-                CHECK(ssa_intermission_step(s,0,1,1)==0);
+                CHECK(ssa_intermission_step(s,1,0,0)==1); /* Held is not confirm, even with music active. */
+                CHECK(ssa_intermission_step(s,1,0,1)==1); /* Nor when music has finished. */
+                CHECK(ssa_intermission_step(s,0,1,0)==0); /* Fresh confirm skips active music. */
                 CHECK(!memcmp(before,g,sizeof(*g)));
                 /* No input/device: automatic readable hold, still wait for
                  * music even after the full three-second window expires. */

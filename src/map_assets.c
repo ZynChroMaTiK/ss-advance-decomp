@@ -53,9 +53,9 @@ int ssa_lz77_decode(const uint8_t *src, size_t src_size, uint8_t *dst,
 
 static int validate(SsaMapAssets *m) {
     size_t i;
-    size_t starts[11], lengths[11];
+    size_t starts[11], lengths[11],reject_size;
     uint8_t *d = m->data;
-    if (m->size < 0x48 || memcmp(d, "WOD0", 4) || (size_t)u16(d+4)*4!=m->size) return 0;
+    if (m->size < 0x48 || (memcmp(d,"WOD0",4)?(memcmp(d,"WOD1",4) || u16(d+4) || m->size<=262140 || m->size>1048576u+32u*2046):(size_t)u16(d+4)*4!=m->size)) return 0;
 #define SECTION(name, count, ch, oh, stride) \
     m->count = u16(d+(ch)); m->name = u32(d+(oh)); \
     if (m->count && !range(m->size,m->name,m->count,(stride))) return 0
@@ -80,7 +80,12 @@ static int validate(SsaMapAssets *m) {
     SPAN(6,sides,side_count,12); SPAN(7,lines,line_count,40);
     SPAN(8,vertices,vertex_count,4);
 #undef SPAN
-    starts[9]=m->reject; lengths[9]=(size_t)u16(d+0x18)*2;
+    reject_size=(size_t)u16(d+0x18)*2;
+    if(!memcmp(d,"WOD1",4) && !reject_size){
+        reject_size=((size_t)m->sector_count*m->sector_count+15)/16*2;
+        if(reject_size<=131070)return 0;
+    }
+    starts[9]=m->reject; lengths[9]=reject_size;
     starts[10]=m->blockmap; lengths[10]=(size_t)u16(d+0x1a)*2;
     for (i=0; i<11; ++i) {
         size_t j;
@@ -88,8 +93,8 @@ static int validate(SsaMapAssets *m) {
             if (lengths[i] && lengths[j] && starts[i]<starts[j]+lengths[j] &&
                 starts[j]<starts[i]+lengths[i]) return 0;
     }
-    if (m->reject && (!range(m->size,m->reject,u16(d+0x18),2) ||
-        (size_t)u16(d+0x18)*2 < ((size_t)m->sector_count*m->sector_count+7)/8)) return 0;
+    if (m->reject && (!range(m->size,m->reject,reject_size,1) ||
+        reject_size < ((size_t)m->sector_count*m->sector_count+7)/8)) return 0;
     for (i=0; i<m->sector_count; ++i) {
         const uint8_t *s = d+m->sectors+i*20;
         if (u16(s+8) && !range(m->size,u32(s+12),u16(s+8),2)) return 0;
@@ -181,5 +186,62 @@ int ssa_map_assets_load(SsaMapAssets *out, const uint8_t *rom,
 }
 
 void ssa_map_assets_free(SsaMapAssets *map) {
-    if (map) { free(map->data); memset(map,0,sizeof(*map)); }
+    if (map) { free(map->block_offsets);free(map->block_lines);free(map->sector_bounds);free(map->data); memset(map,0,sizeof(*map)); }
+}
+
+static int sector_block_index(SsaMapAssets *m){
+    const uint8_t *b=m->data+m->blockmap;
+    unsigned width=u16(b+4),height=u16(b+6),cells=width*height,i,x,y,pass;
+    uint32_t *offsets=calloc((size_t)cells+1,sizeof(*offsets)),*cursor=NULL,total=0;
+    uint16_t *lines=NULL;
+    if(!offsets)return 0;
+    /* Include both cells along exact block boundaries. The AABB overestimate
+     * preserves every diagonal/contact/trace candidate and original line order. */
+    for(pass=0;pass<2;++pass){
+        for(i=0;i<m->line_count;++i){const uint8_t *l=m->data+m->lines+40*i;
+            int left=(s16(l+20)-s16(b)-1)/(m->wide_coordinates?256:128),right=(s16(l+22)-s16(b))/(m->wide_coordinates?256:128);
+            int bottom=(s16(l+18)-s16(b+2)-1)/(m->wide_coordinates?256:128),top=(s16(l+16)-s16(b+2))/(m->wide_coordinates?256:128);
+            if(left<0)left=0;
+            if(bottom<0)bottom=0;
+            if(right>=(int)width)right=(int)width-1;
+            if(top>=(int)height)top=(int)height-1;
+            for(y=(unsigned)bottom;y<=(unsigned)top;++y)for(x=(unsigned)left;x<=(unsigned)right;++x){unsigned k=y*width+x;
+                if(pass)lines[cursor[k]++]=(uint16_t)i;else ++offsets[k+1];}}
+        if(!pass){for(i=0;i<cells;++i){total+=offsets[i+1];offsets[i+1]=total;}
+            if(total>16*1024*1024u){free(offsets);return 0;}
+            lines=malloc((total?total:1)*sizeof(*lines));cursor=malloc((size_t)cells*sizeof(*cursor));
+            if(!lines || !cursor){free(lines);free(cursor);free(offsets);return 0;}
+            memcpy(cursor,offsets,(size_t)cells*sizeof(*cursor));}}
+    free(cursor);m->block_offsets=offsets;m->block_lines=lines;return 1;
+}
+
+int ssa_map_assets_sector_bounds(SsaMapAssets *m){
+    unsigned i,j;int16_t *bounds;
+    if(!m || !m->sector_tree || m->sector_bounds || !m->leaf_count || m->leaf_count>(m->wide_coordinates?2047:512))return 0;
+    bounds=malloc((size_t)m->leaf_count*4*sizeof(*bounds));if(!bounds)return 0;
+    for(i=0;i<m->leaf_count;++i){const uint8_t *leaf=m->data+m->leaves+8*i;int16_t *b=bounds+4*i;
+        b[0]=b[1]=32767;b[2]=b[3]=-32768;
+        for(j=0;j<u16(leaf);++j){const uint8_t *seg=m->data+m->segments+16*(u16(leaf+2)+j);
+            const uint8_t *v=m->data+m->vertices+4*u16(seg);int x=s16(v),y=s16(v+2);
+            if(x<b[0])b[0]=(int16_t)x;
+            if(y<b[1])b[1]=(int16_t)y;
+            if(x>b[2])b[2]=(int16_t)x;
+            if(y>b[3])b[3]=(int16_t)y;}}
+    /* The recovered integer dy/dx classification mislabels shallow positive
+     * slopes as negative. Keep that ROM behavior in BSP maps, but derive the
+     * correct box-test corners for imported sector geometry. */
+    for(i=0;i<m->line_count;++i){uint8_t *line=m->data+m->lines+40*i;
+        int dx=s16(line+4),dy=s16(line+6);
+        put16(line+24,!dx?1:!dy?0:((dx<0)==(dy<0)?2:3));}
+    if(!sector_block_index(m)){free(bounds);return 0;}
+    m->sector_bounds=bounds;return 1;
+}
+
+int ssa_map_assets_load_wod(SsaMapAssets *out,const void *data,size_t size) {
+    SsaMapAssets m={0};
+    if(!out || out->data || !data || size<72 || size>1048576u+32u*2046)return 0;
+    m.data=malloc(size);if(!m.data)return 0;
+    memcpy(m.data,data,size);m.size=size;
+    if(!validate(&m)){free(m.data);return 0;}
+    prepare_lines(&m);*out=m;return 1;
 }

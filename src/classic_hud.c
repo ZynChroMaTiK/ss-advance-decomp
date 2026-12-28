@@ -241,8 +241,8 @@ int ssa_classic_hud_netricsa(const SsaSpriteAssets *a,const SsaWeaponAnimations 
     plate(background,left,top,23,10);
     /* Keep the green inbox's exact pixels in both blink phases. */
     if(image_palette(a,65,left,top,out,white?swap:NULL)!=1 ||
-       /* Two8px glyphs at5px spacing fit the panel's13px count area. */
-       number(a,anim,unread>99?99:unread,2,0x2e,left+10,top+2,5,0,white?swap:NULL,out)!=1)return -1;
+       /* Shift only the count; retain the inbox frame and backing plate. */
+       number(a,anim,unread>99?99:unread,2,0x2e,left+12,top+2,5,0,white?swap:NULL,out)!=1)return -1;
     if(ticks>180){
         /* Retain the ROM lettering at the existing upper-center position. */
         if(analyzing(a,boss?40:28,out)!=1)return -1;
@@ -260,14 +260,14 @@ int ssa_classic_hud_text_load(SsaClassicHudText *out,const uint8_t *rom,size_t s
         next.colors[i]=(uint16_t)(rom[at]|(unsigned)rom[at+1]<<8);}
     next.loaded=1;*out=next;return 1;
 }
-int ssa_classic_hud_text(const SsaClassicHudText *font,const SsaSpriteAssets *a,
-    const char *text,int top,uint8_t *out,uint8_t *background,size_t capacity)
+static int hud_text(const SsaClassicHudText *font,const SsaSpriteAssets *a,
+    const char *text,int top,uint8_t *out,uint8_t *background,size_t capacity,unsigned green_text)
 {
     uint8_t shades[32]={0},colors[16];unsigned errors[32],i,n;
     if(!font || font->loaded!=1 || !a || a->loaded!=1 || !text || !out || capacity<38400)return -1;
     for(n=0;n<32;++n)errors[n]=UINT32_MAX;
     for(i=1;i<256;++i){unsigned c=a->palette[i]&0x7fff,g=(c>>5)&31;
-        if((c&31)!=g || ((c>>10)&31)!=g)continue;
+        if(green_text?(c&0x7c1f)!=0:((c&31)!=g || ((c>>10)&31)!=g))continue;
         for(n=0;n<32;++n){unsigned delta=g>n?g-n:n-g;
             if(delta<errors[n]){errors[n]=delta;shades[n]=(uint8_t)i;}}}
     for(i=0;i<16;++i){unsigned c=font->colors[i],r=c&31,g=(c>>5)&31,b=(c>>10)&31;
@@ -296,6 +296,12 @@ int ssa_classic_hud_text(const SsaClassicHudText *font,const SsaSpriteAssets *a,
     }
     return 1;
 }
+int ssa_classic_hud_text(const SsaClassicHudText *font,const SsaSpriteAssets *a,
+    const char *text,int top,uint8_t *out,uint8_t *background,size_t capacity)
+{return hud_text(font,a,text,top,out,background,capacity,0);}
+int ssa_classic_hud_text_green(const SsaClassicHudText *font,const SsaSpriteAssets *a,
+    const char *text,int top,uint8_t *out,uint8_t *background,size_t capacity)
+{return hud_text(font,a,text,top,out,background,capacity,1);}
 int ssa_classic_hud_weapon_wheel(const SsaSpriteAssets *a,const SsaInventory *inventory,
     unsigned selected,
     uint8_t *out,uint8_t *background,size_t capacity)

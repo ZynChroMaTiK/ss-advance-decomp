@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-23",
+  "kind": "audit_only",
+  "production_edits": 0,
+  "fresh_tests": {
+    "ctest_passed": 8,
+    "ctest_failed": 0
+  },
+  "probe": {
+    "invalid_join_address_host_action": 0,
+    "status": "Enter a valid IPv4 address and UDP port.",
+    "valid_address_host_action": 1,
+    "scroll_before_draw": 0,
+    "scroll_after_draw": 6,
+    "result": "observed"
+  },
+  "visual_observations": [
+    "stale renderer tooltip under Player config",
+    "stale renderer tooltip replaces selected arena title"
+  ],
+  "findings": [
+    {
+      "id": "M1",
+      "priority": "P2",
+      "status": "reproduced",
+      "source": "src/menu_multiplayer.inc:150",
+      "title": "Unused Join address blocks deathmatch hosting"
+    },
+    {
+      "id": "M2",
+      "priority": "P3",
+      "status": "reproduced_capture",
+      "source": "src/menu_multiplayer.inc:298",
+      "title": "Removed renderer help appears under unrelated rows"
+    },
+    {
+      "id": "M3",
+      "status": "reproduced_coupling",
+      "source": "src/menu_list_scroll.inc:3",
+      "title": "Draw normalizes navigation state"
+    },
+    {
+      "id": "R1",
+      "status": "source_review",
+      "source": "platform/win32/game.c:334",
+      "title": "Implicit frame storage and presentation ownership"
+    },
+    {
+      "id": "R2",
+      "status": "source_review",
+      "source": "platform/win32/game_coop.inc:268",
+      "title": "Co-op render callback temporarily substitutes App world"
+    },
+    {
+      "id": "P1",
+      "status": "unmeasured_candidate",
+      "source": "src/pc_renderer_pitch.inc:264",
+      "title": "Repeated geometry fingerprint scan"
+    },
+    {
+      "id": "P2",
+      "status": "unmeasured_candidate",
+      "source": "src/pc_renderer.c:27",
+      "title": "Repeated native HUD composition"
+    }
+  ],
+  "preserved": {
+    "audit_baseline": {
+      "checked": 1259,
+      "mismatches": []
+    },
+    "previous_solo_evidence": {
+      "checked": 393,
+      "mismatches": []
+    },
+    "protected_inputs": {
+      "checked": 524,
+      "mismatches": []
+    }
+  },
+  "inventory_files": 36,
+  "inventory_lines": 8844,
+  "limits": [
+    "No new FPS benchmark",
+    "No physical display or LAN test",
+    "No new sanitizer or full acceptance run",
+    "Inventory includes adjacent dependencies; not every inventoried line was audited"
+  ],
+  "evidence": {
+    "probe/probe.c": "aece3d04a1a2f8be9b949003b831b3c3b195e4154e3f1cdaab3f4ae979b3c5e4",
+    "probe/CMakeLists.txt": "e4bf89d3e2ba5892f77167c8777a78224420e2a548a0ba841f67367eea425995",
+    "probe-build/Release/menu_audit_probe.exe": "b9ac3589c2c014c3ac42b84f31552fe10d5afd304297add2015b4b2b2cf8d7d9",
+    "probe-result.json": "0b78cf1ccf1c03722e9dde524dfbadae888274adde32677231bb0e8caeefcd82",
+    "menu-footer-captures.png": "bb6ecbf3118e44109ad90d4cf8aeb5a135015a6cb2026b6b2ec5e2b4cd1a31a6",
+    "ctest.log": "ae18733667a78b7f74f7e58d906efaa6250dcbbd1cdeaff79e5f13ae31d24f65",
+    "source-inventory.json": "47cc6e001be6b51eb27241fd79f3dc749d967fbbf1e1cab45ba0f4b50082abef"
+  },
+  "report_sha256": "1819cfb6ad0e1966edcde4d9f90f76e342912cf1252e4b7636d2a37032feb8a1"
+}

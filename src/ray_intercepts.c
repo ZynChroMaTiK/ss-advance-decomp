@@ -32,7 +32,7 @@ int ssa_ray_walls_free(SsaRayWallCollector *c) {
 }
 int ssa_ray_walls_begin(SsaRayWallCollector *c) {
     if (!valid(c) || c->updating) return -1;
-    memset(c->visited,0,c->map->line_count); return 1;
+    memset(c->visited,0,c->map->line_count);c->tree_collected=0;return 1;
 }
 static int collect(SsaRayWallCollector *c,SsaRayTraversal *r,unsigned index) {
     const SsaMapAssets *m=c->map;
@@ -45,6 +45,11 @@ static int collect(SsaRayWallCollector *c,SsaRayTraversal *r,unsigned index) {
     c->visited[index]=1;
     if (u16(l)>=m->vertex_count || u16(l+2)>=m->vertex_count ||
         !(v1=record(m,m->vertices,u16(l),4)) || !(v2=record(m,m->vertices,u16(l+2),4))) return -1;
+    if(r->wide_coordinates){
+        fraction=ssa_ray_wide_fraction(r,(int64_t)s16(v1)*65536,(int64_t)s16(v1+2)*65536,
+            (int64_t)(s16(v2)-s16(v1))*65536,(int64_t)(s16(v2+2)-s16(v1+2))*65536);
+        goto append;
+    }
     if (t.dx>0x100000 || t.dy>0x100000 || t.dx<-0x100000 || t.dy<-0x100000) {
         a=ssa_trace_side((int32_t)s16(v1)*65536,(int32_t)s16(v1+2)*65536,&t);
         b=ssa_trace_side((int32_t)s16(v2)*65536,(int32_t)s16(v2+2)*65536,&t);
@@ -56,6 +61,7 @@ static int collect(SsaRayWallCollector *c,SsaRayTraversal *r,unsigned index) {
     wall.x=(int32_t)s16(v1)*65536; wall.y=(int32_t)s16(v1+2)*65536;
     wall.dx=(int32_t)s16(l+4)*65536; wall.dy=(int32_t)s16(l+6)*65536;
     fraction=ssa_trace_intercept(&t,&wall);
+append:
     if ((uint32_t)fraction<=65536) {
         if (r->count>=r->capacity) return -1;
         r->intercepts[r->count].fraction=fraction;
@@ -83,6 +89,13 @@ int ssa_ray_walls_cell(void *context,SsaRayTraversal *r,int32_t x,int32_t y) {
     if (width<=0 || height<=0 || (size_t)width*(unsigned)height>words-4) return -1;
     if (x<0 || y<0 || x>=width || y>=height) return 1;
     c->updating=1;
+    if(c->map->block_offsets){unsigned k;
+        /* The admitted source blocklists contain every line. Collect that set
+         * once, preserving original fixed-point intercepts and tie order; do
+         * not rescan thousands of already-visited walls for every ray cell. */
+        if(!c->tree_collected){c->tree_collected=1;
+            for(k=0;k<c->map->line_count;++k){result=collect(c,r,k);if(result!=1)break;}}
+        c->updating=0;return result;}
     cursor=(size_t)u16(blocks+2*(4+(size_t)y*(unsigned)width+(unsigned)x))+1;
     for (;;) {
         uint16_t index;

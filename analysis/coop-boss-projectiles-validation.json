@@ -1,0 +1,131 @@
+{
+  "result": "pass",
+  "date": "2026-11-22",
+  "status": "entry17 partial: boss projectile components only;17/18 delivered",
+  "native": "PASS co-op boss projectiles: 44 observer cases, 21120 single-player component steps, 2244 child observations, 44 damage ticks, 88 source lifetime cases, 308 guards, 88 boss immunity cases, 6 full pools",
+  "observer_cases": 44,
+  "component_steps": 21120,
+  "child_observations": 2244,
+  "damage_ticks": 44,
+  "source_lifetime_cases": 88,
+  "guards": 308,
+  "boss_immunity_cases": 88,
+  "full_pool_cases": 6,
+  "friendly_fire_policies": [
+    false,
+    true
+  ],
+  "profiles": [
+    "BSP",
+    "convex",
+    "wide convex"
+  ],
+  "players": [
+    2,
+    4,
+    16
+  ],
+  "boss_types": [
+    "D7",
+    "D8"
+  ],
+  "projectile_types": [
+    "6A"
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "windows_original_regressions": {
+    "ssa_native_boss_check": {
+      "result": "pass",
+      "assertions": 97763,
+      "maps": 16,
+      "boss_types": 2,
+      "controller_frames": 30688,
+      "projectiles": 160,
+      "script_queues": 32,
+      "death_cycles": 32,
+      "events": 832,
+      "reentry_guards": 832,
+      "effect_failures": 32,
+      "native_map_frames": 2400,
+      "native_boss_hud_frames": 2304
+    },
+    "ssa_native_boss_projectile_check": {
+      "result": "pass",
+      "checks": 415,
+      "boss_types": 2,
+      "self_blast_cases": 2,
+      "children": 4
+    }
+  },
+  "source_sha256": {
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_weapons.c": "bd54e72345033d8d3c9fb1dc09660d6950e2ac3265766282c945d9ae73f2e841",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "src/weapon_runtime.c": "2c96c964c34b49c77a4be8baa71c80b1669bb399f000499418075dd5e4d3d1c6",
+    "include/ssa/weapon_runtime.h": "3899662c0f8ee3d41ae83a30c72631f2c86d959cf63a0895f9c341ced777745c",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "tests/test_coop_ranged.c": "432e8d9b701b8108476c192b43be28b635e184077e36e51f5fdee0febda59cbf",
+    "tests/test_coop_selection.c": "8c6c4324f42011381d65ac023e37653acdd758f950bda657298dafe7d6ab4c03",
+    "scripts/test-coop-ranged.py": "5f0e48c3b2fe1f0c400750209ec83a8018ab6b38092b6d1aefce2358718a5cd0",
+    "src/coop_projectiles.c": "e4bb2830def595c51b07790a390375aa09b5b64b9e6236d88dcdfe8bfc665aed",
+    "src/coop_pickups.c": "dbcb3102a65403e4936eeef9fae1bb48a0b3ecf0b1645495fa6fd921b69b68b8",
+    "src/coop_cd.c": "c45afec9ff5506f7f9b50c4e730cd6235624becad2d1900fce2212df905b1ea0",
+    "src/native_custom.inc": "e55469516a12be6309ab644de1a54db38d24792574d5e825d5b9a4bf89c1b484",
+    "tests/test_projectile_runtime.py": "fc6e3f46fa790a6528af2cb52e8021d9b9fbaf321485bc6e214954ff37a0ee2e",
+    "tests/test_projectile_runtime.c": "fc8c4cfbb2783476793718fc7bf272ffc234e9a3241cd5536eca7b6da558c55a",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16",
+    "tests/test_coop_rockets.c": "9516fb50ac4ec64e3e40bcc3a2caf270f7535b145c015f6f1308667b71910a08",
+    "src/combat_runtime.c": "8b907a9676a5e79f21f6285d79ee65b9a3a4d572f1f4938c4033a71c2125dbc1",
+    "include/ssa/combat_runtime.h": "c70909e5ae3e7ff00a3de9e6c87dc9755e0a54c322415dc47ff44980f62bc942",
+    "src/projectile_runtime.c": "cd8b7d3aaa456783429053dea2caa0cc4bb2f2597df3e9a318a2e292f39f4051",
+    "include/ssa/projectile_runtime.h": "64c4f571f3a675d8c5febb5f4d3fe35c8441b71b52eb8084f49e255addf17b2f",
+    "tests/test_coop_bomb.c": "d8d79ab435c39ce46f2fc15348662729032b861db5cbfb6a9a9671ccf431151d",
+    "tests/test_native_arena.c": "02217d34f6c5272c58bb27e1c931d0840ef04da88e1660b12fdb34844d06feb9",
+    "tests/test_special_weapons.c": "eddd80a05df4913d490672e70851a2092e29b5362f7bf988c3024c9fd3dc5660",
+    "src/projectile_extended.c": "72274a27f3aa0133d067bd033a471cf96e70271e1ad20d9242fef4ecdeb1456c",
+    "src/weapon_controller.c": "296aaba893af0569b1e9a97b5a93cb877074745aba375d7fac442a4b407f345f",
+    "src/actor_animation.c": "d203b4aff9c4af1b600ba33a08a0c19f93304af59802eca6d66bf7530bccd8cd",
+    "src/enemy_navigation.c": "17bf572559cca4bca77453c5a05362b58f34a369af9d0b95ade6600a2c53a287",
+    "src/enemy_hostile_internal.h": "3b31e43d1541509b1a27f550aa73ff75b29386468dc0136a20cc78226596e117",
+    "src/entity_runtime.c": "95027d482c0e645909bb6c6bdcf200826106deb3c622c6ccbb0f368b4d952adb",
+    "src/coop_melee.c": "b453529e96f1da7963aaf79cb66434f8d7170d8184074602c69ccdc439bc46ff",
+    "src/enemy_ranged.c": "4eda98cd657bccbb6f39aa31eb8005583f200d333009ca48cd8085a427ccfe57",
+    "src/enemy_control.c": "b09224c777d2ea269564c015baa7945b2261b472c787e63b547799fa86997770",
+    "src/projectile_controller.c": "81ccd22accc72e23f8b8f228d4c6a87ace07d6c2e86585034b988f518653376d",
+    "src/projectile_motion.c": "73f3e6d3f48d4fd4261b11a6ab639e1719777969241eb3d34418e19676519a8f",
+    "src/enemy_contact_internal.h": "d03541d02b5439adda5f6f7f2fca246792d34418f86b688800c832c549af503a",
+    "src/enemy_control_runtime.c": "c5d4e44ad12f81e7212a5fcaba514606129a0ed7fbc4bfdc56b62434077c519f",
+    "src/enemy_cd_runtime.c": "fa53ff751766630401a067d74ac70d0238aeaf23ccb4f3f5c7b879f436ab402a",
+    "src/actor_animation_runtime.c": "aa80c43a24e7e213388a1d130ba5dabc2d710e4f77b6076fea4a629bcb1e9216",
+    "src/projectile_effect.c": "a46fea096eb8566b096e6fb485c886b2fc1070d3c09dd4e3616ee8e68deb0068",
+    "tests/test_prion_targeting.c": "8951e787c0f3c035692a7e774506dccf0d67a5e939ae54a96d264ef621aec690",
+    "tests/test_coop_hitscan.c": "41d48e3543f57bef547159f331407586b9cd11fc554412f66e4ed371009fc0ef",
+    "tests/test_coop_cannon.c": "119eab9731ffb80a98f3de6e211c606e386ec2a5f597111548969df900d131ae",
+    "tests/test_coop_boss_projectiles.c": "663b6394f05494c0d9bf5d78b095df80370c4b3646cd015b5b60b7f11ce7963d",
+    "scripts/test-coop-boss-projectiles.py": "095a67f3f3d2775f3eca2c5abb59c19f1262c38354cf13223cabba6a3a7ee598",
+    "src/enemy_boss.c": "6a9feb028fa5b0299c1ca04ce36f1a2d87165076dfacb5016385540b1a636a4f",
+    "src/combat_runtime_internal.h": "bf6af0658ec6bb99eea89a12428b1cc3c7ffa3c15f09ce2f59bd2e935a9baab9",
+    "tests/test_enemy_boss_runtime.c": "a46bfe450c2715111336f06a77d776c2cc6948ee83077bc14b502a06a9316fd3",
+    "tests/test_boss_projectiles.c": "03a6e275787a7805ad0e6c4256674e9337f09fbb7a4f5ed59dd91db5883f5498"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_boss_projectiles_check.exe": "4da8e3fda3e7818f2a3fbfd413e318108c2086a560f7d485a6b92a9a446cb722",
+    "build\\native-windows\\Release\\ssa_native_boss_check.exe": "7bcdb195e6920f4ea5ea57cfeafff1a329c90de679db0d30e2d9c221799e5e8a",
+    "build\\native-windows\\Release\\ssa_native_boss_projectile_check.exe": "d532b227e2bbfef6a9bc5871c4889305bf21aca16c4733047296102ae0be6c52",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Component composition, not accepted co-op traversal. Genuine original boss launch stops before summoning. Independent single-player projectile execution and animation; no full campaign scheduler comparison. Lifetime fixtures park shots, set split/expiry clocks, explicitly release shooter/parent and reuse shooter slot through a genuinely fired player rocket. Capacity fixtures fill the native pool with directly created boss shots and test skipped children/released capacity. No boss wave policy, full boss lifecycle, network or playable campaign claim.",
+  "regression_evidence_sha256": {
+    "analysis\\coop-ranged-validation.json": "35ef644db54447c6529f43752ee92a281b1f55f352fcdd5f952a715399e3e55f",
+    "analysis\\native-projectile-runtime-validation.json": "bc9a1c9b71b5da1f1166da398f76d67a5ad3ea32110f9954df16511a12c52a62"
+  }
+}

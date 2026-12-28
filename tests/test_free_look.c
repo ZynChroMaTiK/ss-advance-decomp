@@ -1,7 +1,9 @@
 #include "ssa/native_game.h"
 #include "ssa/pc_renderer.h"
+#include "ssa/pc_scene.h"
 #include <float.h>
 #include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -83,7 +85,7 @@ static void bmp(const SsaPcRenderer *r,const char *path)
 static void verify_flat_sky(SsaPcRenderer *r,SsaNativeGame *g)
 {
  SsaNativeGame *saved=malloc(sizeof(*saved));size_t n=(size_t)r->width*r->height,p;
- uint32_t *mask=malloc(n*sizeof(*mask));uint8_t *floors=malloc(g->map.sector_count);unsigned i,x,y,visible=0;
+ uint32_t *mask=malloc(n*sizeof(*mask));uint8_t *floors=malloc(g->map.sector_count);unsigned i,x,y,visible=0,extended;
  static const int pitches[]={0,4096,-4096,14564,-14564,1,-1,4096,0};
  CHECK(saved && mask && floors);*saved=*g;
  /* Expose the lower background too: ordinary map floors otherwise hide its
@@ -91,28 +93,36 @@ static void verify_flat_sky(SsaPcRenderer *r,SsaNativeGame *g)
  for(i=0;i<g->map.sector_count;++i){uint8_t *s=g->map.data+g->map.sectors+(size_t)i*20;
   floors[i]=s[10];s[10]=0;}
  for(i=0;i<256;++i)g->palette_effect.colors[i]=(uint16_t)i;
- for(i=0;i<sizeof(pitches)/sizeof(*pitches);++i){unsigned axis;int32_t sine,cosine;
+ for(extended=0;extended<2;++extended)for(i=0;i<sizeof(pitches)/sizeof(*pitches);++i){unsigned axis;int32_t sine,cosine;
   double offset;uint64_t builds=r->sky_builds,geometry=r->geometry_builds;
   g->render_pitch=pitches[i];g->pc_camera.heading=(uint16_t)(517+i*7901);
+  g->sky.upper_enabled[0]=extended;
   ssa_sincos(&g->math,(uint16_t)pitches[i],&sine,&cosine);
   offset=(double)sine/cosine*r->height*(0x55b05a/65536.0)/80;
   /* Two solid skies identify visible background through the real geometry
    * and HUD. Test stripes only there, without assuming which map pixels show sky. */
+  memset(g->sky.upper[0],0,sizeof(g->sky.upper[0]));
   memset(g->sky.pixels[0],0,sizeof(g->sky.pixels[0]));CHECK(ssa_pc_renderer_draw(r,g)==1);
   memcpy(mask,r->pixels,n*sizeof(*mask));memset(g->sky.pixels[0],255,sizeof(g->sky.pixels[0]));
+  memset(g->sky.upper[0],255,sizeof(g->sky.upper[0]));
   CHECK(ssa_pc_renderer_draw(r,g)==1);
   for(p=0;p<n;++p){mask[p]=(unsigned)(mask[p]!=r->pixels[p]);visible+=mask[p];}
   for(axis=0;axis<2;++axis){
    for(y=0;y<120;++y)for(x=0;x<768;++x)g->sky.pixels[0][y*768+x]=(uint8_t)(1+(axis?x%127:y));
+   for(y=0;y<60;++y)for(x=0;x<768;++x)g->sky.upper[0][y*768+x]=(uint8_t)(1+(axis?x%127:y+120));
    CHECK(ssa_pc_renderer_draw(r,g)==1);
    for(y=0;y<(axis?r->width:r->height);++y){uint32_t first=UINT_MAX;
     for(x=0;x<(axis?r->height:r->width);++x){size_t at=axis?(size_t)x*r->width+y:(size_t)y*r->width+x;
      if(!mask[at])continue;
-     if(!axis){unsigned top=r->height-r->height/4;double source_y=y-offset;
-      if(source_y<0){source_y=0;++sky_top_fill;}
+     if(!axis){unsigned top=r->height-r->height/4,expected;double source_y=y-offset;
+      if(source_y<0 && extended){int upper=(int)floor(source_y*60/top)+60;
+       expected=121+(unsigned)(upper<0?0:upper);
+       if(upper<0)++sky_top_fill;else ++sky_artwork;}
+      else {if(source_y<0){source_y=0;++sky_top_fill;}
       else if(source_y>top-1){source_y=top-1;++sky_bottom_fill;}
       else ++sky_artwork;
-      CHECK(r->pixels[at]==color888(1+(unsigned)(source_y*60/top)));}
+      expected=1+(unsigned)(source_y*60/top);}
+      CHECK(r->pixels[at]==color888(expected));}
      if(first==UINT_MAX)first=r->pixels[at];else CHECK(r->pixels[at]==first);
      ++flat_sky_pixels;
     }}
@@ -124,6 +134,32 @@ static void verify_flat_sky(SsaPcRenderer *r,SsaNativeGame *g)
  CHECK(visible>1000);
  for(i=0;i<g->map.sector_count;++i)g->map.data[g->map.sectors+(size_t)i*20+10]=floors[i];
  *g=*saved;free(floors);free(mask);free(saved);
+}
+static void verify_original_sky(SsaNativeGame *g)
+{
+ SsaNativeGame *saved=malloc(sizeof(*saved));SsaPcRenderer *r=NULL;
+ uint8_t a[14400],b[14400],mask[14400],*floors=malloc(g->map.sector_count);
+ unsigned i,x,y,visible=0;
+ CHECK(saved && floors);*saved=*g;g->custom.architecture=1;
+ g->surface_decals_enabled=g->water_reflections=g->godrays_enabled=0;
+ g->render_pitch=0;
+ for(i=0;i<g->map.sector_count;++i){uint8_t *sector=g->map.data+g->map.sectors+i*20;floors[i]=sector[10];sector[10]=0;}
+ for(i=0;i<256;++i)g->palette_effect.colors[i]=(uint16_t)i;
+ memset(g->sky.pixels[0],0,sizeof g->sky.pixels[0]);memset(g->sky.upper[0],0,sizeof g->sky.upper[0]);
+ CHECK(ssa_pc_scene_reference(&r,g,a)==1);
+ memset(g->sky.pixels[0],255,sizeof g->sky.pixels[0]);memset(g->sky.upper[0],255,sizeof g->sky.upper[0]);
+ CHECK(ssa_pc_scene_reference(&r,g,b)==1);
+ for(i=0;i<14400;++i)mask[i]=(uint8_t)(a[i]!=b[i]);
+ for(y=0;y<120;++y)memset(g->sky.pixels[0]+y*768,(int)y+1,768);
+ CHECK(ssa_pc_scene_reference(&r,g,a)==1);
+ for(y=0;y<120;++y)for(x=0;x<120;++x)if(mask[y*120+x]){
+  CHECK(a[y*120+x]==1+(y<60?y:59));++visible;}
+ CHECK(visible>100);
+ /* Upper artwork and native FOV cannot alter the Original backdrop. */
+ memset(g->sky.upper[0],83,sizeof g->sky.upper[0]);g->fov_offset=60;
+ CHECK(ssa_pc_scene_reference(&r,g,b)==1 && !memcmp(a,b,sizeof a));
+ for(i=0;i<g->map.sector_count;++i)g->map.data[g->map.sectors+i*20+10]=floors[i];
+ *g=*saved;ssa_pc_renderer_free(r);free(r);free(floors);free(saved);
 }
 int main(int argc,char **argv)
 {
@@ -140,7 +176,7 @@ int main(int argc,char **argv)
  ssa_pc_input_focus(&input,1);ssa_pc_input_relative(&input,0,20);ssa_pc_input_enable(&input,0);CHECK(ssa_pc_input_sample(&input,&sample)==1 && !sample.pitch_delta);
  CHECK(ssa_native_game_init(g,rom,0x800000,0)==1);CHECK(ssa_native_game_step(g)==1);
  CHECK(ssa_pc_renderer_resize(&r,640,480)==1);
- verify_flat_sky(&r,g);
+ verify_flat_sky(&r,g);verify_original_sky(g);
  CHECK(ssa_pc_renderer_resize(&r,127,73)==1);verify_flat_sky(&r,g);
  CHECK(sky_top_fill>1000 && sky_bottom_fill>1000 && sky_artwork>1000);
  CHECK(ssa_pc_renderer_resize(&r,640,480)==1);
@@ -148,6 +184,14 @@ int main(int argc,char **argv)
   g->render_pitch=pitches[i];g->pc_camera.heading=(uint16_t)(j*16384+517);
   verify_depth(&r,g);*copy=*g;CHECK(ssa_pc_renderer_draw(&r,g)==1);CHECK(!memcmp(g,copy,sizeof(*g)));
  }
+#ifdef SSA_SKY_ONLY
+ /* Focused sky target excludes historical input/cadence assumptions below. */
+ g->render_pitch=4096;g->pc_camera.heading=0;CHECK(ssa_pc_renderer_draw(&r,g)==1);
+ if(argc>2)bmp(&r,argv[2]);
+ printf("{\"result\":\"pass\",\"checks\":%u,\"sky_pixels\":%u,\"top_fill\":%u,\"bottom_fill\":%u,\"artwork\":%u,\"depth_comparisons\":%u}\n",
+     checks,flat_sky_pixels,sky_top_fill,sky_bottom_fill,sky_artwork,depth_checks);
+ ssa_pc_renderer_free(&r);ssa_native_game_free(g);free(g);free(copy);free(rom);return 0;
+#endif
  /* Normal event path, clamp, focus gating, H and a jump. */
  g->player.pitch=0;ssa_pc_input_runtime_focus(&g->input_runtime,1);ssa_pc_input_runtime_enable(&g->input_runtime,1);
  ssa_pc_input_runtime_relative(&g->input_runtime,0,-85);CHECK(ssa_native_game_step(g)==1);

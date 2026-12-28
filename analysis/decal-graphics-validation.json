@@ -1,0 +1,14 @@
+{
+  "result": "pass",
+  "sheets": 9,
+  "rejectedPackages": 10,
+  "undefinedSourceInkRejected": true,
+  "bundledDefaultsMatchNative": true,
+  "native": "PASS original graphics: 224 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+  "stainTiles": 15,
+  "sharedFloorCeiling": true,
+  "legacySourceAliasPrecedence": true,
+  "legacySourceConvertedWithoutModification": true,
+  "legacyEdgeDepthConverted": true,
+  "legacyNative": "PASS original graphics: 3145900 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+}

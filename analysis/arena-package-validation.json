@@ -1,0 +1,68 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry16 partial: single-arena runtime packages and explicit Host/Join delivered",
+  "source_tests": 6,
+  "admission": "PASS arena runtime: owned bytes, cancellation, ROM/capability/payload validation, repack identity, release separation, 360-tick agreement, Original/Software; 12 malformed packages",
+  "malformed_packages": 12,
+  "menus": "Arena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nPASS hidden custom-arena Host/Join/cancel/rejoin; fixed map UI; capacity rejection; two 180-tick matches; immutable map ownership; no browser/profile/live reload",
+  "sessions": [
+    {
+      "name": "two-peers",
+      "players": 2,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "four-peers",
+      "players": 4,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "release-mismatch",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "preview-mismatch",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ]
+    }
+  ],
+  "frontend_rejections": [
+    "singleplayer",
+    "original-level",
+    "original-arena",
+    "browser",
+    "capacity",
+    "bad-package"
+  ],
+  "folder_gro_exports_identical": true,
+  "source_preserved": true,
+  "no_saves": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_arena_package_check.exe": "6f19261fafdbd31d3f0008edcda956a4d78ecd3408c36750c06a5805bd5b5a4e",
+    "build\\native-windows\\Release\\ssa_custom_arena_win32_check.exe": "a37e7a6dbcab905c5432aee8ed0e03caed41a84df42448d0ec6f7b81078d7d68"
+  },
+  "limitations": "Single selected arena per flat v2 package; no linked or original replacement banks, arena live reload, browser discovery, co-op or showcase. Package identity includes manifest/release; raw previews require other raw-preview peers."
+}

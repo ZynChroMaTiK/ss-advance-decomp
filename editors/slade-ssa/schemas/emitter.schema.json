@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA editor draft: emitter",
+  "description": "Authoring shape only; engine support and nested semantics are not certified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "sound",
+    "radius",
+    "loop",
+    "activation"
+  ],
+  "properties": {
+    "sound": {
+      "type": "string"
+    },
+    "radius": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32000
+    },
+    "loop": {
+      "type": "boolean"
+    },
+    "activation": {
+      "enum": [
+        "level-start",
+        "event"
+      ]
+    },
+    "format": {
+      "const": "ssa.emitter"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9_/-]+$"
+    },
+    "editor": {
+      "type": "object"
+    }
+  }
+}

@@ -22,6 +22,10 @@ typedef struct SsaEnemyControlRuntime {
     unsigned updating;
     unsigned crowd_slide; /* PC policy shared by CE..D8 walking controllers. */
     unsigned converted_combat; /* PC: converted-attacker contact and selected shot targeting. */
+    /* Optional bounded authored-map summon service; absent uses original ROM VM.
+     * Called under combat/spawn locks; only arms an existing encounter group. */
+    int (*boss_script)(void *,unsigned slot,unsigned script);
+    void *boss_context;
     SsaEnemyCrowd crowd[100];
 } SsaEnemyControlRuntime;
 typedef struct SsaEnemyControlRuntimeOps {

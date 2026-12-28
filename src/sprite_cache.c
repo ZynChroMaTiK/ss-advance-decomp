@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/sprite_cache.h"
 #include <string.h>
 #include <limits.h>
@@ -10,7 +11,7 @@ static int ready(const SsaSpriteCache *c)
 static int objects_valid(const SsaSpriteDispatch *d,const SsaSpriteAssets *a,unsigned local)
 {
     unsigned i;
-    if(!d || d->updating || !a || a->loaded!=1 || local>3 || d->active_count>84)return 0;
+    if(!d || d->updating || !a || a->loaded!=1 || local>=SSA_MAX_PLAYERS || d->active_count>84)return 0;
     for(i=0;i<d->active_count;++i)
         if(d->active[i]>=84 || !d->objects[d->active[i]])return 0;
     return 1;

@@ -55,6 +55,17 @@ int ssa_ray_trace(SsaRayTraversal *s,int32_t ox,int32_t oy,int32_t x,int32_t y,
     int result=1;
     if (!valid(s) || !collect || !predicate) return -1;
     s->updating=1; s->count=0;
+    if(s->wide_coordinates){
+        s->ray.x=x;s->ray.y=y;s->ray.dx=sub(ex,x);s->ray.dy=sub(ey,y);
+        s->wide_dx=(int64_t)ex-x;s->wide_dy=(int64_t)ey-y;
+        /* Weapon callers construct bounded displacements, so an endpoint may
+         * cross signed16.16's edge before the boundary wall is encountered. */
+        if(s->wide_coordinates==2){s->wide_dx=s->ray.dx;s->wide_dy=s->ray.dy;}
+        result=collect(context,s,0,0);
+        if(result==1 && s->count<=s->capacity)result=traverse(s,65536,predicate,context);
+        else if(result!=0)result=-1;
+        goto done;
+    }
     if (!((uint32_t)sub(x,ox)&0x7fffff)) x=add(x,65536);
     if (!((uint32_t)sub(y,oy)&0x7fffff)) y=add(y,65536);
     s->ray.x=x; s->ray.y=y; s->ray.dx=sub(ex,x); s->ray.dy=sub(ey,y);

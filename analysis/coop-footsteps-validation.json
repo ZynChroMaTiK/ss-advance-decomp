@@ -1,0 +1,52 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: private original player footsteps; 17 of18 delivered",
+  "native": "PASS co-op footsteps: 44 observer/map cases, 10560 unchanged traversal/PCM comparisons, 220 cancellations; 976 left/3056 right cues, 1104 airborne/1528 blocked candidates suppressed; 2/4/16 players, XM/authored mixing, pause/rejection and Original/Software/Vulkan",
+  "observer_cases": 44,
+  "traversal_pcm_comparisons": 10560,
+  "cancellations": 220,
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "sample_rates": [
+    8000,
+    44100,
+    48000
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "src/coop_music.inc": "13d6fb61691df3e2fa7c2795a91747f6c2af4cf8822bb5b65883c2ae7b9b3521",
+    "src/coop_sounds.inc": "9f068fd69dbc0f761b6f652cb1c2571baf0fd697108c3207e5de9b56b3c8bf9c",
+    "src/coop_footsteps.inc": "3ec517b3860145aa4f0c9ee204e9adb343ff56e97168961a626a5b06caaac8d1",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/physics.c": "b8edd39792964a9cc70214dc9d3728e838ed649a99bde1608e54007e2b636e98",
+    "src/player_runtime.c": "a57256115cfd34018ec6842c34e327ca2082a30857e2ca1d3b00aad943a377e8",
+    "src/native_game.c": "9a2da2c46296d16b29037f4041aa7494f8760ef1458608490558c86c4b6fe851",
+    "src/native_audio.inc": "a1a43611bc4eb07ce9283854507c736bc6458f8f08e544320d4fe22f08799a86",
+    "src/audio.c": "020f3e1a17bb76e683af25e8bc56ef149abb4b2d204e03b5a6a6a68ff810f599",
+    "platform/win32/game_campaign_sounds.inc": "d9dcd43fd199257a15e93dd0807ce2e2d8a9fb629d9cfec156a0c4a134308452",
+    "tests/test_coop_music.c": "f81a11407b392e6162bcb61cee89c3b781f12772754049d27dd792783f134788",
+    "tests/coop_audio_oracle.inc": "2d8a11d33763b844cb85fc350e6d2bedfcdd6c41873bc428dd2631cd266ab518",
+    "tests/test_coop_sounds.c": "03efa008f3df330c3e34f5824cfa679f13e3ae5988648ff330c027dd1fc260b2",
+    "tests/test_coop_footsteps.c": "27254935579696521408ead3a2ece44591cf7a0724c92d41745bf3173e301133",
+    "scripts/test-coop-footsteps.py": "f4df3dd9b1bd3576c7fe64d10dfb52b7fe9e7d6918ab99bbde07ca1a89b180fa"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_footsteps_check.exe": "848c0fd258d5c3da960bcb47cd368d6fffb83e4636101dc3629ff8981c9ab88b",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Private original ROM footstep cues only; no original replacement bank layering or other native SFX/device/worker/network/launch. PCM compared against existing camera routine, PC grounded filter and mixer; quiet traversal is an independent world. Controlled placements, no uninterrupted playthrough/listening test. Full Linux sanitizer remains blocked by existing portability errors."
+}

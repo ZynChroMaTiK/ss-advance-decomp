@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA static campaign content lock v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "version", "linker", "baseRomSha1", "campaign", "resolvedCampaign", "order", "overrides", "packages", "compiled"],
+  "properties": {
+    "format": {"const": "ssa.content-lock"}, "version": {"type": "integer", "const": 1}, "linker": {"const": "static-campaign-v1"},
+    "baseRomSha1": {"const": "4ff48d8c18b70a5184758f1917343ae85a70858e"},
+    "campaign": {"type": "string"}, "resolvedCampaign": {"type": "string"},
+    "order": {"type": "array", "minItems": 1, "maxItems": 16, "uniqueItems": true, "items": {"type": "string"}},
+    "overrides": {"type": "object", "additionalProperties": {"type": "string"}},
+    "packages": {"type": "array", "minItems": 1, "maxItems": 16, "items": {
+      "type": "object", "additionalProperties": false, "required": ["id", "release", "files"],
+      "properties": {"id": {"type": "string"}, "release": {"type": "string"}, "files": {"$ref": "#/$defs/hashes"}}
+    }},
+    "compiled": {"$ref": "#/$defs/hashes"}
+  },
+  "$defs": {"hashes": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}
+}

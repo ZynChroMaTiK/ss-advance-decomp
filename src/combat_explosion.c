@@ -16,12 +16,13 @@ static uint32_t attenuation(uint32_t squared, uint32_t radius, uint32_t damage) 
     if (product < 0 && product % 65536) --shifted;
     return damage - ((uint32_t)shifted >> 16);
 }
-int ssa_combat_explode(SsaCombatExplosion *explosion, const SsaMapAssets *map,
+static int explode(SsaCombatExplosion *explosion, const SsaMapAssets *map,
                        SsaEntity *source, SsaEntity *const *ordered, size_t count,
                        uint8_t game_mode, uint32_t radius_squared,
                        uint32_t damage, int include_players,
-                       const SsaCombatExplosionOps *ops) {
+                       const SsaCombatExplosionOps *ops,unsigned independent) {
     size_t i;
+    uint32_t initial_damage=damage;
     int result = -1;
     if (!explosion || explosion->updating || !source || count > 100 ||
         (count && (!ordered || !ops || !ops->damage))) return -1;
@@ -29,6 +30,7 @@ int ssa_combat_explode(SsaCombatExplosion *explosion, const SsaMapAssets *map,
     explosion->updating = 1;
     for (i = 0; i < count; ++i) {
         SsaEntity *target = ordered[i];
+        if(independent)damage=initial_damage;
         uint32_t applied = damage;
         uint16_t flags;
         if (target == source) continue;
@@ -48,6 +50,10 @@ int ssa_combat_explode(SsaCombatExplosion *explosion, const SsaMapAssets *map,
             x = whole_difference(target->body.x, source->body.x);
             y = whole_difference(target->body.y, source->body.y);
             squared = (uint32_t)(x * x) + (uint32_t)(y * y);
+            if(map && map->wide_coordinates){
+                int64_t dx=((int64_t)target->body.x-source->body.x)/65536,dy=((int64_t)target->body.y-source->body.y)/65536;
+                uint64_t d=(uint64_t)(dx*dx+dy*dy);if(d>=radius_squared)continue;squared=(uint32_t)d;
+            }
             if (squared >= radius_squared) continue;
             applied = attenuation(squared, radius_squared, damage);
         }
@@ -57,4 +63,14 @@ int ssa_combat_explode(SsaCombatExplosion *explosion, const SsaMapAssets *map,
 done:
     explosion->updating = 0;
     return result;
+}
+int ssa_combat_explode(SsaCombatExplosion *explosion,const SsaMapAssets *map,
+    SsaEntity *source,SsaEntity *const *ordered,size_t count,uint8_t mode,
+    uint32_t radius,uint32_t damage,int players,const SsaCombatExplosionOps *ops){
+    return explode(explosion,map,source,ordered,count,mode,radius,damage,players,ops,0);
+}
+int ssa_combat_explode_coop(SsaCombatExplosion *explosion,const SsaMapAssets *map,
+    SsaEntity *source,SsaEntity *const *ordered,size_t count,
+    uint32_t radius,uint32_t damage,int players,const SsaCombatExplosionOps *ops){
+    return explode(explosion,map,source,ordered,count,1,radius,damage,players,ops,1);
 }

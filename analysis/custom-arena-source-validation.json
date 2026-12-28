@@ -1,0 +1,58 @@
+{
+  "result": "pass",
+  "status": "entry16 partial: explicit folder/GRO arena source launch delivered",
+  "source_tests": 9,
+  "menus": "Arena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nPASS hidden custom-arena Host/Join/cancel/rejoin; fixed map UI; capacity rejection; two 180-tick matches; immutable map ownership; no browser/profile/live reload",
+  "separate_process_sessions": [
+    {
+      "name": "folder-and-gro",
+      "players": 2,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0
+      ],
+      "protected_live_generations": 1
+    },
+    {
+      "name": "warm-mixed-four",
+      "players": 4,
+      "matching": true,
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "protected_live_generations": 1
+    },
+    {
+      "name": "changed-schedule",
+      "players": 2,
+      "matching": false,
+      "exit_codes": [
+        1,
+        1
+      ],
+      "protected_live_generations": 0
+    }
+  ],
+  "rejections": [
+    "no-id",
+    "id-without-source",
+    "mixed-preview",
+    "mixed-mod",
+    "wrong-map",
+    "invalid-source",
+    "forged-cache"
+  ],
+  "backend_files": 52,
+  "backend_distributions_identical": true,
+  "source_files_preserved": true,
+  "no_save_files": true,
+  "executable_sha256": {
+    "ssa_native_game.exe": "777f2a63845b601f0706315d6e1f1683b5a937e5b841abdd23410a98840ba3f9",
+    "ssa_custom_arena_win32_check.exe": "616b21455e356afbe190b93254cfefb58fd880c868810f10343af3199fb13ce2"
+  },
+  "limitations": "Local UDP only. Explicit map selection, no linked profiles/replacement stacks, arena runtime package registration, browser arena discovery, co-op or SLADE Compile/Play Arena controls."
+}

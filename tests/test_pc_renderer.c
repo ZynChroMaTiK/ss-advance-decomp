@@ -20,13 +20,18 @@ static void background_fov(SsaNativeGame *g)
  static const int pitches[]={0,4096,-2048};int pitch=g->render_pitch;
  unsigned fov=g->fov_offset,heading=g->pc_camera.heading,size,mode,offset;
  unsigned family=ssa_texture_assets_family(g->level),other=1;size_t sky_bytes=sizeof(g->sky.pixels[0]),s;
- uint8_t *art=malloc(sky_bytes),*marker=malloc(sky_bytes);CHECK(art && marker);
+ size_t upper_bytes=sizeof(g->sky.upper[0]);
+ uint8_t *upper=malloc(upper_bytes),*upper_marker=malloc(upper_bytes);
+ uint8_t *art=malloc(sky_bytes),*marker=malloc(sky_bytes);CHECK(art && marker && upper && upper_marker);
  memcpy(art,g->sky.pixels[family],sky_bytes);
+ memcpy(upper,g->sky.upper[family],upper_bytes);
  while(other<256 && (g->palette_effect.colors[other]&0x7fff)==(g->palette_effect.colors[0]&0x7fff))++other;
  CHECK(other<256);
  /* An altered sky pass identifies background pixels even when pitched sky
   * polygons write finite depth. Every changed texel has a different RGB color. */
  for(s=0;s<sky_bytes;++s)marker[s]=(uint8_t)((g->palette_effect.colors[art[s]]&0x7fff)==
+     (g->palette_effect.colors[0]&0x7fff)?other:0);
+ for(s=0;s<upper_bytes;++s)upper_marker[s]=(uint8_t)((g->palette_effect.colors[upper[s]]&0x7fff)==
      (g->palette_effect.colors[0]&0x7fff)?other:0);
  for(size=0;size<2;++size){size_t n=(size_t)sizes[size][0]*sizes[size][1],p;
   uint32_t *pixels=malloc(n*sizeof(*pixels)),*current=malloc(n*sizeof(*current));
@@ -34,22 +39,26 @@ static void background_fov(SsaNativeGame *g)
   CHECK(ssa_pc_renderer_resize(&r,sizes[size][0],sizes[size][1])==1);
   for(mode=0;mode<3;++mode){g->render_pitch=pitches[mode];g->pc_camera.heading=(uint16_t)(heading+mode*4096);g->fov_offset=10;
    CHECK(ssa_pc_scene_draw(&r,g)==1);memcpy(pixels,r.pixels,n*sizeof(*pixels));
+   memcpy(g->sky.upper[family],upper_marker,upper_bytes);
    memcpy(g->sky.pixels[family],marker,sky_bytes);CHECK(ssa_pc_scene_draw(&r,g)==1);
    for(p=0;p<n;++p)mask[p]=(uint8_t)(pixels[p]!=r.pixels[p]);
    memcpy(g->sky.pixels[family],art,sky_bytes);
+   memcpy(g->sky.upper[family],upper,upper_bytes);
    for(offset=0;offset<=60;offset+=30){unsigned sky=0;g->fov_offset=offset;
     CHECK(ssa_pc_scene_draw(&r,g)==1);memcpy(current,r.pixels,n*sizeof(*current));
+    memcpy(g->sky.upper[family],upper_marker,upper_bytes);
     memcpy(g->sky.pixels[family],marker,sky_bytes);CHECK(ssa_pc_scene_draw(&r,g)==1);
     /* Geometry may reveal/cover different sky pixels. Every pixel still
      * visible as background in both projections must retain its artwork. */
     for(p=0;p<n;++p)if(mask[p] && current[p]!=r.pixels[p]){CHECK(pixels[p]==current[p]);++sky;}
     memcpy(g->sky.pixels[family],art,sky_bytes);
+    memcpy(g->sky.upper[family],upper,upper_bytes);
     CHECK(sky>100);
    }
   }
   free(mask);free(current);free(pixels);
  }
- free(marker);free(art);g->render_pitch=pitch;g->fov_offset=fov;g->pc_camera.heading=(uint16_t)heading;ssa_pc_renderer_free(&r);
+ free(upper_marker);free(upper);free(marker);free(art);g->render_pitch=pitch;g->fov_offset=fov;g->pc_camera.heading=(uint16_t)heading;ssa_pc_renderer_free(&r);
 }
 int main(int argc,char **argv){
  SsaNativeGame *g=calloc(1,sizeof(*g)),*copy=malloc(sizeof(*copy));SsaPcRenderer r={0};FILE *f;uint8_t *rom=malloc(0x800000);

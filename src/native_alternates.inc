@@ -3,11 +3,11 @@
  * phases while each hand's presentation retains the original animation rate. */
 static void weapon_bob_update(SsaNativeGame *g)
 {
-    const SsaBody *body=&g->players[0].entity.body;int32_t sine,cosine,amplitude=g->player.camera.bob_amplitude;
+    const SsaBody *body=&g->players[g->local_player].entity.body;int32_t sine,cosine,amplitude=g->player.camera.bob_amplitude;
     int64_t altitude=(int64_t)body->z-(int32_t)body->floor*65536;
     g->weapon_bob_x=g->weapon_bob_y=0;
-    if(!g->weapon_bobbing || g->player.pose.third_person || g->players[0].inventory.health<=0 ||
-       (g->players[0].motion.movement.flags&(8|SSA_PLAYER_CONTROL_LOCK)))return;
+    if(!g->weapon_bobbing || g->player.pose.third_person || g->players[g->local_player].inventory.health<=0 ||
+       (g->players[g->local_player].motion.movement.flags&(8|SSA_PLAYER_CONTROL_LOCK)))return;
     if(amplitude<0)amplitude=0;
     /* The original squared-speed amplitude reaches only half strength at
      * straight walking speed8. Normalize there, so vertical motion survives
@@ -27,10 +27,10 @@ static void weapon_bob_update(SsaNativeGame *g)
     if(altitude>0){if(altitude>64*65536)altitude=64*65536;
         g->weapon_bob_y+=(int32_t)(altitude/(16*256));}
 }
-static int alternate_hands_busy(const SsaNativeGame *g)
+static int alternate_hands_busy(const SsaAlternateWeapons *a)
 {
-    return (g->alternates.hands[0].animation==11 && !g->alternates.hands[0].done) ||
-           (g->alternates.hands[1].animation==11 && !g->alternates.hands[1].done);
+    return (a->hands[0].animation==11 && !a->hands[0].done) ||
+           (a->hands[1].animation==11 && !a->hands[1].done);
 }
 int ssa_native_game_alternate_weapons(SsaNativeGame *g,unsigned enabled,unsigned start_mode)
 {
@@ -53,16 +53,16 @@ int ssa_native_game_alternate_weapons(SsaNativeGame *g,unsigned enabled,unsigned
     g->weapon.fire_inhibited=g->weapon.discard_fire=g->weapon.double_colt=g->weapon.switch_blocked=0;
     g->weapon.colt_pair=0;if(!enabled)g->weapon.colt_pair_pending=0;
     if(enabled && start_mode==SSA_ALTERNATE_NEW_GAME){
-        SsaInventory *inventory=&g->players[0].inventory;
+        SsaInventory *inventory=&g->players[g->local_player].inventory;
         inventory->weapons|=2;
         if(ssa_inventory_add_ammo(inventory,&g->inventory_rules,2,g->inventory_rules.ammo_capacity[1]/2,1)<0)return -1;
         g->gameplay.weapon.current=g->gameplay.weapon.requested=2;
         g->gameplay.weapon.flags&=~0x3500u;
-        g->players[0].motion.movement.weapon_flags=g->gameplay.weapon.flags;
+        g->players[g->local_player].motion.movement.weapon_flags=g->gameplay.weapon.flags;
         g->alternates.weapon=2;
         if(ssa_weapon_animation_idle(&g->weapon.object,&g->gameplay.weapon)<0)return -1;
     }
-    if(enabled && start_mode==SSA_ALTERNATE_LOADOUT && g->level && (g->players[0].inventory.weapons&2)){
+    if(enabled && start_mode==SSA_ALTERNATE_LOADOUT && g->level && (g->players[g->local_player].inventory.weapons&2)){
         g->alternates.dual_colts=1;g->pickup.repeat_weapon=0;
         g->alternates.variant=g->gameplay.weapon.current==2;
         g->alternates.requested_variant=g->gameplay.weapon.requested==2;
@@ -71,120 +71,125 @@ int ssa_native_game_alternate_weapons(SsaNativeGame *g,unsigned enabled,unsigned
     }
     return 1;
 }
-static void alternate_before(SsaNativeGame *g)
+static void alternate_before_player(SsaNativeGame *g,unsigned player)
 {
-    SsaWeaponControl *w=&g->gameplay.weapon;int32_t target;
-    g->weapon.fire_inhibited=g->weapon.discard_fire=g->weapon.double_colt=g->weapon.switch_blocked=0;
-    g->weapon.colt_pair=g->alternates.enabled && w->requested==2 && g->alternates.requested_variant;
-    g->weapon.alternate_shotgun=g->alternates.enabled;
-    if(g->alternates.dual_colts && !(g->players[0].inventory.weapons&2) && !g->players[0].inventory.pending_count){
-        g->alternates.dual_colts=g->alternates.variant=g->alternates.requested_variant=0;
-        g->alternates.previous_variant=0;g->alternates.left_y=0xdc00;
-        g->pickup.repeat_weapon=g->alternates.enabled?2:0;
+    SsaAlternateWeapons *a=ssa_native_player_alternates(g,player);SsaWeaponRuntime *wr=ssa_native_player_weapon(g,player);
+    SsaPlayerGameplay *gp=ssa_native_player_gameplay(g,player);
+    SsaWeaponControl *w=&gp->weapon;int32_t target;
+    wr->fire_inhibited=wr->discard_fire=wr->double_colt=wr->switch_blocked=0;
+    wr->colt_pair=a->enabled && w->requested==2 && a->requested_variant;
+    wr->alternate_shotgun=a->enabled;
+    if(a->dual_colts && !(g->players[player].inventory.weapons&2) && !g->players[player].inventory.pending_count){
+        a->dual_colts=a->variant=a->requested_variant=0;
+        a->previous_variant=0;a->left_y=0xdc00;
+        if(!g->arena_mode && !g->coop_entry)g->pickup.repeat_weapon=a->enabled?2:0;
     }
-    if(!g->alternates.enabled || g->frame_game.flags&1)return;
-    g->alternates.clock+=(uint64_t)g->frame_game.ticks*20;
-    if(g->alternates.equip_dual && (g->players[0].inventory.weapons&2)){
-        (void)select_variant(g,2,1);g->alternates.equip_dual=0;
+    if(!a->enabled || g->frame_game.flags&1)return;
+    a->clock+=(uint64_t)g->frame_game.ticks*20;
+    if(a->equip_dual && (g->players[player].inventory.weapons&2)){
+        (void)select_variant_player(g,player,2,1);a->equip_dual=0;
     }
-    if(!g->players[0].inventory.health){
-        g->alternates.rounds[0]=g->alternates.rounds[1]=0;
-        g->alternates.reload_phase=0;g->alternates.next_shot=g->alternates.clock;
-        g->alternates.left_y=0xdc00;return;
+    if(!g->players[player].inventory.health){
+        a->rounds[0]=a->rounds[1]=0;
+        a->reload_phase=0;a->next_shot=a->clock;
+        a->left_y=0xdc00;return;
     }
     /* Keep the accelerated controller clock through a queued weapon change;
      * the runtime must suppress fresh shots even if selection updates there. */
-    g->weapon.double_colt=w->current==2 && g->alternates.variant && g->weapon.object.y==0x5000 && !(w->flags&0x2100);
+    wr->double_colt=w->current==2 && a->variant && wr->object.y==0x5000 && !(w->flags&0x2100);
     if(w->current==2){
-        unsigned manual=g->input_runtime.sample.enabled && g->input_runtime.sample.reload_pressed &&
-            !(g->players[0].motion.movement.flags&8) && g->weapon.object.y==0x5000 && !(w->flags&0x2100) &&
-            (g->alternates.rounds[0] || (g->alternates.variant && g->alternates.rounds[1]));
+        unsigned manual=((g->arena_mode || g->coop_entry)?g->arena_input[player].enabled:g->input_runtime.sample.enabled) &&
+            ((g->arena_mode || g->coop_entry)?g->arena_input[player].reload_pressed:g->input_runtime.sample.reload_pressed) &&
+            !(g->players[player].motion.movement.flags&8) && wr->object.y==0x5000 && !(w->flags&0x2100) &&
+            (a->rounds[0] || (a->variant && a->rounds[1]));
         /* Test the gun whose turn comes next, never the gun that just fired.
          * Also handle a partial magazine retained through a variant change. */
-        if(!g->alternates.reload_phase && w->requested==2 &&
-           g->alternates.variant==g->alternates.requested_variant &&
-           (manual || g->alternates.rounds[g->alternates.variant?g->alternates.next_left:0]>=6)){
-            g->alternates.reload_phase=1;g->alternates.reload_dual=g->alternates.variant;
+        if(!a->reload_phase && w->requested==2 &&
+           a->variant==a->requested_variant &&
+           (manual || a->rounds[a->variant?a->next_left:0]>=6)){
+            a->reload_phase=1;a->reload_dual=a->variant;
         }
-        if(g->alternates.reload_phase){
-            g->weapon.discard_fire=1; /* Includes the tick which completes reload. */
-            g->weapon.fire_inhibited=g->weapon.switch_blocked=1;
-            if(g->alternates.reload_phase==1){
-                if(!(w->flags&0x400) && !alternate_hands_busy(g)){
-                    g->alternates.reload_phase=2;
-                    g->alternates.reload_end=g->alternates.clock+1284;
-                    (void)sound(g,0x28); /* Original weapon-mechanism click, local/centered. */
+        if(a->reload_phase){
+            wr->discard_fire=1; /* Includes the tick which completes reload. */
+            wr->fire_inhibited=wr->switch_blocked=1;
+            if(a->reload_phase==1){
+                if(!(w->flags&0x400) && !alternate_hands_busy(a)){
+                    a->reload_phase=2;
+                    a->reload_end=a->clock+1284;
+                    (void)alternate_sound(g,player,0x28); /* Original mechanism click; remote arena sources are spatial. */
                 }
             }else{
                 /* Start the left0.33s after the right, preserving1.07s per
                  * hand while completing the pair in1.40s. reload_end always
                  * names the right hand's deadline, including during overlap. */
-                uint64_t end=g->alternates.reload_end+(g->alternates.reload_dual?396:0);
-                if(g->alternates.reload_phase==2 && g->alternates.reload_dual &&
-                   g->alternates.clock>=g->alternates.reload_end-888){
-                    g->alternates.reload_phase=3;
-                    (void)sound(g,0x28);
+                uint64_t end=a->reload_end+(a->reload_dual?396:0);
+                if(a->reload_phase==2 && a->reload_dual &&
+                   a->clock>=a->reload_end-888){
+                    a->reload_phase=3;
+                    (void)alternate_sound(g,player,0x28);
                 }
-                if(g->alternates.clock>=g->alternates.reload_end)g->alternates.rounds[0]=0;
-                if(g->alternates.clock>=end){
-                    if(g->alternates.reload_dual)g->alternates.rounds[1]=0;
-                    g->alternates.reload_phase=0;
-                    g->alternates.next_left=0;g->alternates.next_shot=end;
+                if(a->clock>=a->reload_end)a->rounds[0]=0;
+                if(a->clock>=end){
+                    if(a->reload_dual)a->rounds[1]=0;
+                    a->reload_phase=0;
+                    a->next_left=0;a->next_shot=end;
                 }
             }
-            if(g->alternates.reload_phase)return;
-            g->weapon.fire_inhibited=g->weapon.switch_blocked=0;
+            if(a->reload_phase)return;
+            wr->fire_inhibited=wr->switch_blocked=0;
         }
-        if(g->alternates.clock<g->alternates.next_shot)g->weapon.fire_inhibited=1;
+        if(a->clock<a->next_shot)wr->fire_inhibited=1;
     }
-    if(w->current==2 && g->alternates.variant){
-        if(alternate_hands_busy(g))g->weapon.switch_blocked=1;
-        if(w->requested!=2)g->weapon.fire_inhibited=1;
+    if(w->current==2 && a->variant){
+        if(alternate_hands_busy(a))wr->switch_blocked=1;
+        if(w->requested!=2)wr->fire_inhibited=1;
     }
-    if(w->requested!=2)g->alternates.requested_variant=0;
+    if(w->requested!=2)a->requested_variant=0;
     if(w->current!=2 || w->requested!=2)return;
-    if(g->alternates.variant==g->alternates.requested_variant &&
-       g->alternates.left_y==(g->alternates.variant?0x5000:0xdc00)){
+    if(a->variant==a->requested_variant &&
+       a->left_y==(a->variant?0x5000:0xdc00)){
         return;
     }
-    g->weapon.fire_inhibited=1;
-    if((w->flags&0x400) || alternate_hands_busy(g))return;
-    target=g->alternates.requested_variant?0x5000:0xdc00;
-    if(g->alternates.left_y<target){g->alternates.left_y+=0x800;if(g->alternates.left_y>target)g->alternates.left_y=target;}
-    else if(g->alternates.left_y>target){g->alternates.left_y-=0x800;if(g->alternates.left_y<target)g->alternates.left_y=target;}
-    if(g->alternates.left_y==target){
-        if(g->alternates.requested_variant)g->alternates.rounds[1]=0;
-        g->alternates.variant=g->alternates.requested_variant;
-        g->alternates.next_left=g->alternates.firing_left=0;
+    wr->fire_inhibited=1;
+    if((w->flags&0x400) || alternate_hands_busy(a))return;
+    target=a->requested_variant?0x5000:0xdc00;
+    if(a->left_y<target){a->left_y+=0x800;if(a->left_y>target)a->left_y=target;}
+    else if(a->left_y>target){a->left_y-=0x800;if(a->left_y<target)a->left_y=target;}
+    if(a->left_y==target){
+        if(a->requested_variant)a->rounds[1]=0;
+        a->variant=a->requested_variant;
+        a->next_left=a->firing_left=0;
     }
 }
-static void alternate_after(SsaNativeGame *g)
+static void alternate_after_player(SsaNativeGame *g,unsigned player)
 {
-    unsigned current=g->gameplay.weapon.current;
+    SsaAlternateWeapons *a=ssa_native_player_alternates(g,player);SsaWeaponRuntime *wr=ssa_native_player_weapon(g,player);
+    SsaPlayerGameplay *gp=ssa_native_player_gameplay(g,player);
+    unsigned current=gp->weapon.current;
     if(!(g->frame_game.flags&1)){
-        unsigned was_inserting=g->alternates.shotgun_inserting;
-        g->alternates.shotgun_inserting=g->alternates.enabled && current==3 &&
-            g->players[0].inventory.health>0 && g->weapon.shotgun_animating &&
-            g->weapon.object.animation==12 && (g->weapon.object.frame&0x3fff)==23;
+        unsigned was_inserting=a->shotgun_inserting;
+        a->shotgun_inserting=a->enabled && current==3 &&
+            g->players[player].inventory.health>0 && wr->shotgun_animating &&
+            wr->object.animation==12 && (wr->object.frame&0x3fff)==23;
         /* Sprite23 holds across several timed slots. Cue only its first
-         * visible tick, after animation advances, as a local weapon effect. */
-        if(g->alternates.shotgun_inserting && !was_inserting)(void)sound(g,0x28);
+         * visible tick, after animation advances, at the owning player. */
+        if(a->shotgun_inserting && !was_inserting)(void)alternate_sound(g,player,0x28);
     }
-    if(g->alternates.weapon!=current){
-        g->alternates.weapon=current;
-        g->alternates.variant=current==2 && g->alternates.enabled?g->alternates.requested_variant:0;
-        g->alternates.left_y=g->alternates.variant?0x5000:0xdc00;
-        if(g->alternates.enabled && current==2){
-            g->alternates.rounds[0]=0;
-            if(g->alternates.variant)g->alternates.rounds[1]=0;
-            g->alternates.reload_phase=0;
+    if(a->weapon!=current){
+        a->weapon=current;
+        a->variant=current==2 && a->enabled?a->requested_variant:0;
+        a->left_y=a->variant?0x5000:0xdc00;
+        if(a->enabled && current==2){
+            a->rounds[0]=0;
+            if(a->variant)a->rounds[1]=0;
+            a->reload_phase=0;
         }
-        g->alternates.firing_left=g->alternates.next_left=0;
-        memset(g->alternates.hands,0,sizeof g->alternates.hands);
+        a->firing_left=a->next_left=0;
+        memset(a->hands,0,sizeof a->hands);
     }
-    if(g->alternates.enabled && current==2 && !(g->frame_game.flags&1)){
-        unsigned i;for(i=0;i<2;++i)if(g->alternates.hands[i].animation==11 && !g->alternates.hands[i].done)
-            (void)ssa_weapon_animation_step(&g->alternates.hands[i],&g->weapon_animations,0,g->frame_game.ticks);
+    if(a->enabled && current==2 && !(g->frame_game.flags&1)){
+        unsigned i;for(i=0;i<2;++i)if(a->hands[i].animation==11 && !a->hands[i].done)
+            (void)ssa_weapon_animation_step(&a->hands[i],&g->weapon_animations,0,g->frame_game.ticks);
     }
 }
 static int32_t alternate_reload_offset(const SsaNativeGame *g,unsigned hand)
@@ -202,7 +207,7 @@ static int build_oam_weapons(SsaNativeGame *g,SsaSpriteOam *out,SsaSpriteDispatc
     SsaSpriteDispatch copy;SsaWeaponObject objects[84];SsaSpriteCacheEntry cache[SSA_SPRITE_IMAGE_COUNT];
     unsigned i,slot=84,free_slot=84,id,used[84]={0},left_visible;uint16_t idle_frame;int result;
     if(!g || !out || !sprites)return -1;
-    if(!g->alternates.enabled || g->gameplay.weapon.current!=2 || !g->players[0].inventory.health){
+    if(!g->alternates.enabled || g->gameplay.weapon.current!=2 || !g->players[g->local_player].inventory.health){
         if(!bob_x && !bob_y)
             return ssa_sprite_oam_build(out,sprites,&g->sprite_assets,g->cache.entries,&g->math);
         copy=*sprites;
@@ -335,4 +340,16 @@ int ssa_native_game_build_oam(SsaNativeGame *g,SsaSpriteOam *out,SsaSpriteDispat
         sprites->objects[i]->screen_y=objects[i].screen_y;}
     if(result==1 && out==&g->oam && sprites==&g->sprites)result=build_pc_weapon_layers(g);
     return result;
+}
+
+/* Co-op calls the same alternate controller around its canonical weapon phase. */
+void ssa_coop_alternate_before(SsaNativeGame *g,unsigned player,unsigned reload,unsigned enabled){
+    g->arena_input[player].reload_pressed=(uint8_t)!!reload;g->arena_input[player].enabled=(uint8_t)!!enabled;
+    alternate_before_player(g,player);
+    g->arena_input[player].reload_pressed=g->arena_input[player].enabled=0;
+}
+void ssa_coop_alternate_after(SsaNativeGame *g,unsigned player){alternate_after_player(g,player);}
+void ssa_coop_alternate_select(SsaNativeGame *g,unsigned player,unsigned weapon,unsigned variant){
+    if(!ssa_native_player_alternates(g,player)->dual_colts)variant=0;
+    (void)select_variant_player(g,player,weapon,variant);
 }

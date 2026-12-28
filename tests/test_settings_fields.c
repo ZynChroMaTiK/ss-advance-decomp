@@ -30,14 +30,35 @@ int main(void)
     SSA_SETTINGS_FIELDS(CHECK_FIELD)
 #undef CHECK_FIELD
     CHECK(base.vertical_aim && base.mipmaps && !base.godrays);
-    CHECK(bytes[3]==22 && base.mouse_sensitivity==9);
+    CHECK(bytes[3]==26 && base.mouse_sensitivity==9 && !base.alternate_balance && base.achievement_popups);
+    /* Existing v25 profiles keep every preference and default popups On. */
+    memcpy(encoded,bytes,sizeof bytes);encoded[3]=25;checksum(encoded);
+    CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && ssa_settings_equal(&decoded,&base));
+    next=base;next.achievement_popups=0;
+    CHECK(ssa_settings_encode(&next,encoded,sizeof encoded)==1 && (encoded[11]&128));
+    CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && !decoded.achievement_popups);
+    /* A stale checksum must not silently change the notification preference. */
+    encoded[11]^=128;CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==-1);
+    memcpy(encoded,bytes,sizeof bytes);encoded[3]=24;checksum(encoded);
+    CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && !decoded.alternate_balance);
+    encoded[11]|=64;checksum(encoded);CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==-1);
+    for(unsigned style=0;style<SSA_MUSIC_STYLES;++style){
+        next=base;next.music_style=style;
+        CHECK(ssa_settings_encode(&next,encoded,sizeof encoded)==1);
+        CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && decoded.music_style==style);
+        encoded[3]=22;checksum(encoded);
+        CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==(style==SSA_MUSIC_XM?-1:1));
+    }
     for(unsigned x=0;x<=SSA_MOUSE_RANGE;++x){
         next=base;next.mouse_sensitivity=x;
         CHECK(ssa_settings_encode(&next,encoded,sizeof encoded)==1);
         CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && ssa_settings_equal(&next,&decoded));
     }
     CHECK(!base.vulkan_motion_blur && !base.sprite_shadows && !base.vulkan_antialiasing && !base.vulkan_anisotropic && !base.vulkan_ambient_occlusion);
-    CHECK(base.vsync);
+    CHECK(base.vsync && !base.keep_corpses);
+    memcpy(encoded,bytes,sizeof bytes);encoded[3]=23;checksum(encoded);
+    CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && !decoded.keep_corpses);
+    encoded[11]|=32;checksum(encoded);CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==-1);
     next=base;next.vsync=0;
     CHECK(ssa_settings_encode(&next,encoded,sizeof encoded)==1);
     CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && !decoded.vsync);
@@ -63,7 +84,7 @@ int main(void)
     CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==1 && ssa_settings_equal(&next,&decoded));
     /* Reject unsupported versions, reserved bits and invalid ranges, even with a valid CRC. */
     for(unsigned i=0;i<5;++i){memcpy(encoded,bytes,sizeof bytes);
-        if(!i)encoded[3]=23;else if(i==1)encoded[11]=32;else if(i==2)encoded[4]|=128;
+        if(!i)encoded[3]=27;else if(i==1){encoded[3]=25;encoded[11]=128;}else if(i==2)encoded[4]|=128;
         else if(i==3)encoded[8]=30;else encoded[9]=255;
         checksum(encoded);CHECK(ssa_settings_decode(&decoded,encoded,sizeof encoded)==-1);
     }

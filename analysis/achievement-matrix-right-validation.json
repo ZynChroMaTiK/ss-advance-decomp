@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "changed_icon": 10,
+  "id": 15,
+  "other_icons_unchanged": 23,
+  "catalogue_palette_rendering_unchanged": true,
+  "checks_per_build": 5248266,
+  "cross_build_captures_exact": 85,
+  "review_icons_match_game": 24,
+  "editable_icon_matches_game": true,
+  "profiles_unchanged": 6,
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "13545a6182cb472bdfe2f3d82a6ce48e65137cce301b891de629beb97d751954",
+    "native-windows/ssa_achievement_menu_check.exe": "b579676d2dba200d846c857d7aac85d045bafb424c2bcd2b2864310679b011c9",
+    "native-vulkan-disabled/ssa_native_game.exe": "3ea6d22c8b4696e0105953bb51b04026e1f7c48720dbde384e616e1648d6755e",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "56664dd477b5f894cc55b416081d03995ca1f45366a5967d2f89dcf9b9b87fed"
+  },
+  "external_editable_png_changes_preserved_not_imported": {
+    "21-shooting-blanks.png": "0609ba118ac3a19ca2b5871368990c2d8826251633adca476502ce84ea295cb6"
+  },
+  "other_editable_pngs_unchanged": 22
+}

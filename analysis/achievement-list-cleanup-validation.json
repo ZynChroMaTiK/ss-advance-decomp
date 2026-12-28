@@ -1,0 +1,31 @@
+{
+  "cross_build_captures": 79,
+  "captures_unchanged": 75,
+  "captures_changed": [
+    "locked-0.ppm",
+    "locked-1.ppm",
+    "locked-2.ppm",
+    "unlocked-2.ppm"
+  ],
+  "cross_build_frontend-captures": 86,
+  "frontend-captures_unchanged": 132,
+  "frontend-captures_changed": [
+    "gameplay-0-212-240x160.ppm",
+    "gameplay-0-213-240x160.ppm",
+    "gameplay-1-212-240x160.ppm",
+    "gameplay-1-213-240x160.ppm",
+    "gameplay-2-212-240x160.ppm",
+    "gameplay-2-213-240x160.ppm"
+  ],
+  "list_changes_bounded": true,
+  "protected_changed": [
+    "achievements.dat"
+  ],
+  "status": "passed; both game executables rebuilt",
+  "menu_checks_each": 4882685,
+  "main_frontend_checks": 11959473,
+  "no_vulkan_frontend_checks": 6600961,
+  "no_vulkan_game_rebuilt": true,
+  "main_game_rebuilt": true,
+  "main_executable_sha256": "0a19f57b4e5f1990f10bbb5236810f4429acc9262a55857071e17a2e595220d2"
+}

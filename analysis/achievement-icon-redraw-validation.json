@@ -1,0 +1,86 @@
+{
+  "result": "pass",
+  "changed_files": [
+    "AGENTS.md",
+    "README.md",
+    "src/achievement_icons.inc",
+    "tests/test_achievement_menu.c"
+  ],
+  "production_file": "src/achievement_icons.inc",
+  "icons": 16,
+  "footprint": [
+    16,
+    16
+  ],
+  "frame_pixels": 1,
+  "interior": [
+    14,
+    14
+  ],
+  "palette": "unchanged eight RGB555 colors",
+  "main": {
+    "achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-icon-redraw-2026-12-26\\native-windows\\captures"
+      ]
+    },
+    "achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    }
+  },
+  "no_vulkan": {
+    "achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-icon-redraw-2026-12-26\\native-vulkan-disabled\\captures"
+      ]
+    },
+    "achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--no-vulkan"
+      ]
+    },
+    "native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    }
+  },
+  "linux_menu_sanitizer_checks": 1136139,
+  "image_validation": {
+    "outside_icons": 56,
+    "cross_build": 55,
+    "preview_matches_native": 16
+  },
+  "protected_inputs": {
+    "files": 527,
+    "changed": []
+  },
+  "prior_sealed_files": 1848,
+  "evidence": "build/achievement-icon-redraw-2026-12-26",
+  "limitations": [
+    "Focused component/native checks, not full campaign or CTest",
+    "No full-engine sanitizer, physical input/display or performance claim"
+  ]
+}

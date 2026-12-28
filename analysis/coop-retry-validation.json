@@ -1,0 +1,38 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry17 partial: explicit atomic team retry; 17 of18 delivered",
+  "native": "PASS co-op retry: 44 observer/map cases, 10604 steps, 88 atomic retries, 88 retry cancellations, 12 open cancellations, 6 native construction failures; owned admission, stale-generation/reentry rejection, exact fresh-entry reset and Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "simulation_steps": 10604,
+  "successful_retries": 88,
+  "retry_cancellation_checkpoints": 88,
+  "open_cancellation_checkpoints": 12,
+  "native_construction_failures": 6,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_retry_check.exe": "c469c9c25849fd6a7bf2d0520ec2fe11ec13367999fc255584ddddde09fd5bc0",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private fatal-attempt retry only; exact authored entry reset with no carry. No automatic respawn, death animation, enemy combat, weapon attacks/carry/progression, audio, co-op network mode, launch UI or showcase."
+}

@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA runtime delivery manifest v1/v2",
+  "description": "Bounded compiled campaign, original replacements or single-arena package. Consumer payload validation remains mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "release",
+    "title",
+    "kind",
+    "requiredCapabilities",
+    "baseRomSha256",
+    "payload",
+    "payloadSha256"
+  ],
+  "properties": {
+    "format": {
+      "const": "ssa.runtime-mod"
+    },
+    "version": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,47}$",
+      "not": {
+        "const": "base"
+      }
+    },
+    "release": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})\\.(0|[1-9][0-9]{0,5})$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 127,
+      "pattern": "^[ -~]+$"
+    },
+    "kind": {
+      "enum": [
+        "campaign",
+        "textures",
+        "graphics",
+        "arena"
+      ]
+    },
+    "requiredCapabilities": {
+      "type": "array",
+      "uniqueItems": true
+    },
+    "baseRomSha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$",
+      "description": "Must equal the engine-owned ROM SHA256, case insensitive."
+    },
+    "payload": {
+      "enum": [
+        "content.zip",
+        "content/"
+      ]
+    },
+    "payloadSha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "version": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "const": "content.zip"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "payload": {
+            "const": "content/"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requiredCapabilities": {
+            "contains": {
+              "const": "original-xm-v1"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "version": {
+            "const": 2
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "requiredCapabilities": {
+            "contains": {
+              "const": "original-sounds-v1"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "version": {
+            "const": 2
+          }
+        }
+      }
+    }
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "kind": {"const": "arena"},
+        "version": {"const": 2},
+        "requiredCapabilities": {
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {"enum": ["indexed-world-v1", "custom-arena-v1", "arena-items-v1"]},
+          "allOf": [
+            {"contains": {"const": "indexed-world-v1"}},
+            {"contains": {"const": "custom-arena-v1"}}
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "graphics"
+        },
+        "version": {
+          "const": 2
+        },
+        "requiredCapabilities": {
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "contains": {
+            "enum": [
+              "original-graphics-v1",
+              "original-xm-v1",
+              "original-sounds-v1"
+            ]
+          },
+          "items": {
+            "enum": [
+              "original-graphics-v1",
+              "surface-decals-v1",
+              "original-xm-v1",
+              "original-sounds-v1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "campaign"
+        },
+        "requiredCapabilities": {
+          "minItems": 3,
+          "maxItems": 26,
+          "items": {
+            "enum": [
+              "indexed-world-v1",
+              "static-maps-v1",
+              "linear-campaign-v1",
+              "static-sprites-v1",
+              "masked-portals-v1",
+              "xm-music-v1",
+              "campaign-presentation-v1",
+              "original-gameplay-v1",
+              "sector-movers-v1",
+              "use-switches-v1",
+              "architecture-v1",
+              "sector-tree-v1",
+              "sector-teleports-v1",
+              "wide-coordinates-v1",
+              "region-events-v1",
+              "decorative-sprites-v1",
+              "campaign-replacements-v1",
+              "original-graphics-v1",
+              "surface-decals-v1",
+              "original-xm-v1",
+              "event-music-v1",
+              "original-sounds-v1",
+              "campaign-sounds-v1",
+              "ambient-emitters-v1"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "indexed-world-v1"
+              }
+            },
+            {
+              "contains": {
+                "const": "static-maps-v1"
+              }
+            },
+            {
+              "contains": {
+                "const": "linear-campaign-v1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "textures"
+        },
+        "requiredCapabilities": {
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "const": "original-walls-v1"
+          }
+        }
+      }
+    }
+  ]
+}

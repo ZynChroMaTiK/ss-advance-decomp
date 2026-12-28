@@ -1,0 +1,31 @@
+{
+  "result": "pass",
+  "noise_pitch_rom_comparisons": 1280,
+  "noise_note_cases": 1152,
+  "noise_sample_checks": 2359296,
+  "multiple_shift_samples": 829888,
+  "output_rates": [
+    8000,
+    22050,
+    24000,
+    44100,
+    48000,
+    96000
+  ],
+  "changing_pitch_sample_checks": 15360,
+  "rom_noise_instruments": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "sanitizers": "UBSan",
+  "test_only_arm_execution": true,
+  "physical_listening_tested": false,
+  "hardware_reference": "https://raw.githubusercontent.com/mgba-emu/gbatek/master/gba.md#gbasoundchannel4noise",
+  "source_sha256": {
+    "src/audio.c": "bcf6a722524133e03c136878e643d81f9b960e93168a163216390e65c287efd7",
+    "tests/audio_wave_oracle.c": "b949f16cfb92313bd94393f7160bb58f88942902f6c492c76e9dabfaa80d0ec1",
+    "tests/test_audio_noise.py": "1c4e92934f1e731022e485ebfc7925f22089ace844e1c8fdf354815e4b4dee21"
+  }
+}

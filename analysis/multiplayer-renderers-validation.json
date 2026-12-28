@@ -1,0 +1,68 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "production_changes": [
+    "src/menu_multiplayer.inc",
+    "platform/win32/game.c"
+  ],
+  "local_choices": [
+    "Software",
+    "GBA",
+    "Vulkan (when available)"
+  ],
+  "selection": "Multiplayer > Renderer, before Host/Join",
+  "session_checks": [
+    {
+      "name": "main-multiplayer-menu",
+      "code": 0,
+      "seconds": 0.023643900000024587
+    },
+    {
+      "name": "main-arena-menu",
+      "code": 0,
+      "seconds": 0.015317999990656972
+    },
+    {
+      "name": "main-menu",
+      "code": 0,
+      "seconds": 1.7506761999975424
+    },
+    {
+      "name": "main-deathmatch",
+      "code": 0,
+      "seconds": 13.82170140001108
+    },
+    {
+      "name": "main-coop",
+      "code": 0,
+      "seconds": 2.185391200007871
+    },
+    {
+      "name": "no-vulkan-menu",
+      "code": 0,
+      "seconds": 1.6811945000081323
+    },
+    {
+      "name": "no-vulkan-deathmatch",
+      "code": 0,
+      "seconds": 17.778473100013798
+    },
+    {
+      "name": "no-vulkan-coop",
+      "code": 0,
+      "seconds": 2.7830804999975953
+    }
+  ],
+  "coop_renderer_draws": {
+    "main": 12,
+    "no_vulkan": 8
+  },
+  "focused_ctests": 37,
+  "custom_cli_ticks": 60,
+  "protected_files_unchanged": 524,
+  "prior_evidence_files_unchanged": 163,
+  "limitations": [
+    "No new in-match settings menu.",
+    "Hidden windows, UDP loopback, muted audio and controlled fixtures; no physical LAN/display/listening or FPS claim."
+  ]
+}

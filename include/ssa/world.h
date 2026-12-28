@@ -4,6 +4,8 @@
 #include "ssa/slide.h"
 
 typedef struct SsaWorld SsaWorld;
+/* PC static preview objects; no recovered dispatcher or damage behavior. */
+enum { SSA_ENTITY_STATIC_SPRITE=0x100 };
 /* Host entity, NOT a complete original entity or a GBA binary overlay.
  * Zero-initialize. Keep storage stable while registered. Move X/Y through the
  * world API, not by modifying an inserted body's coordinates. */
@@ -17,6 +19,7 @@ typedef struct SsaEntity {
     SsaWorld *owner;
     struct SsaEntity *block_next, *block_previous;
     struct SsaEntity *sector_next, *sector_previous;
+    int32_t blast_x,blast_y; /* Classic radial velocity,16.16 units/tick; survives death, cleared on respawn. */
 } SsaEntity;
 /* Optional observation of every special encounter, including internal slide
  * retries. Observer must not mutate entities/world or reenter movement. It is
@@ -73,6 +76,10 @@ int ssa_world_replace(SsaWorld *, SsaEntity *old_storage, SsaEntity *new_storage
  * propagate as -1; earlier gameplay effects are not rolled back. */
 int ssa_world_query(SsaWorld *world, const SsaEntity *entity, int32_t x, int32_t y);
 int ssa_world_try_move(SsaWorld *world, SsaEntity *entity, int32_t x, int32_t y);
+/* Advance/decay a queued horizontal blast through ordinary collision in <=4-unit
+ * substeps. Alive and dying bodies share this path. No vertical impulse. */
+enum {SSA_WORLD_BLAST_MAX_SPEED=96*65536};
+int ssa_world_blast_step(SsaWorld *,SsaEntity *,unsigned ticks);
 /* PC launch-clearance extension: skip only this registered entity in this
  * query. All walls, other entities, specials and normal commits remain active.
  * No flags/list membership change and no retained exclusion. NULL is the
@@ -87,6 +94,9 @@ int ssa_world_try_move_crowd(SsaWorld *,SsaEntity *,int32_t x,int32_t y);
  * with an enemy may only shrink monotonically without crossing its center;
  * new overlap, walls, pickups and spatial commits retain their normal rules. */
 int ssa_world_try_move_player(SsaWorld *,SsaEntity *,int32_t x,int32_t y);
+/* Sized player projectiles also require vertical overlap with blocking actors.
+ * Keeps ordinary/ROM contact semantics and shooter/pickup policies intact. */
+int ssa_world_try_move_projectile(SsaWorld *,SsaEntity *,int32_t x,int32_t y);
 /* Full horizontal timestep with recovered wall sliding and dynamic queries.
  * Slide workspace must reference this world's map. Run vertical/jump physics
  * and eye/view updates afterward; this does not run an entire game frame.

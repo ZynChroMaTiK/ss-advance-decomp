@@ -1,0 +1,50 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: shared original Ankh collection and exit eligibility; 17 of18 delivered",
+  "native": "PASS co-op original exits: 44 observer/map cases, 1760 single-player baseline steps, 276 canonical exit-slot cases, 22 shared Ankh contention cases, 44 fatal/retry and cancellation cases, pause/rejection, original progression isolation and Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "baseline_steps": 1760,
+  "canonical_exit_slot_cases": 276,
+  "shared_ankh_contention_cases": 22,
+  "fatal_retry_cases": 44,
+  "retry_cancellations": 44,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_pickups.c": "dbcb3102a65403e4936eeef9fae1bb48a0b3ecf0b1645495fa6fd921b69b68b8",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/pickup_runtime.c": "0d1d9b6511cedf58dde3977f207343dbd9984953eac74e3e53fe402c2f45e651",
+    "src/native_custom.inc": "e55469516a12be6309ab644de1a54db38d24792574d5e825d5b9a4bf89c1b484",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "tests/test_pickup_runtime.py": "2d928e0aaabaf7bd53e9fac36340df35140d172e7079a3f2bb7596927ec9c099",
+    "tests/test_coop_exits.c": "7f7cc2fe12104b8f76a0319dd8eeb694d89c8c8781a3eb0a83c3aae632c31bcc",
+    "scripts/test-coop-exits.py": "b1d1f1481041796f2f4473f278ea5fc686d0cb75516aca06cc1fc608864e4194"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_exits_check.exe": "11d64f2038df504e308380806113129d2e38fb1e7b3089d869a17673d115b690",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private original exit eligibility only: any canonical teammate occupies the named exit in sector mode, or an activated original Ankh is consumed and observed at the next active control phase in Ankh mode. Fatal, paused, invalid and tick-zero attempts are ineligible. No automatic exit, map advancement, carry, completion rewards, saves, launch or networking. Existing enemy/fire/projectile/lifecycle/audio gaps remain. Fixtures place players explicitly for contact/region coverage; fatal tests use a private void-floor mutation. No full campaign playthrough claimed."
+}

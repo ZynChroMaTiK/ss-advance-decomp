@@ -15,6 +15,8 @@ static int side(const SsaMapAssets *m,unsigned line,int32_t x,int32_t y) {
     const uint8_t *l=m->data+m->lines+line*40,*v;
     if(u16(l+2)>=m->vertex_count) return -1;
     v=m->data+m->vertices+u16(l+2)*4;
+    if(m->wide_coordinates)return ((int64_t)y-(int64_t)i16((uint16_t)u16(v+2))*65536)*i16((uint16_t)u16(l+4))>=
+        ((int64_t)x-(int64_t)i16((uint16_t)u16(v))*65536)*i16((uint16_t)u16(l+6));
     return ssa_line_side(x,y,i16((uint16_t)u16(v)),i16((uint16_t)u16(v+2)),
         i16((uint16_t)u16(l+4)),i16((uint16_t)u16(l+6)));
 }

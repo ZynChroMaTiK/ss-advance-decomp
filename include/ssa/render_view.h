@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #ifndef SSA_RENDER_VIEW_H
 #define SSA_RENDER_VIEW_H
 #include "ssa/movement.h"
@@ -19,7 +20,7 @@ typedef struct SsaRenderViewPlayer {
     uint32_t zoom;  /* A8:unsigned16.16 automap scale */
 } SsaRenderViewPlayer;
 typedef struct SsaRenderView {
-    SsaRenderViewPlayer players[4];
+    SsaRenderViewPlayer players[SSA_MAX_PLAYERS];
     SsaRenderCamera camera;
     const SsaMathTables *math;
     uint16_t local_index; /*0300464E, displaylocal */

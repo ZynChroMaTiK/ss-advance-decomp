@@ -34,7 +34,7 @@ static void netricsa_music_continuity(App *a)
         }
         CHECK(i<60 && !a->net_active);++music_cycles;
     }
-    LeaveCriticalSection(&a->audio.mutex);ssa_win32_audio_close(&a->audio);
+    LeaveCriticalSection(&a->audio.mutex);CHECK(ssa_win32_audio_close(&a->audio));
     memset(&a->audio,0,sizeof a->audio);free(reference);
 }
 int wmain(int argc,wchar_t **argv)
@@ -54,13 +54,13 @@ int wmain(int argc,wchar_t **argv)
         a->settings.renderer=mode?SSA_RENDER_GBA:SSA_RENDER_SOFTWARE;a->original_renderer=mode;
         level_options(a,a->game);CHECK(ssa_native_game_alternate_weapons(a->game,alternate,SSA_ALTERNATE_NEW_GAME)==1);
         CHECK(begin_menu(a) && !a->game->frame_game.counter);
-        a->menu->page=a->menu->draw_page=SSA_MENU_EXTRA;a->menu->selection=0;
+        a->menu->page=a->menu->draw_page=SSA_MENU_EXTRA;a->menu->selection=5;
         SendMessageW(a->window,WM_KEYDOWN,VK_RIGHT,0);SendMessageW(a->window,WM_KEYUP,VK_RIGHT,0);menu_step(a);
         CHECK(a->settings.hud_style==SSA_HUD_CLASSIC && a->game->hud_style==SSA_HUD_CLASSIC);
         CHECK(ssa_win32_settings_read(&saved,a->settings_path) && saved.hud_style==SSA_HUD_CLASSIC && saved.alternate_weapons==alternate);
         /* The same row must also switch safely with a real pointer click. */
         CHECK(GetClientRect(a->window,&rect) && ssa_ui_viewport(rect.right,rect.bottom,240,160,&x,&y,&w,&h));
-        {LPARAM point=MAKELPARAM(x+120*w/240,y+20*h/160);
+        {LPARAM point=MAKELPARAM(x+120*w/240,y+84*h/160);
             SendMessageW(a->window,WM_MOUSEMOVE,0,point);
             SendMessageW(a->window,WM_LBUTTONDOWN,MK_LBUTTON,point);SendMessageW(a->window,WM_LBUTTONUP,0,point);menu_step(a);}
         CHECK(a->settings.hud_style==SSA_HUD_ORIGINAL && a->game->hud_style==SSA_HUD_ORIGINAL);
@@ -132,7 +132,9 @@ int wmain(int argc,wchar_t **argv)
         CHECK(begin_intermission(a,1) && a->intermission->completion && !a->game->hud_suppressed);
         /* A clean independent world/OAM draw must equal completion's capture.
          * Classic must be absent from this background, just like retail HUD. */
-        {SsaSpriteOam saved=a->game->oam,empty={0};const uint32_t *clean;
+        {SsaSpriteOam saved=a->game->oam,empty={0};const uint32_t *clean;uint16_t palette[256];
+            memcpy(palette,a->game->palette_effect.colors,sizeof palette);
+            memcpy(a->game->palette_effect.colors,a->intermission->background_palette,sizeof palette);
             CHECK(ssa_sprite_oam_init(&empty,a->rom,a->rom_size)==1);
             for(i=0;i<128;++i)empty.entries[i].attribute0=0x200;
             a->game->oam=empty;a->screen_active=0;a->game->hud_suppressed=1;CHECK(render(a));
@@ -140,6 +142,7 @@ int wmain(int argc,wchar_t **argv)
             CHECK(!memcmp(clean,a->screen_backdrop,count*sizeof(*clean)));
             a->game->hud_suppressed=0;CHECK(render(a));clean=display_pixels(a);changed=0;
             for(i=0;i<count;++i)changed+=clean[i]!=a->screen_backdrop[i];CHECK(changed>100);
+            memcpy(a->game->palette_effect.colors,palette,sizeof palette);
             a->screen_active=1;a->game->oam=saved;}
         CHECK(swprintf(path,32768,L"%ls/classic-completion-%u.bmp",argv[2],mode)>0 && render(a) && snapshot(a,path));
         a->screen_active=0;a->advance=0;

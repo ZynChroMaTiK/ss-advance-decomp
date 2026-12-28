@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSA editor draft: map",
+  "description": "Authoring shape only; engine support and nested semantics are not certified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "id",
+    "geometry",
+    "geometryHash",
+    "sourceMap",
+    "palette",
+    "family",
+    "sky",
+    "placements",
+    "music",
+    "netricsa",
+    "exits"
+  ],
+  "properties": {
+    "geometry": {
+      "type": "string"
+    },
+    "geometryHash": {
+      "type": "string"
+    },
+    "sourceMap": {
+      "type": "string"
+    },
+    "palette": {
+      "type": "string"
+    },
+    "family": {
+      "type": "string"
+    },
+    "sky": {
+      "type": "string"
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "x",
+          "y",
+          "angle",
+          "height",
+          "elevation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "kind": {
+            "enum": [
+              "player",
+              "respawn",
+              "object",
+              "enemy",
+              "pickup",
+              "emitter",
+              "trigger"
+            ]
+          },
+          "definition": {
+            "type": "string"
+          },
+          "x": {
+            "type": "integer",
+            "minimum": -32768,
+            "maximum": 32767
+          },
+          "y": {
+            "type": "integer",
+            "minimum": -32768,
+            "maximum": 32767
+          },
+          "height": {
+            "type": "integer",
+            "minimum": -32768,
+            "maximum": 32767
+          },
+          "angle": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 359
+          },
+          "elevation": {
+            "enum": [
+              "floor_relative",
+              "absolute"
+            ]
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object"
+    },
+    "netricsa": {
+      "type": "string"
+    },
+    "exits": {
+      "type": "object"
+    },
+    "gameplay": {
+      "type": "object",
+      "properties": {
+        "bossPhases": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        }
+      }
+    },
+    "spatialProfile": {
+      "enum": [
+        "bsp",
+        "sector-tree"
+      ]
+    },
+    "format": {
+      "const": "ssa.map"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9_/-]+$"
+    },
+    "editor": {
+      "type": "object"
+    },
+    "musicEvents": {
+      "type": "object",
+      "maxProperties": 64
+    },
+    "soundEvents": {
+      "type": "object",
+      "maxProperties": 64
+    },
+    "ambientEmitters": {
+      "type": "array",
+      "maxItems": 16
+    }
+  }
+}

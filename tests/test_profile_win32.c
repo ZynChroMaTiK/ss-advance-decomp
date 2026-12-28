@@ -38,7 +38,7 @@ int wmain(int argc,wchar_t **argv){
  VERIFY(ssa_win32_profile_store(b,SSA_SAVE_LANGUAGE,2));
  VERIFY(ssa_win32_profile_store(b,SSA_SAVE_COMPLETE,0));
  VERIFY(read_rom(a,argv[1]));VERIFY(ssa_menu_init(menu,a->rom,a->rom_size,1)==1);
- menu->language=2;menu->completed_levels=1;menu->page=menu->draw_page=SSA_MENU_OPTIONS;menu->selection=3;
+ menu->language=2;menu->completed_levels=1;menu->page=menu->draw_page=SSA_MENU_SETTINGS;menu->selection=9;
  VERIFY(ssa_menu_step(menu,SSA_MENU_CONFIRM)==1 && menu->selection==1);
  VERIFY(ssa_menu_step(menu,SSA_MENU_CONFIRM)==1 && !menu->clear_requested);
  VERIFY(ssa_win32_profile_open(&a->profile,argv[2],1) && a->profile.data.completed==1 && a->profile.data.language==2);

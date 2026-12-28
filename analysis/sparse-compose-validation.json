@@ -1,0 +1,4534 @@
+{
+  "result": "pass_rendering_with_rejected_driver_candidate",
+  "changed_sources": [
+    "AGENTS.md",
+    "platform/vulkan/compose.comp",
+    "platform/win32/vulkan_compose.inc"
+  ],
+  "preservation": {
+    "protected_inputs": 524,
+    "before_snapshots": 1186,
+    "historical_files": 18179
+  },
+  "required_checks": {
+    "configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\tests\\vulkan_profile",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile",
+        "-A",
+        "x64"
+      ],
+      "exit_code": 0,
+      "seconds": 18.717752933502197
+    },
+    "build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_vulkan_profile_suite",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 30.442177772521973
+    },
+    "gpu-checks": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\gpu-checks.py"
+      ],
+      "exit_code": 0,
+      "seconds": 52.261643171310425
+    },
+    "gpu-images": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\profile-vulkan.py",
+        "--native",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe",
+        "--reference",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe",
+        "--evidence-dir",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\gpu-images",
+        "--resolutions",
+        "321x217",
+        "640x359",
+        "1920x1080",
+        "--masks",
+        "0",
+        "1",
+        "4",
+        "7",
+        "--frames",
+        "4",
+        "--repeat",
+        "1",
+        "--validation"
+      ],
+      "exit_code": 0,
+      "seconds": 13.817455053329468
+    },
+    "gpu-capabilities": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\image-check\\Release\\ssa_vulkan_post_image.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 18.973716735839844
+    },
+    "measure": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\measure.py"
+      ],
+      "exit_code": 0,
+      "seconds": 202.220552444458
+    },
+    "campaign-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 18.256494283676147
+    },
+    "sequence": {
+      "command": [
+        "python",
+        "build/sparse-compose-2026-12-25/sequence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1062.5518763065338
+    },
+    "main-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 24.81285071372986
+    },
+    "no-vulkan-configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 12.775336265563965
+    },
+    "no-vulkan-final-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 41.536940574645996
+    },
+    "ctest": {
+      "command": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+        "--test-dir",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "seconds": 54.848437786102295
+    },
+    "main-coop": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "59295",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\main-coop.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 198.38454127311707
+    },
+    "no-vulkan-coop": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "59295",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan-coop.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 193.7587125301361
+    },
+    "final-checks": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\final-checks.py"
+      ],
+      "exit_code": 0,
+      "seconds": 641.2172248363495
+    },
+    "after-probes": {
+      "command": [
+        "python",
+        "build/sparse-compose-2026-12-25/after-probes.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2171.594241142273
+    },
+    "gpu-ssa_vulkan_effects_check": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_effects_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 11.531240701675415
+    },
+    "gpu-ssa_vulkan_compose_check": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_compose_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 4.877175569534302
+    },
+    "gpu-ssa_vulkan_pipeline_check": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_pipeline_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 2.289501905441284
+    },
+    "campaign-matrix": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\campaign-matrix.py"
+      ],
+      "exit_code": 0,
+      "seconds": 839.595315694809
+    },
+    "restore-driver": {
+      "command": [
+        "python",
+        "build/sparse-compose-2026-12-25/restore-driver.py"
+      ],
+      "exit_code": 0,
+      "seconds": 43.89226984977722
+    },
+    "main-driver-restored": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 4.886731386184692
+    },
+    "isolated-driver-restored": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 4.243241786956787
+    }
+  },
+  "command_outcomes": {
+    "after-probes": {
+      "command": [
+        "python",
+        "build/sparse-compose-2026-12-25/after-probes.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2171.594241142273
+    },
+    "build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_vulkan_profile_suite",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 30.442177772521973
+    },
+    "campaign-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 18.256494283676147
+    },
+    "campaign-matrix": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\campaign-matrix.py"
+      ],
+      "exit_code": 0,
+      "seconds": 839.595315694809
+    },
+    "configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\tests\\vulkan_profile",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile",
+        "-A",
+        "x64"
+      ],
+      "exit_code": 0,
+      "seconds": 18.717752933502197
+    },
+    "ctest": {
+      "command": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+        "--test-dir",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "exit_code": 0,
+      "seconds": 54.848437786102295
+    },
+    "final-checks": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\final-checks.py"
+      ],
+      "exit_code": 0,
+      "seconds": 641.2172248363495
+    },
+    "gpu-capabilities": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\image-check\\Release\\ssa_vulkan_post_image.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 18.973716735839844
+    },
+    "gpu-checks": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\gpu-checks.py"
+      ],
+      "exit_code": 0,
+      "seconds": 52.261643171310425
+    },
+    "gpu-images": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\profile-vulkan.py",
+        "--native",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe",
+        "--reference",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe",
+        "--evidence-dir",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\gpu-images",
+        "--resolutions",
+        "321x217",
+        "640x359",
+        "1920x1080",
+        "--masks",
+        "0",
+        "1",
+        "4",
+        "7",
+        "--frames",
+        "4",
+        "--repeat",
+        "1",
+        "--validation"
+      ],
+      "exit_code": 0,
+      "seconds": 13.817455053329468
+    },
+    "gpu-ssa_vulkan_compose_check": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_compose_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 4.877175569534302
+    },
+    "gpu-ssa_vulkan_effects_check": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_effects_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 11.531240701675415
+    },
+    "gpu-ssa_vulkan_pipeline_check": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_pipeline_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 2.289501905441284
+    },
+    "isolated-driver-restored": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 4.243241786956787
+    },
+    "main-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 24.81285071372986
+    },
+    "main-coop": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "59295",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\main-coop.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 198.38454127311707
+    },
+    "main-driver-restored": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_campaign_play_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 4.886731386184692
+    },
+    "measure": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\measure.py"
+      ],
+      "exit_code": 0,
+      "seconds": 202.220552444458
+    },
+    "melee-easy": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "1"
+      ],
+      "exit_code": 1,
+      "seconds": 472.3206899166107
+    },
+    "melee-tourist": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "0"
+      ],
+      "exit_code": 0,
+      "seconds": 266.839501619339
+    },
+    "no-vulkan-configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 12.775336265563965
+    },
+    "no-vulkan-coop": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "59295",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan-coop.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 193.7587125301361
+    },
+    "no-vulkan-final-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "6"
+      ],
+      "exit_code": 0,
+      "seconds": 41.536940574645996
+    },
+    "restore-driver": {
+      "command": [
+        "python",
+        "build/sparse-compose-2026-12-25/restore-driver.py"
+      ],
+      "exit_code": 0,
+      "seconds": 43.89226984977722
+    },
+    "selection-rejected": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\select-final.py"
+      ],
+      "exit_code": 1,
+      "seconds": 0.2553365230560303
+    },
+    "sequence": {
+      "command": [
+        "python",
+        "build/sparse-compose-2026-12-25/sequence.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1062.5518763065338
+    }
+  },
+  "decision": {
+    "render": "keep",
+    "driver": "before",
+    "rejected_after_matrix": true,
+    "partial_regressions": [
+      {
+        "players": 2,
+        "difficulty": 4,
+        "before": 6,
+        "after": 5
+      }
+    ],
+    "reason": "Retain sparse composition: exact images and both native frontends pass, with no observed native presentation regression in the paired samples. Three simpler 4K scenes with AA/AF/AO disabled reduce median frame time by 18.1-37.5%; other scenes/settings remain mixed. Native 4K remains about 58-60 draws/sec. Reject the melee-only driver because two-player Serious regressed from six to five completed levels; restore the verified driver without relaxing the selection assertion."
+  },
+  "probes": {
+    "melee-easy": {
+      "command": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+          "2",
+          "11",
+          "0",
+          "0",
+          "1"
+        ],
+        "exit_code": 1,
+        "seconds": 472.3206899166107
+      },
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5349,
+          "score": 20000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            184,
+            101
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 8209,
+          "score": 102000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            195,
+            103
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7813,
+          "score": 228000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            182,
+            132
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11765,
+          "score": 418000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            117
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12811,
+          "score": 612000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            200,
+            172
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 14945,
+          "score": 842000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            198,
+            181
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9140,
+          "score": 1020000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            195,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 16872,
+          "score": 1196000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            178,
+            96
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 14129,
+          "score": 1294000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            199,
+            60
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13958,
+          "score": 1354000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            157,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "fail",
+          "level": 10,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 30000,
+          "score": 1418000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            151,
+            189
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        }
+      ]
+    },
+    "melee-tourist": {
+      "command": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+          "2",
+          "11",
+          "0",
+          "0",
+          "0"
+        ],
+        "exit_code": 0,
+        "seconds": 266.839501619339
+      },
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 4876,
+          "score": 20000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15301,
+          "score": 96000,
+          "respawns": 9,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7088,
+          "score": 208000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11904,
+          "score": 350000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 10770,
+          "score": 516000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            200,
+            188
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12374,
+          "score": 746000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7404,
+          "score": 904000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11483,
+          "score": 1062000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            198
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 24218,
+          "score": 1162000,
+          "respawns": 42,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5477,
+          "score": 1200000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15704,
+          "score": 1284000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            196,
+            197
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15435,
+          "score": 1430000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "campaign_complete": true,
+          "difficulty": 0,
+          "alternate": 1,
+          "mental_unlocked": 0
+        }
+      ]
+    }
+  },
+  "campaign": [],
+  "rejected_campaign": [
+    {
+      "players": 1,
+      "difficulty": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "1",
+        "11",
+        "0",
+        "0",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 92.7350525856018,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 4352,
+          "score": 28000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 8067,
+          "score": 102000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 7260,
+          "score": 214000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 12971,
+          "score": 370000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 12824,
+          "score": 538000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 13694,
+          "score": 740000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 8373,
+          "score": 896000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9902,
+          "score": 1048000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 10938,
+          "score": 1128000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5558,
+          "score": 1164000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14891,
+          "score": 1216000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14343,
+          "score": 1362000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "campaign_complete": true,
+          "difficulty": 0,
+          "alternate": 1,
+          "mental_unlocked": 0
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 1,
+      "difficulty": 1,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "1",
+        "11",
+        "0",
+        "0",
+        "1"
+      ],
+      "code": 0,
+      "seconds": 104.01383590698242,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5083,
+          "score": 32000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            199
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9250,
+          "score": 122000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            196
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9341,
+          "score": 250000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            181
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14581,
+          "score": 428000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            199
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14848,
+          "score": 632000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            179
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 21878,
+          "score": 858000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            176
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 10652,
+          "score": 1040000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            195
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14229,
+          "score": 1202000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            175
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 12055,
+          "score": 1296000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            151
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 12283,
+          "score": 1338000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            110
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 18577,
+          "score": 1450000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            76
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 16972,
+          "score": 1658000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            84
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "campaign_complete": true,
+          "difficulty": 1,
+          "alternate": 1,
+          "mental_unlocked": 0
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 1,
+      "difficulty": 2,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "1",
+        "11",
+        "0",
+        "0",
+        "2"
+      ],
+      "code": 1,
+      "seconds": 75.64771056175232,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5083,
+          "score": 32000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            98
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9944,
+          "score": 116000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9825,
+          "score": 242000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            98
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14912,
+          "score": 414000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            52
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 14192,
+          "score": 624000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 19414,
+          "score": 850000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            62
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 10772,
+          "score": 1030000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            85
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 15735,
+          "score": 1188000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            60
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "wipe",
+          "level": 8,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9644,
+          "score": 1274000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "wipe",
+          "level": 8,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 8255,
+          "score": 1278000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "wipe",
+          "level": 8,
+          "attempt": 2,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9482,
+          "score": 1284000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "wipe",
+          "level": 8,
+          "attempt": 3,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 8263,
+          "score": 1268000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 1,
+      "difficulty": 3,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "1",
+        "11",
+        "0",
+        "0",
+        "3"
+      ],
+      "code": 1,
+      "seconds": 3.1673569679260254,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5712,
+          "score": 32000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            15
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 463,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 530,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 2,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 465,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 3,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 464,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 1,
+      "difficulty": 4,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "1",
+        "11",
+        "0",
+        "0",
+        "4"
+      ],
+      "code": 1,
+      "seconds": 36.0172221660614,
+      "rows": [
+        {
+          "result": "wipe",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 4846,
+          "score": 28000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5040,
+          "score": 32000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            72
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 8973,
+          "score": 116000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            88
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9397,
+          "score": 246000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            88
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "wipe",
+          "level": 3,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 867,
+          "score": 258000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "wipe",
+          "level": 3,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 10769,
+          "score": 362000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "wipe",
+          "level": 3,
+          "attempt": 2,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 901,
+          "score": 260000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "wipe",
+          "level": 3,
+          "attempt": 3,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 9645,
+          "score": 356000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 1,
+      "difficulty": 5,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "1",
+        "11",
+        "0",
+        "0",
+        "5"
+      ],
+      "code": 1,
+      "seconds": 3.0674948692321777,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 5712,
+          "score": 32000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            15
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 0,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 463,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 1,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 530,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 2,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 465,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 3,
+          "players": 1,
+          "friendly_fire": 0,
+          "ticks": 464,
+          "score": 36000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 2,
+      "difficulty": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "0"
+      ],
+      "code": 0,
+      "seconds": 266.839501619339,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 4876,
+          "score": 20000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15301,
+          "score": 96000,
+          "respawns": 9,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7088,
+          "score": 208000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11904,
+          "score": 350000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 10770,
+          "score": 516000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            200,
+            188
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12374,
+          "score": 746000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7404,
+          "score": 904000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11483,
+          "score": 1062000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            198
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 24218,
+          "score": 1162000,
+          "respawns": 42,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5477,
+          "score": 1200000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 10,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15704,
+          "score": 1284000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            196,
+            197
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "result": "pass",
+          "level": 11,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15435,
+          "score": 1430000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 0
+        },
+        {
+          "campaign_complete": true,
+          "difficulty": 0,
+          "alternate": 1,
+          "mental_unlocked": 0
+        }
+      ],
+      "reused_log": "melee-tourist.log"
+    },
+    {
+      "players": 2,
+      "difficulty": 1,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "1"
+      ],
+      "code": 1,
+      "seconds": 472.3206899166107,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5349,
+          "score": 20000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            184,
+            101
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 8209,
+          "score": 102000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            195,
+            103
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 7813,
+          "score": 228000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            182,
+            132
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11765,
+          "score": 418000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            200,
+            117
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12811,
+          "score": 612000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            200,
+            172
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 14945,
+          "score": 842000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            198,
+            181
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9140,
+          "score": 1020000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            195,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 16872,
+          "score": 1196000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            178,
+            96
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 8,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 14129,
+          "score": 1294000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            199,
+            60
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "pass",
+          "level": 9,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13958,
+          "score": 1354000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            157,
+            200
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        },
+        {
+          "result": "fail",
+          "level": 10,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 30000,
+          "score": 1418000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            151,
+            189
+          ],
+          "alternate": 1,
+          "difficulty": 1
+        }
+      ],
+      "reused_log": "melee-easy.log"
+    },
+    {
+      "players": 2,
+      "difficulty": 2,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "2"
+      ],
+      "code": 1,
+      "seconds": 141.97406315803528,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5793,
+          "score": 20000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            90
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9313,
+          "score": 104000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            100,
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 8381,
+          "score": 230000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            77,
+            63
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12375,
+          "score": 400000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            98,
+            63
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        },
+        {
+          "result": "fail",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 30000,
+          "score": 530000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 2
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 2,
+      "difficulty": 3,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "3"
+      ],
+      "code": 1,
+      "seconds": 139.97602343559265,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 4940,
+          "score": 26000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            96,
+            86
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11962,
+          "score": 98000,
+          "respawns": 11,
+          "input_only": true,
+          "health": [
+            93,
+            70
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9700,
+          "score": 228000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            91,
+            92
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 16665,
+          "score": 386000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            99,
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13537,
+          "score": 584000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            96,
+            94
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15864,
+          "score": 790000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            52,
+            17
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11665,
+          "score": 964000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            42
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5809,
+          "score": 1002000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 3044,
+          "score": 980000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 2,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 2491,
+          "score": 980000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 3,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 3614,
+          "score": 996000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 3
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 2,
+      "difficulty": 4,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "4"
+      ],
+      "code": 1,
+      "seconds": 102.15438175201416,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 6249,
+          "score": 24000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            98,
+            20
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "wipe",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 1000,
+          "score": 34000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11793,
+          "score": 114000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            100,
+            71
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 8856,
+          "score": 240000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 12648,
+          "score": 400000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            152,
+            62
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9880,
+          "score": 598000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            100,
+            92
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        },
+        {
+          "result": "fail",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 30000,
+          "score": 838000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            90,
+            72
+          ],
+          "alternate": 1,
+          "difficulty": 4
+        }
+      ],
+      "reused_log": null
+    },
+    {
+      "players": 2,
+      "difficulty": 5,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\melee.exe",
+        "2",
+        "11",
+        "0",
+        "0",
+        "5"
+      ],
+      "code": 1,
+      "seconds": 140.70796251296997,
+      "rows": [
+        {
+          "result": "pass",
+          "level": 0,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 4940,
+          "score": 26000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            96,
+            86
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "pass",
+          "level": 1,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11962,
+          "score": 98000,
+          "respawns": 11,
+          "input_only": true,
+          "health": [
+            93,
+            70
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "pass",
+          "level": 2,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 9700,
+          "score": 228000,
+          "respawns": 1,
+          "input_only": true,
+          "health": [
+            91,
+            92
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "pass",
+          "level": 3,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 16665,
+          "score": 386000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            99,
+            100
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "pass",
+          "level": 4,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 13537,
+          "score": 584000,
+          "respawns": 3,
+          "input_only": true,
+          "health": [
+            96,
+            94
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "pass",
+          "level": 5,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 15864,
+          "score": 790000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            52,
+            17
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "pass",
+          "level": 6,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 11665,
+          "score": 964000,
+          "respawns": 0,
+          "input_only": true,
+          "health": [
+            100,
+            42
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 0,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 5809,
+          "score": 1002000,
+          "respawns": 4,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 1,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 3044,
+          "score": 980000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 2,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 2491,
+          "score": 980000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        },
+        {
+          "result": "wipe",
+          "level": 7,
+          "attempt": 3,
+          "players": 2,
+          "friendly_fire": 0,
+          "ticks": 3614,
+          "score": 996000,
+          "respawns": 2,
+          "input_only": true,
+          "health": [
+            0,
+            0
+          ],
+          "alternate": 1,
+          "difficulty": 5
+        }
+      ],
+      "reused_log": null
+    }
+  ],
+  "complete_campaigns": 0,
+  "completed_levels": 0,
+  "partial_regressions": [
+    {
+      "players": 2,
+      "difficulty": 4,
+      "before": 6,
+      "after": 5
+    }
+  ],
+  "timings": [
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 0,
+      "ms": {
+        "before": 0.931,
+        "after": 0.914
+      },
+      "change_percent": -1.8259935553168627
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 1,
+      "ms": {
+        "before": 0.982,
+        "after": 0.945
+      },
+      "change_percent": -3.7678207739307523
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 2,
+      "ms": {
+        "before": 0.98,
+        "after": 0.974
+      },
+      "change_percent": -0.6122448979591799
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 3,
+      "ms": {
+        "before": 3.188,
+        "after": 3.239
+      },
+      "change_percent": 1.5997490589711338
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 4,
+      "ms": {
+        "before": 3.341,
+        "after": 3.282
+      },
+      "change_percent": -1.765938341813833
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 5,
+      "ms": {
+        "before": 1.309,
+        "after": 1.421
+      },
+      "change_percent": 8.556149732620334
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 6,
+      "ms": {
+        "before": 2.084,
+        "after": 2.059
+      },
+      "change_percent": -1.1996161228406854
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 0,
+      "scene": 7,
+      "ms": {
+        "before": 2.048,
+        "after": 2.047
+      },
+      "change_percent": -0.048828125
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 0,
+      "ms": {
+        "before": 1.688,
+        "after": 1.667
+      },
+      "change_percent": -1.2440758293838838
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 1,
+      "ms": {
+        "before": 1.777,
+        "after": 1.737
+      },
+      "change_percent": -2.2509848058525517
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 2,
+      "ms": {
+        "before": 1.925,
+        "after": 1.913
+      },
+      "change_percent": -0.6233766233766258
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 3,
+      "ms": {
+        "before": 3.862,
+        "after": 3.954
+      },
+      "change_percent": 2.382185396167791
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 4,
+      "ms": {
+        "before": 3.975,
+        "after": 4.016
+      },
+      "change_percent": 1.0314465408804985
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 5,
+      "ms": {
+        "before": 2.341,
+        "after": 2.35
+      },
+      "change_percent": 0.3844510892780928
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 6,
+      "ms": {
+        "before": 2.597,
+        "after": 2.579
+      },
+      "change_percent": -0.6931074316518959
+    },
+    {
+      "resolution": "1920x1080",
+      "mask": 7,
+      "scene": 7,
+      "ms": {
+        "before": 3.011,
+        "after": 2.71
+      },
+      "change_percent": -9.996678844237794
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 0,
+      "ms": {
+        "before": 4.071,
+        "after": 3.089
+      },
+      "change_percent": -24.121837386391544
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 1,
+      "ms": {
+        "before": 5.516,
+        "after": 3.446
+      },
+      "change_percent": -37.52719361856417
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 2,
+      "ms": {
+        "before": 5.369,
+        "after": 4.395
+      },
+      "change_percent": -18.14118085304527
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 3,
+      "ms": {
+        "before": 19.279,
+        "after": 20.443
+      },
+      "change_percent": 6.037657554852438
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 4,
+      "ms": {
+        "before": 19.76,
+        "after": 18.014
+      },
+      "change_percent": -8.836032388663984
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 5,
+      "ms": {
+        "before": 10.002,
+        "after": 8.942
+      },
+      "change_percent": -10.597880423915218
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 6,
+      "ms": {
+        "before": 11.661,
+        "after": 11.885
+      },
+      "change_percent": 1.9209330246119594
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 0,
+      "scene": 7,
+      "ms": {
+        "before": 11.434,
+        "after": 11.825
+      },
+      "change_percent": 3.419625677803051
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 0,
+      "ms": {
+        "before": 8.931,
+        "after": 8.861
+      },
+      "change_percent": -0.7837868099876633
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 1,
+      "ms": {
+        "before": 9.592,
+        "after": 9.431
+      },
+      "change_percent": -1.6784820683903412
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 2,
+      "ms": {
+        "before": 10.191,
+        "after": 10.417
+      },
+      "change_percent": 2.2176430183495244
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 3,
+      "ms": {
+        "before": 23.268,
+        "after": 22.738
+      },
+      "change_percent": -2.277806429430984
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 4,
+      "ms": {
+        "before": 22.897,
+        "after": 23.251
+      },
+      "change_percent": 1.5460540682185497
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 5,
+      "ms": {
+        "before": 12.932,
+        "after": 12.362
+      },
+      "change_percent": -4.40767089390659
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 6,
+      "ms": {
+        "before": 14.986,
+        "after": 14.537
+      },
+      "change_percent": -2.9961297210730042
+    },
+    {
+      "resolution": "3840x2160",
+      "mask": 7,
+      "scene": 7,
+      "ms": {
+        "before": 14.939,
+        "after": 15.001
+      },
+      "change_percent": 0.41502108574871244
+    }
+  ],
+  "frontend": {
+    "result": "pass",
+    "checks": {
+      "legacy-software-before": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--level",
+          "3",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "120",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--resolution",
+          "480x320",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-software-before-l6zc1erf\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-software-before.bmp"
+        ],
+        "validation": false,
+        "synchronization": false,
+        "log": "build/sparse-compose-2026-12-25/frontend/legacy-software-before.log",
+        "log_sha256": "ac2ca292e5aa063bf88bd1e39e1b913479912c96f8ec380acd8ca3ab5d5b6a72",
+        "output": {
+          "result": "pass",
+          "frames": 120,
+          "health": 57,
+          "entities": 61,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 480,
+          "render_height": 320,
+          "world_rays": 0,
+          "initial_width": 480,
+          "initial_height": 320,
+          "pitch": -5440,
+          "buffered_presents": 121,
+          "presentation_samples": 0,
+          "scene_draws": 120,
+          "interpolated_subframes": 0,
+          "swapchain_presents": 0,
+          "elapsed_seconds": 1.002892,
+          "real_clock": false,
+          "resident_frames": 0,
+          "scene_readback_bytes": 0,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 0,
+          "device_reflections": 0,
+          "device_godray_spans": 0,
+          "deferred_submissions": 0,
+          "deferred_presents": 0,
+          "overlapping_prepares": 0,
+          "fence_waits": 0
+        }
+      },
+      "legacy-software-after": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--level",
+          "3",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "120",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--resolution",
+          "480x320",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-software-after-i0yogeet\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-software-after.bmp"
+        ],
+        "validation": false,
+        "synchronization": false,
+        "log": "build/sparse-compose-2026-12-25/frontend/legacy-software-after.log",
+        "log_sha256": "9e2aab1667fa29febc6affe7de28e08ebfa36c62ca14fab361da4697492ef346",
+        "output": {
+          "result": "pass",
+          "frames": 120,
+          "health": 57,
+          "entities": 61,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 480,
+          "render_height": 320,
+          "world_rays": 0,
+          "initial_width": 480,
+          "initial_height": 320,
+          "pitch": -5440,
+          "buffered_presents": 121,
+          "presentation_samples": 0,
+          "scene_draws": 120,
+          "interpolated_subframes": 0,
+          "swapchain_presents": 0,
+          "elapsed_seconds": 1.009534,
+          "real_clock": false,
+          "resident_frames": 0,
+          "scene_readback_bytes": 0,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 0,
+          "device_reflections": 0,
+          "device_godray_spans": 0,
+          "deferred_submissions": 0,
+          "deferred_presents": 0,
+          "overlapping_prepares": 0,
+          "fence_waits": 0
+        }
+      },
+      "legacy-software-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--level",
+          "3",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "120",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--resolution",
+          "480x320",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-software-no-vulkan-pxlcfahn\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-software-no-vulkan.bmp"
+        ],
+        "validation": false,
+        "synchronization": false,
+        "log": "build/sparse-compose-2026-12-25/frontend/legacy-software-no-vulkan.log",
+        "log_sha256": "2cc0aa82ef504828dfd38fa341129613382820c635e6e2bc9b44f0ab5514dcde",
+        "output": {
+          "result": "pass",
+          "frames": 120,
+          "health": 57,
+          "entities": 61,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 480,
+          "render_height": 320,
+          "world_rays": 0,
+          "initial_width": 480,
+          "initial_height": 320,
+          "pitch": -5440,
+          "buffered_presents": 121,
+          "presentation_samples": 0,
+          "scene_draws": 120,
+          "interpolated_subframes": 0,
+          "swapchain_presents": 0,
+          "elapsed_seconds": 1.019456,
+          "real_clock": false,
+          "resident_frames": 0,
+          "scene_readback_bytes": 0,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 0,
+          "device_reflections": 0,
+          "device_godray_spans": 0,
+          "deferred_submissions": 0,
+          "deferred_presents": 0,
+          "overlapping_prepares": 0,
+          "fence_waits": 0
+        }
+      },
+      "legacy-original-before": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--level",
+          "3",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "120",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--resolution",
+          "480x320",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-original-before-9pnsunze\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-original-before.bmp"
+        ],
+        "validation": false,
+        "synchronization": false,
+        "log": "build/sparse-compose-2026-12-25/frontend/legacy-original-before.log",
+        "log_sha256": "48e34100ac73bf863e73add1960f98539d8e0dc494302f2b3a46f6662ec6eb21",
+        "output": {
+          "result": "pass",
+          "frames": 120,
+          "health": 100,
+          "entities": 61,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 240,
+          "render_height": 160,
+          "world_rays": 0,
+          "initial_width": 240,
+          "initial_height": 160,
+          "pitch": 0,
+          "buffered_presents": 121,
+          "presentation_samples": 0,
+          "scene_draws": 0,
+          "interpolated_subframes": 0,
+          "swapchain_presents": 0,
+          "elapsed_seconds": 0.406906,
+          "real_clock": false,
+          "resident_frames": 0,
+          "scene_readback_bytes": 0,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 0,
+          "device_reflections": 0,
+          "device_godray_spans": 0,
+          "deferred_submissions": 0,
+          "deferred_presents": 0,
+          "overlapping_prepares": 0,
+          "fence_waits": 0
+        }
+      },
+      "legacy-original-after": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--level",
+          "3",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "120",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--resolution",
+          "480x320",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-original-after-c6_i3gzm\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-original-after.bmp"
+        ],
+        "validation": false,
+        "synchronization": false,
+        "log": "build/sparse-compose-2026-12-25/frontend/legacy-original-after.log",
+        "log_sha256": "6ae2456c6a4a804bfb5655837dc75195cfe17e851c06a06a23d54199c85550c5",
+        "output": {
+          "result": "pass",
+          "frames": 120,
+          "health": 100,
+          "entities": 61,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 240,
+          "render_height": 160,
+          "world_rays": 0,
+          "initial_width": 240,
+          "initial_height": 160,
+          "pitch": 0,
+          "buffered_presents": 121,
+          "presentation_samples": 0,
+          "scene_draws": 0,
+          "interpolated_subframes": 0,
+          "swapchain_presents": 0,
+          "elapsed_seconds": 0.401935,
+          "real_clock": false,
+          "resident_frames": 0,
+          "scene_readback_bytes": 0,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 0,
+          "device_reflections": 0,
+          "device_godray_spans": 0,
+          "deferred_submissions": 0,
+          "deferred_presents": 0,
+          "overlapping_prepares": 0,
+          "fence_waits": 0
+        }
+      },
+      "legacy-original-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\no-vulkan\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--level",
+          "3",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "120",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--resolution",
+          "480x320",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-original-no-vulkan-tjvuh_sb\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\legacy-original-no-vulkan.bmp"
+        ],
+        "validation": false,
+        "synchronization": false,
+        "log": "build/sparse-compose-2026-12-25/frontend/legacy-original-no-vulkan.log",
+        "log_sha256": "49580e3da7c7404965ff1f02d5d3b8d2cd653b022c62d9015cbafc108b5383bf",
+        "output": {
+          "result": "pass",
+          "frames": 120,
+          "health": 100,
+          "entities": 61,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 240,
+          "render_height": 160,
+          "world_rays": 0,
+          "initial_width": 240,
+          "initial_height": 160,
+          "pitch": 0,
+          "buffered_presents": 121,
+          "presentation_samples": 0,
+          "scene_draws": 0,
+          "interpolated_subframes": 0,
+          "swapchain_presents": 0,
+          "elapsed_seconds": 0.425975,
+          "real_clock": false,
+          "resident_frames": 0,
+          "scene_readback_bytes": 0,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 0,
+          "device_reflections": 0,
+          "device_godray_spans": 0,
+          "deferred_submissions": 0,
+          "deferred_presents": 0,
+          "overlapping_prepares": 0,
+          "fence_waits": 0
+        }
+      },
+      "resize-validation": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--smoke",
+          "--mute",
+          "--smoke-frames",
+          "600",
+          "--smoke-look",
+          "--smoke-present-each",
+          "--smoke-presentation",
+          "--smoke-resize",
+          "--resolution",
+          "auto",
+          "--vsync",
+          "off",
+          "--save-file",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\resize-validation-n95zt48d\\save.dat",
+          "--snapshot",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\resize.bmp"
+        ],
+        "validation": true,
+        "synchronization": true,
+        "log": "build/sparse-compose-2026-12-25/frontend/resize-validation.log",
+        "log_sha256": "af4bf7a9320d4982b514217dc33ce5a4536cadfeb40bb6617115135aeed08417",
+        "output": {
+          "result": "pass",
+          "frames": 600,
+          "health": 82,
+          "entities": 20,
+          "score": 0,
+          "hidden_window": true,
+          "render_width": 1024,
+          "render_height": 768,
+          "world_rays": 0,
+          "initial_width": 240,
+          "initial_height": 160,
+          "pitch": -5440,
+          "buffered_presents": 2217,
+          "presentation_samples": 0,
+          "scene_draws": 2216,
+          "interpolated_subframes": 264,
+          "swapchain_presents": 2217,
+          "elapsed_seconds": 10.136039,
+          "real_clock": true,
+          "resident_frames": 2216,
+          "scene_readback_bytes": 1161822208,
+          "present_upload_bytes": 0,
+          "materialize_bytes": 0,
+          "effects_metadata_bytes": 1161822208,
+          "device_reflections": 0,
+          "device_godray_spans": 319893,
+          "deferred_submissions": 2216,
+          "deferred_presents": 2217,
+          "overlapping_prepares": 2215,
+          "fence_waits": 6648
+        }
+      },
+      "ssa_menu_presentation_win32_check": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_presentation_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "validation": true,
+        "synchronization": true,
+        "log": "build/sparse-compose-2026-12-25/frontend/ssa_menu_presentation_win32_check.log",
+        "log_sha256": "1501f7f93ea956e5e4fd66111162aa84ccc7504a41a5799f8d49feabb97d05b4",
+        "output": {
+          "result": "pass",
+          "checks": 1288,
+          "cycles": 6,
+          "presented_frames": 64,
+          "cpu_vulkan_uploads": 24
+        }
+      },
+      "ssa_screen_effects_win32_check-images": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "images"
+        ],
+        "validation": true,
+        "synchronization": true,
+        "log": "build/sparse-compose-2026-12-25/frontend/ssa_screen_effects_win32_check-images.log",
+        "log_sha256": "49a76be3ee4e0681121b7249ac65d6577bccff8745cd9092ee3814dec4eb7931",
+        "output": {
+          "result": "pass",
+          "checks": 32114160
+        }
+      },
+      "ssa_screen_effects_win32_check-pause": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "pause"
+        ],
+        "validation": true,
+        "synchronization": true,
+        "log": "build/sparse-compose-2026-12-25/frontend/ssa_screen_effects_win32_check-pause.log",
+        "log_sha256": "a3c08c053ce33f954e603740f72f6470006ae2ccf724800e4d086a2ea7d788fe",
+        "output": {
+          "result": "pass",
+          "checks": 1366
+        }
+      },
+      "ssa_screen_effects_win32_check-clock": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "clock"
+        ],
+        "validation": true,
+        "synchronization": true,
+        "log": "build/sparse-compose-2026-12-25/frontend/ssa_screen_effects_win32_check-clock.log",
+        "log_sha256": "05c334d3ed882c4dbdca24207d99b226c83b49d1f5c882ac115731f3b32bb2e0",
+        "output": "{\"result\":\"pass\",\"frames\":90,\"health\":100,\"entities\":21,\"score\":0,\"hidden_window\":true,\"render_width\":321,\"render_height\":217,\"world_rays\":0,\"initial_width\":321,\"initial_height\":217,\"pitch\":0,\"buffered_presents\":602,\"presentation_samples\":0,\"scene_draws\":602,\"interpolated_subframes\":294,\"swapchain_presents\":602,\"elapsed_seconds\":2.504758,\"real_clock\":true,\"resident_frames\":602,\"scene_readback_bytes\":0,\"present_upload_bytes\":0,\"materialize_bytes\":0,\"effects_metadata_bytes\":0,\"device_reflections\":0,\"device_godray_spans\":0,\"deferred_submissions\":602,\"deferred_presents\":602,\"overlapping_prepares\":599,\"fence_waits\":1204}\n{\"reveal_presents\":241,\"same_tick_presents\":180,\"fade_duration_us\":1002656,\"reveal_ticks\":60}\n{\"result\":\"pass\",\"checks\":19}"
+      },
+      "ssa_screen_effects_win32_check-death-clock": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "death-clock"
+        ],
+        "validation": true,
+        "synchronization": true,
+        "log": "build/sparse-compose-2026-12-25/frontend/ssa_screen_effects_win32_check-death-clock.log",
+        "log_sha256": "25e4648dd288db1aab20e3c5a4df6005910e66961b62d39189dc56439b9ab200",
+        "output": "{\"result\":\"pass\",\"frames\":90,\"health\":100,\"entities\":15,\"score\":0,\"hidden_window\":true,\"render_width\":321,\"render_height\":217,\"world_rays\":0,\"initial_width\":321,\"initial_height\":217,\"pitch\":0,\"buffered_presents\":848,\"presentation_samples\":0,\"scene_draws\":849,\"interpolated_subframes\":111,\"swapchain_presents\":848,\"elapsed_seconds\":3.554077,\"real_clock\":true,\"resident_frames\":849,\"scene_readback_bytes\":0,\"present_upload_bytes\":0,\"materialize_bytes\":0,\"effects_metadata_bytes\":0,\"device_reflections\":0,\"device_godray_spans\":0,\"deferred_submissions\":849,\"deferred_presents\":848,\"overlapping_prepares\":846,\"fence_waits\":1697}\n{\"reveal_presents\":243,\"same_tick_presents\":181,\"fade_duration_us\":1006882,\"reveal_ticks\":62}\n{\"death_presents\":245,\"same_fade_step_presents\":184}\n{\"result\":\"pass\",\"checks\":266}"
+      }
+    },
+    "legacy": {
+      "software": {
+        "before": "007b811a76b37b7f9ff08d70acb075d0002bcdf9e26936e1bed8dbad17319121",
+        "after": "007b811a76b37b7f9ff08d70acb075d0002bcdf9e26936e1bed8dbad17319121",
+        "no-vulkan": "007b811a76b37b7f9ff08d70acb075d0002bcdf9e26936e1bed8dbad17319121"
+      },
+      "original": {
+        "before": "55c5fac9bcdacd47a0b05adfca9167fd6726fa09c5cc0c1902d6ca8793d35d2d",
+        "after": "55c5fac9bcdacd47a0b05adfca9167fd6726fa09c5cc0c1902d6ca8793d35d2d",
+        "no-vulkan": "55c5fac9bcdacd47a0b05adfca9167fd6726fa09c5cc0c1902d6ca8793d35d2d"
+      }
+    },
+    "presentation": {
+      "1920x1080": {
+        "before": [
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "1920x1080",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-1920x1080-before-0-lerip7jn\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-1920x1080-before-0.log",
+            "log_sha256": "c4fcdf026b1e0795dc6e398cc3375792c624bf0650cf8d9d6553a28d46ca8575",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 1920,
+              "render_height": 1080,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 2118,
+              "presentation_samples": 0,
+              "scene_draws": 2117,
+              "interpolated_subframes": 276,
+              "swapchain_presents": 2118,
+              "elapsed_seconds": 10.134,
+              "real_clock": true,
+              "resident_frames": 2117,
+              "scene_readback_bytes": 1109917696,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 1109917696,
+              "device_reflections": 0,
+              "device_godray_spans": 583453,
+              "deferred_submissions": 2117,
+              "deferred_presents": 2118,
+              "overlapping_prepares": 2116,
+              "fence_waits": 6352
+            },
+            "draws_per_second": 208.90073021511742
+          },
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "1920x1080",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-1920x1080-before-1-tz87jwhr\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-1920x1080-before-1.log",
+            "log_sha256": "56b0065a762eb4dfd0f2eb4b4fe2c160c66e25476d81a6559164b3854c81ff76",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 1920,
+              "render_height": 1080,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 1817,
+              "presentation_samples": 0,
+              "scene_draws": 1816,
+              "interpolated_subframes": 240,
+              "swapchain_presents": 1817,
+              "elapsed_seconds": 10.153793,
+              "real_clock": true,
+              "resident_frames": 1816,
+              "scene_readback_bytes": 952107008,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 952107008,
+              "device_reflections": 0,
+              "device_godray_spans": 484761,
+              "deferred_submissions": 1816,
+              "deferred_presents": 1817,
+              "overlapping_prepares": 1815,
+              "fence_waits": 5449
+            },
+            "draws_per_second": 178.8494210981059
+          }
+        ],
+        "after": [
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "1920x1080",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-1920x1080-after-0-mwf3gip9\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-1920x1080-after-0.log",
+            "log_sha256": "734323f1af3c3c39b807ddb8c306760beb0eeb37afadb38f6ae5df4552b1621e",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 1920,
+              "render_height": 1080,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 2126,
+              "presentation_samples": 0,
+              "scene_draws": 2125,
+              "interpolated_subframes": 275,
+              "swapchain_presents": 2126,
+              "elapsed_seconds": 10.133266,
+              "real_clock": true,
+              "resident_frames": 2125,
+              "scene_readback_bytes": 1114112000,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 1114112000,
+              "device_reflections": 0,
+              "device_godray_spans": 582804,
+              "deferred_submissions": 2125,
+              "deferred_presents": 2126,
+              "overlapping_prepares": 2124,
+              "fence_waits": 6376
+            },
+            "draws_per_second": 209.70534080522506
+          },
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "1920x1080",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-1920x1080-after-1-t2g1b41h\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-1920x1080-after-1.log",
+            "log_sha256": "4a196a6023a6cabe6fff4642b6d5bbd9e96bb66eb200b075fa2734ed3455fb49",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 1920,
+              "render_height": 1080,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 2011,
+              "presentation_samples": 0,
+              "scene_draws": 2010,
+              "interpolated_subframes": 269,
+              "swapchain_presents": 2011,
+              "elapsed_seconds": 10.14429,
+              "real_clock": true,
+              "resident_frames": 2010,
+              "scene_readback_bytes": 1053818880,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 1053818880,
+              "device_reflections": 0,
+              "device_godray_spans": 553117,
+              "deferred_submissions": 2010,
+              "deferred_presents": 2011,
+              "overlapping_prepares": 2009,
+              "fence_waits": 6031
+            },
+            "draws_per_second": 198.14102317658507
+          }
+        ]
+      },
+      "3840x2160": {
+        "before": [
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "3840x2160",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-3840x2160-before-0-s8mxwcdo\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-3840x2160-before-0.log",
+            "log_sha256": "dae1ec6650b37e0ba9827cc3d2fa911497403cf52bf17a00fe4fe4deba611e98",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 3840,
+              "render_height": 2160,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 605,
+              "presentation_samples": 0,
+              "scene_draws": 604,
+              "interpolated_subframes": 14,
+              "swapchain_presents": 605,
+              "elapsed_seconds": 10.205028,
+              "real_clock": true,
+              "resident_frames": 604,
+              "scene_readback_bytes": 316669952,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 316669952,
+              "device_reflections": 0,
+              "device_godray_spans": 330348,
+              "deferred_submissions": 604,
+              "deferred_presents": 605,
+              "overlapping_prepares": 603,
+              "fence_waits": 1813
+            },
+            "draws_per_second": 59.186510806241785
+          },
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "3840x2160",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-3840x2160-before-1-nhc5ovx9\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-3840x2160-before-1.log",
+            "log_sha256": "e8d3128d34bad0331174f7e9f473af89014b97dec56eb82d0ac6c1685d63d9c7",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 3840,
+              "render_height": 2160,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 589,
+              "presentation_samples": 0,
+              "scene_draws": 588,
+              "interpolated_subframes": 13,
+              "swapchain_presents": 589,
+              "elapsed_seconds": 10.204525,
+              "real_clock": true,
+              "resident_frames": 588,
+              "scene_readback_bytes": 308281344,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 308281344,
+              "device_reflections": 0,
+              "device_godray_spans": 320943,
+              "deferred_submissions": 588,
+              "deferred_presents": 589,
+              "overlapping_prepares": 587,
+              "fence_waits": 1765
+            },
+            "draws_per_second": 57.621496345983765
+          }
+        ],
+        "after": [
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "3840x2160",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-3840x2160-after-0-agzutovo\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-3840x2160-after-0.log",
+            "log_sha256": "7fa3f8f67d2a6e06c613bb0dacd6311b58e0bac301f59ee6c8392bebb605e488",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 3840,
+              "render_height": 2160,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 608,
+              "presentation_samples": 0,
+              "scene_draws": 607,
+              "interpolated_subframes": 14,
+              "swapchain_presents": 608,
+              "elapsed_seconds": 10.196501,
+              "real_clock": true,
+              "resident_frames": 607,
+              "scene_readback_bytes": 318242816,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 318242816,
+              "device_reflections": 0,
+              "device_godray_spans": 332040,
+              "deferred_submissions": 607,
+              "deferred_presents": 608,
+              "overlapping_prepares": 606,
+              "fence_waits": 1822
+            },
+            "draws_per_second": 59.530225123304554
+          },
+          {
+            "command": [
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+              "--smoke",
+              "--mute",
+              "--smoke-frames",
+              "600",
+              "--smoke-look",
+              "--smoke-present-each",
+              "--vulkan",
+              "--vsync",
+              "off",
+              "--resolution",
+              "3840x2160",
+              "--smoke-presentation",
+              "--save-file",
+              "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\frontend\\presentation-3840x2160-after-1-ef423uzx\\save.dat"
+            ],
+            "validation": false,
+            "synchronization": false,
+            "log": "build/sparse-compose-2026-12-25/frontend/presentation-3840x2160-after-1.log",
+            "log_sha256": "55cdb586598a313fa86beabe2c1d40d7369553aae41c2bd25396ce2c699745ad",
+            "output": {
+              "result": "pass",
+              "frames": 600,
+              "health": 82,
+              "entities": 20,
+              "score": 0,
+              "hidden_window": true,
+              "render_width": 3840,
+              "render_height": 2160,
+              "world_rays": 0,
+              "initial_width": 240,
+              "initial_height": 160,
+              "pitch": -5440,
+              "buffered_presents": 594,
+              "presentation_samples": 0,
+              "scene_draws": 593,
+              "interpolated_subframes": 16,
+              "swapchain_presents": 594,
+              "elapsed_seconds": 10.199617,
+              "real_clock": true,
+              "resident_frames": 593,
+              "scene_readback_bytes": 310902784,
+              "present_upload_bytes": 0,
+              "materialize_bytes": 0,
+              "effects_metadata_bytes": 310902784,
+              "device_reflections": 0,
+              "device_godray_spans": 326406,
+              "deferred_submissions": 593,
+              "deferred_presents": 594,
+              "overlapping_prepares": 592,
+              "fence_waits": 1780
+            },
+            "draws_per_second": 58.139437980857515
+          }
+        ]
+      }
+    }
+  },
+  "shaders": [
+    {
+      "shader": "ssa_compose_comp.h",
+      "sha256": "38fd0cc052b4a253886d5e2e5b959ed7354ef12936374737c5b501ff0141ff84",
+      "before_sha256": "6af907ab5bbd5ece706edb135b7c1dc88043eb70f5ba0e6cde5d5f8e49d53aff",
+      "changed": true,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 654016,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 658624,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1372896
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 654016,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 658624,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1372896
+      }
+    },
+    {
+      "shader": "ssa_post_comp.h",
+      "sha256": "40a1b0824827d21c23032783891e7efaec9a5cc881a0648297c2bd0a8c9a9615",
+      "before_sha256": "40a1b0824827d21c23032783891e7efaec9a5cc881a0648297c2bd0a8c9a9615",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 572576,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 577184,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1291456
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 572576,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 577184,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1291456
+      }
+    },
+    {
+      "shader": "ssa_post_image_comp.h",
+      "sha256": "e9a1f94256d6d598a0c8705efc2f34cc341a1054d47fa07ec499f3ced24397ed",
+      "before_sha256": "e9a1f94256d6d598a0c8705efc2f34cc341a1054d47fa07ec499f3ced24397ed",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 609888,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 614496,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1328768
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 609888,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 614496,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1328768
+      }
+    },
+    {
+      "shader": "ssa_rays_comp.h",
+      "sha256": "0ee38c6093b7c65a2e43deb41e4757420fd88cd2ac2e937339085dde1ecde34e",
+      "before_sha256": "0ee38c6093b7c65a2e43deb41e4757420fd88cd2ac2e937339085dde1ecde34e",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 663184,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 667792,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1382064
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 662736,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 667344,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1381616
+      }
+    },
+    {
+      "shader": "ssa_rays_image_comp.h",
+      "sha256": "80794bef40c59933f9a8fa2050a2e92619adc2450716e471e7ae39771e214941",
+      "before_sha256": "80794bef40c59933f9a8fa2050a2e92619adc2450716e471e7ae39771e214941",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 679728,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 684336,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1398608
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 679280,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 683888,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1398160
+      }
+    },
+    {
+      "shader": "ssa_reflection_comp.h",
+      "sha256": "9c36745db527bd7bb1801092b38b9696b84c2038d091705a84775d2df8852b61",
+      "before_sha256": "9c36745db527bd7bb1801092b38b9696b84c2038d091705a84775d2df8852b61",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 647136,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 651744,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1366016
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 647136,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 651744,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1366016
+      }
+    },
+    {
+      "shader": "ssa_scene_frag.h",
+      "sha256": "ea1c017a21d77eff84caa860feef97c4a69fba5b0ff363549f2634c72b87a7ab",
+      "before_sha256": "ea1c017a21d77eff84caa860feef97c4a69fba5b0ff363549f2634c72b87a7ab",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 523152,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 527760,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1242032
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 523152,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 527760,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1242032
+      }
+    },
+    {
+      "shader": "ssa_scene_vert.h",
+      "sha256": "9727b4ba26f1cd33f00d5cd2e075678f0cff5270c62a4e125b66c81a9b03ced6",
+      "before_sha256": "9727b4ba26f1cd33f00d5cd2e075678f0cff5270c62a4e125b66c81a9b03ced6",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 520736,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 525344,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1239616
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 520736,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 525344,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1239616
+      }
+    },
+    {
+      "shader": "ssa_water_device_comp.h",
+      "sha256": "3604f71415f077efc5c6f2d7bc3401c89bbfcc8edf873c5e54e7f4e009f187f2",
+      "before_sha256": "3604f71415f077efc5c6f2d7bc3401c89bbfcc8edf873c5e54e7f4e009f187f2",
+      "changed": false,
+      "locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": 696224,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": 700832,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": 1415104
+      },
+      "before_locations": {
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": 695776,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": 700384,
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": 1414656
+      }
+    }
+  ],
+  "binaries": {
+    "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\bench-before.exe": "5296d6e860e351167d498a9618c4b33ce2f56bd27c579aac5fc67399b432dac7",
+    "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile-before.exe": "de7cfbbd3ad78b3b439e008a2c01aa7601f28de09e54ae04716da09e39ef2ce9",
+    "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\before\\build\\native-windows\\Release\\ssa_native_game.exe": "49ce6ba3c3a455c000b00acdf95177f8062e8724e9a5f07b7e3d2d4552891b4c",
+    "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\engine\\Release\\ssa_vulkan_bench.exe": "aa8c476ae288493dc74a885c6eb3c8f6866ea4af11605ff4d8067082e4e79699",
+    "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\sparse-compose-2026-12-25\\profile\\Release\\ssa_vulkan_profile.exe": "325b58f1b47937d3c6c96057b897fa0ac78c0bca1e2ea116d8c887cbde881009",
+    "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe": "d1f3a061870bb00159441bde261497b5eee09fa54a8395ecd9bf5d37a1bd9b27"
+  }
+}

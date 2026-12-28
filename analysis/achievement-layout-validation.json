@@ -1,0 +1,175 @@
+{
+  "status": "pass",
+  "date": "2026-12-26",
+  "production_files": [
+    "CMakeLists.txt",
+    "include/ssa/menu.h",
+    "include/ssa/netricsa.h",
+    "src/menu_achievements.inc",
+    "src/menu_list_scroll.inc",
+    "src/netricsa.c",
+    "platform/win32/game_achievements.inc"
+  ],
+  "test_files": [
+    "tests/test_achievement_menu.c",
+    "tests/test_achievement_frontend_win32.c"
+  ],
+  "achievement_row": {
+    "content_height": 16,
+    "gap": 8,
+    "stride": 24,
+    "visible": 5,
+    "top": 32,
+    "last_content_bottom": 144,
+    "bottom_margin": 8,
+    "gap_pointer_inactive": true
+  },
+  "notification": {
+    "bounds": [
+      8,
+      0,
+      224,
+      32
+    ],
+    "native_tile_size": 8,
+    "original_netricsa_tiles": [
+      23,
+      24,
+      31,
+      32
+    ],
+    "active_panel_palette_index": 61,
+    "shared_decoder": true,
+    "rasterized_once_per_notification": true,
+    "vulkan_forced_readback": false
+  },
+  "builds": {
+    "native-windows": 0,
+    "native-vulkan-disabled": 0
+  },
+  "regressions": {
+    "native-windows": {
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-layout-2026-12-26\\native-windows\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "controls_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_controls_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_netricsa": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_netricsa_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "menu_multiplayer": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_multiplayer_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "menu_presentation_win32": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_presentation_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-vulkan-disabled": {
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-layout-2026-12-26\\native-vulkan-disabled\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "controls_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_controls_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_netricsa": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_netricsa_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    }
+  },
+  "capture_comparisons_with_linux": {
+    "native-windows": {
+      "exact": 89,
+      "mismatches": []
+    },
+    "native-vulkan-disabled": {
+      "exact": 89,
+      "mismatches": []
+    }
+  },
+  "unchanged_prior_detail_and_extras_captures": 57,
+  "sanitizer": {
+    "scope": "Linux achievement/menu/NETRICSA components, ASan/UBSan/leaks",
+    "checks_without_capture": 2278767,
+    "checks_with_capture": 5696545,
+    "status": "pass"
+  },
+  "protected_inputs": {
+    "checked": 527,
+    "changed": []
+  },
+  "prior_achievement_archive_unchanged": 535,
+  "scope_limits": {
+    "full_ctest": false,
+    "campaign_playthrough": false,
+    "physical_display_or_input": false,
+    "fps_benchmark": false
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "375875edbe1d170681e29aa170cd2903afd7db484d826b528fe71a3842bb6154",
+    "include/ssa/menu.h": "c5e3e015ed104e44028819e7309176b964d5b4c5e57e6054f5f2d7e15fd0d1c1",
+    "include/ssa/netricsa.h": "dc16ec1c627910618e09b85d8be7d300e6181ca459a75500cd8682200758fe98",
+    "src/menu_achievements.inc": "762efd8564dd5c03ed31cfd028e5a99bc7d3818c8772ada38c5e58f15d77eb20",
+    "src/menu_list_scroll.inc": "c38f8b1a9ca30cf23160135bc60af6dcb5163be8fbad8574436be7a6c1384c64",
+    "src/netricsa.c": "8b67a69d6a9b9b6b372986a77030e77f35fd60f4a1dc4b2e00c1e787b2549191",
+    "platform/win32/game_achievements.inc": "2af929ff673f0986f8b000d013f8d4b66b62039b6281f8e2ba9f105f5a8dc791",
+    "tests/test_achievement_menu.c": "69bfcdcfe5320bd51db1c41b8dcfb8fd016a25d48f135610ecbe9f7f4935473a",
+    "tests/test_achievement_frontend_win32.c": "7f311e0684357da3939f7b8596971aefde489581815db4cda468c075f1a4e1ac"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "result": "pass",
+  "date": "2026-12-16",
+  "native": "PASS command rounds: 1935 rounds, 17415 canonical batches, 30960 stable resend peeks, 391 rejected messages/commands; all rosters2..16, exact epochs, backpressure, atomic decoding and no tick wrap",
+  "scope": "Actual portable command sequencer, in-memory reliable-message handoff and controlled fault cases. No admission, UDP, native simulation or device execution.",
+  "source_sha256": {
+    "include/ssa/coop_commands.h": "7acb64d3cadce0118aab6eb61c576acdb37e8cb4f933afdab0ece787260b9aed",
+    "src/coop_commands.c": "1dc8af2344b0e09fa5b260b3bac32ac3b08e7a1e069c5e18f520a45ed9a2d134",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "include/ssa/player_limits.h": "7f53630debb4c58293cc66053d110ea51b00756f1f4ba4ef7951b0648d8418f0",
+    "tests/test_coop_commands.c": "32110fe69de9241761d57897562b6e140a1e60878e4b7fafa4ebc6a348c1dfc2",
+    "tests/test_coop_commands.py": "268ea1f996a882e34e7c141450441a731a5b0ce19c9e1a4771f7472964972e1c",
+    "src/coop_commands_internal.h": "d736dda1f5aff71564bc4c7b32ecb041523b03b4dda9281f22e7ca70529959fd"
+  }
+}

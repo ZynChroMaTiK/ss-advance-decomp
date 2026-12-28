@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #ifndef SSA_FRAME_H
 #define SSA_FRAME_H
 #include <stdint.h>
@@ -34,7 +35,7 @@ typedef struct SsaFrame {
     uint32_t processed_input;     /* input030042F0+04, set by POLL */
     uint32_t input;               /*03003F84, copied immediately after POLL */
     uint16_t local_index;         /*0300464E, display-local, not GAME+68 */
-    const uint16_t *player_flags[4]; /* player+BC; read after sprite animation */
+    const uint16_t *player_flags[SSA_MAX_PLAYERS]; /* player+BC; read after sprite animation */
     uint16_t presentation_latch;  /* [03003F00]+B02, final write is 16 */
     unsigned updating;
 } SsaFrame;

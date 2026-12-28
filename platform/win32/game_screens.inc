@@ -5,7 +5,9 @@ static int begin_map(App *a)
     if(!a->map_view){a->map_view=calloc(1,sizeof(*a->map_view));if(!a->map_view)return 0;}
     else memset(a->map_view,0,sizeof(*a->map_view));
     if(ssa_map_view_init(a->map_view,a->rom,a->rom_size,a->level,a->language,a->difficulty)!=1)return 0;
-    if(a->audio.device && !ssa_win32_audio_restart(&a->audio,a->level)){
+    {const SsaGraphicsOverrides *p;if(!browser_graphics(a,&p))return 0;ssa_graphics_overrides_map(p,a->map_view);}
+    if(a->custom_campaign_enabled)ssa_win32_audio_end_custom_music(&a->audio);
+    if(ssa_win32_audio_active(&a->audio) && !ssa_win32_audio_restart(&a->audio,a->level)){
         fprintf(stderr,"Map audio start failed (%u); continuing silently.\n",a->audio.last_error);
         ssa_win32_audio_close(&a->audio);(void)ssa_native_game_bind_audio(a->game,NULL);
     }
@@ -33,7 +35,9 @@ static int begin_netricsa(App *a,unsigned prelevel)
     view.weapon_entries=journal.weapons;view.enemy_entries=journal.enemies;
     if(!prelevel){int latest=ssa_native_game_netricsa_latest(a->game);if(latest<0)return 0;
         view.opening_entry=(unsigned)latest;}
+    if(a->game->custom.enabled){view.custom_tactical=a->game->custom.tactical;view.custom_strategic=a->game->custom.strategic;}
     if(ssa_netricsa_init(a->netricsa,a->rom,a->rom_size,a->language,&view)!=1)return 0;
+    {const SsaGraphicsOverrides *p;if(!browser_graphics(a,&p))return 0;ssa_graphics_overrides_netricsa(p,a->netricsa);}
     if(!prelevel){size_t count,j;uint32_t *backdrop,*hud_frame,*pixels;
         SsaSpriteOam saved=a->game->oam,weapon_oam=saved,saved_layers[6];
         SsaSpriteDispatch sprites=a->game->sprites;SsaWeaponObject objects[SSA_SPRITE_CAPACITY];int ok;
@@ -45,6 +49,7 @@ static int begin_netricsa(App *a,unsigned prelevel)
         count=(size_t)a->net_width*a->net_height;
         backdrop=malloc(count*sizeof(*backdrop));hud_frame=malloc(count*sizeof(*hud_frame));pixels=malloc(count*sizeof(*pixels));
         if(!backdrop || !hud_frame || !pixels){free(backdrop);free(hud_frame);free(pixels);return 0;}
+        if(!display_readback(a)){free(backdrop);free(hud_frame);free(pixels);return 0;}
         memcpy(hud_frame,display_pixels(a),count*sizeof(*hud_frame));
         /* Rebuild weapon-only OAM from private sprite copies. Never change live
          * sprite links, timers, cache or gameplay when capturing the clean frame. */
@@ -59,6 +64,7 @@ static int begin_netricsa(App *a,unsigned prelevel)
             a->game->oam=saved;a->game->hud_suppressed=suppressed;}
         a->game->oam=saved;memcpy(a->game->original_hud_oam,saved_layers,sizeof saved_layers);
         if(!ok){free(backdrop);free(hud_frame);free(pixels);return 0;}
+        if(!display_readback(a)){free(backdrop);free(hud_frame);free(pixels);return 0;}
         memcpy(backdrop,display_pixels(a),count*sizeof(*backdrop));
         a->net_weapon_pieces=weapon_oam.count;a->net_hud_removed=0;
         for(j=0;j<count;++j)a->net_hud_removed+=backdrop[j]!=hud_frame[j];
@@ -68,13 +74,13 @@ static int begin_netricsa(App *a,unsigned prelevel)
     a->net_prelevel=prelevel;if(prelevel)++a->net_briefings;
     release(a);a->net_active=1;a->net_held=a->net_pressed=0;
     a->net_counter=a->game->frame_game.counter;a->net_ticks=0;
-    if(prelevel && a->audio.device && !ssa_win32_audio_screen(&a->audio,a->level,7))return 0;
+    if(prelevel && ssa_win32_audio_active(&a->audio) && !ssa_win32_audio_screen(&a->audio,a->level,7))return 0;
     ++a->transition_frame;return render(a);
 }
 static int finish_netricsa(App *a)
 {
     a->net_active=a->net_pressed=a->net_held=0;
-    if(a->net_prelevel){a->net_prelevel=0;return begin_map(a);}
+    if(a->net_prelevel){a->net_prelevel=0;return a->game->custom.enabled?begin_level_reveal(a):begin_map(a);}
     capture(a);
     ++a->transition_frame;
     free(a->net_backdrop);free(a->net_hud_frame);free(a->net_pixels);a->net_backdrop=a->net_hud_frame=a->net_pixels=NULL;
@@ -125,11 +131,18 @@ static int begin_menu(App *a)
     if(!a->menu){a->menu=calloc(1,sizeof(*a->menu));if(!a->menu)return 0;}
     else memset(a->menu,0,sizeof(*a->menu));
     if(ssa_menu_init(a->menu,a->rom,a->rom_size,!a->no_music)!=1)return 0;
+    {const SsaGraphicsOverrides *p;if(!browser_graphics(a,&p))return 0;ssa_graphics_overrides_menu(p,a->menu);}
+    a->menu->mods=browser_catalog(a);
+    a->menu->achievements=&a->achievement_store.data;
     a->menu->level_limit=SSA_NATIVE_CAMPAIGN_LEVELS;
     a->menu->language=a->language;a->menu->completed_levels=a->profile.data.completed;
+    coop_catalog_refresh(a);
     if(ssa_scores_valid(&a->scores.data))a->menu->scores=a->scores.data;
     else{a->scores.data=a->scores.defaults=a->menu->scores;a->scores.last_rank=18;}
-    a->menu->settings=a->settings;
+    if(a->controls_ready)a->menu->controls=a->controls;
+    a->menu->settings=a->settings;a->menu->multiplayer=a->multiplayer;
+    a->menu->net_custom_arena=a->arena_preview!=NULL;
+    browser_arena_menu(a);
     a->menu->vulkan_available=a->vulkan!=NULL;
     a->menu->vsync_available=a->vsync_available;
     {SsaWin32AudioStatus status=ssa_win32_audio_status(&a->audio);
@@ -141,6 +154,7 @@ static int begin_menu(App *a)
 static int begin_score_menu(App *a,uint32_t score)
 {
     unsigned i;
+    if(a->browser_session || a->browser_modified)return browser_return(a);
     release(a);
     if(!begin_menu(a) || ssa_menu_score_begin(a->menu,score)!=1 || ssa_menu_step(a->menu,0)!=1)return 0;
     for(i=0;i<a->menu->command_count;++i)ssa_win32_audio_menu_command(&a->audio,a->menu->commands[i],a->level,!a->no_music);
@@ -153,10 +167,11 @@ static int begin_story(App *a,unsigned next_level)
     if(!a->story){a->story=calloc(1,sizeof(*a->story));if(!a->story)return 0;}
     else memset(a->story,0,sizeof(*a->story));
     if(ssa_campaign_screen_init(a->story,a->rom,a->rom_size,next_level,a->language,!a->no_music)!=1)return 0;
+    {const SsaGraphicsOverrides *p;if(!browser_graphics(a,&p))return 0;ssa_graphics_overrides_story(p,a->story);}
     a->story_active=1;a->story_pressed=a->story_held=0;
     a->story_game_counter=a->game->frame_game.counter;
     a->map_active=a->menu_active=a->level_revealing=0;
-    if(a->audio.device && !ssa_win32_audio_begin_story(&a->audio,next_level)){
+    if(ssa_win32_audio_active(&a->audio) && !ssa_win32_audio_begin_story(&a->audio,next_level)){
         fprintf(stderr,"Story audio start failed (%u); continuing silently.\n",a->audio.last_error);
         ssa_win32_audio_close(&a->audio);(void)ssa_native_game_bind_audio(a->game,NULL);
     }

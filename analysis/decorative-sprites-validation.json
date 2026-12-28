@@ -1,0 +1,6 @@
+{
+  "result": "passed",
+  "native_malformed_cases": 17,
+  "source_malformed_cases": 3,
+  "log": "PASS shared decoration bank, eight full views, exact timed looping/finish, active clock/pause, stable scenery ownership and malformed admission\n"
+}

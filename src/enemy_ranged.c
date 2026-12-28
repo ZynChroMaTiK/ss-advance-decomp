@@ -68,8 +68,9 @@ static int projectile(Call *p,unsigned type,int32_t speed)
 static int knockback(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math)
 {
     SsaEntity *e=p->c->activation->entity;int32_t sine,cosine,delta,impulse;int64_t product;
-    /* Contact still hits the actual player, even while pursuing a Prion victim. */
-    SsaEntity *target=g->prion_targets && g->blocking_entity &&
+    /* Damage and push share the actual contact victim when pursuit can select
+     * another teammate or a Prion victim. Original single-player stays intact. */
+    SsaEntity *target=(g->prion_targets || g->contact_player_knockback) && g->blocking_entity &&
         (g->blocking_entity->body.flags&0x10)?g->blocking_entity:g->player;
     uint16_t angle=ssa_direction(math,
         (int16_t)half((uint16_t)(((uint32_t)target->body.x-(uint32_t)e->body.x)>>16)),
@@ -120,7 +121,7 @@ static int active(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math,
     if(type==0xd4 && bits((uint32_t)e->body.z-(uint32_t)g->player->body.z)>0x7fffff){
         SsaEnemyMotion m={e,n->speed,a->facing,n->desired_facing,0};int32_t delta;
         n->target=g->player;
-        if(ssa_enemy_face(&m,g->player,math)<0 || ssa_enemy_turn(&m,ticks,&delta)<0)return -1;
+        if(ssa_enemy_face(&m,g->player,math)<0 || ssa_enemy_turn_scaled(&m,ticks,g->frame_counter,g->turn_percent,&delta)<0)return -1;
         a->facing=m.facing;n->desired_facing=m.desired_facing;
         if(delta<0)delta=-delta;
         if(delta<=1999)n->navigation_flags|=1;else n->navigation_flags&=UINT8_C(0xfe);

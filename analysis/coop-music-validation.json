@@ -1,0 +1,56 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: optional private synchronous XM music; 17 of18 delivered",
+  "native": "PASS co-op music: 46 observer/map cases, 3680 single-player event/PCM comparison steps, 222 cue changes, 322 cancellations, 7 late attach/restart cases; 64-track boundary, carry/reset, retry/completion, paused/fatal/failed transport, stale guards and Original/Software/Vulkan",
+  "observer_cases": 46,
+  "single_player_pcm_steps": 3680,
+  "cue_changes": 222,
+  "cancellations": 322,
+  "late_attach_restart_cases": 7,
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "sample_rates": [
+    8000,
+    44100,
+    48000
+  ],
+  "maximum_event_tracks": 64,
+  "loop_modes": [
+    false,
+    true
+  ],
+  "inventory_policies": [
+    "reset",
+    "carry"
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_music.inc": "13d6fb61691df3e2fa7c2795a91747f6c2af4cf8822bb5b65883c2ae7b9b3521",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/campaign_music.inc": "4a90a338b252aca07e2c1b77165610edb804a2626b1741fe3ff2074491629d4d",
+    "src/audio.c": "020f3e1a17bb76e683af25e8bc56ef149abb4b2d204e03b5a6a6a68ff810f599",
+    "src/audio/xm.c": "c9dca5abc3ae30388559f329431897e5fbdb9624cc9fe4a0a7a41889fdb22796",
+    "tests/test_coop_music.c": "f81a11407b392e6162bcb61cee89c3b781f12772754049d27dd792783f134788",
+    "tests/coop_audio_oracle.inc": "2d8a11d33763b844cb85fc350e6d2bedfcdd6c41873bc428dd2631cd266ab518",
+    "scripts/test-coop-music.py": "96b770c29b5570fc705dfaa917e985b1a7d30fb69aaa5f3e80c7d92d69fb627a"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_music_check.exe": "f705623ed3b48e30dbfc99dec05dd4fbff1f18fa6404c1b0d12e8eb1075060ae",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_event_music_check.exe": "cfabb4ed5ea21b42ea7af3a1e3bbe93ffdfa4f05acf7a71ee85e143b18f4adf9",
+    "build\\native-windows\\Release\\ssa_graphics_frontend_win32_check.exe": "195d4e77d09ad69146b9280049121ad841a44641299657e41336d8c3ce1a39eb"
+  },
+  "limitations": "Private single-threaded PCM pull API, no audio device/worker, SFX, ambient emitters, networking or launch integration. Controlled player placement/void-floor/ROM faults, not a full uninterrupted campaign. Music output is compared digitally, not a human listening test. Other original enemies/fire/projectiles/team damage/individual lifecycle remain."
+}

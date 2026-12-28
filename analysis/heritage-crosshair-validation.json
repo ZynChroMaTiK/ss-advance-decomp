@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "release": "0.11.1",
+  "removed": [
+    "sprite/289",
+    "sprite/298"
+  ],
+  "remainingGraphicsByteIdentical": 3528,
+  "sourcePNGsRemoved": true
+}

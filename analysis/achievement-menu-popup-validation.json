@@ -1,0 +1,23 @@
+{
+  "status": "passed; main executable linked with subsequent achievement list cleanup",
+  "checks": {
+    "cross_build_captures": 79,
+    "cross_build_frontend-captures": 86,
+    "unchanged_menu_captures": 79,
+    "identical_menu_popup_cases_across_three_renderers": 14
+  },
+  "protected_files": 38,
+  "protected_changed": [
+    "achievements.dat"
+  ],
+  "main_frontend_checks": 11959473,
+  "no_vulkan_frontend_checks": 6600961,
+  "tracker_checks_each": 17810,
+  "storage_checks_each": 62,
+  "menu_checks_each": 4882685,
+  "main_executable_rebuilt": true,
+  "no_vulkan_executable_rebuilt": true,
+  "scope": "Menu popup presentation only; no physical display, FPS, network or full-engine sanitizer claim",
+  "profile_note": "achievements.dat changed while the user game was running; retained as found. Storage checks use a temporary file; the frontend fixture has persistence disabled. The other five profiles and all achievement authoring assets match.",
+  "final_link_evidence": "build/achievement-list-cleanup-2026-12-27/main-game-build.log"
+}

@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/render_view.h"
 
 int ssa_render_view_step(SsaRenderView *v,const SsaRenderViewOps *ops)
@@ -21,7 +22,7 @@ int ssa_render_view_step(SsaRenderView *v,const SsaRenderViewOps *ops)
             }
         }
     }
-    if (v->local_index>=4) goto done;
+    if (v->local_index>=SSA_MAX_PLAYERS) goto done;
     if (v->players[v->local_index].flags&8u) {
         EVENT(SSA_RENDER_VIEW_AUTOMAP,v->players[v->local_index].zoom);
     } else {

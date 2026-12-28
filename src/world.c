@@ -49,6 +49,7 @@ int ssa_world_init(SsaWorld *w,const SsaMapAssets *m,size_t capacity) {
 
 static size_t cell_at(const SsaWorld *w,int32_t x,int32_t y) {
     uint32_t bx=(uint32_t)sub(x,w->origin_x)>>23, by=(uint32_t)sub(y,w->origin_y)>>23;
+    if(w->collision.map->wide_coordinates){bx=(uint32_t)ssa_map_wide_block(x,w->origin_x);by=(uint32_t)ssa_map_wide_block(y,w->origin_y);}
     return bx<w->width && by<w->height ? (size_t)by*w->width+bx : SIZE_MAX;
 }
 static void link_entity(SsaWorld *w,SsaEntity *e,int leaf,int sector) {
@@ -145,7 +146,7 @@ void ssa_world_free(SsaWorld *w) {
     ssa_map_collision_free(&w->collision); memset(w,0,sizeof(*w));
 }
 
-typedef struct Query { SsaWorld *w; const SsaEntity *e,*ignored; int32_t x,y;unsigned crowd; } Query;
+typedef struct Query { SsaWorld *w; const SsaEntity *e,*ignored; int32_t x,y;unsigned crowd,projectile; } Query;
 static int separating(const Query *q,const SsaEntity *other) {
     const SsaEntity *e=q->e;int64_t ax,ay,bx,by;
     if(other->type<0xcd || other->type>0xd8 || (other->body.flags&0x10) ||
@@ -163,7 +164,8 @@ static int separating(const Query *q,const SsaEntity *other) {
 }
 static int visit_entities(void *context,const SsaBounds *b) {
     Query *q=context; SsaWorld *w=q->w;
-    int margin=(q->crowd?128:32)*65536;
+    int wide_props=w->collision.map->wide_coordinates!=0;
+    int margin=(q->crowd || wide_props?128:32)*65536;
     int left=asr23(sub(sub(b->left,w->origin_x),margin));
     int right=asr23(add(sub(b->right,w->origin_x),margin));
     int bottom=asr23(sub(sub(b->bottom,w->origin_y),margin));
@@ -173,6 +175,12 @@ static int visit_entities(void *context,const SsaBounds *b) {
     int original_bottom=asr23(sub(sub(b->bottom,w->origin_y),32*65536));
     int original_top=asr23(add(sub(b->top,w->origin_y),32*65536));
     int x,y;
+    if(w->collision.map->wide_coordinates){
+        left=ssa_map_wide_block((int64_t)b->left-margin,w->origin_x);right=ssa_map_wide_block((int64_t)b->right+margin,w->origin_x);
+        bottom=ssa_map_wide_block((int64_t)b->bottom-margin,w->origin_y);top=ssa_map_wide_block((int64_t)b->top+margin,w->origin_y);
+        original_left=ssa_map_wide_block((int64_t)b->left-32*65536,w->origin_x);original_right=ssa_map_wide_block((int64_t)b->right+32*65536,w->origin_x);
+        original_bottom=ssa_map_wide_block((int64_t)b->bottom-32*65536,w->origin_y);original_top=ssa_map_wide_block((int64_t)b->top+32*65536,w->origin_y);
+    }
     if (left<0) left=0;
     if (bottom<0) bottom=0;
     if (right>=(int)w->width) right=(int)w->width-1;
@@ -184,12 +192,27 @@ static int visit_entities(void *context,const SsaBounds *b) {
             int result;
             if (++visited>w->capacity || other->owner!=w) return -1;
             if(other==q->ignored)continue;
-            /* Only large enemy bodies need the wider search. In particular,
+            /* Only large enemies and admitted wide-map props need the wider search. In particular,
              * E1 has cell-based touch semantics: expanding its scan would
              * collect items and trigger scripts before the original range. */
-            if(q->crowd && (x<original_left || x>original_right || y<original_bottom || y>original_top) &&
-               (other->type<0xcd || other->type>0xd8))continue;
-            result=ssa_entity_contact(q->e,other,q->x,q->y);
+            if((q->crowd || wide_props) && (x<original_left || x>original_right || y<original_bottom || y>original_top) &&
+               !(wide_props && other->type==SSA_ENTITY_STATIC_SPRITE) &&
+               !(q->crowd && other->type>=0xcd && other->type<=0xd8))continue;
+            if(other->type==SSA_ENTITY_STATIC_SPRITE){
+                int64_t dx=(int64_t)q->x-other->body.x,dy=(int64_t)q->y-other->body.y;
+                int64_t radius=(int64_t)q->e->radius+other->radius;
+                /* Bounded custom cylinders use Z correctly; original contact
+                 * arithmetic, including its X/height quirk, remains untouched. */
+                result=1;
+                /* Props obstruct walking bodies, never shots/effects. */
+                if((q->e->type>=0xc9 && q->e->type<=0xd8) &&
+                   other!=q->e && other->radius>0 && q->e->body.z<(int64_t)other->body.z+other->body.height &&
+                   (int64_t)q->e->body.z+q->e->body.height>other->body.z &&
+                   dx>-radius && dx<radius && dy>-radius && dy<radius && (uint64_t)dx*(uint64_t)dx+(uint64_t)dy*(uint64_t)dy<(uint64_t)radius*(uint64_t)radius)result=0;
+            }else result=ssa_entity_contact(q->e,other,q->x,q->y);
+            if(!result && q->projectile &&
+               ((int64_t)q->e->body.z>= (int64_t)other->body.z+other->body.height ||
+                (int64_t)q->e->body.z+q->e->body.height<=other->body.z))result=1;
             if(!result && q->crowd && separating(q,other))continue;
             if (!result) { w->blocking_entity=other; return 0; }
             if (result==2) {
@@ -211,25 +234,25 @@ static int visit_entities(void *context,const SsaBounds *b) {
     }
     return 1;
 }
-static int query(SsaWorld *w,const SsaEntity *e,int32_t x,int32_t y,const SsaEntity *ignored,unsigned crowd) {
+static int query(SsaWorld *w,const SsaEntity *e,int32_t x,int32_t y,const SsaEntity *ignored,unsigned crowd,unsigned projectile) {
     Query q;
     int result;
     if (!w || w->query_active || !e || !w->collision.map || (e->owner && e->owner!=w) ||
         (ignored && ignored->owner!=w)) return -1;
     w->blocking_entity=NULL; w->special_count=0;
-    q.w=w; q.e=e; q.ignored=ignored; q.x=x; q.y=y;q.crowd=crowd;
+    q.w=w; q.e=e; q.ignored=ignored; q.x=x; q.y=y;q.crowd=crowd;q.projectile=projectile;
     w->query_active=1;
     result=ssa_map_query_visit(&w->collision,e->body.x,e->body.y,x,y,e->radius,visit_entities,&q);
     w->query_active=0;
     return result;
 }
 int ssa_world_query(SsaWorld *w,const SsaEntity *e,int32_t x,int32_t y) {
-    return query(w,e,x,y,NULL,0);
+    return query(w,e,x,y,NULL,0,0);
 }
-static int try_move(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y,const SsaEntity *ignored,unsigned crowd) {
+static int try_move(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y,const SsaEntity *ignored,unsigned crowd,unsigned projectile) {
     int result,leaf,sector;
     if (!w || w->query_active || !e || e->owner!=w) return -1;
-    result=query(w,e,x,y,ignored,crowd);
+    result=query(w,e,x,y,ignored,crowd,projectile);
     if (result!=1) return result;
     leaf=ssa_map_leaf(w->collision.map,x,y); sector=ssa_map_sector(w->collision.map,x,y);
     if (leaf<0 || sector<0) return -1;
@@ -240,18 +263,54 @@ static int try_move(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y,const SsaEntity
     return 1;
 }
 int ssa_world_try_move_ignoring(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y,const SsaEntity *ignored) {
-    return try_move(w,e,x,y,ignored,0);
+    return try_move(w,e,x,y,ignored,0,0);
 }
 int ssa_world_try_move(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y) {
     return ssa_world_try_move_ignoring(w,e,x,y,NULL);
 }
 int ssa_world_try_move_crowd(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y) {
     if(!e || e->type<0xcd || e->type>0xd8 || (e->body.flags&0x10))return -1;
-    return try_move(w,e,x,y,NULL,1);
+    return try_move(w,e,x,y,NULL,1,0);
 }
 int ssa_world_try_move_player(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y) {
     if(!e || !(e->body.flags&0x10))return -1;
-    return try_move(w,e,x,y,NULL,2);
+    return try_move(w,e,x,y,NULL,2,0);
+}
+static int blast_move(SsaWorld *w,SsaEntity *e,int32_t dx,int32_t dy){
+    int64_t x=(int64_t)e->body.x+dx,y=(int64_t)e->body.y+dy;
+    if(x<INT32_MIN || x>INT32_MAX || y<INT32_MIN || y>INT32_MAX)return 0;
+    return (e->body.flags&0x10)?ssa_world_try_move_player(w,e,(int32_t)x,(int32_t)y):
+        ssa_world_try_move_crowd(w,e,(int32_t)x,(int32_t)y);
+}
+int ssa_world_blast_step(SsaWorld *w,SsaEntity *e,unsigned ticks){
+    if(!e || ticks>255)return -1;
+    if(!e->blast_x && !e->blast_y)return 0;
+    if(!w || w->query_active || e->owner!=w ||
+       (!(e->body.flags&0x10) && (e->type<0xcd || e->type>0xd6)) ||
+       e->blast_x< -SSA_WORLD_BLAST_MAX_SPEED || e->blast_x>SSA_WORLD_BLAST_MAX_SPEED || e->blast_y< -SSA_WORLD_BLAST_MAX_SPEED || e->blast_y>SSA_WORLD_BLAST_MAX_SPEED)return -1;
+    for(unsigned tick=0;tick<ticks && (e->blast_x || e->blast_y);++tick){
+        int32_t vx=e->blast_x,vy=e->blast_y,px=0,py=0;
+        unsigned ax=(unsigned)(vx<0?-vx:vx),ay=(unsigned)(vy<0?-vy:vy);
+        unsigned steps=((ax>ay?ax:ay)+4*65536-1)/(4*65536);
+        for(unsigned i=1;i<=steps;++i){
+            int32_t nx=(int32_t)((int64_t)vx*i/steps),ny=(int32_t)((int64_t)vy*i/steps);
+            int32_t dx=e->blast_x?nx-px:0,dy=e->blast_y?ny-py:0;px=nx;py=ny;
+            int moved=blast_move(w,e,dx,dy);if(moved<0)return -1;
+            if(!moved){
+                if(dx){moved=blast_move(w,e,dx,0);if(moved<0)return -1;if(!moved)e->blast_x=0;}
+                if(dy){moved=blast_move(w,e,0,dy);if(moved<0)return -1;if(!moved)e->blast_y=0;}
+            }
+        }
+        e->blast_x=e->blast_x*7/8;e->blast_y=e->blast_y*7/8;
+        if(e->blast_x> -1024 && e->blast_x<1024)e->blast_x=0;
+        if(e->blast_y> -1024 && e->blast_y<1024)e->blast_y=0;
+    }
+    return 0;
+}
+int ssa_world_try_move_projectile(SsaWorld *w,SsaEntity *e,int32_t x,int32_t y) {
+    if(!e || (e->type!=0x65 && e->type!=0x67 && e->type!=0x69) ||
+       !e->player_index || !(e->body.flags&0x100))return -1;
+    return try_move(w,e,x,y,NULL,0,1);
 }
 
 typedef struct Motion {

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-27",
+  "feature": "Extras achievement popup toggle",
+  "result": "focused checks pass; pre-existing broader HUD assertion reproduced",
+  "behavior": {
+    "default": "On, including migrated profiles",
+    "location": "Extras, below Achievements",
+    "off": "Dismiss current and queued popups; keep progress, unlocks and storage; do not replay skipped notifications when re-enabled",
+    "coverage": "Shared gameplay and menu presentation, singleplayer, deathmatch and co-op",
+    "settings": "SSA settings v26, unchanged 16-byte record; byte11 bit7 disables popups; v1-v25 meanings preserved"
+  },
+  "builds": {
+    "native-windows": "native-windows-final/build.log",
+    "native-vulkan-disabled": "native-vulkan-disabled/build.log"
+  },
+  "checks_per_build": {
+    "settings_fields": 423,
+    "native_settings": 1351,
+    "achievement_tracker": 17810,
+    "achievement_storage": 62,
+    "achievement_menu": 5043994
+  },
+  "frontend_checks": {
+    "native-windows": 11959509,
+    "native-vulkan-disabled": 6600997
+  },
+  "captures": {
+    "prior-menu": {
+      "shared": 79,
+      "changed": [
+        "extras-0.ppm"
+      ]
+    },
+    "prior-frontend": {
+      "shared": 138,
+      "changed": []
+    },
+    "cross-menu": {
+      "shared": 83,
+      "changed": []
+    },
+    "cross-frontend": {
+      "shared": 86,
+      "changed": []
+    },
+    "extras_changed_pixels": 258,
+    "extras_changed_bounds": [
+      32,
+      144,
+      150,
+      151
+    ],
+    "protected_changed": [
+      "achievements.dat",
+      "save.dat",
+      "scores.dat"
+    ],
+    "protected_note": "Gameplay progress changed during the user game session; retained. Settings, controls, multiplayer preferences, ROM and achievement icon PNGs match."
+  },
+  "diagnostics": {
+    "initial_menu_test": "Incorrect new test assumed wraparound; corrected to retain existing clamped navigation. Failure log retained.",
+    "initial_capture_comparison": "New input fixture advanced animation phase; isolated fixture state, then all prior captures match except new Extras row. Initial images/comparison retained.",
+    "broader_hud": "Classic HUD assertion at test_classic_hud.c:964 fails in the new no-Vulkan checker and the untouched 2026-12-26 main checker preserved as hud-control.exe. Not introduced or repaired by this feature; both logs retained.",
+    "audio_xm": "Settings-version expectations updated and checkers rebuilt; full music fixture suites not run."
+  },
+  "limits": [
+    "No physical display/input validation",
+    "No full CTest gate, full-engine sanitizer or FPS claim"
+  ],
+  "production_files": [
+    "include/ssa/settings.h",
+    "src/settings.c",
+    "src/menu.c",
+    "src/menu_achievements.inc",
+    "platform/win32/game.c",
+    "platform/win32/game_achievements.inc"
+  ]
+}

@@ -28,7 +28,7 @@ class Hit(C.Structure):
     _fields_=[('fraction',C.c_int32),('line',C.c_uint)]
 class Traversal(C.Structure):
     _fields_=[('ray',Ray),('intercepts',C.POINTER(Hit)),('count',C.c_size_t),('capacity',C.c_size_t),
-              ('blocking_fraction',C.c_int32),('updating',C.c_uint)]
+              ('blocking_fraction',C.c_int32),('updating',C.c_uint),('wide_coordinates',C.c_uint),('wide_dx',C.c_int64),('wide_dy',C.c_int64)]
 class Collector(C.Structure):
     _fields_=[('map',C.POINTER(Map)),('visited',C.POINTER(C.c_uint8)),('capacity',C.c_size_t),('updating',C.c_uint)]
 lib=C.CDLL(str(BUILD/'libssa_ray_intercepts.so'))

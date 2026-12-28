@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-25",
+  "result": "pass",
+  "editable_archive": ".ssm",
+  "manifest": "mod.json",
+  "authoring_tests": 113,
+  "cache_tests": 8,
+  "focused_native_tests": 16,
+  "malformed_runtime_cases": 56,
+  "source_cache": "sha256-logical-source-dependencies-compiler-rom",
+  "cache_refresh": "each-load",
+  "live_reload": false,
+  "cache_pruning": false,
+  "native_game_launches": "pass",
+  "native_slade_roundtrip": "pass",
+  "default_appdata_cache": "pass",
+  "microsoft_store_python_path_handoff": "pass",
+  "legacy_source_and_runtime": "pass",
+  "showcase_generation": "build/ssm-showcase-validation/validation.json",
+  "initial_failures_fixed": [
+    "SLADE directory entries rejected on source import",
+    "Windows Store Python redirected AppData paths inaccessible to native child",
+    "child compiler diagnostics missing from frontend output"
+  ],
+  "limitations": [
+    "Python 3.10+ required for source preparation",
+    "structural editor authoring commands use mod folders"
+  ],
+  "release_or_push": false,
+  "original_campaign_playthrough": false,
+  "sha256": {
+    "editors/slade-ssa/backend/source_mod.py": "363bddf47d0d09dce4633c66b5b93e5dd0d9b2c8ab9a636a8fc91fcf6ba222f1",
+    "editors/slade-ssa/backend/package_resolver.py": "84bfdd9df079836da5db215e6bdbc26a1f4dc8f1e649dc4fdf8a6c785ef5948f",
+    "editors/slade-ssa/backend/ssa_tool.py": "3337b1ecc23b3f73904148d2fbf1913455d081d4eae0a8c3423774cfbad71679",
+    "platform/win32/game_source_mod.inc": "64042f8ff5580f5249065165e9c2c4b45d62e82e67c9eced9da0147556a07783",
+    "build/native-windows/Release/ssa_native_game.exe": "b6142bd14c98a8c2168d9cbeec00cf81796664fa677c733c8e1a9af7062ba9a9",
+    "build/slade-ssa/bin/Release/SLADE-SSA.exe": "06324b98a829f8586fd2137437add4c6b37cb6f996ed4884236cd25d5a126a31"
+  }
+}

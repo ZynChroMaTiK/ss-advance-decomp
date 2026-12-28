@@ -24,3 +24,31 @@ static int godray_fixture_camera(SsaNativeGame *g){unsigned i;
     }
     return 0;
 }
+/* Render-only material fixture: sky sectors supply lava without rewriting the
+ * map, gameplay hazards or palette. Caller owns the returned temporary tags. */
+static inline uint8_t *godray_fixture_lava(SsaNativeGame *g){
+    uint8_t *tags=calloc(g->map.sector_count,1);unsigned i;if(!tags)return NULL;
+    for(i=0;i<g->map.sector_count;++i)tags[i]=g->map.data[g->map.sectors+20*i+11]?0:2;
+    g->godrays.materials.surfaces=tags;g->godrays.materials.count=g->map.sector_count;
+    return tags;
+}
+/* Untouched original lava geometry, viewed from its walkable bank. */
+static inline int godray_fixture_original_lava(SsaNativeGame *g,unsigned sector){unsigned i;
+    for(i=0;i<g->map.line_count;++i){const uint8_t *l=g->map.data+g->map.lines+i*40,*a,*b,*s;
+        unsigned front=fixture_u16(l+12),back=fixture_u16(l+14),other,side;
+        double dx,dy,len,mx,my;
+        if(!(fixture_u16(l+26)&4) || front==back || (front!=sector && back!=sector))continue;
+        other=front==sector?back:front;if(other>=g->map.sector_count)continue;
+        s=g->map.data+g->map.sectors+other*20;if(s[10]==35)continue;
+        a=g->map.data+g->map.vertices+fixture_u16(l)*4;b=g->map.data+g->map.vertices+fixture_u16(l+2)*4;
+        dx=fixture_s16(b)-fixture_s16(a);dy=fixture_s16(b+2)-fixture_s16(a+2);len=hypot(dx,dy);if(len<64)continue;
+        mx=(fixture_s16(a)+fixture_s16(b))*.5;my=(fixture_s16(a+2)+fixture_s16(b+2))*.5;
+        for(side=0;side<2;++side){double sign=side?1:-1,x=mx+sign*dy/len*64,y=my-sign*dx/len*64;
+            if(ssa_map_sector(&g->map,(int32_t)(x*65536),(int32_t)(y*65536))!=(int)other)continue;
+            g->pc_camera.x=(int32_t)(x*65536);g->pc_camera.y=(int32_t)(y*65536);
+            g->pc_camera.z=(fixture_s16(s)+48)*65536;g->pc_camera.sector=(int16_t)other;
+            g->pc_camera.heading=(uint16_t)(int)(atan2(mx-x,my-y)*65536/(2*3.141592653589793));return 1;
+        }
+    }
+    return 0;
+}

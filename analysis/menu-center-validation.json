@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "production_files": [
+    "src/menu_widgets.inc",
+    "src/menu_multiplayer.inc"
+  ],
+  "horizontal_center": "120 - text_width / 2, in pixels",
+  "vertical_layout": "unchanged",
+  "builds": {
+    "native-windows": 0,
+    "native-vulkan-disabled": 0
+  },
+  "tests": {
+    "native-windows-ssa_native_menu_check": 0,
+    "native-windows-ssa_controls_menu_check": 0,
+    "native-windows-ssa_menu_multiplayer_check": 0,
+    "native-vulkan-disabled-ssa_native_menu_check": 0,
+    "native-vulkan-disabled-ssa_controls_menu_check": 0,
+    "native-vulkan-disabled-ssa_menu_multiplayer_check": 0
+  },
+  "captures": 333,
+  "changed_captures": 183,
+  "unchanged_captures": 150,
+  "original_screens_unchanged": true,
+  "prior_sealed_artifacts_unchanged": {
+    "shotgun-tuning-2026-12-26": 124,
+    "menu-list-margin-2026-12-26": 557
+  },
+  "full_suite_run": false
+}

@@ -1,6 +1,16 @@
 #include "ssa/actor_assets.h"
+#include "ssa/player_colors.h"
 #include <stdlib.h>
 #include <string.h>
+
+unsigned ssa_actor_decoration_frame(const SsaActorResource *r,uint32_t tick){
+    unsigned i;
+    if(!r || !r->decorative || !r->sequence_count || !r->sequence_duration)return 0;
+    if(r->sequence_loop)tick%=r->sequence_duration;
+    else if(tick>=r->sequence_duration)return r->sequence_frames[r->sequence_count-1];
+    for(i=0;i<r->sequence_count;++i){if(tick<r->sequence_ticks[i])return r->sequence_frames[i];tick-=r->sequence_ticks[i];}
+    return 0;
+}
 
 static uint16_t u16(const uint8_t *p) { return (uint16_t)(p[0]|(uint16_t)p[1]<<8); }
 static uint32_t u32(const uint8_t *p) { return (uint32_t)u16(p)|(uint32_t)u16(p+2)<<16; }
@@ -22,13 +32,13 @@ void ssa_actor_assets_free(SsaActorAssets *a) {
 int ssa_actor_assets_load(SsaActorAssets *a,const void *source,size_t size) {
     const uint8_t *rom=(const uint8_t *)source;SsaActorAssets *next;
     size_t total=0;unsigned g,i;
-    if(!a||!rom||!range(size,0x449d2c,SSA_ACTOR_RESOURCE_COUNT*12u)||
+    if(!a||!rom||!range(size,0x449d2c,SSA_ACTOR_ORIGINAL_RESOURCES*12u)||
        !range(size,0x34934,65536u*4u)||!range(size,0x44aa74,121))return -1;
     next=(SsaActorAssets *)calloc(1,sizeof(*next));if(!next)return -1;
     memcpy(next->closed_top,rom+0x44a9fc,121);
     memcpy(next->closed_bottom,rom+0x44aa74,121);
     for(i=0;i<65536;i++)next->reciprocal[i]=u32(rom+0x34934+4u*i);
-    for(g=0;g<SSA_ACTOR_RESOURCE_COUNT;g++) {
+    for(g=0;g<SSA_ACTOR_ORIGINAL_RESOURCES;g++) {
         SsaActorResource *r=&next->resources[g];const uint8_t *d=rom+0x449d2c+12u*g;
         uint32_t count;unsigned bits=0,m;size_t table,animation;
         r->directions=u16(d+8);r->mip_flags=u16(d+10);
@@ -85,5 +95,34 @@ int ssa_actor_image_indices(const SsaActorImage *im,uint8_t *out,size_t stride,s
         (size_t)(im->height-1u)>(SIZE_MAX-im->width)/stride||
         (size_t)(im->height-1u)*stride+im->width>size)return -1;
     for(y=0;y<im->height;y++)for(x=0;x<im->width;x++)out[(size_t)y*stride+x]=im->pixels[(size_t)x*im->height+y];
+    return 1;
+}
+
+int ssa_actor_assets_player_colors(SsaActorAssets *a,const uint16_t palette[256]) {
+    unsigned color,j,k;
+    if(!a || !a->loaded || !palette)return -1;
+    for(color=4;color<16;++color){uint8_t remap[256]={0};unsigned tint=ssa_player_color(color);
+        for(j=1;j<256;++j){unsigned p=palette[j],light=((p&31)*77+((p>>5)&31)*150+((p>>10)&31)*29)/256;
+            int r=(int)((tint&31)*light/31),g=(int)(((tint>>5)&31)*light/31),b=(int)(((tint>>10)&31)*light/31);
+            unsigned best=~0u;
+            for(k=1;k<256;++k){unsigned q=palette[k];int dr=r-(int)(q&31),dg=g-(int)((q>>5)&31),db=b-(int)((q>>10)&31);
+                unsigned distance=(unsigned)(dr*dr+dg*dg+db*db);
+                if(distance<best){best=distance;remap[j]=(uint8_t)k;}}
+        }
+        for(j=0;j<5;++j){SsaActorResource *dest=&a->resources[142+5*(color-4)+j];const SsaActorResource *source=&a->resources[121+j];
+            if(dest->images){
+                if(dest->count!=source->count)return -1;
+                for(k=0;k<source->count;++k){const SsaActorImage *s=&source->images[k];SsaActorImage *d=&dest->images[k];size_t x,n=(size_t)s->width*s->height;
+                    if(d->width!=s->width || d->height!=s->height || d->origin_x!=s->origin_x || d->origin_y!=s->origin_y || !d->pixels)return -1;
+                    for(x=0;x<n;++x)d->pixels[x]=remap[s->pixels[x]];
+                }continue;
+            }
+            *dest=*source;dest->images=calloc(source->count,sizeof(*dest->images));if(!dest->images)return -1;
+            for(k=0;k<source->count;++k){const SsaActorImage *s=&source->images[k];SsaActorImage *d=&dest->images[k];size_t n=(size_t)s->width*s->height,x;
+                *d=*s;d->rom_offset=0;d->pixels=malloc(n);if(!d->pixels)return -1;
+                for(x=0;x<n;++x)d->pixels[x]=remap[s->pixels[x]];
+            }
+        }
+    }
     return 1;
 }

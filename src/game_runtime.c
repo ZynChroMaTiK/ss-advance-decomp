@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/game_runtime.h"
 #include <string.h>
 
@@ -17,8 +18,8 @@ static int idle(const SsaGameRuntime *r) {
        !r->sprite_animations || r->sprite_animations->loaded!=1 ||
        !r->animations || r->animations->updating || r->animations->spawn!=s ||
        !r->pickups || r->pickups->updating || r->pickups->combat!=c ||
-       !c->player_count || c->player_count>4 || r->frame->local_index>=c->player_count ||
-       s->reserved!=c->reserved_count || s->pool.active_count!=s->world->entity_count) return 0;
+       !c->player_count || c->player_count>SSA_MAX_PLAYERS || r->frame->local_index>=c->player_count ||
+       s->reserved!=c->reserved_count || s->pool.active_count+s->scenery_count!=s->world->entity_count) return 0;
     for(i=0;i<c->player_count;++i) {
         SsaPlayerGameplay *g=e->players[i];SsaWeaponRuntime *w=r->weapons[i];
         if(!g || g->updating || !g->runtime || g->runtime->updating ||
@@ -43,10 +44,10 @@ int ssa_game_runtime_init(SsaGameRuntime *r,SsaFrame *f,SsaEntityRuntime *e,
     SsaActorAnimationRuntime *a,SsaPickupRespawnRuntime *p,
     SsaSpriteDispatch *sprites,const SsaWeaponAnimations *sprite_animations,
     SsaWeaponRuntime *const *weapons,SsaWeaponGame *wg) {
-    unsigned i;const uint16_t *saved[4];
+    unsigned i;const uint16_t *saved[SSA_MAX_PLAYERS];
     if(!r || r->frame || r->updating || !f || f->updating || !e || !e->combat ||
-       !e->combat->player_count || e->combat->player_count>4 || !weapons) return -1;
-    for(i=0;i<4;++i)saved[i]=f->player_flags[i];
+       !e->combat->player_count || e->combat->player_count>SSA_MAX_PLAYERS || !weapons) return -1;
+    for(i=0;i<SSA_MAX_PLAYERS;++i)saved[i]=f->player_flags[i];
     memset(r,0,sizeof(*r));r->frame=f;r->entities=e;r->animations=a;r->pickups=p;r->weapon_game=wg;
     r->sprites=sprites;r->sprite_animations=sprite_animations;
     for(i=0;i<e->combat->player_count;++i) {
@@ -69,7 +70,7 @@ int ssa_game_runtime_init(SsaGameRuntime *r,SsaFrame *f,SsaEntityRuntime *e,
     e->shared_cd_game=&r->cd_game;e->shared_life_game=&r->life_game;
     return 0;
 invalid:
-    for(i=0;i<4;++i)f->player_flags[i]=saved[i];
+    for(i=0;i<SSA_MAX_PLAYERS;++i)f->player_flags[i]=saved[i];
     memset(r,0,sizeof(*r));return -1;
 }
 int ssa_game_runtime_free(SsaGameRuntime *r) {
@@ -103,7 +104,7 @@ static int bind_spawns(SsaGameRuntime *r) {
 static void shared(SsaGameRuntime *r) {
     SsaFrame *f=r->frame;SsaCombatRuntime *c=r->entities->combat;SsaWeaponGame *g=r->weapon_game;
     g->frame=f->game->counter;g->flags=f->game->flags;g->ticks=f->game->ticks;
-    g->players=(uint8_t)c->player_count;
+    g->players=(uint8_t)c->player_count;g->arena_mode=c->arena_authority;
     c->damage->frame_counter=f->game->counter;c->damage->local_player=f->local_index;
 }
 typedef struct Call {SsaGameRuntime *r;const SsaGameRuntimeOps *ops;} Call;
@@ -115,6 +116,7 @@ static int sprite_handler(void *context,SsaSpriteDispatch *d,uint32_t entry,unsi
             if(r->weapons[i] && d->objects[slot]==&r->weapons[i]->object) {
                 if(!r->frame->game || r->frame->local_index>=r->entities->combat->player_count) return -1;
                 shared(r);
+                if(r->entities->combat->arena_authority)r->weapon_game->motion_index=(uint8_t)i;
                 r->weapons[i]->player->life_game.input_state=r->life_game.input_state;
                 return ssa_weapon_runtime_step(r->weapons[i],r->weapon_game,
                     r->input.held[i],r->input.pressed[i],call->ops->weapons[i]);
@@ -149,6 +151,7 @@ static int stage(void *context,SsaFrame *f,SsaFrameStage which) {
             r->input.entities.players[i].local_player=(uint8_t)f->local_index;
             p->hazard_game.frame_counter=f->game->counter;
             p->hazard_game.level_counter=r->input.entities.enemies.level_counter;
+            p->hazard_game.floor_policy=r->input.entities.enemies.floor_policy;
             p->hazard_game.local_flags=*f->player_flags[f->local_index];
         }
         return ssa_entity_runtime_step(r->entities,&r->input.entities,ops->entities);

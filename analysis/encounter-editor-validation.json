@@ -1,0 +1,17 @@
+{
+  "result": "pass",
+  "date": "2026-12-19",
+  "roadmap_entry_7": "partial",
+  "encounter-editor-result.txt": "PASS: event/group/legacy actor grids, read-only assignments, invalid rows/cycles/switches, stable activation sector, folder/GRO save/reopen and stale rejection",
+  "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-66796\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-66796\n\n\nEditable GRO open/save/reopen: PASS",
+  "native": [
+    "PASS: edited region containment, all-event dependency delays, group and legacy actor activation delays, pause freeze, one-shot reentry, preserved actor type/health and Original/Software draw",
+    "PASS: edited region containment, all-event dependency delays, group and legacy actor activation delays, pause freeze, one-shot reentry, preserved actor type/health and Original/Software draw"
+  ],
+  "editor_sha256": "ef43f2f38497993f6dc9d882c984f1485f4d30328ea05019e7e2990f647285c5",
+  "folder_and_gro_reopen": true,
+  "geometry_placements_actor_properties_artwork_and_other_definitions_preserved": true,
+  "compiled_geometry_unchanged": true,
+  "installed_packs_changed": false,
+  "manual_editor_session": false
+}

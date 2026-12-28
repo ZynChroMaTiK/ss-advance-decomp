@@ -20,4 +20,6 @@ int ssa_actor_raster_draw(const SsaActorAssets *,const SsaActorProjection *,
  * size is the number of uint16_t elements. Transparent texels remain untouched. */
 int ssa_actor_raster_depth(const SsaActorAssets *,const SsaActorProjection *,
     const int16_t *,size_t,uint16_t *,size_t,uint16_t);
+int ssa_actor_raster_draw_fade(const SsaActorAssets *,const SsaActorProjection *,const int16_t *,size_t,uint8_t *,size_t,unsigned);
+int ssa_actor_raster_depth_fade(const SsaActorAssets *,const SsaActorProjection *,const int16_t *,size_t,uint16_t *,size_t,uint16_t,unsigned);
 #endif

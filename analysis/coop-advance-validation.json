@@ -1,0 +1,58 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: explicit atomic advancement, carry/reset and accepted-entry retry; 17 of18 delivered",
+  "native": "PASS co-op advancement: 44 observer/campaign cases, 44 single-player inventory baselines, 44 atomic advances, 44 accepted-entry retries, 44 terminal completions, 220 cancellations, 6 construction failures, 2 unsupported-destination rejections; 44 friendly-fire policy lifecycle cases and 176 policy cancellations; carry/reset, pending settlement, stale tokens, fatal/paused guards and Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "inventory_policies": [
+    "reset",
+    "carry"
+  ],
+  "maps_per_campaign": 2,
+  "observer_cases": 44,
+  "single_player_inventory_baselines": 44,
+  "advances": 44,
+  "retries": 44,
+  "terminal_completions": 44,
+  "cancellations": 220,
+  "construction_failures": 6,
+  "unsupported_destination_rejections": 2,
+  "friendly_fire_lifecycle_cases": 44,
+  "policy_cancellations": 176,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_pickups.c": "dbcb3102a65403e4936eeef9fae1bb48a0b3ecf0b1645495fa6fd921b69b68b8",
+    "src/coop_weapons.c": "bd54e72345033d8d3c9fb1dc09660d6950e2ac3265766282c945d9ae73f2e841",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/campaign_preview.c": "1edc9a09b2d34e8ec02fce6f3bfe8659327c05f55394c579d1b1bbd67958317a",
+    "src/weapon_progress.c": "051e71b45298bdb6d502176a1a20d576de66925ca07ba7767db44ac2b2cff662",
+    "src/weapon_select.c": "0feae94092e9a7d2539725e7937e7341e0832eae88fc7d3edc9d7d815d2e6a1a",
+    "tests/test_coop_advance.c": "ace86ba07526addb55b588ccb5dc8b4709aa058f7bfb601a3829f3037a141b04",
+    "scripts/test-coop-advance.py": "14a9d0ba6581886183491eedbcb6e7ac1f1b73d294a4a908b6a0d1afdb067a14"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_advance_check.exe": "4362257b1181d2d2a86fbd408c185bee4654a5507ce2b36c06c55415039a8aa8",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private explicit session operations only; no automatic exit, progression UI, team vote, network admission/messages, saves or new objectives. Honor existing carry/reset inventory policy, shared score and per-player view; no completion bonuses or journal presentation. Other enemy/fire/projectile/individual-lifecycle/audio gaps remain. Controlled inventory/pending-queue/player-position and test-owned ROM/void-floor fault injection, not a full uninterrupted campaign playthrough."
+}

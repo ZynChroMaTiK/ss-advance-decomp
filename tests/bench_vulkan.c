@@ -1,5 +1,8 @@
 /* Isolated wall-clock rendering benchmark; no campaign progression or audio.
- * argv: ROM, frames per case, width, height, optional "software", optional Vulkan effect mask0..15, optional "stationary" camera. */
+ * argv: ROM, frames per case, width, height, optional "software" or
+ * "cpu-reflections" or "device", optional Vulkan effect mask0..15, optional
+ * "stationary" camera. Device mode materializes final RGB outside the timing;
+ * its unavailable CPU depth/mask hashes and statistics are zero. */
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include "vulkan_renderer.h"
@@ -19,12 +22,16 @@ int main(int argc,char **argv)
     unsigned count=argc>2?(unsigned)atoi(argv[2]):30,w=argc>3?(unsigned)atoi(argv[3]):1920,h=argc>4?(unsigned)atoi(argv[4]):1080;
     unsigned effects=argc>6?(unsigned)atoi(argv[6]):0;
     int stationary=argc>7 && !strcmp(argv[7],"stationary");
+    SsaPcHardware reference={0};
     int software=argc>5 && !strcmp(argv[5],"software");uint8_t *rom=malloc(0x800000);FILE *f;
     if(argc<2 || !count || !g || !rom)return 1;
     f=fopen(argv[1],"rb");if(!f || fread(rom,1,0x800000,f)!=0x800000)return 1;fclose(f);
     if(!software){v=ssa_vulkan_open();if(!v)return 1;r.hardware=ssa_vulkan_backend(v);}
+    r.device_present=argc>5 && !strcmp(argv[5],"device");
+    if(argc>5 && !strcmp(argv[5],"cpu-reflections")){
+        reference=*r.hardware;reference.reflection=NULL;reference.reflection_source=NULL;r.hardware=&reference;}
     if(ssa_pc_renderer_resize(&r,w,h)!=1)return 1;
-    printf("{\"device\":\"%s\",\"width\":%u,\"height\":%u,\"frames\":%u,\"cases\":[",software?"software":ssa_vulkan_device(v),w,h,count);
+    printf("{\"device\":\"%s\",\"width\":%u,\"height\":%u,\"frames\":%u,\"device_only\":%s,\"cases\":[",software?"software":ssa_vulkan_device(v),w,h,count,r.device_present?"true":"false");
     for(unsigned c=0;c<8;++c){double start,elapsed;SsaVulkanTiming a,b;
         SsaActorSource saved_sources[100];SsaEntity crowd[64];unsigned saved_count;uint16_t heading;
         if(c==0 || c==2){if(c)ssa_native_game_free(g);
@@ -45,14 +52,19 @@ int main(int argc,char **argv)
             g->spawn.pool.active_count=64;}
 
         for(unsigned i=0;i<3;++i)if(ssa_pc_renderer_draw(&r,g)!=1)return 1;
+        if(v && !ssa_vulkan_flush(v))return 1;
         a=ssa_vulkan_timing(v);start=now();
         for(unsigned i=0;i<count;++i){g->pc_camera.heading=(uint16_t)(stationary?heading:(c==5?heading:0)+i*17);if(ssa_pc_renderer_draw(&r,g)!=1)return 1;}
+        if(v && !ssa_vulkan_flush(v))return 1;
         elapsed=now()-start;b=ssa_vulkan_timing(v);
-        printf("%s{\"scene\":\"%s\",\"decals\":%u,\"reflections\":%u,\"shadows\":%u,\"godrays\":%u,\"ms\":%.3f,\"fps\":%.2f,\"passes\":%.2f,\"prepare_ms\":%.3f,\"wait_ms\":%.3f,\"readback_ms\":%.3f,\"effects_ms\":%.3f,\"pixel_hash\":\"%016llx\",\"depth_hash\":\"%016llx\",\"water_hash\":\"%016llx\",\"actor_pixels\":%llu,\"wall_pixels\":%llu}",c?",":"",c>=6?"crowded":c==5?"godrays":c==4?"pool-shadows":c>=2?"pool":"start",g->surface_decals_enabled,g->water_reflections,g->sprite_shadows_enabled,g->godrays_enabled,elapsed*1000/count,count/elapsed,(double)(b.passes-a.passes)/count,(b.prepare-a.prepare)*1000/count,(b.wait-a.wait)*1000/count,(b.readback-a.readback)*1000/count,(b.effects-a.effects)*1000/count,
+        if(r.device_present && ssa_pc_renderer_readback(&r)!=1)return 1;
+        printf("%s{\"scene\":\"%s\",\"decals\":%u,\"reflections\":%u,\"shadows\":%u,\"godrays\":%u,\"ms\":%.3f,\"fps\":%.2f,\"passes\":%.2f,\"prepare_ms\":%.3f,\"wait_ms\":%.3f,\"readback_ms\":%.3f,\"effects_ms\":%.3f,\"pixel_hash\":\"%016llx\",\"depth_hash\":\"%016llx\",\"water_hash\":\"%016llx\",\"actor_pixels\":%llu,\"wall_pixels\":%llu,\"reflection_passes\":%.2f,\"readback_mib\":%.3f,\"upload_mib\":%.3f}",c?",":"",c>=6?"crowded":c==5?"godrays":c==4?"pool-shadows":c>=2?"pool":"start",g->surface_decals_enabled,g->water_reflections,g->sprite_shadows_enabled,g->godrays_enabled,elapsed*1000/count,count/elapsed,(double)(b.passes-a.passes)/count,(b.prepare-a.prepare)*1000/count,(b.wait-a.wait)*1000/count,(b.readback-a.readback)*1000/count,(b.effects-a.effects)*1000/count,
             (unsigned long long)hash_bytes(r.pixels,(size_t)w*h*sizeof(*r.pixels)),
-            (unsigned long long)hash_bytes(r.depth,(size_t)w*h*sizeof(*r.depth)),
-            (unsigned long long)hash_bytes(r.water.mask,r.water.mask?(size_t)w*h*sizeof(*r.water.mask):0),
-            (unsigned long long)r.actor_pixels,(unsigned long long)r.wall_pixels);fflush(stdout);
+            (unsigned long long)(r.device_present?0:hash_bytes(r.depth,(size_t)w*h*sizeof(*r.depth))),
+            (unsigned long long)(r.device_present?0:hash_bytes(r.water.mask,r.water.mask?(size_t)w*h*sizeof(*r.water.mask):0)),
+            (unsigned long long)r.actor_pixels,(unsigned long long)r.wall_pixels,(double)(b.reflection_passes-a.reflection_passes)/count,
+            (double)(b.scene_readback_bytes-a.scene_readback_bytes)/count/1048576.0,
+            (double)(b.scene_upload_bytes-a.scene_upload_bytes)/count/1048576.0);fflush(stdout);
         memcpy(g->sources,saved_sources,sizeof saved_sources);g->spawn.pool.active_count=saved_count;
     }
     puts("]}");ssa_pc_renderer_free(&r);ssa_native_game_free(g);ssa_vulkan_close(v);free(g);free(rom);return 0;

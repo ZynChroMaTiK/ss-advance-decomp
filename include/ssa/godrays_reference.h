@@ -4,6 +4,7 @@
 #include "ssa/actor_scene.h"
 typedef struct SsaGodrayReference {
     SsaGodrayPalette palette;
+    SsaGodrayMaterials materials;
     uint16_t actor_depth[120*120]; /* Four world units/step;0 fixed-screen art. */
     unsigned triangles;
 } SsaGodrayReference;

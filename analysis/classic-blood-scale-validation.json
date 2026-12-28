@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-27",
+  "result": "pass",
+  "feature": "Classic gameplay blood sprays twice as wide and high, except chainsaw",
+  "scope": "Render snapshots only; Original gameplay and all other particle types keep their size",
+  "renderers": [
+    "GBA",
+    "Software",
+    "Vulkan"
+  ],
+  "modes": "Both weapon modes; native and detached co-op particles use the current world balance",
+  "checks": {
+    "main_blood_spray": 154822,
+    "no_vulkan_blood_spray": 1214,
+    "native_settings_each": 1351,
+    "native_arena_each": "pass: all four arenas, 1/4/16 players"
+  },
+  "dimension_fixture": {
+    "GBA": [
+      21,
+      32,
+      42,
+      64
+    ],
+    "PC": [
+      64,
+      64,
+      128,
+      128
+    ],
+    "Vulkan": "exact Software marker coverage"
+  },
+  "protected_changed": [
+    "achievements.dat",
+    "settings.dat"
+  ],
+  "protected_note": "Any listed profile changes occurred during the user game session and were retained; ROM and achievement icon hashes match.",
+  "limits": [
+    "Controlled particle/quad render fixtures, not a physical display check",
+    "No full campaign/LAN gate, sanitizer or FPS claim"
+  ]
+}

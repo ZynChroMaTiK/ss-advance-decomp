@@ -1,0 +1,216 @@
+{
+  "result": "pass",
+  "installed": "mods\\asterion-signal.ssm",
+  "release": "0.3.1",
+  "source_sha256": "28227ad1157cb3d828386d75f069530e1402bdc95ca91495b3e490a1544d8fa2",
+  "executable_sha256": "3e54a53e45245cef42480cd901ffec0d67f9dc393980c216782fcc448c70e5fe",
+  "previous_source_backup": "build/asterion-licensed-music-v2/previous-0.3.0.ssm",
+  "fixes": [
+    "Dormant custom enemy and pickup slots hide with flag0x80 in addition to contact suppression0x20; type0 prevents premature dispatch/timer clearing",
+    "Activation restores original type and controllers; six-map regression verifies live hitscan targets and normal damage",
+    "Final ankh remains hidden until the authored kill gate opens, then passes actual world-query pickup and campaign exit"
+  ],
+  "gameplay": {
+    "result": "pass",
+    "source_sha256": "28227ad1157cb3d828386d75f069530e1402bdc95ca91495b3e490a1544d8fa2",
+    "maps": 6,
+    "episodes": 2,
+    "malformed_packages": 21,
+    "source_cache": true,
+    "linked": true,
+    "native": [
+      "PASS custom gameplay: 14027 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS custom gameplay: 13901 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS campaign presentation: 9925 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "PASS campaign presentation: 9925 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "{\"result\":\"pass\",\"frames\":180,\"health\":82,\"entities\":23,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+    ],
+    "full_playthrough": false,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+  },
+  "music": [
+    {
+      "title": "Visions (part 1)",
+      "sha256": "2e3df764f323f4d4666d583b28e1f1d0f90b127730745d56735d7801c99a9dfe",
+      "profile": {
+        "channels": 12,
+        "patterns": 57,
+        "instruments": 32,
+        "samples": 14
+      },
+      "status": 0,
+      "metrics": {
+        "frames": 11520000,
+        "rate": 24000,
+        "peak": 18560,
+        "rms": 2684.02,
+        "clipped": 0,
+        "stereo_difference": 1204.63,
+        "longest_silence_seconds": 8.9425
+      },
+      "waveform_relative_error": 0.000278456275883648,
+      "waveform_compared_seconds": 180
+    },
+    {
+      "title": "Visions (part 2)",
+      "sha256": "022ac372a8fdca21fe90e8c13c381a6cdd2b3f90efd691f033cad0f82733fd01",
+      "profile": {
+        "channels": 12,
+        "patterns": 46,
+        "instruments": 32,
+        "samples": 16
+      },
+      "status": 0,
+      "metrics": {
+        "frames": 11520000,
+        "rate": 24000,
+        "peak": 19090,
+        "rms": 2329.11,
+        "clipped": 0,
+        "stereo_difference": 664.2,
+        "longest_silence_seconds": 3.944
+      },
+      "waveform_relative_error": 0.00032574997625930155,
+      "waveform_compared_seconds": 180
+    },
+    {
+      "title": "Visions (part 3)",
+      "sha256": "d9781429adaeb60a68f441276f2fed13b6649f234a3fe180b10b661ef8b552e9",
+      "profile": {
+        "channels": 10,
+        "patterns": 28,
+        "instruments": 32,
+        "samples": 10
+      },
+      "status": 0,
+      "metrics": {
+        "frames": 11520000,
+        "rate": 24000,
+        "peak": 14374,
+        "rms": 2435.42,
+        "clipped": 0,
+        "stereo_difference": 344.27,
+        "longest_silence_seconds": 4.3876
+      },
+      "waveform_relative_error": 0.0002876674763716675,
+      "waveform_compared_seconds": 180
+    },
+    {
+      "title": "Visions (part 4)",
+      "sha256": "b07e043125cb0450ca245970f7700049755361957437e8bc594a71c9d9140dec",
+      "profile": {
+        "channels": 16,
+        "patterns": 47,
+        "instruments": 34,
+        "samples": 14
+      },
+      "status": 0,
+      "metrics": {
+        "frames": 11520000,
+        "rate": 24000,
+        "peak": 20163,
+        "rms": 2518.25,
+        "clipped": 0,
+        "stereo_difference": 829.12,
+        "longest_silence_seconds": 3.8398
+      },
+      "waveform_relative_error": 0.0003215329993355055,
+      "waveform_compared_seconds": 180
+    },
+    {
+      "title": "Visions (part 5)",
+      "sha256": "d6a2c1dc2387bd66fb5dd9d594a58ca9c4ce280665886ff22915b1e9762d17fe",
+      "profile": {
+        "channels": 10,
+        "patterns": 35,
+        "instruments": 32,
+        "samples": 16
+      },
+      "status": 0,
+      "metrics": {
+        "frames": 11520000,
+        "rate": 24000,
+        "peak": 13662,
+        "rms": 2371.06,
+        "clipped": 0,
+        "stereo_difference": 1639.56,
+        "longest_silence_seconds": 1.9207
+      },
+      "waveform_relative_error": 0.00027329237341323795,
+      "waveform_compared_seconds": 180
+    },
+    {
+      "title": "Visions (part 6)",
+      "sha256": "8ad99c4a9ed68f111f6f608cd4492c1dc521176a564d6fcc5de5ae1da0c9fceb",
+      "profile": {
+        "channels": 12,
+        "patterns": 31,
+        "instruments": 32,
+        "samples": 14
+      },
+      "status": 0,
+      "metrics": {
+        "frames": 11520000,
+        "rate": 24000,
+        "peak": 19929,
+        "rms": 2747.03,
+        "clipped": 0,
+        "stereo_difference": 295.94,
+        "longest_silence_seconds": 4.6622
+      },
+      "waveform_relative_error": 0.00022819261930943815,
+      "waveform_compared_seconds": 180
+    }
+  ],
+  "music_source": {
+    "author": "Tomasz Kucza (Magnesus / MaGness)",
+    "attribution": "Tomasz Kucza / magory.net/music",
+    "copyright": "1998 Tomasz Kucza",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://opengameart.org/content/retro-16-bit-music-tracks",
+    "download": "https://opengameart.org/sites/default/files/EternityVisions-XM-FORMAT.zip",
+    "archive_sha256": "ae438c33cbae6d09871f5ebf590e729d649d7211746896acb83aa79d7b9cc740",
+    "tracks": [
+      {
+        "file": "VISIONS1.XM",
+        "title": "Visions (part 1)",
+        "sha256": "6d3f499b7db1abccb0a026ae3158fbc23dbc0fe598819c171f06bb75d6f90375"
+      },
+      {
+        "file": "VISIONS2.XM",
+        "title": "Visions (part 2)",
+        "sha256": "4c3d3e53a391cfc67160c21f24b4f089c11c9296408edd476b507504bcb512c6"
+      },
+      {
+        "file": "VISIONS3.XM",
+        "title": "Visions (part 3)",
+        "sha256": "085b84b2259950601bb4e62cc2443a65c14ce345cfcf2656279cd9acb6558613"
+      },
+      {
+        "file": "VISIONS4.XM",
+        "title": "Visions (part 4)",
+        "sha256": "f7c2b3c8345e1ae390e48c4d8f1204dbb0601d5cf698a9d5e49d6f5e1ef5ddec"
+      },
+      {
+        "file": "VISIONS5.XM",
+        "title": "Visions (part 5)",
+        "sha256": "ef5a2c813a632c832ae53615d5799af07ac5e76691058fd7af2cd6ba857f6143"
+      },
+      {
+        "file": "VISIONS6.XM",
+        "title": "Visions (part 6)",
+        "sha256": "5133a46b352eea45f7848816f32c91ca05c666621316085ff794852d43b68ec5"
+      }
+    ]
+  },
+  "music_validation_notes": [
+    "Eight minutes of native decoding per installed track, including loop return; no clipping",
+    "Original authored end rests are retained; explicit10-second quiet-span bound replaces generated-loop default2 seconds",
+    "First180 seconds compared against unmodified source PCM at half gain, excluding source samples that already clipped; relative error below0.04%",
+    "Original16-bit samples attenuated6.02dB;8-bit samples first promoted to16-bit to preserve precision; unused legacy header bytes normalized",
+    "Music taste and audible in-game balance remain manual listening checks"
+  ],
+  "full_playthrough": false,
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+}

@@ -63,6 +63,30 @@ controller owns all three fields and animation completion +5F.
 
 ## Validation
 
+### Exact C recovery (2026-10-23)
+
+`recovered/enemy_death_begin.c` matches `08012D5C` exactly through decomp.wtf:
+64 bytes / 32 instructions. A block-local mask retains the original load order.
+Direct timer assignments in the boss/nonboss branches reproduce the original
+register allocation; explicit timer/countdown temporaries stopped at98.5%.
+Group release still precedes reading the type and assigning360/720 ticks.
+The native implementation is unchanged. Full rebuild evidence and the rerun
+native differential results are in `enemy-death-matching-validation.json`.
+
+`recovered/enemy_corpse.c` remains nonmatching at best score285 (95.4%).
+The remaining differences concern the game/timer pointer registers and an
+extra saved register. Its claim was released with notes and it is excluded
+from exported C and exact-match totals.
+
+### Native behavior
+
+On2026-10-24, `recovered/enemy_health_drain.c` improved the original12E1C
+machine draft from score1225 to575 (82.0%). It is not byte-identical: register
+allocation, period-load coalescing and the extra LR save remain different.
+The claim was released with notes; the candidate is excluded from exported C
+and exact-match totals. The existing native implementation is unchanged, and
+all15,031 lifecycle comparisons were rerun successfully.
+
 Run `tests/test_enemy_lifecycle_rom.py` with the workspace Ubuntu Python.
 It builds the native code with warnings-as-errors and UBSan and executes the
 three whole original routines in the test-only Unicorn oracle. Group release
@@ -80,4 +104,5 @@ pool clearing execute inside this isolated differential test.
   callback failure paths preserving preceding effects.
 
 `native-enemy-lifecycle-validation.json` records the source hash and counts.
-These are behavioral ports; no new byte-identical matching claim is made.
+The portable helpers are behavioral ports; the separate death-entry candidate
+above additionally supplies exact C for the original GBA build.

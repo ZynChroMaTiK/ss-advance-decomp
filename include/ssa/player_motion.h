@@ -21,6 +21,9 @@ typedef struct SsaMotionOps {
 typedef struct SsaMotionOptions {
     SsaJump *jump;
     uint8_t jump_down, controls_enabled, retain_heading;
+    /* Optional private co-op tag: retain enemy impulse across peer scans until
+     * it decays or an actual peer push wins. Ordinary peer impulses still reset. */
+    uint8_t *contact_impulse;
 } SsaMotionOptions;
 
 /* Whole 080064B8, with a horizontal-physics boundary. Multiplayer push uses

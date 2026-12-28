@@ -1,0 +1,19 @@
+{
+  "result": "pass",
+  "date": "2026-12-03",
+  "roadmap_entry_7": "partial",
+  "control-editor-result.txt": "PASS: mover/switch/teleport grids and choices, invalid rows/speed/target/destination rejection, stable references, folder/GRO save/reopen and stale rejection",
+  "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-35088\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-35088\n\n\nEditable GRO open/save/reopen: PASS",
+  "native": [
+    "PASS: edited door limits/speed/wait/radius, native E switch activation, mover endpoint, teleport position/heading/cooldown, Original/Software draw",
+    "PASS: edited lift limits/speed/wait/radius, native E switch activation, mover endpoint, teleport position/heading/cooldown, Original/Software draw",
+    "PASS: edited door limits/speed/wait/radius, native E switch activation, mover endpoint, teleport position/heading/cooldown, Original/Software draw",
+    "PASS: edited lift limits/speed/wait/radius, native E switch activation, mover endpoint, teleport position/heading/cooldown, Original/Software draw"
+  ],
+  "editor_sha256": "052b786b2f6342251be52d8dd8092599973fb5019adfa34adbbfb28b3a11cef5",
+  "folder_and_gro_reopen": true,
+  "source_geometry_placements_artwork_and_other_definitions_preserved": true,
+  "compiled_geometry_unchanged": true,
+  "installed_packs_changed": false,
+  "manual_editor_session": false
+}

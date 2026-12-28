@@ -37,7 +37,7 @@ class Archive(C.Structure):
 class Family(C.Structure):
     _fields_ = [('archives', Archive * 3), ('mip_indices', C.POINTER(C.c_uint16 * 3))]
 class Assets(C.Structure):
-    _fields_ = [('families', Family * 2), ('loaded', C.c_uint)]
+    _fields_ = [('families', Family * 2), ('loaded', C.c_uint), ('animation_count', C.c_uint), ('animations', C.c_void_p)]
 lib.ssa_texture_assets_load.argtypes = [C.POINTER(Assets), C.c_void_p, C.c_size_t]
 lib.ssa_texture_assets_free.argtypes = [C.POINTER(Assets)]
 uc = Uc(UC_ARCH_ARM, UC_MODE_ARM)

@@ -1,0 +1,106 @@
+{
+  "renamed": 12,
+  "redrawn_icons": 9,
+  "retained_names": 8,
+  "production_files": [
+    "src/achievements.c",
+    "src/achievement_icons.inc"
+  ],
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-references-2026-12-27\\native-windows\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517096,
+        "achievement_frontend": 10344742,
+        "achievements": 12288,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "66383e447508f23a2408ab223b21893853a801198766785c49003c408ac09b81"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-references-2026-12-27\\native-vulkan-disabled\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--no-vulkan"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517096,
+        "achievement_frontend": 5523969,
+        "achievements": 12288,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "a2c450a57851561f53d6e5f3bead574345b64c24f4dde076b8b88ec1c9d5450d"
+    }
+  },
+  "sanitizers": {
+    "achievements": {
+      "returncode": 0,
+      "output": "PASS achievements: 12288 checks; 20 awards, five hidden events, exact par boundaries, exclusions, counters, merge and three profile versions\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1713750 checks, 0 captures, 20 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "images": {
+    "shared_exact": 127,
+    "hidden_exact": 6,
+    "scoreboards_exact": 30,
+    "outside_notification_exact": 60,
+    "native_icon_exports_match_game": 20
+  },
+  "root_profiles_unchanged": 6
+}

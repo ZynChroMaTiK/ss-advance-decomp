@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "achievement": {
+    "number": 18,
+    "stable_id": 34,
+    "title": "Dicks Out for Harambe"
+  },
+  "trigger": [
+    66,
+    47
+  ],
+  "doors": [
+    86,
+    4,
+    8,
+    20,
+    25
+  ],
+  "open_policy": "Unlock and open only selected closed/closing movers; already opening/open movers unchanged.",
+  "preferred_spawn": [
+    768,
+    256
+  ],
+  "modes": [
+    "singleplayer",
+    "new base campaign co-op"
+  ],
+  "difficulties": "All Original and Classic",
+  "checks": {
+    "rescue_per_build": 57689,
+    "achievements_per_build": 18167,
+    "hidden_gameplay_per_build": 109547,
+    "coop_difficulty_per_build": 2407,
+    "main_original_campaign": 420876,
+    "original_scripts": 116
+  },
+  "rosters": [
+    1,
+    2,
+    4,
+    16
+  ],
+  "legacy_descriptors_preserved": "SSACOR01..13",
+  "new_descriptor": "SSACOR14",
+  "unchanged_profiles": 6,
+  "sources": {
+    "CMakeLists.txt": "bc87033146643344914d22255c4ce0f47dc23167caadc24bc3597467f76813b1",
+    "include/ssa/coop_preview.h": "6bdbcedb574eddcdf9986e863eb74412fdeb3be397aebf01950e28bdb04b81b0",
+    "include/ssa/native_game.h": "db4074e0970b19ba0054858a7fa26fd01af19243e7ba64d79050b639bc131abf",
+    "include/ssa/script_spawn.h": "8bee96d0ef03ccaf91fc86cb6a37638c6dfb0be9c0ff256d0ab7dc28a1431242",
+    "src/achievements.c": "f547f3470abaeeb87540bb493f37b1bb8d71f156fca2e062d325dfb4b7ce9037",
+    "src/coop_digest.c": "6e66c49fbe8957dbfbf02debdfd0258a817ca6cf19b725a853bb3c804f4a0187",
+    "src/coop_motion.c": "a2bf04cfdb273a8cc428a01f076246be866c8d6caf94fc810abcf132608b0122",
+    "src/coop_original_package.inc": "3883a31207c6c837646a3bc615d7633bf5e26c2d292b452df8c5c5dfb9171f89",
+    "src/coop_original_runtime.inc": "4f58476236687e61ef11ece29ba5d50fe3baae313c76bca7264f93afa376eaa9",
+    "src/coop_preview.c": "3e8cb35b98b72938a8092873b028b12bf730cbe95bdf4b55282a9555f797aca3",
+    "src/native_game.c": "1a1921ff53e29eb450fff16db65d3421a66b92cf02788258b84b7857475c5a86",
+    "src/native_ledge_rescue.h": "c07ed10851e4504730f36a36532560951119b11113e7904209225e52f93ca156",
+    "src/native_ledge_rescue.inc": "9d937b8cd78115b99b67278bdc40aac02c81502595310867fc0123a475023bac",
+    "src/script_spawn.c": "a4b0a7a70b7720026ee9f14c4b8db6110081a55ecfe8bbf5386562e34a59acb9",
+    "src/slave_ledge_route.h": "19251dcf3afde0113c73bc895b204016dd707d2d36d7c9a28cdf3681230463ee",
+    "tests/test_coop_difficulty.c": "3a65dc2c5e0d4fe857b461399176d99ff0cd30fa76e8d05470e91c826946b001",
+    "tests/test_slave_rescue.c": "f86dcee208bd15c5100f445c65a6863aa1822fd45dee68b9a54e3cdc20f9c7f3"
+  },
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "4f28face0dfba191d300b4aa05f9805b8d37cf3ba35e727faf0d051bbd55e8d9",
+    "native-windows/ssa_slave_rescue_check.exe": "05e25ccbcbca7a109ef1e605693a0a930f9b7b97848d62aa38c5d90abe9e9b35",
+    "native-windows/ssa_coop_difficulty_check.exe": "5ac849faacd4e4904b19e03ed8bcc374c07d124f50c11ca614fe619dce8c5184",
+    "native-vulkan-disabled/ssa_native_game.exe": "e6cd8d9424e08023c0f257c62ecfbb00e20e7b6f7172ee1a7d8ce333c69d2c09",
+    "native-vulkan-disabled/ssa_slave_rescue_check.exe": "eec7869f5d3f061b40858ccba3f4a4559d6c9dcdbdc173f178ab1d5cec2ef746",
+    "native-vulkan-disabled/ssa_coop_difficulty_check.exe": "a6a8d1ec4bfa7fcd6b1d95af0761ff8fe315ced1a334b39a84356866ccb85afe"
+  },
+  "limitations": [
+    "Controlled native tests; no physical display/LAN/manual full campaign claim.",
+    "New base co-op hosts require updated peers."
+  ]
+}

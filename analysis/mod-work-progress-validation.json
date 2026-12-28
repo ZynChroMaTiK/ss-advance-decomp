@@ -1,0 +1,149 @@
+{
+  "result": "pass",
+  "date": "2026-12-26",
+  "production_files": [
+    "editors/slade-ssa/backend/base_graphics.py",
+    "editors/slade-ssa/backend/campaign_compiler.py",
+    "editors/slade-ssa/backend/loading_progress.py",
+    "editors/slade-ssa/backend/map_compiler.py",
+    "editors/slade-ssa/backend/mod_browser.py",
+    "editors/slade-ssa/backend/original_music.py",
+    "editors/slade-ssa/backend/sound_compiler.py",
+    "editors/slade-ssa/backend/source_mod.py",
+    "editors/slade-ssa/backend/ssa_tool.py",
+    "platform/win32/game_mod_browser.inc"
+  ],
+  "python_loading_cache_tests": {
+    "run": 72,
+    "skipped": 1
+  },
+  "audio_compiler_tests": 7,
+  "builds": [
+    "main Release",
+    "Vulkan-disabled Release"
+  ],
+  "installed_startup": [
+    {
+      "name": "native-cold",
+      "seconds": 103.65405459998874,
+      "returncode": 0
+    },
+    {
+      "name": "native-warm",
+      "seconds": 3.9570933999784756,
+      "returncode": 0
+    }
+  ],
+  "no_vulkan_startup": {
+    "result": "pass",
+    "returncode": 0,
+    "seconds": 5.12489489998552,
+    "cache": "private copy of main cold/warm cache",
+    "executable": "3313a2cd92d7ef7512d68bd73a9e160d15e9691db515dbb8ed6da9bccbf9f566"
+  },
+  "progress": {
+    "result": "pass",
+    "visible_phase_updates": 347,
+    "phases": {
+      "Checking images": {
+        "updates": 185,
+        "percentages": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55
+        ]
+      },
+      "Compiling graphics": {
+        "updates": 114,
+        "percentages": [
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "Compiling maps": {
+        "updates": 1,
+        "percentages": [
+          51
+        ]
+      },
+      "Building map geometry": {
+        "updates": 1,
+        "percentages": [
+          55
+        ]
+      }
+    }
+  },
+  "compiled_content": {
+    "before": {
+      "karnak-advance": [
+        "65df6c56bb74b4767c8c80ddd6640d81462c60d38b07f37cdf22877863ad547b"
+      ],
+      "heritage-graphics": [
+        "68201f869519665fd55be34f36ba64bfe66f956cf95b56ac59af4bf7c8e3e440"
+      ]
+    },
+    "after": {
+      "karnak-advance": [
+        "65df6c56bb74b4767c8c80ddd6640d81462c60d38b07f37cdf22877863ad547b"
+      ],
+      "heritage-graphics": [
+        "68201f869519665fd55be34f36ba64bfe66f956cf95b56ac59af4bf7c8e3e440"
+      ]
+    },
+    "result": "pass"
+  },
+  "protected_inputs_unchanged": 525,
+  "prior_archive": {
+    "result": "pass",
+    "files": 108,
+    "changed": []
+  },
+  "protocol": {
+    "write": "SSAPRG03",
+    "read": [
+      "SSAPRG01",
+      "SSAPRG02",
+      "SSAPRG03"
+    ],
+    "size": 148,
+    "work_units": 10000,
+    "same_phase_counter_interval_seconds": 0.2
+  },
+  "limitations": [
+    "Hidden-window startup, not physical display or listening.",
+    "Phase-weighted completed work, not an estimate of time remaining.",
+    "Compiler digest policy unchanged: this update creates one new cache generation; warm launches reuse it.",
+    "No new game-wide CTest, multiplayer, sanitizer or FPS claim."
+  ]
+}

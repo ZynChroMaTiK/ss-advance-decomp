@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "date": "2026-10-26",
+  "nativeFade": "smooth strength, no dithering",
+  "originalFade": "8x8 ordered world-texel coverage",
+  "range": [
+    384,
+    768
+  ],
+  "rendererSwitchResetsPolicy": true,
+  "gameBuild": "Release successful",
+  "tests": {
+    "surface_decals": {
+      "result": "pass",
+      "checks": 47886101,
+      "draws": 61,
+      "software_changed_pixels": 134904,
+      "renderers": 2,
+      "pitch_views": 3
+    },
+    "vulkan": {
+      "result": "pass",
+      "checks": 8842567,
+      "draws": 34,
+      "sprite_order_cases": 18,
+      "matching_pixels": 5442020,
+      "compared_pixels": 5444374,
+      "validation_errors": 0,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  }
+}

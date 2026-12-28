@@ -1,0 +1,95 @@
+{
+  "result": "pass",
+  "date": "2026-11-06",
+  "roadmap_entry": 15,
+  "python_suites": [
+    {
+      "log": "build/prepared-cache-unit-tests.log",
+      "tests": 16,
+      "skipped": 1,
+      "seconds": 13.673
+    },
+    {
+      "log": "build/prepared-cache-source-tests.log",
+      "tests": 11,
+      "skipped": 0,
+      "seconds": 126.265
+    },
+    {
+      "log": "build/prepared-cache-browser-python.log",
+      "tests": 9,
+      "skipped": 0,
+      "seconds": 37.278
+    },
+    {
+      "log": "build/prepared-cache-play-tests.log",
+      "tests": 5,
+      "skipped": 0,
+      "seconds": 43.834
+    },
+    {
+      "log": "build/prepared-cache-artifact-tests.log",
+      "tests": 15,
+      "skipped": 0,
+      "seconds": 78.163
+    }
+  ],
+  "python_passed": 55,
+  "python_skipped": 1,
+  "native_report": "mod-browser-validation.json",
+  "native_checks": 5610,
+  "exited_native_generations_retired": 2,
+  "builds": [
+    "ssa_native_game",
+    "ssa_mod_browser_win32_check",
+    "SLADE-SSA"
+  ],
+  "packaged_backends_match_source_files": 34,
+  "bounds": {
+    "generation_bytes": 2147483648,
+    "generations": 128,
+    "age_days": 30,
+    "fresh_grace_seconds": 60,
+    "scan_entries": 4096,
+    "leases_per_generation": 128
+  },
+  "covered": [
+    "source preparation automatically retires eligible generation",
+    "native browser and standalone compiler-to-reader handoff",
+    "Play Mod wrapper lifetime",
+    "multiple campaign choices remain pinned",
+    "disabled sources create no cache",
+    "live and unverifiable readers survive quotas",
+    "process exit and PID reuse",
+    "compiler survives exited parent",
+    "dead lease churn",
+    "unknown and legacy files preserved",
+    "malformed and oversized metadata preserved",
+    "actual Windows junction targets preserved",
+    "interrupted retirement recovery",
+    "concurrent registration and cleanup",
+    "changed inventory preserves generation",
+    "LRU/count/byte/age/grace/current-generation rules",
+    "warm content unchanged and unmanaged warm no-write",
+    "artifact stage regressions"
+  ],
+  "limitations": [
+    "ordinary symlink creation unavailable on host; that test skipped, actual Windows junction test passed",
+    "Linux process identity path not executed on this Windows host",
+    "protected/unknown/legacy caches may exceed targets",
+    "leases retained conservatively until reader exit",
+    "managed content paths must not be reused beyond their reader lifetime",
+    "no full manual campaign playthrough"
+  ],
+  "installed_packs_rom_saves_changed": false,
+  "showcase_complete": false,
+  "files_sha256": {
+    "editors/slade-ssa/backend/prepared_cache.py": "417cf218c39ca517897393e11ffee4b4a1a76161ff0a4f6f396379cdf8907126",
+    "editors/slade-ssa/backend/source_mod.py": "cd6ff7cdbd39d98a6fac8b47cd188d70b763bec45454caee3d126750adbf3bbf",
+    "editors/slade-ssa/backend/mod_browser.py": "5b9074292cbafea136e81d0661982ae288e4f23b09edd542987752c0d6047d5a",
+    "platform/win32/game_source_mod.inc": "60f547f4837d221c622d2d00b419ada668f1d69269e5a26cfb267ff995ed6145",
+    "platform/win32/game_mod_browser.inc": "c6487b7279474ed84e17478b1914fe57af8e58651b21ee8ae959cf3ad0cd4583",
+    "scripts/play-mod.py": "1f081f5cc3908d78a6ab1e4f46cc2c52b8553319e53bbefd14292991b4900a90",
+    "tests/test_mod_browser_win32.c": "3445f36e49a60c9db6116d017ed1f4202247be94384ca5757ba1c012f0f57104"
+  }
+}

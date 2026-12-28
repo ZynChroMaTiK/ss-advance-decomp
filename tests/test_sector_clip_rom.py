@@ -8,7 +8,7 @@ assert hashlib.sha1(ROM).hexdigest()=='4ff48d8c18b70a5184758f1917343ae85a70858e'
 nodes=[n for n in ast.parse((ROOT/'tests/test_world_rom.py').read_text()).body if isinstance(n,ast.ClassDef) and n.name in ('Body','Map','Tables')]
 exec(compile(ast.Module(nodes,type_ignores=[]),'types','exec'))
 class Entity(C.Structure):
- _fields_=[('body',Body),('radius',C.c_int32),('type',C.c_uint16),('player_index',C.c_uint8),('leaf',C.c_int),('sector',C.c_int),('cell',C.c_size_t)]+[(n,C.c_void_p) for n in ('owner','block_next','block_previous','sector_next','sector_previous')]
+ _fields_=[('body',Body),('radius',C.c_int32),('type',C.c_uint16),('player_index',C.c_uint8),('leaf',C.c_int),('sector',C.c_int),('cell',C.c_size_t)]+[(n,C.c_void_p) for n in ('owner','block_next','block_previous','sector_next','sector_previous')]+[(n,C.c_int32) for n in ('blast_x','blast_y')]
 class Clip(C.Structure):
  _fields_=[(n,C.c_int32) for n in ('x','y','z','end_x','end_y','end_z','radius','distance')]+[(n,C.c_uint16) for n in ('line','leaf','sector')]
 B=ROOT/'build/native-tests';B.mkdir(parents=True,exist_ok=True)

@@ -17,6 +17,7 @@ typedef struct SsaPlayerHazardGame {
     size_t hazard_count; /* original list count is an unsigned byte */
     uint16_t level_counter;
     uint16_t local_flags; /* DISPLAY-local player's flags, not this player's */
+    unsigned floor_policy; /* 0 recovered; 1 host handles lava; 2 authored surfaces. Movers stay lethal. */
 } SsaPlayerHazardGame;
 typedef struct SsaPlayerHazardOps {
     /* kind 1 = original 1C0D4; kind 2 = original 1C518.

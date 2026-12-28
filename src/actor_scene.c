@@ -37,7 +37,7 @@ int ssa_actor_scene_draw_layers(SsaActorScene *s,const SsaRenderCamera *camera,u
     if(!ready(s) || s->updating || s->queue.updating || s->projector.updating ||
        s->geometry->updating || s->geometry->visibility.updating ||
        s->geometry->wall_renderer.updating || s->geometry->plane_renderer.updating ||
-       s->world->query_active || !camera || count>SSA_ENTITY_POOL_CAPACITY ||
+       s->world->query_active || !camera || count>SSA_ACTOR_SOURCE_LIMIT ||
        (!sources && count))return -1;
     s->updating=1;
     if(ssa_actor_queue_begin(&s->queue,&s->geometry->visibility)<0)goto done;

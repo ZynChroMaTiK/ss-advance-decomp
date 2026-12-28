@@ -1,0 +1,9 @@
+# Classic gameplay blood spray scaling ? 2026-12-27
+
+Classic gameplay now renders ordinary blood sprays at twice their width and height. Chainsaw sprays retain their original size. Original gameplay and other particles are unchanged. Ordinary hits use particle2/animation12; chainsaw hits use particle6/animation100. The rule is based on the admitted world balance, independently of Classic HUD and Original/Enhanced weapon selection.
+
+A render-only double_size flag is rebuilt with each source snapshot, including detached co-op particles. The GBA projector scales sprite size/LOD while retaining world projection depth and position; Software and Vulkan share the scaled billboard/LOD path. Body geometry, collisions, damage, effect creation, RNG, lifetime, audio, simulation and wire state are untouched. Source recreation and default-zero metadata preserve other actors, reused slots and existing half-size player weapon badges.
+
+Both Release games rebuilt. Blood fixtures pass154,822 checks with Vulkan and1,214 without Vulkan, covering all Classic/Original difficulties, both weapon modes, real hit selection for all ten weapons, all16 particle IDs and detached co-op snapshots. A solid diagnostic sprite verifies GBA projection21x32 to42x64 and PC64x64 to128x128; Vulkan marker coverage matches Software exactly. Canonical body/pool snapshots remain unchanged by drawing. The diagnostic texture exists only in the test, not installed assets.
+
+Each build also passes1,351 existing native settings checks and all four arena checks with1/4/16 players, separate views, respawn, kills and match completion. Evidence, before/after sources and executables, scoped patch, hashes and logs are preserved in build/classic-blood-scale-2026-12-27. Profile hash differences, if any, are listed in validation.json and retained; ROM/icons match. No physical display, full campaign/LAN gate, sanitizer or FPS claim.

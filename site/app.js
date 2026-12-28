@@ -41,7 +41,7 @@ export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js
       if (a.dataset.route === 'levels') a.href = levelUrl();
     });
     document.querySelectorAll('.level-select').forEach(s => s.value = level);
-    $('level-status').textContent = catalogError || (!catalog.length ? 'Loading the level list…' : level < supportedLevels ? 'Campaign level · available in the PC game' : level < 12 ? 'Campaign level · not yet playable' : 'Multiplayer map · available in development builds, not in Beta 1');
+    $('level-status').textContent = catalogError || (!catalog.length ? 'Loading the level list…' : level < supportedLevels ? 'Campaign level · available in the PC game' : level < 12 ? 'Campaign level · not yet playable' : 'Multiplayer map · playable in Beta 2 deathmatch');
     document.title = `${{project:'PC port', features:'About the game', levels:'Level Browser', wiki:'NETRICSA Field Guide', graphics:'Graphics', development:'Download & Help'}[route]} — Serious Sam Advance`;
     const active3d = route === 'levels' && catalog.length > 0;
     viewer?.setActive(active3d);

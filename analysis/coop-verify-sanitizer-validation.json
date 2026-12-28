@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "date": "2026-12-17",
+  "native": "PASS digest agreement: 752 rounds, 3289 settled peers, 76419 messages, 6690 malformed rejects, 3840 own-echo bit probes, 26 deadline/clock cases, 214 output/diagnostic guards; opaque digests and in-memory reliable handoff, no native hashing or UDP integration",
+  "scope": "Actual portable digest-agreement component; supplied opaque digests and in-memory reliable handoff. No canonical native state hash, admitted UDP, live owner integration or playable co-op.",
+  "source_sha256": {
+    "include/ssa/coop_verify.h": "41f15684aa6477b858e2a5c7a9035ad27d4b45c5091c9e71236a0f0adab94a62",
+    "src/coop_verify.c": "928be29b7da80992ff59c6a153123e565ab04e61281d7fc82aaadae61caadc52",
+    "include/ssa/player_limits.h": "7f53630debb4c58293cc66053d110ea51b00756f1f4ba4ef7951b0648d8418f0",
+    "tests/test_coop_verify.c": "bc6637a8979bb1b5108abadb12f14541267fa6fcc2845e0f0e1b4c3088f29786",
+    "tests/test_coop_verify.py": "0e0c48a3afbf06d92fd32bde6a0bf9a30904d760dde29934f00af8900cadfa3b"
+  }
+}

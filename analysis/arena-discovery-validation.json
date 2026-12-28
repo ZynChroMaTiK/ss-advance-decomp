@@ -1,0 +1,22 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry16 partial: source/runtime arena discovery and native catalogue admission delivered",
+  "source_tests": 8,
+  "native": "catalogue mods=3 arenas=3 expected=3 campaigns=0\nmod0 arena available1 enabled1 deferred0 status=\nmod1 Packaged arena available1 enabled1 deferred0 status=\nmod2 Invalid arena available0 enabled0 deferred0 status=Runtime validation failed\ncatalogue mods=3 arenas=1 expected=1 campaigns=0\nmod0 arena available1 enabled0 deferred1 status=\nmod1 Packaged arena available1 enabled1 deferred0 status=\nmod2 Invalid arena available1 enabled0 deferred1 status=\ncatalogue mods=3 arenas=3 expected=3 campaigns=0\nmod0 arena available1 enabled1 deferred0 status=\nmod1 Packaged arena available1 enabled1 deferred0 status=\nmod2 Invalid arena available1 enabled0 deferred1 status=\nPASS arena catalogue: real worker, source/runtime native admission, capacity/identity capture, invalid-pack isolation, owner reordering, disabled deferred/re-enabled scans, five malformed receipts, changed package ID rejection, no active gameplay consumer",
+  "native_admitted_arenas": 3,
+  "native_rejected_packages": 1,
+  "malformed_receipts": 5,
+  "changed_package_id_rejected": true,
+  "source_package_matches_export": true,
+  "native_pid_birth_leases_observed": true,
+  "source_and_installed_fixture_files_preserved": true,
+  "profile_sentinel_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_arena_discovery_win32_check.exe": "31ca00d3438469ef731c06cfa05814cdbae4e2a39f4eca8f1d68210f0747d8f0",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Catalogue admission only; multiplayer arena selection/launch controls still pending. Discovery treats arena-only sources separately from established campaign/replacement choices. Runtime .ssamod discovery is arena-only. No mixed consumers, co-op, live arena reload or showcase."
+}

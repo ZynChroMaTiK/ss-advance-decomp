@@ -1,0 +1,25 @@
+{
+  "retired": [
+    {
+      "number": 12,
+      "name": "I'm Doing My Part!",
+      "id": 25,
+      "symbol": "SSA_ACH_PARTICIPATION",
+      "secret": false,
+      "file": "12-i-m-doing-my-part.png",
+      "sheet_column": 5,
+      "sheet_row": 1
+    },
+    {
+      "number": 13,
+      "name": "Ridin' Solo",
+      "id": 27,
+      "symbol": "SSA_ACH_PARTY_ONE",
+      "secret": false,
+      "file": "13-ridin-solo.png",
+      "sheet_column": 0,
+      "sheet_row": 2
+    }
+  ],
+  "reason": "Removed from the active catalogue; IDs 25 and 27 remain reserved for old profiles."
+}

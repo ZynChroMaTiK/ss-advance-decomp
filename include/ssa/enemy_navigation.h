@@ -47,6 +47,7 @@ typedef struct SsaEnemyPath {
     uint32_t trace_mode, segment_count;
     int32_t segments[10][4]; /* Original 083F0 append buffer. */
     unsigned updating;
+    unsigned wide_coordinates;
 } SsaEnemyPath;
 typedef int (*SsaEnemyPathRay)(void *, const SsaEnemyPath *, int32_t, int32_t,
                               int32_t, int32_t, int *clear);

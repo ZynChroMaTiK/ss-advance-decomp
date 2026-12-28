@@ -238,7 +238,7 @@ for fail in ('vis','near','path','turn','move','finish'):
 # Whole dual-ray 1271C, executing the original 083F0 segment append helper.
 uc.hook_del(hook_handles[0x0801271c])
 class PathState(C.Structure):
-    _fields_=[('offset_x',C.c_int32),('offset_y',C.c_int32),('trace_mode',C.c_uint32),('segment_count',C.c_uint32),('segments',(C.c_int32*4)*10),('updating',C.c_uint)]
+    _fields_=[('offset_x',C.c_int32),('offset_y',C.c_int32),('trace_mode',C.c_uint32),('segment_count',C.c_uint32),('segments',(C.c_int32*4)*10),('updating',C.c_uint),('wide_coordinates',C.c_uint)]
 PSP=C.POINTER(PathState)
 RAY=C.CFUNCTYPE(C.c_int,C.c_void_p,PSP,*([C.c_int32]*4),IP)
 query=lib.ssa_enemy_path_query

@@ -1,0 +1,78 @@
+{
+  "result": "pass",
+  "date": "2026-10-26",
+  "extension": ".gro",
+  "legacyEditableAlias": ".ssm",
+  "manifest": "mod.json / ssa.mod",
+  "archives": [
+    {
+      "old": "mods\\asterion-signal.ssm",
+      "new": "mods\\asterion-signal.gro",
+      "updatedDocumentation": [
+        "README.md"
+      ],
+      "otherEntriesUnchanged": true,
+      "sha256": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57"
+    },
+    {
+      "old": "mods\\heritage-graphics.ssm",
+      "new": "mods\\heritage-graphics.gro",
+      "updatedDocumentation": [
+        "EDITOR-README.txt",
+        "README.txt"
+      ],
+      "otherEntriesUnchanged": true,
+      "sha256": "7e7a529c2148cc30156b898baefb38a91418d976ea424b2210d1a318e1666650"
+    },
+    {
+      "old": "mods\\examples-reference\\draft-catalogue.ssm",
+      "new": "mods\\examples-reference\\draft-catalogue.gro",
+      "updatedDocumentation": [
+        "ASSET-CATALOGUE.md",
+        "GUIDE.md"
+      ],
+      "otherEntriesUnchanged": true,
+      "sha256": "b90c86db172a2e19155e5b261ae8ace6d3457e869dfc1fbe5543c4c008e55ae5"
+    }
+  ],
+  "runtimeIdentity": [
+    {
+      "mod": "asterion-signal",
+      "preparedRuntimeUnchanged": true,
+      "runtimeSHA256": "cdd3eb704cc875312141e1d7f0a1044fb87863a997e8ce3d5c51cd1ccb087368"
+    },
+    {
+      "mod": "heritage-graphics",
+      "preparedRuntimeUnchanged": true,
+      "runtimeSHA256": "0b5c35a34d62392f2a30d526ce7227991cd6aceffbd317ec10f447389280417f"
+    }
+  ],
+  "pythonTests": 144,
+  "nativeEditor": "open/save/reopen and existing-archive import passed",
+  "browserChecks": 1704,
+  "directLaunch": "pass",
+  "gameBuild": "pass",
+  "editorBuild": "pass",
+  "sourceHunks": "GRO archive formats and startpage reverse-apply check passed; full setup reverse check retains a pre-existing unrelated UniversalDoomMapFormat.cpp mismatch",
+  "romSHA256": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+  "sourceSHA256": {
+    "platform/win32/game_source_mod.inc": "3b16da6bb9a97d33657bc62618d97a31dc3d8d763b37489d6561b53704d16289",
+    "platform/win32/game_mod_browser.inc": "9ca6e38f4c883178b81aa19c31c3c32062c84d244ce658da47779ab25d1b7bef",
+    "editors/slade-ssa/backend/ssa_tool.py": "5f6236cbeaba8bf3e7c99d525142c63eef0162f69b182ea422b37ae7f3b2bc5a",
+    "editors/slade-ssa/backend/package_resolver.py": "fc52bf403c807989c7b1d832685ef358d2d4a1b7f9798881c2ebe9aa284fb481",
+    "editors/slade-ssa/backend/mod_browser.py": "489f4b8bb4c6fa4fa8ea40cab7d030503f82756b30a42c694094abeeec016777",
+    "editors/slade-ssa/overlay/src/MainEditor/SSA/SSAIntegration.cpp": "c2a80e303632b156fe599c6c71f424350e6eba33e1aff1803594975d7c54b599",
+    "editors/slade-ssa/slade-ssa.patch": "9208f04c5fe953fcb59fc6226812f26758042abab92e4f2539b73a4b415510cb"
+  },
+  "remainingArchiveConversion": {
+    "renamed": 59,
+    "allBytesPreserved": true,
+    "nameCollisionsPreserved": [
+      {
+        "source": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-editable.ssm",
+        "target": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-editable.legacy.gro"
+      }
+    ],
+    "remainingSsmFiles": 0
+  }
+}

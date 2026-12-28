@@ -19,7 +19,22 @@ The caller must retain both entity and target storage, prevent target slot reuse
 while attached, and consume the destruction request before releasing either.
 No rendering or animation playback is implemented here.
 
-The separate matching candidate `recovered/projectile_effect_follow.c` is
-97.9% similar, not byte-identical. Three manual compiler attempts retained a
-different ordering of the flag load and mask constant; the claim was released
-with notes. This near-match is not included in exported C or exact-match counts.
+The separate matching candidate `recovered/projectile_effect_follow.c` now
+matches `080113E4` exactly: 64 bytes/32 instructions, confirmed through the
+actual decomp.wtf `compile_and_diff` on 2026-10-23. The previous 97.9% candidate
+loaded the flags before the mask constant. Declaring the target first, then
+`register u32 mask = 0x20; mask &= target->flags;` reproduces the original
+instruction order using ordinary C. Declaring the mask before the target
+moves its initialization too early; changing flag signedness does not help.
+No inline assembly or fixed-register extension is used.
+
+The portable native implementation already had the recovered behavior and is
+unchanged. Its 8,192 complete-ROM comparisons, 8,349 callback reentry checks,
+six guards and two callback failure paths were rerun successfully under UBSan.
+The matching C and guarded native adapter remain distinct implementations.
+
+The regenerated export contains 79 C functions and rebuilds the full ROM
+byte-for-byte, with no C fallbacks. The previous editable export was archived
+by the workspace driver before regeneration. Evidence, candidate hashes and
+the unchanged original ROM SHA-1 are in
+`projectile-effect-matching-validation.json`.

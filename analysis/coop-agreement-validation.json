@@ -1,0 +1,84 @@
+{
+  "result": "pass",
+  "date": "2026-12-07",
+  "status": "entry17 partial; private co-op agreement only;17/18 delivered",
+  "network": "PASS co-op agreement: 334 cases, 44 matched players, 266 duplicated reliable packets; 2/4/16, both Friendly fire rules, full descriptor, malformed stages, disconnects and deadlines",
+  "native": [
+    "PASS native co-op descriptors: 44 observer/rule cases, 220 guards; immutable content/ROM identity, lifecycle, tick0 and real UDP agreement",
+    "PASS native co-op descriptors: 44 observer/rule cases, 220 guards; immutable content/ROM identity, lifecycle, tick0 and real UDP agreement",
+    "PASS native co-op descriptors: 44 observer/rule cases, 220 guards; immutable content/ROM identity, lifecycle, tick0 and real UDP agreement"
+  ],
+  "observer_rule_cases": 132,
+  "guards": 660,
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "banks": [
+    "ROM",
+    "complete110",
+    "sparse55"
+  ],
+  "friendly_fire": [
+    false,
+    true
+  ],
+  "regressions": {
+    "ssa_net_check.exe": "PASS UDP loopback: handshake/data/ACK loss, duplicate suppression, ordered echo, backpressure, 3 peers, compatibility rejection, timeout and disconnect",
+    "ssa_net_admission_check.exe": "{\"pending_player_slots\":0,\"sender_sockets\":1,\"legitimate_join_blocked\":false,\"connected_before_timeout\":true}\nchallenge burst limit / forged READY / expired READY / shared-IP endpoints: pass",
+    "ssa_arena_session_check.exe": "PASS ordered UDP arena: 1/4/16 players, 600 frames each, synchronized usernames, loss/reordering, ready/start and desync detection",
+    "ssa_multiplayer_content_check.exe": "PASS full 256-bit content/capability agreement; version/mode/reserved validation; forged/missing proof; stock isolation; idle lobby admission; reliable 1/4/16-player matches and lobbies"
+  },
+  "source_sha256": {
+    "include/ssa/coop_agreement.h": "edcc6edc67e872568550ddbd29ba4442fffc6abe5b6e017e29a809ce0fb6b7da",
+    "src/coop_agreement.c": "dc040924c9097c635025361329b8e7c8c61172c0f7a86c1efee682545e873008",
+    "src/coop_agreement_session.c": "07f3c21f1a68f0a3770148bb4b7fec50c5fe4b0c59d21a464649c38eaade4b47",
+    "src/preview_digest.h": "28e8fff4d32bcc81be8ae8699d6371c77558665fc913ef7cf3bdfa2da611a06f",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_preview.c": "5d7edbe38da0278d6d278d80686f27a471652aefab39955fb1f28ef5be12c184",
+    "src/net.c": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+    "include/ssa/net.h": "4451b2c5799f40b47229d93bfce8b0a520645d4048b922184f539cd0f5090995",
+    "include/ssa/player_limits.h": "7f53630debb4c58293cc66053d110ea51b00756f1f4ba4ef7951b0648d8418f0",
+    "tests/net_test_relay.h": "459e8d40fb7ab2251fe5adae6fc995a83ce53b2a05e3cfc075c8f30abbfffa4a",
+    "tests/test_coop_agreement.c": "b6e18d23cf4d0e5c34f31ccbbf2c158884bc39d47a7bd7b166a218af9ebfa241",
+    "tests/test_coop_agreement_session.c": "ea451b5d0cbdfa816ce19fe434421046b4393107ede8daf59b267a85af16468e",
+    "tests/test_coop_agreement.py": "7a7d9c46f20de3ef293879e855a25fe6e55b322495454b3b006b8fa562e84729",
+    "scripts/test-coop-agreement.py": "7e80a4ce0ced996e2469965c6bd6e7a76b4db7e31bf799cb322b5907d3053870",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16",
+    "src/arena_session.c": "fb20332a1a942c41f70c00db4f32927e92e80bbc720db43c72e3a1696eff4ed2",
+    "include/ssa/arena_session.h": "30aa7fca50e220e82b82c70d3b206fab9ac30da98b953b09e8963a104f2814dc",
+    "include/ssa/multiplayer_content.h": "4e795580e079fcf4747861e4d6e719bb6448dad0cfa566a58f8f06f202ca7265",
+    "tests/test_net.c": "8439d53874a144a4301f617e7e0c7c09e3b89a30e61b06a48dddb2e6ce37df71",
+    "tests/audit_net_admission.c": "180c2657c253491b76a8833279e87e00bbc67f0bc05fa2b0c2e15c8ca4092a59",
+    "tests/test_arena_session.c": "e612ac66e34eacc22f5e3f5eea4d226bfdfa7c5731a27875c181022328ef7d1c",
+    "tests/test_multiplayer_content.c": "430e51eeaf689d6c89853349f8c666b687ee4596bcdff5d5cd99090957e9486c",
+    "src/coop_agreement_internal.h": "1f2e1ccc225794012c46352d47b0c98f79d5aabb735c0dabce738201e918d193"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_agreement_check.exe": "90bec5bb99f14c48be02bbc2d2d1386d363a47d6402250011d9efcc2ba684d55",
+    "build\\native-windows\\Release\\ssa_coop_agreement_session_check.exe": "16159f0c959dd4390f295e14221d331e56ded217db7e338f5157cae6ccfddef8",
+    "build\\native-windows\\Release\\ssa_net_check.exe": "fda7e733b7df9e09327f36fee937638a14e24c8ecb3dce50c3dce5e0e0240195",
+    "build\\native-windows\\Release\\ssa_net_admission_check.exe": "bd27faa5c0528648294938b5d6ff1b007843e27d9d7f4a2e106017360fa2610c",
+    "build\\native-windows\\Release\\ssa_arena_session_check.exe": "6ce4a8df5f595a24adf8759c07e354328250fd60fc84793e307342abe4594bd4",
+    "build\\native-windows\\Release\\ssa_multiplayer_content_check.exe": "2c7c366b5710580eb80820d20fc526a375ceb3dab60331cf8de9e137e6b605d7"
+  },
+  "input_sha256": {
+    "build\\coop-audio-device\\output-0-0.zip": "ed6cf978b9551b5f57c58bcfc3c5e05f038ae600a9e161b150372bd7a5f5272f",
+    "build\\coop-audio-device\\output-0-1.zip": "4144c62d411c3e4d289debb34713bd6385bbc63f850ed0ce0da97b89ace2cf7f",
+    "build\\coop-audio-device\\output-0-2.zip": "8af3acb35d36cbb79abb6b82810673ed0cfe90fea3741e88160314379fe641b6",
+    "build\\coop-audio-device\\output-1-0.zip": "90e81cb0ecef2aa1d9afdb8fb137c08637c775da52bc5d58cd54ee9f1abfd52f",
+    "build\\coop-audio-device\\output-1-1.zip": "b7b1f9844ddbd3d2eb3deb78c1870fdddd78907bdd616b3eea1335f76104fccb",
+    "build\\coop-audio-device\\output-1-2.zip": "145bdecfa8c2e231a3970d3ecb45b835f254693b1f9ac3a61b06b3d7715d8ac5",
+    "build\\coop-audio-device\\output-2-0.zip": "8cd8d22cd1ba391216c3fdf5f524afc4f058bb1017621f1f1b8c3db37533ea3a",
+    "build\\coop-audio-device\\output-2-1.zip": "6cb19d661396fbdfc7de7a67d4bb2e712f3314ddaa954f97d5d70cb40e52f501",
+    "build\\coop-audio-device\\output-2-2.zip": "5eee2429f3db3479c8adc1b6d941317effeae931197dfd50d6c12f236506ffd8",
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258"
+  },
+  "limitations": "Snapshot admission only. No live session binding, simulation/input/checksum exchange, transitions, playable launch, discovery, partial rosters or asset transfer. Native descriptors are copied before local guard probes and teardown; UDP later admits those copies. Local sockets, synthetic monotonic clocks and relay faults only; no physical LAN/router/internet validation or authentication. Existing SFX bank content is bound by the full package identity. Caller must preserve the described fresh session unchanged while admitting it.",
+  "regression_evidence_sha256": {
+    "analysis\\coop-agreement-sanitizer-validation.json": "b851c64a50f49a920d51a46b88845a87bff8ce72c808fde4757015b77b203dd0",
+    "analysis\\coop-audio-device-validation.json": "2628851144f92f403a8614075f2a36575845e1a63ce58415c0cbfc6eb4b64415"
+  }
+}

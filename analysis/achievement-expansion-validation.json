@@ -1,0 +1,229 @@
+{
+  "status": "complete",
+  "active": 24,
+  "hidden": 8,
+  "new_ids": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "combat_scope": "singleplayer only",
+  "gunrillas_target": 10,
+  "shirtless_requirement": "All 12 original Advance levels completed on Classic Mental; newly tracked, SP or co-op.",
+  "tommy_route": "Herkat Lower map1: entry into sector28, then successful Tommygun pickup; any observed opening of secret wall101/mover9 permanently cancels this attempt.",
+  "checks": {
+    "native-windows-checks": {
+      "achievement_menu": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-expansion-2026-12-27\\native-windows-checks\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "achievements": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "menu_multiplayer": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_multiplayer_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-vulkan-disabled": {
+      "achievement_menu": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-expansion-2026-12-27\\native-vulkan-disabled\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "achievements": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+        ]
+      },
+      "achievement_storage": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+        ]
+      },
+      "menu_multiplayer": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_menu_multiplayer_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-windows-extra": {
+      "achievement_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+        ],
+        "tail": "weapon mode0 kind0 ticks68 hp0 counters 1/0/0\nweapon mode0 kind1 ticks68 hp0 counters 1/0/0\nweapon mode0 kind2 ticks70 hp0 counters 0/1/0\nweapon mode0 kind3 ticks128 hp0 counters 0/0/1\nweapon mode1 kind0 ticks68 hp0 counters 1/0/0\nweapon mode1 kind1 ticks68 hp0 counters 1/0/0\nweapon mode1 kind2 ticks70 hp0 counters 0/1/0\nweapon mode1 kind3 ticks128 hp0 counters 0/0/1\nPASS achievement gameplay: 1751 checks\n"
+      },
+      "hidden_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_hidden_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+        ],
+        "tail": "armed0 inf1 hp32767\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d1 solo1 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d1 solo0 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d1 solo0 ob1 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d2 solo1 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d2 solo0 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d2 solo0 ob1 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d3 solo1 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d3 solo0 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d3 solo0 ob1 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d4 solo1 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d4 solo0 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d4 solo0 ob1 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d5 solo1 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d5 solo0 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d5 solo0 ob1 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nPASS hidden gameplay: 109547 checks; real jumps, both bosses, all difficulties, solo/co-op, local credit and legacy immunity\n"
+      }
+    },
+    "native-windows-network": {
+      "arena_session": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_arena_session_check.exe"
+        ],
+        "tail": "PASS ordered UDP arena: 1/4/16 players, 600 frames each, synchronized usernames, loss/reordering, ready/start and desync detection\n"
+      },
+      "coop_lobby": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_lobby_check.exe"
+        ],
+        "tail": "PASS co-op lobby: 13 teams, 390439 checks; host authority, content, slots, departure/rejoin, waiting and same-port handoff\n"
+      }
+    },
+    "native-vulkan-disabled-extra": {
+      "achievement_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+        ],
+        "tail": "weapon mode0 kind0 ticks68 hp0 counters 1/0/0\nweapon mode0 kind1 ticks68 hp0 counters 1/0/0\nweapon mode0 kind2 ticks70 hp0 counters 0/1/0\nweapon mode0 kind3 ticks128 hp0 counters 0/0/1\nweapon mode1 kind0 ticks68 hp0 counters 1/0/0\nweapon mode1 kind1 ticks68 hp0 counters 1/0/0\nweapon mode1 kind2 ticks70 hp0 counters 0/1/0\nweapon mode1 kind3 ticks128 hp0 counters 0/0/1\nPASS achievement gameplay: 1751 checks\n"
+      },
+      "hidden_gameplay": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_hidden_gameplay_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+        ],
+        "tail": "armed0 inf1 hp32767\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d1 solo1 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d1 solo0 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d1 solo0 ob1 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d2 solo1 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d2 solo0 ob0 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d2 solo0 ob1 shots2 state2 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d3 solo1 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d3 solo0 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d3 solo0 ob1 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d4 solo1 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d4 solo0 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d4 solo0 ob1 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d5 solo1 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d5 solo0 ob0 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nboss rev11 d5 solo0 ob1 shots2 state4 armed0 inf1 hp6000\ndeath overlays0 typed8 hp0 state7 kills1/0 owned1\nPASS hidden gameplay: 109547 checks; real jumps, both bosses, all difficulties, solo/co-op, local credit and legacy immunity\n"
+      },
+      "arena_session": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_arena_session_check.exe"
+        ],
+        "tail": "PASS ordered UDP arena: 1/4/16 players, 600 frames each, synchronized usernames, loss/reordering, ready/start and desync detection\n"
+      },
+      "coop_lobby": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_coop_lobby_check.exe"
+        ],
+        "tail": "PASS co-op lobby: 13 teams, 390439 checks; host authority, content, slots, departure/rejoin, waiting and same-port handoff\n"
+      }
+    },
+    "coop_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "53729",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-expansion-2026-12-27\\coop-frontend-final\\setup.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ]
+    }
+  },
+  "comparison": {
+    "profiles_unchanged": true,
+    "shared_captures": 143,
+    "shared_differences": [],
+    "prior_gameplay_captures": 90,
+    "gameplay_differences": [],
+    "production": [
+      "src\\achievements.c",
+      "src\\achievement_icons.inc",
+      "src\\actor_projection.c",
+      "src\\arena_session.c",
+      "src\\combat_runtime.c",
+      "src\\coop_lobby.c",
+      "src\\menu_multiplayer.inc",
+      "src\\menu_multiplayer_rows.inc",
+      "src\\multiplayer_config.c",
+      "src\\pc_scene.c",
+      "src\\pickup_runtime.c",
+      "src\\projectile_runtime.c",
+      "include\\ssa\\achievements.h",
+      "include\\ssa\\combat_runtime.h",
+      "include\\ssa\\pickup_runtime.h",
+      "include\\ssa\\player_colors.h",
+      "include\\ssa\\script_spawn.h",
+      "platform\\win32\\game.c",
+      "platform\\win32\\game_achievements.inc",
+      "platform\\win32\\game_coop.inc",
+      "platform\\win32\\game_multiplayer.inc"
+    ]
+  },
+  "sanitizers": {
+    "achievements": {
+      "returncode": 0,
+      "output": "PASS achievements: 18167 checks; FIFO notification queue, 24 awards, singleplayer-only kills, retired bosses, eight hidden events, exact par boundaries, exclusions, counters, merge and four profile versions\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1984096 checks, 0 captures, 18 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "limits": [
+    "Controlled native fixtures, not physical input or LAN acceptance.",
+    "No complete manual campaign, listening, FPS or full-engine sanitizer claim.",
+    "Old profiles do not record Mental completion; this update begins that progress.",
+    "New shirtless appearance value16 requires updated multiplayer peers."
+  ],
+  "diagnostics": [
+    "Initial menu insertion scope and header include ordering fixed before successful builds.",
+    "Old unknown-ID and color-rejection fixtures updated to reject ID44/color17, retaining legacy version restrictions.",
+    "Native weapon fixture corrected cannon selection10 and non-wrapping damage1000; gameplay damage unchanged.",
+    "First broad co-op Vulkan resident-present assertion failed; fresh diagnostic run passes unchanged assertions. Root cause not established.",
+    "An intermediate diagnostic run used the wrong screenshot argument and was stopped; its log and command are retained."
+  ]
+}

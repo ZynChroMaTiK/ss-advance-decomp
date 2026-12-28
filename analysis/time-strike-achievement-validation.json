@@ -1,0 +1,113 @@
+{
+  "name": "I See No Dead People",
+  "requirement": 10,
+  "stable_id": 37,
+  "menu_number": 20,
+  "secret": true,
+  "existing_unlocks_preserved": true,
+  "profile_bytes": 64,
+  "new_profile_version": "SSACHV03",
+  "production_files": [
+    "src/achievements.c",
+    "include/ssa/achievements.h",
+    "src/menu_achievements.inc"
+  ],
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\time-strike-achievement-2026-12-27\\native-windows\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517096,
+        "achievement_frontend": 10344742,
+        "achievements": 12288,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "7bf1c5eb9cc1c62990baf9a71aa8c60cef8a9d295ead4350474fd1339580c080"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\time-strike-achievement-2026-12-27\\native-vulkan-disabled\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--no-vulkan"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517096,
+        "achievement_frontend": 5523969,
+        "achievements": 12288,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "3e5e7130a034576996fde98c99953abd8a3847dd877b304ef6959db6f9769d15"
+    }
+  },
+  "sanitizers": {
+    "achievements": {
+      "returncode": 0,
+      "output": "PASS achievements: 12288 checks; 20 awards, five hidden events, exact par boundaries, exclusions, counters, merge and three profile versions\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1713750 checks, 0 captures, 20 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "images": {
+    "cross_build_exact": 127,
+    "prior_exact": 161,
+    "changed": [
+      "toast-37.ppm",
+      "unlocked-detail-37.ppm"
+    ]
+  },
+  "root_profiles_unchanged": 6
+}

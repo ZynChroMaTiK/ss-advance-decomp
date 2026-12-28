@@ -1,0 +1,71 @@
+{
+  "result": "pass",
+  "profile": "ssa.room-preview/1",
+  "checks": [
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_room_preview_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-room-preview.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\wod-hash.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\palette-range.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\spawn-outside.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\reserved-field.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\texture-size.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\profile-version.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\sector-leaves.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\partition.zip"
+      ],
+      "exit_code": 0,
+      "output": "PASS: native custom room, 180 movement/collision frames, jump, palette, software and original world draw, bounded ZIP rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_room_preview_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\room-validation-f9re2t37\\octagon.zip"
+      ],
+      "exit_code": 0,
+      "output": "PASS: native custom room, 180 movement/collision frames, jump, palette, software and original world draw, bounded ZIP rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--room-preview",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-room-preview.zip",
+        "--smoke",
+        "--smoke-frames",
+        "180",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-room-preview-software.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":3,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 1 sectors, 4 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--room-preview",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-room-preview.zip",
+        "--smoke",
+        "--smoke-frames",
+        "1",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-room-preview-original.bmp",
+        "--original-renderer"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":1,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 1 sectors, 4 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+    }
+  ],
+  "snapshots": {
+    "software": "build\\ssa-room-preview-software.bmp",
+    "original": "build\\ssa-room-preview-original.bmp"
+  },
+  "preview_sha256": "6b4510c2e733ac7fd501669435f33455c2fe0d7e983a85cb95578abb8ecad9c3",
+  "targeted_invalid_packages": 8
+}

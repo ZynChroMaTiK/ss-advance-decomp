@@ -9,6 +9,17 @@ and projectile callers; this does not implement firing or hit selection.
 
 ## State and ownership
 
+PC arena presentation additionally owns one `arena_hurt_flash` gate per remote
+player. Received arena damage temporarily selects the victim's index/flags and
+hurt gate, so original037F4 emits its normal15/16 cue. Source/owner, index/flags
+and the observer's palette request restore on success or callback failure.
+The native `world_sound` adapter routes the event using the target entity;
+own sounds remain centered and remote sounds are positional. The native loop
+calls `ssa_combat_runtime_hurt_step` after each palette step with its resulting
+byte counter, preserving the ordinary9-to0 cooldown cadence. These gates are
+presentation-only and excluded from network checksums. Non-arena callers keep
+the recovered display-local behavior and need no extra update.
+
 Initialize after players, world and script-spawn construction. Supply existing
 entities in original reserved-slot order and player runtimes indexed by player
 ID. Pointer arrays are copied; their objects remain externally owned. Owned

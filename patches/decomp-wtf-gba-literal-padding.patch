@@ -1,0 +1,16 @@
+--- a/src/decompnet/app/engine.py
++++ b/src/decompnet/app/engine.py
+@@ -765,5 +765,11 @@
+         literals = gba_candidates.literal_words(rom, [addr])
+         end = min(next(gba_candidates.bodies(rom, [addr], literals))[1], limit)
+-        while end + 4 <= limit and end in literals:
+-            end += 4
++        while True:
++            # Thumb returns can end on a halfword before an aligned pool.
++            # Admit only zero padding followed by a referenced literal;
++            # never consume bytes belonging to the next known function.
++            aligned = (end + 3) & ~3
++            if aligned not in literals or aligned + 4 > limit or any(rom[end:aligned]):
++                break
++            end = aligned + 4
+         code = rom[off:end]

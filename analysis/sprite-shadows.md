@@ -20,11 +20,15 @@ always covers its own shadow. They use painter ordering and wall silhouettes,
 without floor polygons, world-depth testing or a depth bias that can flicker.
 
 The stored32x32 four-level mask in `sprite_shadow_texture.inc` supplies a32x8
-column-major indexed image. Each subject has distinct, stable texture storage
+column-major strength image (0..3). Each subject has distinct, stable texture storage
 through the draw, including GPU submission and finish. Transparent zero leaves
-the scene untouched; three shades use the original palette at11/22/33% darkening
-of the receiving floor color. Palette fades remain live. Overlapping shadow
-sprites follow subject order rather than accumulating darkening.
+the scene untouched; three strengths multiply the actual destination pixel at11/22/33% darkening.
+Floor textures, decals, reflections and other existing detail remain visible.
+Overlapping shadows accumulate darkening in subject order. GBA uses a 4x256
+lookup (1 KiB) mapping each destination palette index to the nearest original
+palette color at that strength; zero is a valid output index. No RGB framebuffer,
+new palette entries or hardware blending are needed in the original draw path.
+The pixel operation is one table lookup; palette fades remain live.
 
 Native collision radius sets the size. Zero-radius pickups derive size from
 the original resource's first image and original mip scale. The requested
@@ -43,8 +47,13 @@ body-height and signed opening rules. Fixed-screen and secondary body layers do
 not duplicate shadows. Existing queue/scene APIs retain their original behavior
 when no callback is supplied.
 
-Software and Vulkan use the existing transparent actor material and shared wall
-silhouette clipping. Reflections use the same billboard submission. Preparing
+Software and Vulkan use a multiply-strength actor material and shared wall
+silhouette clipping. Software multiplies the already-composed RGB destination.
+Vulkan accumulates coverage in the color attachment's otherwise-unused alpha
+byte, preserving RGB, depth and auxiliary surface samples. Opaque subjects
+clear that coverage. Resolve multiplication after deferred decals and water
+reflections, before godrays/post effects; reflected views use the same resolve.
+Shadows do not overwrite world depth or reflection masks. Reflections use the same billboard submission. Preparing
 up to100 sprites uses bounded draw-local storage, no heap allocations, gameplay
 changes or RNG. This works in GBA rendering mode; it is not a newly benchmarked
 ARM hardware build.
@@ -64,3 +73,17 @@ the baseline exactly. Vulkan validation passes30 paired scene draws with zero
 errors. The native capture was inspected: the pickup has a flat oval below it,
 with its own pixels in front. The original actor-queue regression and focused
 native tests also run. No campaign playthrough is part of this change.
+
+## Destination multiply update (2026-10-26)
+
+Windows Release rebuilt successfully. Focused GBA/software shadow checks pass
+98,624 assertions, including two patterned framebuffer destinations and exact
+per-pixel indexed lookup checks. Shared CPU/GPU fixtures cover three camera
+pitches with decals both enabled and disabled, unchanged subject pixels, and
+exact toggle restoration. Vulkan primitive checks verify overlapping coverage,
+masked-map depth testing, preserved floor samples and opaque-subject reset.
+The full Vulkan renderer regression passes 8,842,558 checks and34 paired draws
+with zero Vulkan validation errors. See
+[sprite-shadow-multiply-validation.json](sprite-shadow-multiply-validation.json).
+This validates the PC port's original GBA renderer; no physical GBA hardware
+performance test or new ROM build is claimed.

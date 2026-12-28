@@ -65,7 +65,7 @@ static void init_case(CombatCase *t,Fixture *f,const SsaMathTables *math,int32_t
         c->f=f;c->game.activation=&f->spawn.game;c->game.player=&f->players[0].entity;
         c->game.player_x=f->players[0].motion.x;c->game.player_y=f->players[0].motion.y;
         c->ops=(SsaEnemyCdRuntimeOps){&t->queries.ops,cd_event,c};
-        c->frame=(SsaEnemyCdFrame){1,speed,0,0};c->check_busy=1;
+        c->frame=(SsaEnemyCdFrame){1,speed,0,0,0};c->check_busy=1;
         CHECK(ssa_enemy_cd_runtime_init(&c->runtime,&f->spawn,slot,math,&c->game,&c->walks)==0);
         activate(c);
     }

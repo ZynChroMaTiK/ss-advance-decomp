@@ -11,7 +11,9 @@ extern void sub_080037E0(AttachedEffect *);
 
 void sub_080113E4(AttachedEffect *effect) {
     AttachedEffect *target = effect->target;
-    if (!(0x20 & target->flags)) {
+    register u32 mask = 0x20;
+    mask &= target->flags;
+    if (!mask) {
         sub_0800A65C(effect);
         effect->x = target->x;
         effect->y = target->y;

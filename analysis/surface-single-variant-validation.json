@@ -1,0 +1,216 @@
+{
+  "result": "pass",
+  "unique_dry_tiles": {
+    "non_edge": 14,
+    "edge": 4,
+    "total": 18
+  },
+  "retained_bank": 0,
+  "legacy_slots": "Aliases only; IDs and dimensions remain readable. Lowest stain ID wins within each layer; later layers override.",
+  "native": {
+    "build-main-final": 0,
+    "assets-main": 0,
+    "surfaces-main": 0,
+    "vulkan": 0,
+    "build-no-vulkan-final": 0,
+    "assets-no-vulkan": 0,
+    "surfaces-no-vulkan": 0,
+    "exact_no_vulkan_parity": true,
+    "adapter": 0,
+    "prepare": 0,
+    "packed-no-vulkan": 0
+  },
+  "surface": {
+    "result": "pass",
+    "checks": 19393345,
+    "draws": 61,
+    "software_changed_pixels": 6791,
+    "renderers": 2,
+    "pitch_views": 3
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 15406761,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5441986,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "adapter": {
+    "result": "pass",
+    "sheets": 9,
+    "rejectedPackages": 10,
+    "undefinedSourceInkRejected": true,
+    "bundledDefaultsMatchNative": true,
+    "native": "PASS original graphics: 459087 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+    "stainTiles": 15,
+    "sharedFloorCeiling": true,
+    "legacySourceAliasPrecedence": true,
+    "legacySourceConvertedWithoutModification": true,
+    "legacyEdgeDepthConverted": true,
+    "legacyNative": "PASS original graphics: 3604763 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+  },
+  "sanitizers": {
+    "surface": {
+      "result": "pass",
+      "checks": {
+        "assets": {
+          "exit_code": 0,
+          "stdout": "Layout bridges phase 0: 7347\nLayout bridges phase 1: 7367\nLayout bridges phase 2: 7430\nLayout bridges phase 3: 7526\nLayout bridges phase 4: 7604\nLayout bridges phase 5: 7557\nLayout bridges phase 6: 7359\nLayout bridges phase 7: 7194\nPASS single stain/edge sets, legacy aliases and water sheets: dimensions, inks, empty tiles, sampling and shared-default isolation\n",
+          "stderr": ""
+        },
+        "surfaces": {
+          "exit_code": 0,
+          "stdout": "{\"result\":\"pass\",\"checks\":19393345,\"draws\":61,\"software_changed_pixels\":6791,\"renderers\":2,\"pitch_views\":3}\n",
+          "stderr": ""
+        }
+      },
+      "exact_windows_parity": true,
+      "scope": "surface and decal components only"
+    },
+    "graphics": {
+      "result": "pass",
+      "scope": "graphics override admission, merge, shared-edge aliases and rendering component",
+      "stdout": "PASS original graphics: 926755 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering\n",
+      "stderr": ""
+    }
+  },
+  "staging": {
+    "result": "pass",
+    "changed_entries": [
+      "graphics/decal/ceiling/edges.png",
+      "graphics/decal/floor/edges.png",
+      "graphics/decal/stains-1.png",
+      "graphics/decal/stains-2.png",
+      "graphics/decal/stains-3.png"
+    ],
+    "before_archive_sha256": "7bfdf8764be6a03438d199ca5cd4d629e67c935699a8af1339cb1c702e060b58",
+    "candidate_sha256": "786a1f52f841a4a86f0fd504957c89b761613b24054c87e88e5e07c56f3deb02",
+    "retained_art_and_water_unchanged": true,
+    "placement_shapes_unchanged": true,
+    "all_variant_slots_alias_retained_art": true,
+    "unique_non_edge_tiles": 14,
+    "unique_edge_tiles": 4
+  },
+  "unchanged_archive_members": 3832,
+  "installed_caches": {
+    "heritage": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\heritage-graphics\\83a618df9037f4752e228597344159583345c90f0d6603946305b3b944723dc4\\content.bin",
+      "kind": "graphics",
+      "level": 0,
+      "cacheHit": true,
+      "key": "83a618df9037f4752e228597344159583345c90f0d6603946305b3b944723dc4",
+      "artifacts": {
+        "hits": 0,
+        "misses": 0,
+        "pruned": 0,
+        "mapHits": 0,
+        "mapMisses": 0,
+        "materialHits": 0,
+        "materialMisses": 0,
+        "imageHits": 0,
+        "imageMisses": 0,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 0,
+        "spriteMisses": 0,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "heritage_seconds": 1.7352234999998473,
+    "karnak": {
+      "path": "C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\karnak-advance\\399454ac1a5948c2ab5b0baa3604128fff034768fa5384a2d48683bae7dcfb7a\\content.bin",
+      "kind": "campaign",
+      "level": 0,
+      "cacheHit": false,
+      "key": "399454ac1a5948c2ab5b0baa3604128fff034768fa5384a2d48683bae7dcfb7a",
+      "artifacts": {
+        "hits": 393,
+        "misses": 320,
+        "pruned": 198,
+        "mapHits": 0,
+        "mapMisses": 1,
+        "materialHits": 104,
+        "materialMisses": 52,
+        "imageHits": 197,
+        "imageMisses": 122,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 90,
+        "spriteMisses": 144,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 2,
+        "xmMisses": 1,
+        "presentationHits": 0,
+        "presentationMisses": 0
+      }
+    },
+    "karnak_seconds": 39.649801799998386
+  },
+  "changed_files": {
+    "mods/heritage-graphics.gro": {
+      "before": "7bfdf8764be6a03438d199ca5cd4d629e67c935699a8af1339cb1c702e060b58",
+      "after": "786a1f52f841a4a86f0fd504957c89b761613b24054c87e88e5e07c56f3deb02"
+    },
+    "scripts/generate-surface-edge-tiles.py": {
+      "before": "595c4fd3fc90165b6c2a1310ee9ebd74c7d60d175f2e6b33920a3262443c022b",
+      "after": "7131512587598b11b4d06771ba43ea193efb54b8635d15a5946c568cdf5c3e8d"
+    },
+    "src/graphics_overrides.c": {
+      "before": "a0cf896df6c9a8f181a666578d9935a77ad2528acf74e2f4202572b66ad887fd",
+      "after": "bb8a8edff089110ff5293c22cfcf6ae853b529b7621c2d6129291546e69bff51"
+    },
+    "src/surface_decals.c": {
+      "before": "56c13eb09c90b82df079f8aaf85487d1ede45ffa00cc7b4dab72dafb3da81177",
+      "after": "d87b101c38804317f8d3768d14f6c5d98d4f110f299d8520922c0d4262fd3f59"
+    },
+    "src/surface_edge_tiles.inc": {
+      "before": "ca9f44f6e7488b68543eede4e3b0c6c925d59159c1afa4e10982f7a51960e033",
+      "after": "1425fbcad0ec24d7b48ccbfbe17d04278d98ed133c8bb3a1b4e030d7c0302824"
+    },
+    "src/water.c": {
+      "before": "842ba74ae562587067fb8e48a27df75522f8ee0d9a0b06b5251df9228ff4e52d",
+      "after": "845f4629a17a830c32894f0b36842d86d0b37f7d88282253022878346c7e267b"
+    },
+    "src/water_edges.inc": {
+      "before": "56cc8401ed461d56b84c919829ac65e438d41a1f06512ae642a3099f263aa4f6",
+      "after": "d40048c24e366dfb47ed61c29ebf71db7ebc13d9c80d6d32fc2735f07051d510"
+    },
+    "tests/test_decal_assets.c": {
+      "before": "5142b280333bffa52a09bd69db2f4c81388d77a6f85dca1210f14a3dce78a2d9",
+      "after": "f163d7d11b365e72081bf2d7efc2e84df2922279a4f95b3c5a823044626eddeb"
+    },
+    "tests/test_graphics_overrides.c": {
+      "before": "0fbbd795dc62b0d27a0d636a0ad163a6ca729c24ee5edb66cd7a708e1e8f36b6",
+      "after": "1cfb1a7744b8c6b0b6cd42569e99bbda190cd8d36b09a2cc77556dc72096aef1"
+    },
+    "tests/test_surface_decals.c": {
+      "before": "8153836e7296d2c312d7bef95755ae7aa240239de8d8468eccffd924e3a8250f",
+      "after": "09b9bc8b026e1454f56f1bbe493fb977c033665eac7a33d587c60613e8bdc020"
+    },
+    "platform/vulkan/surfaces.glsl": {
+      "before": "f3c5582b887476fcc45093f5329f9b8dae30d2e5c088e43a70ea9b2e0927e819",
+      "after": "c408144cf6a3db76dce997d7a01a59d4938d2eeaaac3271ece91fea5efbf9590"
+    },
+    "platform/win32/vulkan_surfaces.inc": {
+      "before": "7b044cee504b8b704517855b89858cd42af418c8f3665026705f8290d6edd53a",
+      "after": "b41ed3a57a73a4212cbb2e57954a0c444cf6017bfa89544299d5aa21fd95e60c"
+    },
+    "include/ssa/surface_decals.h": {
+      "before": "a79fb392e35ad5c80ea6ae4978b348c62d916fa2b485b82bacb1107a4684e595",
+      "after": "59f02d31fb0074c9da15898bbbd00005a104b25c95b8bfc473a45de2a302b772"
+    },
+    "editors/slade-ssa/backend/decal_defaults.bin.z": {
+      "before": "0a0841ac062ec9e559bbad8968e90d915fa1e92863d7b3b17c788d4582cae3b3",
+      "after": "a3e454a393d5b5d88e7f398513957797ac8e651ec941f5be9af77568610ff050"
+    }
+  }
+}

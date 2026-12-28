@@ -1,0 +1,62 @@
+{
+  "result": "pass",
+  "date": "2026-11-09",
+  "status": "entry17 partial: original CE contact knockback; 17 of18 delivered",
+  "native": "PASS co-op original CE knockback: 44 observer/map views, 48400 single-player baseline steps, 264 contact damage ticks, 44 corpse releases, 22 contact-vs-pursuit/impulse/peer-priority cases, 3 controlled-contact fatal/retry cases, mixed CD dispatch, pause/rejection and Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "baseline_steps": 48400,
+  "corpse_releases": 44,
+  "fatal_retry_cases": 3,
+  "spawn_clearance_cases": 44,
+  "contact_target_cases": 22,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_cd.c": "c45afec9ff5506f7f9b50c4e730cd6235624becad2d1900fce2212df905b1ea0",
+    "src/coop_melee.c": "b453529e96f1da7963aaf79cb66434f8d7170d8184074602c69ccdc439bc46ff",
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_pickups.c": "dbcb3102a65403e4936eeef9fae1bb48a0b3ecf0b1645495fa6fd921b69b68b8",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "src/native_custom.inc": "e55469516a12be6309ab644de1a54db38d24792574d5e825d5b9a4bf89c1b484",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "src/enemy_ranged.c": "4eda98cd657bccbb6f39aa31eb8005583f200d333009ca48cd8085a427ccfe57",
+    "src/enemy_control_runtime.c": "c5d4e44ad12f81e7212a5fcaba514606129a0ed7fbc4bfdc56b62434077c519f",
+    "include/ssa/enemy_control.h": "7117dd02d427d057ed4411e3452e3049e76181d58b8c88682dc1221de83e935f",
+    "src/player_motion.c": "df0b8a0b9d102258e0d3659f96072706ebb4bcca9545eeb4e6c8fb4f9f2e3fcf",
+    "src/player_runtime.c": "a57256115cfd34018ec6842c34e327ca2082a30857e2ca1d3b00aad943a377e8",
+    "include/ssa/player_motion.h": "b2201d8482ff2f9e67010d1f4595bc65bfb039ec37eb563e55de100958dcc20a",
+    "include/ssa/player_runtime.h": "760483f8ee7783cb818a0727b6dde4eacc06c4b9a9b8569d4538701c9ad74f7a",
+    "tests/test_enemy_control_rom.py": "ceb5421049bf039a07963d08d707cd3111c385ea4afe26bab20985202ec98254",
+    "tests/test_enemy_ranged_rom.py": "033663dd621182ac8b766386e89a1a7221281fd55c99ec28246c236cd89fe51c",
+    "tests/test_world_rom.py": "23afea1244d54eaa2c4fe913f39d6fdc03dbd887f064f8184524c273772ac3c0",
+    "tests/test_actor_scene.c": "584fefd6345d039ab8e4f3ab3f7f07af604d0d9da19eabc6890a6beb7d85d449",
+    "tests/test_enemy_control_runtime.c": "eb638dec3c663c2e9ad60b8759ec3625887400ead38fbfa7d76705c2bdacbef2",
+    "tests/test_enemy_control_runtime.py": "45f5957a3f2f07787ace53309062d5fce3c7e6ca7cc467e9d3f6fb225ed8b6a9",
+    "tests/test_coop_knockback.c": "9ad24a8c1a47d2d092bf91427364be62873d85174b63dbf6a13d7f65280d4a2b",
+    "scripts/test-coop-knockback.py": "f0767599574aba1f492dcb4d0f69c31719f6c8165d2d9da4d97ac2dc9bbf7ca3"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_knockback_check.exe": "7440c0ad34da0e5255845bc0a51c7fe182d06a056bda0e80cdc2e6bddf2d53a5",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private original CD/CE/D0/D5 traversal only; no weapon firing or projectile simulation, other enemy controllers, conversion, team/self-damage rules, carry/progression, individual respawn, audio, networking or launch. Existing nearest living teammate projection; no new authored AI. Baselines reset target positions/impulses each tick, replenish health and use direct damage for pain/death. Separate controlled-waypoint contact fixtures check actual victim, next-phase impulse, peer priority and fatal/retry. No full playthrough claimed."
+}

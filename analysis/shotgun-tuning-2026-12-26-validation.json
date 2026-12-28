@@ -1,0 +1,112 @@
+{
+  "result": "pass",
+  "date": "2026-12-26",
+  "revision": 10,
+  "builds": {
+    "main": 0,
+    "no_vulkan": 0
+  },
+  "behavior": {
+    "original_reference_speed": 8,
+    "enhanced_reference_speed": 14,
+    "reference_radius": 32,
+    "reference_height": 120,
+    "maximum_eligible_radius": 50,
+    "small_body_amplification": false,
+    "horizontal_only": true
+  },
+  "descriptors": {
+    "current": [
+      "SSACSP14",
+      "SSACOR12"
+    ],
+    "revision9_retained": [
+      "SSACSP13",
+      "SSACOR11"
+    ],
+    "explicit_legacy_guest_candidates": true
+  },
+  "native": {
+    "main-classic_shotgun": 0,
+    "main-classic_werebull": 0,
+    "main-classic_kamikaze": 0,
+    "main-classic_blast": 0,
+    "main-enemy_balance": 0,
+    "main-native_corpses": 0,
+    "no-vulkan-classic_shotgun": 0,
+    "no-vulkan-classic_werebull": 0,
+    "no-vulkan-classic_kamikaze": 0,
+    "no-vulkan-classic_blast": 0,
+    "no-vulkan-enemy_balance": 0,
+    "no-vulkan-native_corpses": 0,
+    "frontend-main": 0
+  },
+  "focused_counts": {
+    "main-classic_shotgun": 40980,
+    "main-classic_werebull": 16259,
+    "main-classic_kamikaze": 46996,
+    "main-classic_blast": 12354,
+    "main-enemy_balance": 4378425,
+    "main-native_corpses": 10086,
+    "no-vulkan-classic_shotgun": 40980,
+    "no-vulkan-classic_werebull": 16259,
+    "no-vulkan-classic_kamikaze": 46996,
+    "no-vulkan-classic_blast": 12354,
+    "no-vulkan-enemy_balance": 4378425,
+    "no-vulkan-native_corpses": 10079
+  },
+  "sanitizers": {
+    "classic_shotgun": {
+      "code": 0,
+      "stdout": "PASS Classic shotgun: 40980 checks; Original/Enhanced actual fire, six difficulties, horizontal size-scaled impact and lethal motion, pain/dead/boss/other-weapon exclusions, legacy descriptors, both co-op observers and FF settings\n",
+      "stderr": ""
+    },
+    "classic_werebull": {
+      "code": 0,
+      "stdout": "Strengthened horizontal werebull player kick: 26.666641, -40.000000 units/tick\nPASS Classic werebull: 16259 checks; SE1 contact/side direction, inverse size, replacement velocity, horizontal lethal motion, six difficulties, old policy, actual contact victim, both co-op observers/FF and respawn\n",
+      "stderr": ""
+    },
+    "classic_kamikaze": {
+      "code": 0,
+      "stdout": "PASS Classic kamikaze chains: 46996 checks; six difficulties, both pool orders, full/falloff damage, hurt overlap, walls, vertical range and co-op peers\n",
+      "stderr": ""
+    },
+    "classic_blast": {
+      "code": 0,
+      "stdout": "size blast cd radius32 height120: speed 38.599, travel 308.676\nsize blast ce radius64 height140: speed 16.543, travel 132.227\nsize blast cf radius48 height152: speed 20.316, travel 162.402\nsize blast d0 radius25 height90: speed 65.876, travel 526.891\nsize blast d1 radius50 height140: speed 21.175, travel 169.269\nsize blast d2 radius70 height170: speed 12.456, travel 99.533\nsize blast d3 radius48 height210: speed 14.705, travel 117.521\nsize blast d4 radius56 height180: speed 14.705, travel 117.521\nsize blast d5 radius32 height66: speed 70.181, travel 561.319\nsize blast d6 radius90 height138: speed 11.934, travel 95.351\nPASS Classic blast: 12354 checks; old modes, all enemy sizes, lethal/live sprites, walls, FF, both observers and digest state\n",
+      "stderr": ""
+    }
+  },
+  "protected_inputs_unchanged": 526,
+  "prior_archives_unchanged": {
+    "stationary-kamikaze-2026-12-26": 121,
+    "menu-list-margin-2026-12-26": 557
+  },
+  "unchanged_other_impulses": {
+    "blast": [
+      "size blast cd radius32 height120: speed 38.599, travel 308.676",
+      "size blast ce radius64 height140: speed 16.543, travel 132.227",
+      "size blast cf radius48 height152: speed 20.316, travel 162.402",
+      "size blast d0 radius25 height90: speed 65.876, travel 526.891",
+      "size blast d1 radius50 height140: speed 21.175, travel 169.269",
+      "size blast d2 radius70 height170: speed 12.456, travel 99.533",
+      "size blast d3 radius48 height210: speed 14.705, travel 117.521",
+      "size blast d4 radius56 height180: speed 14.705, travel 117.521",
+      "size blast d5 radius32 height66: speed 70.181, travel 561.319",
+      "size blast d6 radius90 height138: speed 11.934, travel 95.351"
+    ],
+    "werebull": [
+      "Strengthened horizontal werebull player kick: 26.666641, -40.000000 units/tick"
+    ]
+  },
+  "diagnostics": [
+    "Initial game link blocked by the running executable; rebuilt after the user closed it.",
+    "The balance rejection fixture changed only the units digit of descriptor versions. It now resets the tens digit too, preserving rejection of old descriptors carrying the Classic rule bit. Initial failure and source are retained.",
+    "Fresh Linux compilation encountered an existing partial-initializer warning in runtime_mod.c. The isolated build records it as a warning with -Wno-error=missing-field-initializers; production source and sanitizer checks are unchanged."
+  ],
+  "limitations": [
+    "New-policy co-op sessions require updated peers; legacy descriptors retain their physics.",
+    "Controlled checks, not physical display/LAN/listening or whole-campaign acceptance.",
+    "Four component sanitizer suites, not full-engine sanitizer coverage. No rendering or FPS claim."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "door_on_spawn": 86,
+  "spawn_behavior": "Close if open/opening, then lock; only after successful Gunrilla allocation. Do not restart an already closing door.",
+  "doors_on_death": [
+    86,
+    4,
+    8,
+    20,
+    25
+  ],
+  "death_behavior": "Unlock and open only closed/closing selected doors, retaining existing open doors.",
+  "audio_root_cause": "Rescue used generic sound source1 for song0x67, separate from mover-owned loops.",
+  "audio_fix": "Use native g->mover_ops for rescue commands; per-door loop ownership stops them at endpoints.",
+  "before_audio": {
+    "starts": 5,
+    "stops": 5,
+    "ends": 5,
+    "unowned": 5,
+    "owned_active": 0
+  },
+  "after_audio": {
+    "starts": 5,
+    "stops": 5,
+    "ends": 5,
+    "unowned": 0,
+    "owned_active": 0
+  },
+  "new_coop_descriptor": "SSACOR15",
+  "legacy_descriptors": "SSACOR01..14 retain old representations and behavior; COR14 rescue has no new fight-door closure.",
+  "wire_layouts_unchanged": true,
+  "checks": {
+    "rescue_each_build": 61144,
+    "difficulty_each_build": 2407,
+    "hidden_gameplay_each_build": 109547,
+    "main_original_campaign": 420876,
+    "original_scripts": 116,
+    "mover_audio_cases": 88,
+    "mover_pcm_comparisons": 45056,
+    "mover_endpoints": 12614,
+    "mover_loop_observations": 155730,
+    "mover_guards": 704,
+    "mover_cancellations": 176
+  },
+  "both_games_rebuilt": true,
+  "protected_files": 39,
+  "protected_changed": [],
+  "sources": {
+    "src/native_ledge_rescue.inc": "471fe8dc8321ae3f19b53741be507ac1ed662a820b066fb6169f292a32c1ec1c",
+    "src/native_game.c": "1ade80dc079aab9e216358f67bdc8b5e713d1a1921ec76b30c27263d9864e6ae",
+    "src/coop_original_package.inc": "126e2709f2c8648a9aca2b5111ade5bd34e3ed6845df2d35ce34fbebb28f3d9d",
+    "src/coop_preview.c": "2ab4b6d444c8f3d6b8fc78e39a926e7db2438a91bf0e85e5cb6c9b6329aecb2c",
+    "src/coop_original_runtime.inc": "a247e6e06eb2f87182ab59043612a1dfafe3465503559f0a9a75916e965c7666",
+    "include/ssa/coop_preview.h": "978bd6552c724a0d792a86cf2f381c6d6dc78ca8fc757e36960a3f5334454722",
+    "include/ssa/native_game.h": "827f23ef66f5fc4a520d06dbbe7dfae2a0f7a85ad78c1b0153a67936c309c9ab",
+    "tests/test_slave_rescue.c": "5247ae47a7e162e454bd06d62f7bd387c56d29a2384a98178fb7829f72915aed"
+  },
+  "binaries": {
+    "build/native-windows/Release/ssa_native_game.exe": "30b9f0cbb2e7e49a62dda94f8300f98c192a5e8678b44020fa3aa7dcf66d8bf1",
+    "build/native-windows/Release/ssa_slave_rescue_check.exe": "f67de874818adfad4a082d71071f6459b2989c3472fef495560dbd350ab4d262",
+    "build/native-windows/Release/ssa_coop_difficulty_check.exe": "83af6ce6b6754d3651be1c3024a8db976252af8dadf11803de9181ff6e6cf223",
+    "build/native-windows/Release/ssa_hidden_gameplay_check.exe": "b9527f7294276e4683b90b46024285157d5f2d36bf0f4ac6a83ef9a7ad9f94c1",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "660771fcf7c12d5737d59eb2b70ebef083d042ceb98ecf9df74ddaf44f7c83b9",
+    "build/native-vulkan-disabled/Release/ssa_slave_rescue_check.exe": "91a8952fa2226444e5d45c63f2e2de7abcfbb0a50a738d5d20a15b96f1c19404",
+    "build/native-vulkan-disabled/Release/ssa_coop_difficulty_check.exe": "55684c02c82e4956ad46df45397ddf8346a6e2d1bfa424993b4a0a8d7e876e19",
+    "build/native-vulkan-disabled/Release/ssa_hidden_gameplay_check.exe": "20bd9faebfb54ed252525f326a0df503449f3df52e278cfdeabb1679f7b90153",
+    "build/native-windows/Release/ssa_coop_original_check.exe": "54445d1039778586f997353df137bde06be2a0e6230a3ab23000e9cf3fcfb9d7",
+    "build/native-windows/Release/ssa_coop_mover_sounds_check.exe": "ed2ab439d1a08acbb625acf65b8d2211a90cac87169f42e4ce291fe41ab681c2"
+  },
+  "evidence_notes": [
+    "Initial regression probe omitted required play/stop callbacks; diagnostic retained. Corrected baseline reproduces five unowned door starts.",
+    "First broad runner omitted fixture arguments for the difficulty checker; original driver/log retained. Corrected invocation passes.",
+    "Archived 4/16-player mover fixtures reject admission. Fresh packages generated using the existing fixture construction loops pass all original assertions. Historical fixtures/reports untouched."
+  ],
+  "limitations": [
+    "Controlled native/PCM tests; no physical listening/display/LAN or full-engine sanitizer claim.",
+    "New base co-op hosts require updated peers."
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "result": "investigation-complete-no-change",
+  "production_changes_retained": 0,
+  "optimization_delivered": false,
+  "target_120_fps_resolved": false,
+  "protected_inputs_unchanged": 524,
+  "prior_manifest_entries_unchanged": 328,
+  "source_sha256": {
+    "CMakeLists.txt": "c5aaa1274334c1661c11db6322cc768a37393e11325b3ad8bb5b26335dfe7c9d",
+    "src/projectile_runtime.c": "9ba3426ef2f9c3c2bf324fded87780d354dd6daf5b31135e50c9ae18ec2e14c4",
+    "include/ssa/projectile_runtime.h": "b825a3ae09e5ddbc6b685e6ba3e64c2145f630763b6afe4bdd710dfa31441959",
+    "src/native_game.c": "a95d9067aa76d5b825874f1f620f1603e84df52e5ea740107787d02692699dcb",
+    "src/weapon_runtime.c": "b80fa6c22a3d534b87db0a0dd14e159268e11f75998385fc3a759fdaa8ea2ebb",
+    "src/world.c": "9ec9814c7ecb495e5d5c80467a79ab9b25ef6619a12de395f2324cc962e75dfb",
+    "include/ssa/world.h": "b92ac781c04a679270860e7ff0deb63728eea0b3ed882e69bb9586105f5ad6a3",
+    "tests/test_projectile_sprite_collision.c": "315ce38679540ba0e371b63c96d89ae564fa802f5bb345a7d9291f2a76cbbc6c",
+    "tests/test_coop_rockets.c": "dc827870b4909bb054c28dbb0cf15cc7fbcd9880adc03ff14e6f3ac9c4c6418b",
+    "tests/test_coop_prion.c": "064ae932e3afabddb2c44cfe25d812cf3426edf58c5376d3bd8973c0cf1f0707",
+    "tests/coop_acceptance/peer.c": "9d5c28ebc7f1a4cecbecdcb7ac1e8ec97080aa1d983a92fe64a015d0ead04649",
+    "src/map_preview_geometry.inc": "8c1409a22bb19a0e25a9ebcef3b04c53f78cdd2da55b540e04e7062529ecd894",
+    "platform/vulkan/post.comp": "0e72cadf2fa79c349fa9938d680e9b36202691cc47f58e96a0b0e1600e9a039a",
+    "platform/vulkan/rays.comp": "ebaaca6e2835cc53c5b2fcc5ebfa104f40efcf18801c0964fd04438254c83f1b",
+    "platform/win32/vulkan_post.inc": "0bdda213ebf7ebc2fe8f125a7d25379845a8c9ecdb749c75333e3305801fc045",
+    "platform/win32/vulkan_compose.inc": "71ac8152deb8463741eb0ee8a02f5bb863e18758be379e7067f761161403d458",
+    "tests/test_vulkan_renderer.c": "ea6ee177ef1bd45a5f79dcb3003fcecfcba058e30f3219d9afdcd43122ee43cd"
+  },
+  "game_executable_sha256": "f895b47cc389bccec192beba94fa7843c00a7ac2311ff7e977c3af02fdaa3fdf",
+  "candidates": [
+    {
+      "name": "anchor-compact",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 0.991622107061386,
+      "time_ratio_min": 0.8071159893938461,
+      "time_ratio_max": 1.1662593941629398,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/anchor-compact-comparison.json"
+    },
+    {
+      "name": "anchor-global",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 0.9029450632942142,
+      "time_ratio_min": 0.6946169213325414,
+      "time_ratio_max": 1.196036489462095,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/anchor-global-comparison.json"
+    },
+    {
+      "name": "block-eight",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 1.0141794841601453,
+      "time_ratio_min": 0.8629313583427254,
+      "time_ratio_max": 1.0999807636818313,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/block-eight-comparison.json"
+    },
+    {
+      "name": "ray-fast",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 0.9499474398763992,
+      "time_ratio_min": 0.8407504363001747,
+      "time_ratio_max": 1.0647118301314458,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/ray-fast-comparison.json"
+    },
+    {
+      "name": "row-four",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 0.9341168079820755,
+      "time_ratio_min": 0.7784427178045958,
+      "time_ratio_max": 1.0849080858722202,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/row-four-comparison.json"
+    },
+    {
+      "name": "row-shared",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 1.1144223723184883,
+      "time_ratio_min": 0.8873847838651782,
+      "time_ratio_max": 1.3404062295247214,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/row-shared-comparison.json"
+    },
+    {
+      "name": "split-ao",
+      "comparisons": 16,
+      "matching_pixel_hashes": 16,
+      "time_ratio_median": 1.032772934678298,
+      "time_ratio_min": 0.877090454662403,
+      "time_ratio_max": 1.388345524780143,
+      "retained": false,
+      "evidence": "build/gpu-heavy-2026-12-23/split-ao-comparison.json"
+    }
+  ],
+  "excluded_timing_evidence": [
+    "row-reuse-profile.json: ran during compilation; retained only as diagnostic"
+  ],
+  "limitations": [
+    "Two reversed-order pairs per candidate at 3840x2160, eight scenes, 60 timed frames per scene; validation disabled for performance.",
+    "Large unchanged-baseline timing drift; ratios are descriptive, not confidence intervals or demonstrated gains.",
+    "Final-frame pixel hashes only for candidates; no complete visual/synchronization/campaign gate claimed for rejected experiments.",
+    "No new physical-display, multiplayer, no-Vulkan or sanitizer run; accepted game and prior acceptance artifacts are unchanged."
+  ],
+  "restoration_result": "pass",
+  "ctests": 38,
+  "restoration_checks": [
+    {
+      "name": "ctest",
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "-j",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 82.20541950000006,
+      "validation": false
+    },
+    {
+      "name": "restored-vulkan",
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_vulkan_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "returncode": 0,
+      "seconds": 5.626226199999564,
+      "validation": true
+    },
+    {
+      "name": "restored-compose",
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_vulkan_compose_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "returncode": 0,
+      "seconds": 11.479278599999816,
+      "validation": true
+    }
+  ],
+  "restoration_outputs": {
+    "restored-vulkan": {
+      "result": "pass",
+      "checks": 8842836,
+      "draws": 34,
+      "sprite_order_cases": 18,
+      "matching_pixels": 5442025,
+      "compared_pixels": 5444374,
+      "validation_errors": 0,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "restored-compose": {
+      "result": "pass",
+      "checks": 4752,
+      "resident_draws": 768,
+      "validation_errors": 0
+    }
+  }
+}

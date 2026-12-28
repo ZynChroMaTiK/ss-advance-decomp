@@ -13,8 +13,8 @@
   "rejected_geometry_cases": 112,
   "scope": "whole original point/line/box/BSP and static map query routines; empty entity grid; move routine hooks only spatial unlink/link; native jump integration separately",
   "source_sha256": {
-    "geometry.c": "eb05def9a8577f147e13f2998a3c1e31d49f67c0a1a30aa2dda16ea83675d7e6",
-    "map_assets.c": "139ad45f5f5d8989a863488eff398a6bfabe2bde7aaa75edc86e403849b6fc34",
+    "geometry.c": "505d98b21ffb79fa807c398337f39ccf2ea6f3496e10eed3056c80f8a11ab11d",
+    "map_assets.c": "840443da8ee4125c2111169d25a98834528b11a98fd3558cf37c68d96831f9a4",
     "physics.c": "b8edd39792964a9cc70214dc9d3728e838ed649a99bde1608e54007e2b636e98"
   }
 }

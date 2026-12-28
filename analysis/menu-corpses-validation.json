@@ -1,0 +1,34 @@
+{
+  "status": "pass",
+  "scope": "menus and enemy-only corpse persistence; player bodies removed on respawn",
+  "main_focused_ctests": 7,
+  "native_menu_checks_per_build": 76648,
+  "corpse_checks": {
+    "main": 10086,
+    "no_vulkan": 10079
+  },
+  "coop_respawn_checks_per_build": 11940,
+  "menu_captures": 12,
+  "no_vulkan_ctest_registered": false,
+  "no_vulkan_checks": "direct executable runs",
+  "evidence": "build/menu-corpses-2026-12-26",
+  "files": {
+    "AGENTS.md": "5197d58faa22182b8f1973c335402b18c352b81d0d1851eb149071792ac761e0",
+    "analysis/menu-corpses-2026-12-26.md": "c053e2b5a6db433579c27d75daadd447c8e70bb67824fda29da2f64c39069db8",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "d97ead91c45c346154321dec9a774c0a14911dcc15f32b7f7aa6f54781b5a57a",
+    "build/native-windows/Release/ssa_native_game.exe": "d5ba3e967d175cad5b80dd7c9701ecbca8a235691f308f3407443f5091bca4c9",
+    "src/menu.c": "fd662feeb2d19802dd930d41263ca6359baa12dc9384230d843966d9ca3f346f",
+    "src/menu_host_lists.inc": "2160106fcaf1d13828fb45432e1ccab83b462648f7250abb241514dff3c6658f",
+    "src/menu_list_scroll.inc": "71d5ff78d4c348aba7b1ad986ecd05734285125f6a9e88f0267bbda60c30715f",
+    "src/menu_mods.inc": "555e8a46312e275f7e0870927d3d94e0a8f8d7b705b470362bcdc8fadde9a529",
+    "src/native_game.c": "604ab624d04ab535444cb9e2fd784ab0c656040940109671f4eab1fd5f432c09",
+    "src/native_settings.c": "d7dd1fc654d92e9452388bb22a86a6444f1174abcebfbcbda9406794d51c1684",
+    "tests/test_coop_respawn_input.c": "7a47eaff15684be14a5bec60dd91704d894764ba8a200b9a8e003c3ab184789a",
+    "tests/test_menu_lists.inc": "bd2b137b4a9b771e981a1536b19edcbdaaac2c0b6fee3a6b7f6ef99dce82b70d",
+    "tests/test_native_corpses.c": "fc1443ec0594750f94ab4913f5e86b6be7c4dafa1952cb696bc2dbcf2240eebf"
+  },
+  "limitations": [
+    "existing 1024 enemy corpse limit per level",
+    "focused automated validation, no full campaign/physical display/LAN/listening/sanitizer/FPS claim"
+  ]
+}

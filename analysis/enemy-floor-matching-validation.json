@@ -1,0 +1,59 @@
+{
+    "result":  "pass",
+    "function":  "sub_0800354C",
+    "bytes":  92,
+    "instructions":  46,
+    "matching_engine":  "decomp.wtf compile_and_diff",
+    "score":  0,
+    "export":  {
+                   "path":  "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/decomp/serious-sam-3/source",
+                   "identical":  true,
+                   "matched":  82,
+                   "functions":  526,
+                   "fallback":  [
+
+                                ],
+                   "log":  "disassembling your copy (luvdis)\nidentical: build/game.gba matches baserom.gba byte for byte (82 of 526 functions in C)\n"
+               },
+    "rebuilt_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "native":  {
+                   "rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+                   "turn":  65536,
+                   "face":  8273,
+                   "distance":  8273,
+                   "walk":  4096,
+                   "hazards":  2048,
+                   "guards":  31,
+                   "reentry":  4097,
+                   "callback_failures":  1,
+                   "native_world_frames":  4096,
+                   "native_world_moved":  3435,
+                   "native_world_blocked":  661,
+                   "scope":  "whole 04614/0456C/045C4/04498/0354C; real trig/fixed multiply/vertical and hazard BSP; 043D0 collision controlled in walk oracle; BIOS division service replaced; native world walk separately on all16maps; no enemy AI claim",
+                   "rom_comparisons":  88226,
+                   "source_sha256":  {
+                                         "enemy_motion.c":  "c37c0bf48e9690c8d45f104aab12c1be8d137f638cc4aa148409762e5a7b06b7",
+                                         "player_hazards.c":  "2a83b5599585721b46d4bcd9e50305180ecb94d528809cdea3f826da367b7f0c",
+                                         "movement.c":  "f05daaaaf302c515d431590810ecc3eed8609dda8942aa632e99db8915cc6193",
+                                         "world.c":  "f51e1a9e37804f0707513de12fbd16446e28bb2d671193c992acdd972aea50c9",
+                                         "physics.c":  "b8edd39792964a9cc70214dc9d3728e838ed649a99bde1608e54007e2b636e98",
+                                         "geometry.c":  "eb05def9a8577f147e13f2998a3c1e31d49f67c0a1a30aa2dda16ea83675d7e6",
+                                         "slide.c":  "39392c091753f33fa066952f172c36e38aab7c2c7b788e7bc3caaddbb7abedf7",
+                                         "horizontal.c":  "4fcdfce3a54a01c8bac0cd252161633c51496a2e631a1985a78657ff0138d46f",
+                                         "map_assets.c":  "139ad45f5f5d8989a863488eff398a6bfabe2bde7aaa75edc86e403849b6fc34"
+                                     }
+               },
+    "nonmatching":  {
+                        "function":  "sub_08004614",
+                        "best_score":  450,
+                        "engine_match_percent":  92.2,
+                        "included_in_export":  false,
+                        "claim_released":  true
+                    },
+    "source_sha256":  {
+                          "recovered/enemy_floor_damage.c":  "1a6a6cefe0714451017e8c1ccfa04d448f10f88b51363ccc4ba485e2e2783863",
+                          "recovered/enemy_turn.c":  "baba973f15c7066aa5d5b094aacdab43d717a72d120e8e1b5951020a524b7072",
+                          "src/enemy_motion.c":  "c37c0bf48e9690c8d45f104aab12c1be8d137f638cc4aa148409762e5a7b06b7",
+                          "include/ssa/enemy_motion.h":  "da2d5f61ed4998fdd826d9f83144dd94bc4b5a396e107da20dde206b5bf702e3"
+                      }
+}

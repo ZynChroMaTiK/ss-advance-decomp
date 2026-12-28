@@ -1,5 +1,12 @@
 # CE and D3–D6 enemy controllers
 
+Recovery follow-up (2026-10-24): the CE hurt-resume candidate13438 in
+`recovered/enemy_ce_resume.c` improved from score235 to40 (98.2%). A block-local
+mask reproduces the literal/halfword load order; pointer/temporary registers
+still differ. It is not exact, its claim is released, and it is excluded from
+exported C and exact totals. The native controller is unchanged;11,994 original
+comparisons and180,884 ASan/UBSan assertions were rerun successfully.
+
 `enemy_ranged.c` implements complete dispatchers `135C4` (CE), `13FA4` (D3),
 `141E8` (D4), `13DB0` (D5) and `13780` (D6). The module name groups this recovery;
 CE attacks by contact and D5 burrows. It uses the shared `enemy_control.h` state

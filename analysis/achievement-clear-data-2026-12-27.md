@@ -1,0 +1,9 @@
+# Clear Data includes achievements ? 2026-12-27
+
+Settings > Clear Data now resets the separate achievement profile as part of the existing confirmed clear action. This includes unlocked/hidden/retired bits, counters, level masks, timed-level progress, Mental completion and specialty counters. A successful reset also clears the observer baseline, active popup and queued/seen notification state, allowing achievements to be earned and notified again. Existing menu pointers immediately see the cleared data, including the shirtless appearance unlock gate.
+
+The achievement writer shares its existing nonblocking lock, flushed temporary-file write and atomic replacement between normal saves and explicit resets. Reset starts from an empty profile without merging old progress and commits the empty memory baseline only on success. Failed reset preserves current achievement data and notification state and uses the existing Clear Data error notice. Normal saves still refuse corruption; an explicit confirmed reset can replace it. Disabled persistence performs only the in-memory reset. No achievement format, render, simulation or network change.
+
+Both Release games rebuilt. Each build passes80 storage checks; the frontend passes11,959,534 main/6,601,022 no-Vulkan checks. New cases exercise Cancel/No, lock contention, read-only target, disk reopening, subsequent autosaving, re-earning notifications, full progress reset and corrupt-profile recovery. The frontend error log is intentional lock-failure injection. All86 shared frontend captures match exactly between builds. All29 protected profile/ROM/icon hashes are unchanged; tests use temporary profiles and did not clear the user's data.
+
+Before/after files and executables, scoped patch, hashes and logs are preserved in build/achievement-clear-data-2026-12-27. No physical display/input, full CTest, full-engine sanitizer or performance claim.

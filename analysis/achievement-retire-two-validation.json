@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "removed": [
+    {
+      "id": 25,
+      "name": "I'm Doing My Part!"
+    },
+    {
+      "id": 27,
+      "name": "Ridin' Solo"
+    }
+  ],
+  "active_count": 22,
+  "secret_count": 8,
+  "reserved_id_limit": 44,
+  "profile_bytes": 64,
+  "codec_source_unchanged": true,
+  "remaining_icon_art_unchanged": 22,
+  "editable_png_bytes_preserved": 24,
+  "icons_archived": 2,
+  "checks": {
+    "native-windows": {
+      "ssa_achievements_check": 17810,
+      "ssa_achievement_storage_check": 62,
+      "ssa_achievement_menu_check": 4882685,
+      "ssa_achievement_frontend_check": 10346293
+    },
+    "native-vulkan-disabled": {
+      "ssa_achievements_check": 17810,
+      "ssa_achievement_storage_check": 62,
+      "ssa_achievement_menu_check": 4882685,
+      "ssa_achievement_frontend_check": 5525508
+    }
+  },
+  "exact_cross_build_menu_captures": 79,
+  "exact_remaining_detail_and_toast_captures": 66,
+  "exact_cross_build_frontend_captures": 58,
+  "exact_frontend_captures_vs_intermediate": 96,
+  "review_icons_match_game": 22,
+  "profiles_unchanged": 6,
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "b06c0e76afdc641af024b05c5e8cff8dc1e021e772afdde413c0f67b2f1e3981",
+    "native-windows/ssa_achievements_check.exe": "8db2da3f47c96957918d9b9f481c9992c6549ba28691883e7de2e43317b40970",
+    "native-windows/ssa_achievement_menu_check.exe": "e4cf06f14cd6ab51b8f33b12958a57368666564b719609901f847adfdaceed38",
+    "native-windows/ssa_achievement_storage_check.exe": "c89618b6c312fc7bdf04c03e6036e38cc92a0729ccf3a3802de3735f7ffbfb47",
+    "native-windows/ssa_achievement_frontend_check.exe": "ee1cbb0e747441f86611348b3f3987e4810d6b1c20af24f8e6fcece23854444c",
+    "native-vulkan-disabled/ssa_native_game.exe": "c696282c6ae46e56496c32b2fead97d05b494a09a3bdd91343cbd41fde2ac19f",
+    "native-vulkan-disabled/ssa_achievements_check.exe": "a89a315b5617add146938ea05caef602aeb3f6135908a92b9e1c4582be456d03",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "6b0682ec38bf3c2fc845a25755a0b3375b49f6adf814ee4345a06e0135bf64cd",
+    "native-vulkan-disabled/ssa_achievement_storage_check.exe": "baa3a2164f7f6e5551abf92b1cdada66fb11bc4cd5aa46a6a2d5b444469b0445",
+    "native-vulkan-disabled/ssa_achievement_frontend_check.exe": "6df001462aa4c25b80a275d24dee67a23a673191db02969796da8618cca5fe05"
+  },
+  "sources": {
+    "src/achievements.c": "4ef1391174a47fb526bac7ee62e35e74e8f29afa34c05b80a0b5bf37f1b8ad4a",
+    "src/achievement_icons.inc": "507308348550e75bfa913da1f73f0d7947cbb211a978e6c46a002dc0499eca76",
+    "include/ssa/achievements.h": "8c728b11b9039cce0246c422fe18ec7317b7dcd1cbfc35b7ff1ecb820b7ad04e",
+    "tests/test_achievements.c": "2961fba00f8b8b6ce2bcdbdea4cd3a3ac609cffa1ed336476c270fdbb0401fd2",
+    "tests/test_achievement_menu.c": "2e185aa949c78d423ecc302cf866ca8d216120040e572016c741875a0fe8d4ef",
+    "tests/test_achievement_storage.c": "63f4fe8bbceb991049d516451bbe871e691091270e8f81933a32dad744c5e10c"
+  }
+}

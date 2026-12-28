@@ -23,6 +23,10 @@ typedef struct SsaWeaponRuntime {
     SsaWeaponAim trace;
     SsaMapCollision interaction;
     uint32_t hits[10];
+    /* Presentation-only serial of this player's committed attacks, including
+     * misses and buffered fire. Shared original statistics remain unchanged.
+     * Wraps naturally; retained across respawn, never gates simulation. */
+    uint32_t shot_serial;
     uint8_t *credited_kills; /* Multiplayer: this shooter's persistent kill byte. */
     unsigned updating;
     unsigned unlimited_ranged; /* PC policy; weapon1 retains ROM melee reach. */
@@ -30,7 +34,9 @@ typedef struct SsaWeaponRuntime {
      * firing. Countdown/elapsed freeze with pause and reset on release/switch. */
     unsigned automatic_period,automatic_remaining,automatic_elapsed,automatic_weapon;
     /* Original measured frame cadence: period counts GBA refreshes when set.
-     * Advance the rational GBA clock from60Hz host simulation, never rendering. */
+     * Advance the rational GBA clock from60Hz host simulation, never rendering.
+     * Also quantizes ordinary discrete recovery to original controller frames;
+     * enhanced Colt/shotgun retain their separate user-authored timing. */
     unsigned automatic_gba_clock;
     /* PC policy: double minigun GBA clock; chainsaw mode0 per-call,1 Tommy
      * cadence,2 measured original GBA average (requires GBA clock). */
@@ -38,7 +44,7 @@ typedef struct SsaWeaponRuntime {
     unsigned double_chainsaw; /* PC damage boost, independent of Enhanced weapons. */
     unsigned chainsaw_range; /* PC trace units;0 retains the ROM range. */
     unsigned automatic_damage_phase; /* Fractional GBA ticks, mode2 chainsaw. */
-    uint64_t automatic_phase;
+    uint64_t automatic_phase; /* Continuous clock or discrete recovery rounding remainder. */
     /* PC click buffering: retain a ready press until one attack is committed.
      * Reload/recovery and nearby buttons discard new clicks. The pending
      * requested weapon is0 when empty; release alone preserves accepted clicks. */
@@ -108,4 +114,21 @@ int ssa_weapon_runtime_respawn(SsaWeaponRuntime *,uint16_t animation,uint16_t pe
 int ssa_weapon_runtime_step(SsaWeaponRuntime *,SsaWeaponGame *,uint16_t held,
     uint16_t pressed,const SsaWeaponRuntimeOps *);
 int ssa_weapon_runtime_animate(SsaWeaponRuntime *,uint16_t game_flags,unsigned ticks);
+/* Read-only admission for private no-fire updates. Checks normal step bindings,
+ * queued IDs, animation and absence of stored attacks/unsupported alternate state. */
+int ssa_weapon_runtime_passive_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *);
+/* Same read-only binding/queue/animation admission, permitting stored original
+ * weapon1..5 attacks. No projectile, alternate weapon or effect state admitted. */
+int ssa_weapon_runtime_hitscan_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *);
+/* Additionally admits original weapon6 stored attacks; caller validates the
+ * shared projectile backend and its complete active pool before mutation. */
+int ssa_weapon_runtime_rockets_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *);
+/* Original1..6 plus10;7..9 attacks remain excluded, including buffered state. */
+int ssa_weapon_runtime_cannon_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *);
+/* Original bomb plus hitscan; optional already-admitted rocket/cannon state. */
+int ssa_weapon_runtime_bomb_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *,unsigned projectiles);
+/* Time Strike needs the admitted effect phase, including empty-target gestures. */
+int ssa_weapon_runtime_strike_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *,unsigned projectiles);
+/* All original attacks only when Prion and projectile policies were admitted. */
+int ssa_weapon_runtime_prion_ready(const SsaWeaponRuntime *,const SsaWeaponGame *,const SsaWeaponRuntimeOps *,unsigned projectiles,unsigned prion);
 #endif

@@ -43,6 +43,7 @@ int ssa_enemy_ray_init(SsaEnemyRay *r,const SsaMapAssets *m) {
     r->traversal.intercepts=calloc(m->line_count ? m->line_count : 1,sizeof(SsaRayIntercept));
     if (!r->traversal.intercepts) { ssa_ray_walls_free(&r->walls); return -1; }
     r->traversal.capacity=m->line_count;
+    r->traversal.wide_coordinates=m->wide_coordinates;
     r->origin_x=s16(b)*65536; r->origin_y=s16(b+2)*65536;
     return 1;
 }

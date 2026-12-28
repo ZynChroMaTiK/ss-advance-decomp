@@ -1,4 +1,5 @@
 #include "ssa/enemy_cd_runtime.h"
+#include "ssa/enemy_balance.h"
 #include "enemy_contact_internal.h"
 #include <string.h>
 
@@ -66,7 +67,7 @@ static int turn(void *context, SsaEnemyNavigation *n, int32_t rate, int32_t *del
     RuntimeCall *c = context;
     SsaEnemyMotion m = motion(c->r);
     (void)n;
-    if (rate != 65536 || ssa_enemy_turn(&m, c->frame->ticks, delta)) return -1;
+    if (rate != 65536 || ssa_enemy_turn_scaled(&m,c->frame->ticks,c->frame->frame_counter,c->frame->turn_percent,delta)) return -1;
     c->r->controller.activation->facing = m.facing;
     return 0;
 }
@@ -75,6 +76,7 @@ static int move(void *context, SsaEnemyNavigation *n, int32_t *result)
     RuntimeCall *c = context;
     SsaEnemyMotion m = motion(c->r);
     int moved;
+    if(c->frame->movement_percent)m.speed=ssa_enemy_balance_speed(m.speed,c->frame->movement_percent);
     (void)n;
     moved = c->r->crowd_slide?
         ssa_enemy_walk_world_sliding(&m,c->r->math,c->frame->ticks,
@@ -140,6 +142,7 @@ int ssa_enemy_cd_runtime_step(SsaEnemyCdRuntime *r, const SsaEnemyCdFrame *frame
         r->controller.navigation != &r->navigation || r->navigation.entity != &a->entity) return -1;
     c.hazards.frame_counter = frame->frame_counter;
     c.hazards.level_counter = frame->level_counter;
+    c.hazards.floor_policy = frame->floor_policy;
     c.hazards.hazard_count = r->spawn->level->movers.hazard_count;
     for (i = 0; i < c.hazards.hazard_count; ++i)
         r->spawn->level->hazard_sectors[i] = (int32_t)r->spawn->level->movers.hazard_sectors[i];

@@ -1,9 +1,20 @@
 """Native generic enemy combat/aim/projectile integration, all real maps."""
 from pathlib import Path
-import hashlib,json,os,subprocess
+import ast,hashlib,json,os,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build/native-tests';BUILD.mkdir(parents=True,exist_ok=True)
-sources=sorted((ROOT/'src').glob('*.c'))
+# Build the controller's real dependencies, not unrelated frontends, sessions
+# and every future source file in the repository. Keep strict sanitizer flags.
+tree=ast.parse((ROOT/'tests/test_script_spawn.py').read_text())
+base=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='sources' for t in n.targets))
+extra='''enemy_cd_runtime enemy_cd enemy_navigation enemy_lifecycle enemy_motion
+enemy_queries enemy_targeting enemy_ray ray_traversal ray_intercepts
+combat_damage combat_explosion combat_rewards combat_runtime
+enemy_control enemy_ranged enemy_boss enemy_control_runtime weapon_aim
+projectile_runtime sector_clip projectile_create projectile_motion projectile_controller
+projectile_bounce projectile_effect particle_create projectile_target projectile_extended
+actor_animation'''.split()
+sources=sorted({ROOT/'src'/name for name in base}|{ROOT/'src'/f'{name}.c' for name in extra})
 binary=BUILD/'test_enemy_control_runtime'
 subprocess.run(['gcc','-std=c11','-O1','-g','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=address,undefined','-fno-sanitize-recover=all','-no-pie','-I',str(ROOT/'include'),str(ROOT/'tests/test_enemy_control_runtime.c'),*map(str,sources),'-o',str(binary)],check=True)
 env=dict(os.environ,ASAN_OPTIONS='detect_leaks=0')

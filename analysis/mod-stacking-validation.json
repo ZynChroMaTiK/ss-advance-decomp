@@ -1,0 +1,42 @@
+{
+  "result": "pass",
+  "output": "PASS graphics frontend: 16692 checks, ordered layers, campaign preservation, saved order, toggles and renderers\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n",
+  "scope": "Real installed packs, hidden frontend; no campaign playthrough or multiplayer test.",
+  "saved_order": true,
+  "legacy_state_migration": true,
+  "mouse_and_keyboard_ordering": true,
+  "toggles": true,
+  "custom_world_unchanged": true,
+  "shared_actors_and_weapons": true,
+  "campaign_order_independent": true,
+  "retry": true,
+  "renderers": [
+    "GBA",
+    "Software",
+    "Vulkan"
+  ],
+  "source_and_rom_unchanged": {
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "mods\\asterion-signal.gro": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57",
+    "mods\\heritage-graphics.gro": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d"
+  },
+  "native_merge_log": "build/mod-order-native.log",
+  "browser_regressions": "mod-browser-validation.json",
+  "legacy_graphics_regressions": "unified-graphics-validation.json",
+  "source_sha256": {
+    "src/graphics_overrides.c": "9e635590b2f5596d72a7e8721f48c399843b8c6248f46f30a25d90b76c6d1bc8",
+    "include/ssa/graphics_overrides.h": "f19ca3275f31011a5853863c90430d5c3eb4daebcf270674259f73e556f6d493",
+    "src/menu_mods.inc": "b3710b27c62a2dba2ad4c3ec87f3fe656d783f1f5b26ae4b203191ceae40abe7",
+    "include/ssa/menu.h": "ccaffea2dcc36aeeabf18a2ffef928f5e2cbc982385d681c729cf889894078ae",
+    "include/ssa/mod_browser.h": "8d40eed6e381ef9998384fa2b3c015a89544542c77f4cc2e46b6aeb4d018d446",
+    "platform/win32/game_mod_browser.inc": "28425b24f46680384fd200f880dd4ffd1bcf7e76589c52fc32e760cc4836fc45",
+    "platform/win32/game_campaign_preview.inc": "7d167f9939446c1d6167137c0f10fd4c904e6c135c8bbd1a6609ccd6c2400eec",
+    "tests/test_graphics_frontend_win32.c": "c12ff5331a37cddf3d326de82d17d59268a0c480551e98124f5a225202805586",
+    "tests/test_graphics_overrides.c": "387a22990cbee0beef77401f1e0a2ffee144311d11687bf224922093ca322214",
+    "scripts/test-mod-stacking.py": "e7e50e6b99b86cef0ddf76721ee04503d893485845fa8c2d0c0956f962c211f7"
+  },
+  "screenshots": [
+    "build/graphics-overrides/mod-order.bmp",
+    "build/graphics-overrides/asterion-heritage.bmp"
+  ]
+}

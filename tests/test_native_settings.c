@@ -3,6 +3,7 @@
 #include "ssa/settings.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 static unsigned checks;
 #define CHECK(x) do { ++checks;if(!(x)){fprintf(stderr,"native settings line%d: %s\n",__LINE__,#x);exit(1);} } while(0)
 static void aiming(const uint8_t *rom)
@@ -71,6 +72,20 @@ int main(int argc,char **argv)
         s.renderer=renderer;s.vulkan_antialiasing=effects&1;s.vulkan_anisotropic=(effects>>1)&1;
         s.vulkan_ambient_occlusion=(effects>>2)&1;s.vulkan_motion_blur=(effects>>3)&1;CHECK(ssa_native_game_apply_settings(g,&s)==1);
         CHECK(g->vulkan_features==(renderer==SSA_RENDER_VULKAN?effects:0));}
+    s=(SsaSettings)SSA_SETTINGS_DEFAULT;
+    /* Local graphics must not import the observer's solo gameplay choices. */
+    {unsigned rules=g->coop_rules,alternate=g->alternates.enabled,vertical=g->vertical_aim;
+        SsaPcInput input=g->input;
+        g->player.pitch=123;g->player.free_aim=1;
+        s.renderer=SSA_RENDER_GBA;s.vertical_aim=!vertical;s.alternate_weapons=!alternate;
+        s.mouse_sensitivity=0;s.automap_enabled=0;s.vulkan_motion_blur=1;
+        CHECK(ssa_native_game_apply_view_settings(g,&s)==1);
+        CHECK(g->coop_rules==rules && g->alternates.enabled==alternate && g->vertical_aim==vertical);
+        CHECK(g->player.pitch==123 && g->player.free_aim && !memcmp(&input,&g->input,sizeof input));
+        s.renderer=SSA_RENDER_VULKAN;CHECK(ssa_native_game_apply_view_settings(g,&s)==1);
+        CHECK(g->vulkan_features==SSA_PC_MOTION);
+        g->player.pitch=0;g->player.free_aim=0;
+    }
     s=(SsaSettings)SSA_SETTINGS_DEFAULT;
     s.fov_offset=60;
     s.alternate_weapons=1;s.hud_style=SSA_HUD_CLASSIC;

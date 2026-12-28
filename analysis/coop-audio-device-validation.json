@@ -1,0 +1,70 @@
+{
+  "result": "pass",
+  "date": "2026-12-07",
+  "status": "entry17 partial; private Windows PCM output; 17/18 delivered",
+  "native": "consumer0=66 consumer1=4902 consumer2=396 consumer3=66 consumer4=132 consumer5=198 consumer6=588 \nPASS co-op audio device: 264 observer cases, 25344 unchanged steps, 14060256 matched PCM frames, 792 guards, 9 muted real-device runs; retry/advance/cancel/detach, all consumers and three renderers",
+  "winmm_faults": "PASS waveOut adapter faults: open, prepare, write, reset, partial unprepare and close; failed close retains driver headers and PCM until retry",
+  "observer_cases": 264,
+  "simulation_steps": 25344,
+  "pcm_frames": 14060256,
+  "guards": 792,
+  "muted_real_device_runs": 9,
+  "sample_rates": [
+    8000,
+    44100,
+    48000
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "banks": [
+    "ROM",
+    "complete110",
+    "sparse55"
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_sha256": {
+    "include/ssa/coop_audio_device.h": "9873d5b3d55447ba9a1cc088352288fd0250f31bbc18876e7c869628208e1f89",
+    "src/coop_audio_device.c": "e1e25961dbcc9174c8a1ba20664bbc8507f0fbf09ed7684b7ebe97ace63d04b8",
+    "platform/win32/coop_audio_win32.h": "797019503bac2cb363752ab4d293e0c3d9ee3b6c935d2198fd73b2c39b6751b5",
+    "platform/win32/coop_audio_win32.c": "1754efb8eababaf070fc592eabcc581abc39fdfe75cfd649a9c1a170a603986b",
+    "tests/test_coop_audio_queue.c": "8fa317911be112a0ca94f585a8782764bbd7a976ff894b93e0a9baf64bd49ccc",
+    "tests/test_coop_audio_queue.py": "155cc23540b403a7e7da99472805c9d45a3c77cfa1f80c58337fdfe368e2098b",
+    "tests/test_coop_audio_device.c": "274ad5974d35b422b8cd962217d042d5adec31f79644190e962c1e620e4062bc",
+    "tests/test_coop_audio_win32_faults.c": "f68389ece52504862d0a8799f9ba32ada8d60416d618b7905b201ad5f98163ff",
+    "scripts/test-coop-audio-device.py": "a8152ce61710f8d90e8134c877856e23dfd91d557d56728bc0bde2b8a5eb8b08",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_audio_device_check.exe": "2a3d9810c2ad7da7a4d41cdf5bdf8f49e69f4fc25c0fe8714595e3749144c62b",
+    "build\\native-windows\\Release\\ssa_coop_audio_win32_faults_check.exe": "3abff4c9b179053341634f270f94394ce0f555c094a258bbbf8ff3a97f27aef4"
+  },
+  "input_sha256": {
+    "build\\coop-footsteps\\footsteps-2-True.zip": "ed6cf978b9551b5f57c58bcfc3c5e05f038ae600a9e161b150372bd7a5f5272f",
+    "build\\coop-footsteps\\footsteps-4-True.zip": "4144c62d411c3e4d289debb34713bd6385bbc63f850ed0ce0da97b89ace2cf7f",
+    "build\\coop-footsteps\\footsteps-16-True.zip": "8af3acb35d36cbb79abb6b82810673ed0cfe90fea3741e88160314379fe641b6",
+    "build\\coop-player-sounds\\players-2.zip": "132dbd58cf184516eec1ac464fa611eaa49cc9b398674572d61b8d1ef064a382",
+    "build\\coop-player-sounds\\players-4.zip": "2eb704c18daf83f19bb7404d3668cdefa7f42ed2b6db99f6cf4128b97486fdae",
+    "build\\coop-player-sounds\\players-16.zip": "28b8e2e6ecb8a6aa9bb2870bcd33979d832c6e4040ff519bbd4353678eabc66d",
+    "build\\coop-enemy-sounds\\enemy-11-2.zip": "4d1534dccdcdbf6e3c1ecc3ef215321f5905b6af677e733a3532d908031a5f02",
+    "build\\coop-enemy-sounds\\enemy-11-4.zip": "cab67ea6f4dcfb2f6ed9e92a87f62c460f999d6104e218a56e4323ecde575a9b",
+    "build\\coop-enemy-sounds\\enemy-11-16.zip": "6961b20689ea9207a2dc841e667c2fc4bd24a201fa0fde626224b8a737cf638e",
+    "build\\coop-movers\\movers-2.zip": "d7274681463aeff194821d1a5b53ddb471e04ed691f6dd6f753ee75fef3825f1",
+    "build\\coop-movers\\movers-4.zip": "3ce7eec4ba824323b3f77e3779361f8e6d00d262defc2319f6345b8301afff44",
+    "build\\coop-movers\\movers-16.zip": "50701336c95c87cd1d1854bffe7a3a92a0b2442c135ccc57cffdd34f848a3c14",
+    "build\\coop-sound-replacements\\full.bin": "64b99a91a7ad2a4bdb57fdc93dff30669fe614d76afc282981341262c2333a3c",
+    "build\\coop-sound-replacements\\sparse.bin": "4e26ec92375d31e61d8f9850baf44f0752a701388a869332984e3af86f0e9cc4",
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258"
+  },
+  "limitations": "Private adapter only; no player-facing launch or network. Native controllers/PCM on controlled movement, health, enemy and exit/fatal-floor fixtures. Combined PCM compared to an independent session; not a native-SP oracle or uninterrupted campaign. Real waveOut runs have output gain0, not a listening test. Queue failures use detached session/sink doubles; WinMM API failures use the actual Windows adapter with substituted driver calls. No real hardware-failure injection. Gameplay music policy, native visual effects, launch scheduling, network and end-to-end validation remain.",
+  "regression_evidence_sha256": {
+    "analysis\\coop-audio-queue-validation.json": "00384d6b5a2cfd7a75407bbeb33cccd09e4e7aba9a96c06b69bb2fabb0c7f635",
+    "analysis\\coop-sound-replacements-validation.json": "19c5d0581ed81eb4ad97c2d0914150f4427ccb65162a66400ef088790c22388b"
+  }
+}

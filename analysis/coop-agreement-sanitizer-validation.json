@@ -1,0 +1,17 @@
+{
+  "result": "pass",
+  "date": "2026-12-07",
+  "native": "PASS co-op agreement: 334 cases, 44 matched players, 266 duplicated reliable packets; 2/4/16, both Friendly fire rules, full descriptor, malformed stages, disconnects and deadlines",
+  "scope": "Actual admission state machine and UDP sockets with synthetic descriptors, lossy loopback relay and controlled monotonic clocks; no native gameplay, physical LAN or internet test.",
+  "source_sha256": {
+    "include/ssa/coop_agreement.h": "edcc6edc67e872568550ddbd29ba4442fffc6abe5b6e017e29a809ce0fb6b7da",
+    "src/coop_agreement.c": "dc040924c9097c635025361329b8e7c8c61172c0f7a86c1efee682545e873008",
+    "src/net.c": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+    "include/ssa/net.h": "4451b2c5799f40b47229d93bfce8b0a520645d4048b922184f539cd0f5090995",
+    "include/ssa/player_limits.h": "7f53630debb4c58293cc66053d110ea51b00756f1f4ba4ef7951b0648d8418f0",
+    "tests/net_test_relay.h": "459e8d40fb7ab2251fe5adae6fc995a83ce53b2a05e3cfc075c8f30abbfffa4a",
+    "tests/test_coop_agreement.c": "b6e18d23cf4d0e5c34f31ccbbf2c158884bc39d47a7bd7b166a218af9ebfa241",
+    "tests/test_coop_agreement.py": "7a7d9c46f20de3ef293879e855a25fe6e55b322495454b3b006b8fa562e84729",
+    "src/coop_agreement_internal.h": "1f2e1ccc225794012c46352d47b0c98f79d5aabb735c0dabce738201e918d193"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "production_files": [
+    "platform/win32/game.c",
+    "platform/win32/game_arena.inc",
+    "platform/win32/game_coop.inc"
+  ],
+  "sha256": {
+    "platform/win32/game.c": "959dfbea59cc6ff2fe04b8eac9f7d9645282dba802d2b350725249eaccc49e56",
+    "platform/win32/game_arena.inc": "f73ec963540d7b3bdc6d2d51057c2c4602fa9de60d9453a90744368d5337dd54",
+    "platform/win32/game_coop.inc": "7720569ff96f610ab3fb26a705d5e5f85cdc149340e82743a4ccd6e87e57cada",
+    "tests/test_multiplayer_win32.c": "af962f44062d184507463ab17f5963c9ae6eb1aece4e4bc1c442a23ea5a99805",
+    "tests/test_coop_frontend.c": "46439098057942713def89ada6ecda9c1d64606d9149e4b9b2af441db89d83c7",
+    "scripts/verify-multiplayer-render-path.py": "ef85463f2551a89af60d93743dcd1741486f4c30ea103646d5b4c015d1bb2b2f"
+  },
+  "gate": {
+    "path": "build/multiplayer-render-path-2026-12-23/final-checks-01/validation.json",
+    "sha256": "a7d16c951da9ae3d878f267eea29ee1c993781b8ad760f1d53b98367b4881dd6",
+    "checks": 24
+  },
+  "builds": [
+    "main Release (all targets)",
+    "fresh SSA_VULKAN=OFF Release (six frontend targets)",
+    "isolated co-op acceptance Release"
+  ],
+  "multiplayer_cases": 8,
+  "ctests": 38,
+  "resident_draw_checks": {
+    "deathmatch": 64,
+    "coop": 16
+  },
+  "exact_legacy_captures": {
+    "gba": {
+      "before": "0689b5ba1db5d31876dbf55df5bb24b8768cbf180a296c6e25b6e3ec9915aca7",
+      "after": "0689b5ba1db5d31876dbf55df5bb24b8768cbf180a296c6e25b6e3ec9915aca7",
+      "no-vulkan": "0689b5ba1db5d31876dbf55df5bb24b8768cbf180a296c6e25b6e3ec9915aca7"
+    },
+    "software": {
+      "before": "7ddd5e054d478a54887ca672feb060c47b10ef3667b6599c50609f5752f6b162",
+      "after": "7ddd5e054d478a54887ca672feb060c47b10ef3667b6599c50609f5752f6b162",
+      "no-vulkan": "7ddd5e054d478a54887ca672feb060c47b10ef3667b6599c50609f5752f6b162"
+    },
+    "vulkan": {
+      "before": "bf493fc1995cc7c060cca605015cf79e42cf82c3cffe1b7db6bf72ad6951cb75",
+      "after": "bf493fc1995cc7c060cca605015cf79e42cf82c3cffe1b7db6bf72ad6951cb75"
+    }
+  },
+  "menu_checks": {
+    "main": 1136,
+    "no_vulkan": 700
+  },
+  "pause_checks": {
+    "main": 1366,
+    "no_vulkan": 908
+  },
+  "screen_image_checks": {
+    "main": 32114160,
+    "no_vulkan": 15116985
+  },
+  "vulkan_synchronization": {
+    "pipeline_checks": 646,
+    "composition_draws": 768,
+    "effects_comparisons": 337,
+    "swapchain_presents": 48,
+    "validation_errors": 0
+  },
+  "coop": {
+    "teams": 6,
+    "peers": 44,
+    "ticks_each": 3208,
+    "friendly_fire": [
+      0,
+      1
+    ],
+    "players": [
+      2,
+      4,
+      16
+    ],
+    "faults_in_each_ff_on_team": [
+      "ACK",
+      "HELLO",
+      "checksum",
+      "command",
+      "vote"
+    ],
+    "device_composition": true,
+    "matched_peers": true
+  },
+  "protected_files_unchanged": 524,
+  "historical_artifacts_unchanged": {
+    "gpu-post-image-2026-12-23": 437,
+    "intermission-skip-2026-12-23": 98
+  },
+  "limits": [
+    "Hidden windows and UDP loopback only; no physical display/LAN/listening claim.",
+    "No new FPS benchmark or universal 120 FPS claim.",
+    "CPU UI overlays and existing hardware capability fallbacks remain.",
+    "No full-engine sanitizer or replay of every historical audit gate."
+  ]
+}

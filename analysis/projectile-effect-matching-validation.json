@@ -1,0 +1,32 @@
+{
+  "result": "pass",
+  "function": "sub_080113E4",
+  "address": "0x080113E4",
+  "bytes": 64,
+  "instructions": 32,
+  "matching_engine": "decomp.wtf compile_and_diff",
+  "score": 0,
+  "export": {
+    "path": "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/decomp/serious-sam-3/source",
+    "identical": true,
+    "matched": 79,
+    "functions": 526,
+    "fallback": [],
+    "log": "disassembling your copy (luvdis)\nidentical: build/game.gba matches baserom.gba byte for byte (79 of 526 functions in C)\n"
+  },
+  "rebuilt_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+  "native": {
+    "comparisons": 8192,
+    "guards": 6,
+    "reentry": 8349,
+    "callback_failures": 2,
+    "rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "source_sha256": "a46fea096eb8566b096e6fb485c886b2fc1070d3c09dd4e3616ee8e68deb0068",
+    "scope": "Whole113E4; original unlink/insert/release boundaries controlled. Native destruction deferred; full entity bytes and ordered callback positions compared. UBSan."
+  },
+  "source_sha256": {
+    "recovered/projectile_effect_follow.c": "a69ac0c1233174e951237dbeb007f2c90a386760b7e6a1256001948d21c94f7d",
+    "src/projectile_effect.c": "a46fea096eb8566b096e6fb485c886b2fc1070d3c09dd4e3616ee8e68deb0068",
+    "include/ssa/projectile_effect.h": "d2b91be07fd85bd568a77c9c2c5232c82986ac0769a69cbc02bf5c447131cf1a"
+  }
+}

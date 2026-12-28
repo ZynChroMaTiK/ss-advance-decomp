@@ -55,7 +55,7 @@ int main(int argc,char **argv){
         LeaveCriticalSection(&audio->mutex);fflush(stdout);
         valid=valid && map.peak>.001 && play.peak>.001 && faded==0 && expression>0 && !errors;
     }
-    ssa_win32_audio_close(audio);delete audio;client->Stop();capture->Release();client->Release();CoUninitialize();
+    if(!ssa_win32_audio_close(audio))return 1;delete audio;client->Stop();capture->Release();client->Release();CoUninitialize();
     std::printf("{\"result\":\"%s\",\"transitions\":2,\"process_loopback_only\":true,\"pcm_music_excluded\":true,\"microphone_used\":false}\n",valid?"pass":"fail");
     return valid?0:8;
 }

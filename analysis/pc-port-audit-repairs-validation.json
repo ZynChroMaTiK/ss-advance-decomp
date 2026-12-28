@@ -1,0 +1,559 @@
+{
+  "date": "2026-10-27",
+  "result": "pass",
+  "scope": "S1/S2/S3 repaired; O1/O3 implemented; O2 GPU surface sampling implemented, resident attachment/readback redesign remains",
+  "source_sha256": {
+    "editors/slade-ssa/backend/bounded_zip.py": "2b530e20b35365df38e525d6ac99e721f2d7bc229d118f79e4a67dbc966d66ad",
+    "editors/slade-ssa/backend/ssa_tool.py": "1f77571294d438df20b494289f043f502cfac6844a5aff3201767eec1d326ae9",
+    "editors/slade-ssa/backend/package_resolver.py": "1bfb88f719678cd3ad0e95ff7057fbbcf418a86cf11ca4f0cf7065bd0e8a9410",
+    "editors/slade-ssa/backend/map_source.py": "d0c9329226096289ea2bf616264caf76b0be4c73e9176996e08ff18b5c1cdd71",
+    "editors/slade-ssa/backend/mod_browser.py": "fd569300c58abdefae52a78d5df67026ebed6ae926b09a1a510619e46e3be75f",
+    "editors/slade-ssa/backend/source_mod.py": "b2d5dbc437787abd202e23bb26bf3278b001b6c5e5640ae4147e8903af6b2e3a",
+    "editors/slade-ssa/backend/png_profile.py": "b3945afc3803e562ae446038948530d060022094102017e5a7d1fa270b777a4c",
+    "editors/slade-ssa/tests/test_input_limits.py": "d06163a98cc0885fc8015c2c28f067a22654df6019f2095aa804ab77632bee6c",
+    "editors/slade-ssa/tests/test_source_mod.py": "2e268bf6f083411fb0f031ceb9f175faa0d327e52f4bebbfb52b5871062dcd1f",
+    "editors/slade-ssa/tests/test_mod_browser.py": "f7d6a298db556ac2d818c2d698da910b2b30af4aac3850af6f1f510eea531657",
+    "src/net.c": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+    "tests/audit_net_admission.c": "180c2657c253491b76a8833279e87e00bbc67f0bc05fa2b0c2e15c8ca4092a59",
+    "tests/test_arena_session.c": "b2bb4bb4e4672cf4a4ebe95f76cba9422d1a841e632960a11e75d878bb79c319",
+    "src/graphics_overrides.c": "9e635590b2f5596d72a7e8721f48c399843b8c6248f46f30a25d90b76c6d1bc8",
+    "tests/test_graphics_overrides.c": "387a22990cbee0beef77401f1e0a2ffee144311d11687bf224922093ca322214",
+    "include/ssa/pc_hardware.h": "2ff5522670dc82b2fda447d3f55f2f5370c04508fb6ccafa5c5ab04395527c5d",
+    "include/ssa/water.h": "9fcbaa549241277fdbb25ae450924f9709eb0a864f527c1dc1b673a6230472a8",
+    "src/water_edges.inc": "87312b2a006c297f5996df471b21deecd959d10ef821b9e465a25dda094d6d43",
+    "src/pc_scene.c": "8d7ae1d4c99b028172b646b720e828a387c303d7a09c4da857a7ef42c9200d95",
+    "src/pc_renderer_pitch.inc": "b77ff3a3aeee628577c3e9e472512b4a8b4cc9cdd81e3286cb34a44ac46c629a",
+    "platform/win32/vulkan_renderer.c": "013675ce789fa035f2dddacacabad90b1ac8b5a4fbd0223e632c5bc94b2413ea",
+    "platform/win32/vulkan_surfaces.inc": "7d0e459efd790e3001f156544f7775b646ec1cdfbb4b7e91c57fd474cecfb90e",
+    "platform/vulkan/scene.frag": "cb6091a050b2f4e66bc712014fcd63da735f6498ab7bdef134f01cac5475913c",
+    "platform/vulkan/surfaces.glsl": "f44b80b211bd18ca51ed44dcee05f2d69379a85ea4cc773c3efe8e231e9e0bed",
+    "tests/test_vulkan_renderer.c": "b508c73f5772ec502d5cb33d3aabc52f66f1b368d803b0a55ba0ba623e1a9a40",
+    "CMakeLists.txt": "bab9f501cb0f99bb395782776f90e31b9f807e67901f4ad933f7581012c19923"
+  },
+  "unchanged_inputs": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "mods/heritage-graphics.gro": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d",
+    "mods/asterion-signal.gro": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57"
+  },
+  "installed_game_sha256": "bedf05ea0496ec4007e0d9dba38df3e63118964e9f7799f8c22c4f3feb4182b7",
+  "bundled_backends_match_source": {
+    "build\\native-windows\\Release\\mod-tools": true,
+    "build\\slade-ssa\\bin\\Release\\ssa": true
+  },
+  "python_tests": [
+    {
+      "test": "test_input_limits.py",
+      "exit": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.915s\n\nOK\n"
+    },
+    {
+      "test": "test_mod_browser.py",
+      "exit": 0,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 5.090s\n\nOK\n"
+    },
+    {
+      "test": "test_source_mod.py",
+      "exit": 0,
+      "output": "..........\n----------------------------------------------------------------------\nRan 10 tests in 18.490s\n\nOK\n"
+    },
+    {
+      "test": "test_regressions.py",
+      "exit": 0,
+      "output": "................\n----------------------------------------------------------------------\nRan 16 tests in 8.108s\n\nOK\n"
+    },
+    {
+      "test": "test_package_resolver.py",
+      "exit": 0,
+      "output": "...............\n----------------------------------------------------------------------\nRan 15 tests in 40.908s\n\nOK\n"
+    },
+    {
+      "test": "test_unified_graphics.py",
+      "exit": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 66.068s\n\nOK\n"
+    }
+  ],
+  "python_test_count": 55,
+  "input_probes": {
+    "date": "2026-10-27",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "probes": {
+      "nested-json": {
+        "catalogue_counts": [
+          2,
+          1
+        ]
+      },
+      "bad-deflate": {
+        "catalogue_counts": [
+          2,
+          1
+        ]
+      },
+      "zip-metadata-limit": {
+        "zip_bytes": 2200022,
+        "parsed_entries": [],
+        "peak_python_bytes": 78480,
+        "rejection": "ZIP entry limit or unsupported ZIP64"
+      },
+      "warm-catalogue": {
+        "seconds": 0.1169220000738278,
+        "snapshots": [
+          {
+            "source": "campaign.gro",
+            "files": 50,
+            "bytes": 562860,
+            "seconds": 0.07781789998989552
+          }
+        ]
+      },
+      "installed-snapshot-cost": [
+        {
+          "name": "heritage-graphics.gro",
+          "source_sha256": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d",
+          "files": 3581,
+          "bytes": 7398631,
+          "snapshot_seconds": 7.314825900015421
+        },
+        {
+          "name": "asterion-signal.gro",
+          "source_sha256": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57",
+          "files": 244,
+          "bytes": 9706600,
+          "snapshot_seconds": 0.4886203999631107
+        }
+      ],
+      "filter-zero-png": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mean_seconds": 0.0028648333391174674
+      }
+    },
+    "rom_sha256": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "source_sha256": {
+      "src/net.c": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+      "src/graphics_overrides.c": "9e635590b2f5596d72a7e8721f48c399843b8c6248f46f30a25d90b76c6d1bc8",
+      "platform/win32/vulkan_renderer.c": "013675ce789fa035f2dddacacabad90b1ac8b5a4fbd0223e632c5bc94b2413ea",
+      "platform/win32/game_mod_browser.inc": "9ca6e38f4c883178b81aa19c31c3c32062c84d244ce658da47779ab25d1b7bef",
+      "editors/slade-ssa/backend/source_mod.py": "b2d5dbc437787abd202e23bb26bf3278b001b6c5e5640ae4147e8903af6b2e3a",
+      "editors/slade-ssa/backend/mod_browser.py": "edf633b064451fed6cce28f1bf4301158e80ad5abe1adb35afbab1316cac6081",
+      "editors/slade-ssa/backend/package_resolver.py": "1bfb88f719678cd3ad0e95ff7057fbbcf418a86cf11ca4f0cf7065bd0e8a9410",
+      "editors/slade-ssa/backend/png_profile.py": "b3945afc3803e562ae446038948530d060022094102017e5a7d1fa270b777a4c",
+      "editors/slade-ssa/backend/ssa_tool.py": "1f77571294d438df20b494289f043f502cfac6844a5aff3201767eec1d326ae9"
+    }
+  },
+  "udp": "build/technical-audit-2026-10-27/net-admission.exe\\n{\"pending_player_slots\":0,\"sender_sockets\":1,\"legitimate_join_blocked\":false,\"connected_before_timeout\":true}\nchallenge burst limit / forged READY / expired READY / shared-IP endpoints: pass\n\\nbuild/native-windows/Release/ssa_net_check.exe\\nPASS UDP loopback: handshake/data/ACK loss, duplicate suppression, ordered echo, backpressure, 3 peers, compatibility rejection, timeout and disconnect\n\\nbuild/native-windows/Release/ssa_arena_session_check.exe\\nPASS ordered UDP arena: 1/4/16 players, 600 frames each, synchronized usernames, loss/reordering, ready/start and desync detection\n",
+  "ctest": [
+    "network_transport",
+    "network_admission",
+    "arena_session",
+    "surface_decals"
+  ],
+  "vulkan": {
+    "result": "pass",
+    "checks": 8842691,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5442020,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "gpu_cpu_surface_parity": {
+    "phases": 16,
+    "pixels": 4379312,
+    "modded_phases": 8,
+    "color_differences": 0,
+    "mask_differences": 0,
+    "depth_differences": 0
+  },
+  "surfaces": "{\"result\":\"pass\",\"checks\":47886011,\"draws\":61,\"software_changed_pixels\":134904,\"renderers\":2,\"pitch_views\":3}\n",
+  "graphics_all_targets": "PASS original graphics: 863892 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering\n",
+  "mod_stacking": {
+    "result": "pass",
+    "output": "PASS graphics frontend: 40753 checks, ordered layers, campaign preservation, saved order, toggles and renderers\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n",
+    "scope": "Real installed packs, hidden frontend; no campaign playthrough or multiplayer test.",
+    "saved_order": true,
+    "legacy_state_migration": true,
+    "mouse_and_keyboard_ordering": true,
+    "toggles": true,
+    "custom_world_unchanged": true,
+    "shared_actors_and_weapons": true,
+    "campaign_order_independent": true,
+    "retry": true,
+    "renderers": [
+      "GBA",
+      "Software",
+      "Vulkan"
+    ],
+    "source_and_rom_unchanged": {
+      "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+      "mods\\asterion-signal.gro": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57",
+      "mods\\heritage-graphics.gro": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d"
+    },
+    "native_merge_log": "build/mod-order-native.log",
+    "browser_regressions": "mod-browser-validation.json",
+    "legacy_graphics_regressions": "unified-graphics-validation.json",
+    "source_sha256": {
+      "src/graphics_overrides.c": "9e635590b2f5596d72a7e8721f48c399843b8c6248f46f30a25d90b76c6d1bc8",
+      "include/ssa/graphics_overrides.h": "f19ca3275f31011a5853863c90430d5c3eb4daebcf270674259f73e556f6d493",
+      "src/menu_mods.inc": "b3710b27c62a2dba2ad4c3ec87f3fe656d783f1f5b26ae4b203191ceae40abe7",
+      "include/ssa/menu.h": "ccaffea2dcc36aeeabf18a2ffef928f5e2cbc982385d681c729cf889894078ae",
+      "include/ssa/mod_browser.h": "17e674b70b34580bc956b1061966453807ca45a3b1105275118032919b74c67a",
+      "platform/win32/game_mod_browser.inc": "9ca6e38f4c883178b81aa19c31c3c32062c84d244ce658da47779ab25d1b7bef",
+      "platform/win32/game_campaign_preview.inc": "7d167f9939446c1d6167137c0f10fd4c904e6c135c8bbd1a6609ccd6c2400eec",
+      "tests/test_graphics_frontend_win32.c": "c12ff5331a37cddf3d326de82d17d59268a0c480551e98124f5a225202805586",
+      "tests/test_graphics_overrides.c": "5f2935da36973c6ff1e0a56a6a24b44fd0a945b7716674c73eda6ccb85c34966",
+      "scripts/test-mod-stacking.py": "e7e50e6b99b86cef0ddf76721ee04503d893485845fa8c2d0c0956f962c211f7"
+    },
+    "screenshots": [
+      "build/graphics-overrides/mod-order.bmp",
+      "build/graphics-overrides/asterion-heritage.bmp"
+    ]
+  },
+  "decals": {
+    "result": "pass",
+    "sheets": 9,
+    "rejectedPackages": 10,
+    "undefinedSourceInkRejected": true,
+    "bundledDefaultsMatchNative": true,
+    "native": "PASS original graphics: 224 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+    "stainTiles": 15,
+    "sharedFloorCeiling": true,
+    "legacySourceAliasPrecedence": true,
+    "legacySourceConvertedWithoutModification": true,
+    "legacyEdgeDepthConverted": true,
+    "legacyNative": "PASS original graphics: 3145900 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering"
+  },
+  "runtime_packages_report": "modding-runtime-package-validation.json",
+  "runtime_packages_result": "pass",
+  "vulkan_benchmark_before": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "width": 1920,
+    "height": 1080,
+    "frames": 60,
+    "cases": [
+      {
+        "scene": "start",
+        "decals": 0,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 7.98,
+        "fps": 125.32,
+        "passes": 1.0,
+        "prepare_ms": 0.586,
+        "wait_ms": 4.72,
+        "readback_ms": 0.604,
+        "effects_ms": 1.121,
+        "pixel_hash": "98ad4c026043caf3",
+        "depth_hash": "f126fe4c3118c739",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 7218,
+        "wall_pixels": 1283660
+      },
+      {
+        "scene": "start",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 8.833,
+        "fps": 113.21,
+        "passes": 1.0,
+        "prepare_ms": 0.568,
+        "wait_ms": 5.113,
+        "readback_ms": 0.61,
+        "effects_ms": 1.628,
+        "pixel_hash": "7274dadd98c727f8",
+        "depth_hash": "f126fe4c3118c739",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 7218,
+        "wall_pixels": 1283660
+      },
+      {
+        "scene": "pool",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 13.924,
+        "fps": 71.82,
+        "passes": 1.0,
+        "prepare_ms": 0.654,
+        "wait_ms": 7.772,
+        "readback_ms": 0.641,
+        "effects_ms": 3.642,
+        "pixel_hash": "e87f72cce782640b",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "pool",
+        "decals": 1,
+        "reflections": 1,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 25.196,
+        "fps": 39.69,
+        "passes": 2.0,
+        "prepare_ms": 1.162,
+        "wait_ms": 7.285,
+        "readback_ms": 1.257,
+        "effects_ms": 8.161,
+        "pixel_hash": "048d60593a0ffe85",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "6ff4b86fdf850c75",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "pool-shadows",
+        "decals": 1,
+        "reflections": 1,
+        "shadows": 1,
+        "godrays": 0,
+        "ms": 27.32,
+        "fps": 36.6,
+        "passes": 2.0,
+        "prepare_ms": 1.255,
+        "wait_ms": 7.317,
+        "readback_ms": 1.275,
+        "effects_ms": 9.695,
+        "pixel_hash": "348cc7deaf1514e9",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "6ff4b86fdf850c75",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "godrays",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 1,
+        "ms": 16.889,
+        "fps": 59.21,
+        "passes": 1.0,
+        "prepare_ms": 0.662,
+        "wait_ms": 4.969,
+        "readback_ms": 0.854,
+        "effects_ms": 3.402,
+        "pixel_hash": "d0a9e9b57df0b44b",
+        "depth_hash": "b1cde01d65ef6a33",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 11008,
+        "wall_pixels": 933996
+      },
+      {
+        "scene": "crowded",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 10.982,
+        "fps": 91.06,
+        "passes": 1.0,
+        "prepare_ms": 0.627,
+        "wait_ms": 5.935,
+        "readback_ms": 0.734,
+        "effects_ms": 1.704,
+        "pixel_hash": "4cfb85da3f240665",
+        "depth_hash": "64b7c1b2f7eb3629",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 1816795,
+        "wall_pixels": 733
+      },
+      {
+        "scene": "crowded",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 1,
+        "godrays": 0,
+        "ms": 10.899,
+        "fps": 91.75,
+        "passes": 1.0,
+        "prepare_ms": 0.613,
+        "wait_ms": 5.545,
+        "readback_ms": 0.671,
+        "effects_ms": 2.046,
+        "pixel_hash": "4cfb85da3f240665",
+        "depth_hash": "64b7c1b2f7eb3629",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 1816795,
+        "wall_pixels": 733
+      }
+    ]
+  },
+  "vulkan_benchmark_after": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "width": 1920,
+    "height": 1080,
+    "frames": 60,
+    "cases": [
+      {
+        "scene": "start",
+        "decals": 0,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 8.123,
+        "fps": 123.1,
+        "passes": 1.0,
+        "prepare_ms": 0.667,
+        "wait_ms": 4.716,
+        "readback_ms": 0.614,
+        "effects_ms": 1.142,
+        "pixel_hash": "98ad4c026043caf3",
+        "depth_hash": "f126fe4c3118c739",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 7218,
+        "wall_pixels": 1283660
+      },
+      {
+        "scene": "start",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 8.117,
+        "fps": 123.19,
+        "passes": 1.0,
+        "prepare_ms": 0.689,
+        "wait_ms": 4.598,
+        "readback_ms": 0.579,
+        "effects_ms": 1.095,
+        "pixel_hash": "7274dadd98c727f8",
+        "depth_hash": "f126fe4c3118c739",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 7218,
+        "wall_pixels": 1283660
+      },
+      {
+        "scene": "pool",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 8.339,
+        "fps": 119.92,
+        "passes": 1.0,
+        "prepare_ms": 0.738,
+        "wait_ms": 4.606,
+        "readback_ms": 0.589,
+        "effects_ms": 1.116,
+        "pixel_hash": "e87f72cce782640b",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "pool",
+        "decals": 1,
+        "reflections": 1,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 18.452,
+        "fps": 54.19,
+        "passes": 2.0,
+        "prepare_ms": 1.24,
+        "wait_ms": 7.149,
+        "readback_ms": 0.945,
+        "effects_ms": 3.497,
+        "pixel_hash": "048d60593a0ffe85",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "6ff4b86fdf850c75",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "pool-shadows",
+        "decals": 1,
+        "reflections": 1,
+        "shadows": 1,
+        "godrays": 0,
+        "ms": 21.13,
+        "fps": 47.33,
+        "passes": 2.0,
+        "prepare_ms": 1.305,
+        "wait_ms": 8.643,
+        "readback_ms": 1.039,
+        "effects_ms": 4.149,
+        "pixel_hash": "348cc7deaf1514e9",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "6ff4b86fdf850c75",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "godrays",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 1,
+        "ms": 15.261,
+        "fps": 65.53,
+        "passes": 1.0,
+        "prepare_ms": 1.056,
+        "wait_ms": 6.682,
+        "readback_ms": 0.795,
+        "effects_ms": 1.244,
+        "pixel_hash": "d0a9e9b57df0b44b",
+        "depth_hash": "b1cde01d65ef6a33",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 11008,
+        "wall_pixels": 933996
+      },
+      {
+        "scene": "crowded",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 10.227,
+        "fps": 97.78,
+        "passes": 1.0,
+        "prepare_ms": 0.857,
+        "wait_ms": 5.523,
+        "readback_ms": 0.626,
+        "effects_ms": 1.192,
+        "pixel_hash": "4cfb85da3f240665",
+        "depth_hash": "64b7c1b2f7eb3629",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 1816795,
+        "wall_pixels": 733
+      },
+      {
+        "scene": "crowded",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 1,
+        "godrays": 0,
+        "ms": 11.283,
+        "fps": 88.63,
+        "passes": 1.0,
+        "prepare_ms": 0.816,
+        "wait_ms": 5.432,
+        "readback_ms": 0.82,
+        "effects_ms": 1.618,
+        "pixel_hash": "4cfb85da3f240665",
+        "depth_hash": "64b7c1b2f7eb3629",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 1816795,
+        "wall_pixels": 733
+      }
+    ]
+  },
+  "benchmark_all_pixel_depth_water_hashes_unchanged": true,
+  "limitations": [
+    "No full campaign playthrough or exhaustive fuzzing.",
+    "Vulkan reflection grouping/compositing and synchronous readbacks remain CPU-facing.",
+    "Warm cache still writes one private snapshot; layer merges still deep-copy composites.",
+    "Benchmark fixtures exclude simulation, audio and presentation; not game-wide FPS.",
+    "No installed mod artwork, ROM, network protocol or normal profiles changed."
+  ]
+}

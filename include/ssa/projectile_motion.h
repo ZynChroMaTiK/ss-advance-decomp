@@ -1,9 +1,10 @@
+#include "ssa/player_limits.h"
 #ifndef SSA_PROJECTILE_MOTION_H
 #define SSA_PROJECTILE_MOTION_H
 #include "ssa/projectile.h"
 typedef struct SsaProjectileMotionGame {
-    const SsaEntity *players[4];
-    uint16_t headings[4];
+    const SsaEntity *players[SSA_MAX_PLAYERS];
+    uint16_t headings[SSA_MAX_PLAYERS];
     uint32_t credit, hit_weapon;
     uint8_t ticks, player_count;
 } SsaProjectileMotionGame;
@@ -34,4 +35,7 @@ int ssa_projectile_motion(SsaProjectile *, SsaProjectileMotionGame *,
  * Enemy projectiles retain original expiry. */
 int ssa_projectile_motion_unlimited(SsaProjectile *, SsaProjectileMotionGame *,
                           const SsaMathTables *, const SsaProjectileMotionOps *);
+/* Native Classic extension. Legacy entry points retain boss immunity. */
+int ssa_projectile_motion_classic(SsaProjectile *, SsaProjectileMotionGame *,
+                          const SsaMathTables *, const SsaProjectileMotionOps *,unsigned unlimited);
 #endif

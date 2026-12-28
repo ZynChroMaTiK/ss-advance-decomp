@@ -29,6 +29,7 @@ typedef struct SsaTextureAssets {
  * on failure. Free before reuse; keep structure and owned storage unmodified. */
 int ssa_texture_assets_load(SsaTextureAssets *,const void *rom,size_t size);
 void ssa_texture_assets_free(SsaTextureAssets *);
+
 /* Original case-insensitive eight-byte name comparison, first match. Returns
  * index or -1. A NUL terminates comparison; high bytes follow original table. */
 int ssa_texture_archive_find(const SsaTextureArchive *,const char name[8]);

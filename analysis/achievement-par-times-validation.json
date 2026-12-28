@@ -1,0 +1,148 @@
+{
+  "result": "pass",
+  "task": "All 12 original maps under bonus target on Normal or higher",
+  "changed_files": [
+    "AGENTS.md",
+    "README.md",
+    "src/achievements.c",
+    "src/achievement_icons.inc",
+    "src/completion.c",
+    "tests/test_achievements.c",
+    "tests/test_achievement_frontend_win32.c",
+    "tests/test_achievement_storage.c",
+    "platform/win32/game_achievements.inc",
+    "include/ssa/achievements.h",
+    "include/ssa/completion.h"
+  ],
+  "targets_seconds": [
+    120,
+    300,
+    300,
+    420,
+    360,
+    360,
+    300,
+    360,
+    360,
+    360,
+    360,
+    360
+  ],
+  "native_cases": 648,
+  "profiles": [
+    "SSACHV01",
+    "SSACHV02"
+  ],
+  "saved_id": 32,
+  "retired_id": 23,
+  "active_awards": 16,
+  "main": {
+    "achievements": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+      ]
+    },
+    "achievement_storage": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+      ]
+    },
+    "achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-par-times-2026-12-26\\native-windows\\captures"
+      ]
+    },
+    "achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native_completion": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_completion_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    }
+  },
+  "no_vulkan": {
+    "achievements": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+      ]
+    },
+    "achievement_storage": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+      ]
+    },
+    "achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-par-times-2026-12-26\\native-vulkan-disabled\\captures"
+      ]
+    },
+    "achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--no-vulkan"
+      ]
+    },
+    "native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native_completion": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_completion_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    }
+  },
+  "component_sanitizers": {
+    "rules": 3227,
+    "menu": 1119755
+  },
+  "shared_captures": 55,
+  "unchanged_previous_captures": 53,
+  "intentional_capture_changes": [
+    "locked-1.ppm",
+    "locked-detail-32.ppm",
+    "unlocked-detail-32.ppm"
+  ],
+  "protected_inputs": {
+    "files": 527,
+    "changed": []
+  },
+  "prior_sealed_files": 1658,
+  "evidence": "build/achievement-par-times-2026-12-26",
+  "limits": [
+    "Controlled native completion fixtures, not a campaign playthrough",
+    "No full CTest run or full-engine sanitizer run",
+    "No physical input/display or performance claim"
+  ]
+}

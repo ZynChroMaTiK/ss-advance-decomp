@@ -1,0 +1,79 @@
+{
+  "result": "pass",
+  "date": "2026-10-26",
+  "scope": "Upward lava godrays including untouched original Praetorian Fort sectors69/75 viewed from walkable banks. Renderer fixtures only; no campaign playthrough.",
+  "windows_focused": {
+    "result": "pass",
+    "checks": 866091,
+    "real_views_with_shafts": 3,
+    "gba_changed_pixels": 1127,
+    "lava_gba_changed_pixels": 883
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 8760585,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5442020,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "core_sanitizers": {
+    "result": "pass",
+    "checks": 848423,
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak detection"
+    ],
+    "scope": "Unmodified dithering(), isolated(), lava() and corners() functions extracted from tests/test_godrays.c, linked directly to src/godrays.c. GCC strict warnings enabled.",
+    "harness": "build/lava-godrays-core.c",
+    "harness_sha256": "9720f370ad9df53ffddf079222d136c6eb890122e850a1c2cf2ec2a50e9ba000"
+  },
+  "full_sanitizer_runner": {
+    "result": "blocked",
+    "reason": "Preexisting campaign_preview.c misleading-indentation/parentheses warnings fail -Werror before test execution. No unrelated source or warning policy changed."
+  },
+  "arm7tdmi": "godrays-arm-validation.json",
+  "limitations": [
+    "No physical GBA timing test.",
+    "No campaign playthrough.",
+    "Combined renderer fixture temporarily marks real-map sky sectors as lava without changing source maps."
+  ],
+  "source_sha256": {
+    "include/ssa/godrays.h": "1a2bb59ded4b13ed5b87ac7761b71e667768346e9a3b6386e2c0e161c1debae1",
+    "include/ssa/godrays_reference.h": "696da7b03ae1926a793c8b62bbc022fa624200b77f69e78f4fb5fdaeedc7e328",
+    "src/godrays.c": "90a4c25ac929cd573231575962329bfe9852d3882dee855a0fc2a0629ada8f7f",
+    "src/godrays_reference.c": "9c66963721ee7b06df19405ff5a54b369d972ede14003b737c86b0b76f37271b",
+    "src/pc_godrays.inc": "d6de32d6bce240a4b2b2fe8e55793d601ba06a3c94f8bcc1a6513b3933d509c7",
+    "src/native_game.c": "5d9e32297fd14663d9ee0cbd86c80e6bd9adef63e560e11f3312d4fcc1332612",
+    "tests/test_godrays.c": "c9d6703e7de8c6a720f40c92c388fedc4934b960408ee1f0e4a9a388b8f1d0c4",
+    "tests/godray_fixture.h": "fb90f3cca99a9d98e0e58d62114f1e73932b3f5c6795cf8f6fc154c71ce9f960",
+    "tests/test_vulkan_renderer.c": "20985fa7fde602b2b41204a899097d61105bba4b32622390e2779db36fc5f46d"
+  },
+  "unchanged_sha256": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "mods/asterion-signal.ssm": "3c38837d557f84daa0afb8281d15183e25af4e0d6958f45167da869a7672dc26"
+  },
+  "fix": "Anchor both geometry and full-strength gradient at max(lava floor, neighboring ledge), fading upward96 units before solid ceiling caps. Mirror sky rays at ceiling edges. Deeper lava does not weaken the effect.",
+  "original_map_regression": {
+    "level": 10,
+    "lava_sectors": [
+      69,
+      75
+    ],
+    "pit_depth": 256,
+    "renderers": [
+      "GBA",
+      "Software",
+      "Vulkan"
+    ],
+    "assertions": [
+      "More than20 changed visible GBA pixels per view",
+      "More than100 changed software and Vulkan pixels per view",
+      "Vulkan/software image agreement >=96%"
+    ],
+    "map_material_or_height_overrides": false
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: original rocket execution;17/18 delivered",
+  "native": "PASS co-op rockets: 44 observer/map cases, 31680 single-player baseline steps, 748 shots, 440 guards, 44 authored-slot reuse cases, 44 teammate cases, 44 self hits, 22 fatal retries, 3 full pools, 3 swap removals; original65 flight/impact, shared kills/Ankh, Original/Software/Vulkan",
+  "observer_map_cases": 44,
+  "baseline_steps": 31680,
+  "committed_shots": 748,
+  "atomic_guards": 440,
+  "authored_slot_reuse_cases": 44,
+  "teammate_cases": 44,
+  "self_hits": 44,
+  "fatal_retries": 22,
+  "full_pool_cases": 3,
+  "swap_removals": 3,
+  "profiles": [
+    "BSP",
+    "convex",
+    "wide convex"
+  ],
+  "players": [
+    2,
+    4,
+    16
+  ],
+  "weapon_ids": [
+    6
+  ],
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/coop_motion.c": "9a7373eff736b1f434c189c1ae366bf82541d6c35d0d474ee417c4056d182d16",
+    "src/coop_weapons.c": "bd54e72345033d8d3c9fb1dc09660d6950e2ac3265766282c945d9ae73f2e841",
+    "src/coop_session.c": "3829623bcc3393310f1ec75dd5fc75e67b1820251451c890efe742c1842bbd6e",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "src/weapon_runtime.c": "2c96c964c34b49c77a4be8baa71c80b1669bb399f000499418075dd5e4d3d1c6",
+    "include/ssa/weapon_runtime.h": "3899662c0f8ee3d41ae83a30c72631f2c86d959cf63a0895f9c341ced777745c",
+    "include/ssa/coop_preview.h": "f5a2b2c14abba92c2c9f3f7b93eec0ffb02f83d865a65b7357712960ce44a1bf",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "tests/test_coop_rockets.c": "9516fb50ac4ec64e3e40bcc3a2caf270f7535b145c015f6f1308667b71910a08",
+    "tests/test_coop_selection.c": "8c6c4324f42011381d65ac023e37653acdd758f950bda657298dafe7d6ab4c03",
+    "scripts/test-coop-rockets.py": "d9b3fae864012c722ed822ab9b09c166f5627372e4769765621619f640d19b69",
+    "src/coop_projectiles.c": "e4bb2830def595c51b07790a390375aa09b5b64b9e6236d88dcdfe8bfc665aed",
+    "src/coop_pickups.c": "dbcb3102a65403e4936eeef9fae1bb48a0b3ecf0b1645495fa6fd921b69b68b8",
+    "src/coop_cd.c": "c45afec9ff5506f7f9b50c4e730cd6235624becad2d1900fce2212df905b1ea0",
+    "src/native_custom.inc": "e55469516a12be6309ab644de1a54db38d24792574d5e825d5b9a4bf89c1b484",
+    "tests/test_projectile_runtime.py": "fc6e3f46fa790a6528af2cb52e8021d9b9fbaf321485bc6e214954ff37a0ee2e",
+    "tests/test_projectile_runtime.c": "fc8c4cfbb2783476793718fc7bf272ffc234e9a3241cd5536eca7b6da558c55a",
+    "CMakeLists.txt": "f32e1503d0909cdf847ef0f684a81f5cefcd228a76384736b2f952258fb7fe16"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_rockets_check.exe": "8e93de9125399804bcee9238290e986b09fa00ae239fd49c2f762c98fb558630",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private original weapon6/type65 only; quiet particle and sound boundaries. Controlled target positions and replenished player health, independent native single-player scheduler with presentation particles suppressed. Capacity fixtures park real fired rockets; teammate/self-hit and fatal/retry cases use actual rocket impacts. Other projectile milestones are validated separately; remaining original controllers/individual lifecycle/network/launch remain; no full playthrough or completion claim.",
+  "regression_evidence_sha256": {
+    "analysis\\native-projectile-runtime-validation.json": "bc9a1c9b71b5da1f1166da398f76d67a5ad3ea32110f9954df16511a12c52a62",
+    "analysis\\coop-hitscan-validation.json": "8ec8c7643b4cdaf0c78104e6c8ada3663ef401f566c37227648ff1b640885516"
+  }
+}

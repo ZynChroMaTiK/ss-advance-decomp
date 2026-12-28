@@ -24,7 +24,12 @@ static void chapter_rows(SsaMenu *m){
   reference.glyph_count=0;
   CHECK(ssa_map_view_text_centered(&reference,label,(int)top,1,m->selection==level?3:4,0)==(int)top+8);
   CHECK(ssa_map_view_compose(&reference,expected,38400)==1);
-  for(y=top;y<top+8;++y)for(x=0;x<240;++x)CHECK(pixels[y*240+x]==expected[y*240+x]);
+  for(y=top;y<top+8;++y)for(x=0;x<240;++x){
+   if(x>=226 && x<234){unsigned thumb=m->level_scroll*8;uint16_t c=x==226 || x==233?0x4210:
+     y>=40+thumb && y<88+thumb?(x==227?0x7fff:0x03e0):0x1084;
+    CHECK(pixels[y*240+x]==c);
+   }else CHECK(pixels[y*240+x]==expected[y*240+x]);
+  }
  }
 }
 int main(int argc,char **argv){
@@ -46,26 +51,26 @@ int main(int argc,char **argv){
  for(language=0;language<3;++language){
   memset(m,0,sizeof(*m));CHECK(ssa_menu_init(m,rom,0x800000,1)==1);m->language=language;m->level_limit=SSA_NATIVE_CAMPAIGN_LEVELS;
   m->page=m->draw_page=SSA_MENU_SINGLE;m->marker=0;m->fade_volume=m->fading=0;
-  step(m,0);CHECK(ssa_menu_pointer(m,120,106,1)==SSA_MENU_CONFIRM && m->selection==1);
+  step(m,0);CHECK(ssa_menu_pointer(m,120,98,1)==SSA_MENU_CONFIRM && m->selection==1);
   step(m,SSA_MENU_CONFIRM);CHECK(m->page==SSA_MENU_LEVEL_SELECT);step(m,0);
   CHECK(ssa_menu_level_name(m,11) && !ssa_menu_level_name(m,12));
   preview(m,"level-select",language);
-  /* Fixed chapter pages: arrows retain row, boundaries do not shift a mixed
-   * sliding window, and Up/Down crosses between levels6and7. */
-  step(m,SSA_MENU_RIGHT);CHECK(m->selection==6 && m->level_scroll==6);
-  step(m,SSA_MENU_RIGHT);CHECK(m->selection==6 && m->level_scroll==6);
+  /* A six-row viewport slides one row across the Egypt/Rome boundary.
+   * Left/Right remain optional six-row keyboard jumps. */
+  step(m,SSA_MENU_RIGHT);CHECK(m->selection==6 && m->level_scroll==1);
+  step(m,SSA_MENU_RIGHT);CHECK(m->selection==6 && m->level_scroll==1);
   step(m,SSA_MENU_LEFT);CHECK(!m->selection && !m->level_scroll);
   step(m,SSA_MENU_LEFT);CHECK(!m->selection && !m->level_scroll);
   for(i=0;i<5;++i)step(m,SSA_MENU_DOWN);
   CHECK(m->selection==5 && !m->level_scroll);
-  step(m,SSA_MENU_DOWN);CHECK(m->selection==6 && m->level_scroll==6);
-  step(m,SSA_MENU_UP);CHECK(m->selection==5 && !m->level_scroll);
-  step(m,0);CHECK(ssa_menu_pointer(m,228,16,1)==SSA_MENU_RIGHT);
+  step(m,SSA_MENU_DOWN);CHECK(m->selection==6 && m->level_scroll==1);
+  step(m,SSA_MENU_UP);CHECK(m->selection==5 && m->level_scroll==1);
+  step(m,0);CHECK(ssa_menu_pointer(m,228,16,1)==0);
   step(m,SSA_MENU_RIGHT);CHECK(m->selection==11 && m->level_scroll==6);
   step(m,0);CHECK(ssa_menu_pointer(m,120,124,0)==0 && m->selection==11);
   preview(m,"level-select-chapter2",language);
-  step(m,0);CHECK(ssa_menu_pointer(m,12,16,1)==SSA_MENU_LEFT);
-  step(m,SSA_MENU_LEFT);CHECK(m->selection==5 && !m->level_scroll);
+  step(m,0);CHECK(ssa_menu_pointer(m,12,16,1)==0);
+  step(m,SSA_MENU_LEFT);CHECK(m->selection==5 && m->level_scroll==5);
   m->completed_levels=0xfff;chapter_rows(m);
   step(m,SSA_MENU_RIGHT);chapter_rows(m);
   step(m,SSA_MENU_LEFT);for(i=0;i<5;++i)step(m,SSA_MENU_UP);
@@ -80,12 +85,12 @@ int main(int argc,char **argv){
    memset(m,0,sizeof(*m));CHECK(ssa_menu_init(m,rom,0x800000,1)==1);m->language=language;m->completed_levels=0xfff;m->level_limit=SSA_NATIVE_CAMPAIGN_LEVELS;
    m->page=m->draw_page=SSA_MENU_SINGLE;m->selection=1;step(m,SSA_MENU_CONFIRM);
    for(i=0;i<level;++i)step(m,SSA_MENU_DOWN);
-   CHECK(m->selection==level && m->level_scroll==(level/6)*6);
+   CHECK(m->selection==level && m->level_scroll==(level<6?0:level-5));
    step(m,0);CHECK(ssa_menu_pointer(m,120,40+(int)(level-m->level_scroll)*16+4,1)==SSA_MENU_CONFIRM);
    step(m,SSA_MENU_CONFIRM);
    if(level>=SSA_NATIVE_CAMPAIGN_LEVELS){CHECK(m->page==SSA_MENU_LEVEL_SELECT && !m->leaving && m->unsupported==SSA_MENU_UNAVAILABLE_LEVEL+level);continue;}
    CHECK(m->page==SSA_MENU_DIFFICULTY);
-   if(level==6 && !difficulty){step(m,SSA_MENU_BACK);CHECK(m->page==SSA_MENU_LEVEL_SELECT && m->selection==6 && m->level_scroll==6);
+   if(level==6 && !difficulty){step(m,SSA_MENU_BACK);CHECK(m->page==SSA_MENU_LEVEL_SELECT && m->selection==6 && m->level_scroll==1);
     step(m,0);step(m,SSA_MENU_CONFIRM);CHECK(m->page==SSA_MENU_DIFFICULTY);}
    for(i=0;i<difficulty;++i)step(m,SSA_MENU_DOWN);
    step(m,SSA_MENU_CONFIRM);CHECK(m->leaving && m->level==level && m->loadout==difficulty*12+level+1);++starts;
@@ -93,15 +98,15 @@ int main(int argc,char **argv){
   memset(m,0,sizeof(*m));CHECK(ssa_menu_init(m,rom,0x800000,1)==1);m->language=language;m->completed_levels=0x555;
   m->settings.music_volume=25;m->settings.jump_enabled=m->settings.alternate_weapons=1;
   CHECK(ssa_scores_insert(&m->scores,4000000,"RESET_TEST__")==0);
-  m->page=m->draw_page=SSA_MENU_OPTIONS;m->selection=3;step(m,SSA_MENU_CONFIRM);
+  m->page=m->draw_page=SSA_MENU_SETTINGS;m->selection=9;step(m,SSA_MENU_CONFIRM);
   CHECK(m->page==SSA_MENU_CLEAR_DATA && m->selection==1);step(m,0);preview(m,"clear-data",language);
-  step(m,SSA_MENU_CONFIRM);CHECK(m->page==SSA_MENU_OPTIONS && m->completed_levels==0x555 && m->language==language && !m->clear_requested);
+  step(m,SSA_MENU_CONFIRM);CHECK(m->page==SSA_MENU_SETTINGS && m->completed_levels==0x555 && m->language==language && !m->clear_requested);
   CHECK(m->settings.music_volume==25 && m->settings.jump_enabled && m->scores.entries[0].score==4000000);
   step(m,SSA_MENU_CONFIRM);step(m,SSA_MENU_UP);step(m,SSA_MENU_BACK);
   CHECK(m->completed_levels==0x555 && m->language==language && !m->clear_requested);
   step(m,SSA_MENU_CONFIRM);step(m,0);CHECK(ssa_menu_pointer(m,120,118,1)==SSA_MENU_CONFIRM && !m->selection);
-  step(m,SSA_MENU_CONFIRM);CHECK(m->clear_requested && !m->language && !m->completed_levels && m->selection==3);
-  CHECK(m->settings.music_volume==100 && !m->settings.jump_enabled && !m->settings.alternate_weapons && m->scores.entries[0].score==2000000);
+  step(m,SSA_MENU_CONFIRM);CHECK(m->clear_requested && !m->language && !m->completed_levels && m->selection==9);
+  CHECK(m->settings.music_volume==80 && !m->settings.jump_enabled && !m->settings.alternate_weapons && m->scores.entries[0].score==2000000);
   step(m,0);CHECK(!m->clear_requested);
  }
  free(m);free(rom);printf("{\"result\":\"pass\",\"checks\":%u,\"frames\":%u,\"level_starts\":%u,\"campaign_names\":12,\"languages\":3}\n",checks,frames,starts);return 0;

@@ -1,0 +1,920 @@
+{
+  "date": "2026-10-27",
+  "status": "completed_with_findings",
+  "production_changes": false,
+  "source_mod_probes": {
+    "date": "2026-10-27",
+    "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+    "probes": {
+      "nested-json": {
+        "escaped_exception": "RecursionError",
+        "message": "maximum recursion depth exceeded while decoding a JSON array from a unicode string",
+        "catalogue_returned": false
+      },
+      "bad-deflate": {
+        "escaped_exception": "error",
+        "message": "Error -3 while decompressing data: invalid block type",
+        "catalogue_returned": false
+      },
+      "zip-metadata-limit": {
+        "zip_bytes": 2200022,
+        "parsed_entries": [
+          20000
+        ],
+        "peak_python_bytes": 11580047,
+        "rejection": "too many package entries"
+      },
+      "warm-catalogue": {
+        "seconds": 0.16119629994500428,
+        "snapshots": [
+          {
+            "source": "campaign.gro",
+            "files": 50,
+            "bytes": 562860,
+            "seconds": 0.061183700105175376
+          },
+          {
+            "source": "campaign.gro",
+            "files": 50,
+            "bytes": 562860,
+            "seconds": 0.0624381999950856
+          }
+        ]
+      },
+      "installed-snapshot-cost": [
+        {
+          "name": "heritage-graphics.gro",
+          "source_sha256": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d",
+          "files": 3581,
+          "bytes": 7398631,
+          "snapshot_seconds": 6.059069700073451
+        },
+        {
+          "name": "asterion-signal.gro",
+          "source_sha256": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57",
+          "files": 244,
+          "bytes": 9706600,
+          "snapshot_seconds": 0.43358479999005795
+        }
+      ],
+      "filter-zero-png": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mean_seconds": 0.17300443331866214
+      }
+    },
+    "rom_sha256": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "source_sha256": {
+      "src/net.c": "3b0fac1012c1082a911a435fb55aa5377ef8678eab423c4d6b153b580cd71a6b",
+      "src/graphics_overrides.c": "42b9422e57152f559dee4b5f776e2f7e835292145fc4d6fbb12f3eadcae35e36",
+      "platform/win32/vulkan_renderer.c": "2bfb2551076d51c5d2c06870681ea4ac9f9b1e65b4734872a9fe5850a35c02ab",
+      "platform/win32/game_mod_browser.inc": "9ca6e38f4c883178b81aa19c31c3c32062c84d244ce658da47779ab25d1b7bef",
+      "editors/slade-ssa/backend/source_mod.py": "23d5ed2e48c3c0bebe632e3480e6123e9c1eb419572bb9def042166a4195026a",
+      "editors/slade-ssa/backend/mod_browser.py": "489f4b8bb4c6fa4fa8ea40cab7d030503f82756b30a42c694094abeeec016777",
+      "editors/slade-ssa/backend/package_resolver.py": "fc52bf403c807989c7b1d832685ef358d2d4a1b7f9798881c2ebe9aa284fb481",
+      "editors/slade-ssa/backend/png_profile.py": "a0e4def6066c50caaa9ccf9e144e83916bcf7746ce3fc6ea570b65120af60e10",
+      "editors/slade-ssa/backend/ssa_tool.py": "5f6236cbeaba8bf3e7c99d525142c63eef0162f69b182ea422b37ae7f3b2bc5a"
+    }
+  },
+  "net_admission_probe": {
+    "exit_code": 0,
+    "pending_slots": 15,
+    "sender_sockets": 1,
+    "legitimate_join_blocked": true,
+    "joins_after_pending_timeout": true,
+    "traffic": "loopback only"
+  },
+  "existing_tests": {
+    "source_cache": {
+      "tests": 9,
+      "exit_code": 0
+    },
+    "mod_browser": {
+      "tests": 6,
+      "exit_code": 0
+    },
+    "authoring_regressions": {
+      "tests": 16,
+      "exit_code": 0
+    },
+    "native_udp": {
+      "exit_code": 0
+    },
+    "runtime_mod": {
+      "result": "pass",
+      "checks": [
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\editors\\slade-ssa\\backend\\ssa_tool.py",
+            "export-mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\demo.profile.json",
+            "--output",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "Exported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod\ncampaign 0.1.0: campaign. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod\". Original profiles stay disabled.\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-changed.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-0.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-1.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-2.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-3.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-4.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-5.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-6.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-7.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-8.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-9.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-10.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-11.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-12.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-13.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-14.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-15.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-16.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-17.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-18.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-19.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-20.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-21.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-22.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-23.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\manifest-24.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-format.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-version.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-id.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-release.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-title.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-kind.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-requiredCapabilities.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-baseRomSha256.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-payload.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-payloadSha256.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-35.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-36.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-37.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-38.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-39.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-40.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\json-41.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\missing-payload.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\extra-file.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\bad-inner.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\bad-crc.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\deflated.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\link.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\trailing.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 49 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-changed.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\unknown.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\traversal.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\absolute.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\case.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\gap.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\nested.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\duplicate.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 7 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\legacy.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\legacy-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\legacy-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\maximum.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\maximum-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\maximum-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\escaped.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\escaped.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod",
+            "--smoke",
+            "--mute",
+            "--campaign-walk-test",
+            "--campaign-save-dir",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\checkpoints",
+            "--smoke-frames",
+            "65"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":65,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.0 (Two-map campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\nCustom campaign entered map 2/2: campaign:map/second\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-repacked.ssamod",
+            "--smoke",
+            "--mute",
+            "--campaign-walk-test",
+            "--campaign-save-dir",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\checkpoints",
+            "--smoke-frames",
+            "600"
+          ],
+          "exit_code": 0,
+          "output": "Runtime mod: campaign 0.1.0 (Two-map campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 2/2 (campaign:map/second). Resume uses map-entry checkpoints.\nCustom campaign complete: Two-map campaign\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-linked-campaign-changed.ssamod",
+            "--smoke",
+            "--mute",
+            "--campaign-walk-test",
+            "--campaign-save-dir",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\checkpoints",
+            "--smoke-frames",
+            "1"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":1,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.1 (Two-map campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod",
+            "--smoke",
+            "--mute",
+            "--campaign-walk-test",
+            "--campaign-save-dir",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\checkpoints",
+            "--smoke-frames",
+            "1",
+            "--level",
+            "0"
+          ],
+          "exit_code": 2,
+          "output": "Campaign mods choose their own entry map. Original graphics mods do not use campaign checkpoints; legacy texture packages also require --level.\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-linked-campaign.ssamod",
+            "--smoke",
+            "--mute",
+            "--campaign-walk-test",
+            "--campaign-save-dir",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\checkpoints",
+            "--smoke-frames",
+            "1",
+            "--save-file",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\forbidden.dat"
+          ],
+          "exit_code": 2,
+          "output": "Mod: --mod content.gro (or mod folder / linked profile JSON). Optional: --cache-dir directory, --mod-campaign ID. Legacy .ssamod supported.\nOriginal wall textures: --texture-overrides textures.zip --level 0..11 (matching Egypt/Rome family). Escape exits; progress is disabled.\nCustom campaign: --campaign-preview campaign.zip [--campaign-save-dir directory] [--campaign-new]\nResumes a separate map-entry checkpoint; --campaign-new deliberately restarts.\nUsage: ssa_native_game.exe ROM.gba [--resolution auto|WIDTHxHEIGHT] [--original-renderer] [--mute] [--no-music] [--level 0..11] [--map-preview preview.zip] [--smoke] [--snapshot output.bmp]\nNative campaign (12 levels); M toggles automap (enable in Extras).\nStatic map preview: --map-preview (legacy alias --room-preview), Escape exits.\nArena host: --host 1..16 [--arena 0..3] [--port 25600] [--frag-limit 20] [--name username]\nArena join: --join IPv4 [--port 25600] [--name username]\nArena: hold Tab or N for the NETRICSA scoreboard. Names allow24 printable ASCII characters.\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\play-mod.py",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\campaign",
+            "--game",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "Mod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\campaign\\5316fc14a92c7531de576e0439550cb5d54e66f92a7d2cf7e286a85dafccd1df\\content.bin\nStarting test session. Close the game to return to editing.\n{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.0 (campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\play-mod.py",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\source.ssaproj",
+            "--game",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "Mod cache: reused C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\campaign\\5316fc14a92c7531de576e0439550cb5d54e66f92a7d2cf7e286a85dafccd1df\\content.bin\nStarting test session. Close the game to return to editing.\n{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.0 (campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\play-mod.py",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\demo.profile.json",
+            "--game",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "Mod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\campaign\\029b6053d32ca477160e125a233c19b0b7e83e3b651324c881d9b068d0e013dd\\content.bin\nStarting test session. Close the game to return to editing.\n{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.0 (Two-map campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\editors\\slade-ssa\\backend\\ssa_tool.py",
+            "export-mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\egypt",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--output",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "Exported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod\ntextures 0.1.0: graphics. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod\". Original profiles stay disabled.\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-egypt-textures-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-egypt-textures-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind3, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2",
+            "--level",
+            "0"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2",
+            "--level",
+            "6"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-egypt-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2",
+            "--level",
+            "0",
+            "--campaign-new"
+          ],
+          "exit_code": 2,
+          "output": "Campaign mods choose their own entry map. Original graphics mods do not use campaign checkpoints; legacy texture packages also require --level.\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\play-mod.py",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\egypt",
+            "--game",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "Mod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\textures\\a8081b85938541e997f8fda9db56473168aca52dbe2319c0ecedc577cd065527\\content.bin\nStarting test session. Close the game to return to editing.\n{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\egypt-legacy.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\egypt-legacy-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\egypt-legacy-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind2, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\editors\\slade-ssa\\backend\\ssa_tool.py",
+            "export-mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\rome",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--output",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "Exported runtime mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod\ntextures 0.1.0: graphics. Run with --mod \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod\". Original profiles stay disabled.\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-rome-textures-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\ssa-rome-textures-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind3, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2",
+            "--level",
+            "6"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2",
+            "--level",
+            "0"
+          ],
+          "exit_code": 0,
+          "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":16,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--mod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-rome-textures.ssamod",
+            "--smoke",
+            "--mute",
+            "--smoke-frames",
+            "2",
+            "--level",
+            "6",
+            "--campaign-new"
+          ],
+          "exit_code": 2,
+          "output": "Campaign mods choose their own entry map. Original graphics mods do not use campaign checkpoints; legacy texture packages also require --level.\n"
+        },
+        {
+          "command": [
+            "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\play-mod.py",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\rome",
+            "--game",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+            "--rom",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--smoke-frames",
+            "2"
+          ],
+          "exit_code": 0,
+          "output": "Mod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\textures\\774d7de8071c24f8fcb49462b4cdf991f9da7bae2f5b371eb5071ab063dc88ac\\content.bin\nStarting test session. Close the game to return to editing.\n{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":1920,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: textures 0.1.0 (textures).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+        },
+        {
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\rome-legacy.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\rome-legacy-repacked.ssamod",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\runtime-mod-zdq1bcw3\\rome-legacy-changed.ssamod"
+          ],
+          "exit_code": 0,
+          "output": "PASS: runtime mod kind2, owned consumer playback, metadata-independent identity, release-bound checkpoints and 0 malformed packages\n"
+        }
+      ],
+      "malformed_packages": 56,
+      "consumers": [
+        "linked-campaign",
+        "egypt-walls",
+        "rome-walls"
+      ],
+      "outer_metadata_independent": true,
+      "release_bound_checkpoints": true,
+      "original_profiles_unchanged": true,
+      "flat_version": 2,
+      "legacy_version_1": true,
+      "maximum_flat_entries": 53,
+      "compile_and_play_sources": 5,
+      "original_campaign_playthrough": false
+    }
+  },
+  "vulkan": {
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "width": 1920,
+    "height": 1080,
+    "frames": 60,
+    "cases": [
+      {
+        "scene": "start",
+        "decals": 0,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 7.98,
+        "fps": 125.32,
+        "passes": 1.0,
+        "prepare_ms": 0.586,
+        "wait_ms": 4.72,
+        "readback_ms": 0.604,
+        "effects_ms": 1.121,
+        "pixel_hash": "98ad4c026043caf3",
+        "depth_hash": "f126fe4c3118c739",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 7218,
+        "wall_pixels": 1283660
+      },
+      {
+        "scene": "start",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 8.833,
+        "fps": 113.21,
+        "passes": 1.0,
+        "prepare_ms": 0.568,
+        "wait_ms": 5.113,
+        "readback_ms": 0.61,
+        "effects_ms": 1.628,
+        "pixel_hash": "7274dadd98c727f8",
+        "depth_hash": "f126fe4c3118c739",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 7218,
+        "wall_pixels": 1283660
+      },
+      {
+        "scene": "pool",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 13.924,
+        "fps": 71.82,
+        "passes": 1.0,
+        "prepare_ms": 0.654,
+        "wait_ms": 7.772,
+        "readback_ms": 0.641,
+        "effects_ms": 3.642,
+        "pixel_hash": "e87f72cce782640b",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "cbf29ce484222325",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "pool",
+        "decals": 1,
+        "reflections": 1,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 25.196,
+        "fps": 39.69,
+        "passes": 2.0,
+        "prepare_ms": 1.162,
+        "wait_ms": 7.285,
+        "readback_ms": 1.257,
+        "effects_ms": 8.161,
+        "pixel_hash": "048d60593a0ffe85",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "6ff4b86fdf850c75",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "pool-shadows",
+        "decals": 1,
+        "reflections": 1,
+        "shadows": 1,
+        "godrays": 0,
+        "ms": 27.32,
+        "fps": 36.6,
+        "passes": 2.0,
+        "prepare_ms": 1.255,
+        "wait_ms": 7.317,
+        "readback_ms": 1.275,
+        "effects_ms": 9.695,
+        "pixel_hash": "348cc7deaf1514e9",
+        "depth_hash": "43e138af2fe2908a",
+        "water_hash": "6ff4b86fdf850c75",
+        "actor_pixels": 0,
+        "wall_pixels": 784180
+      },
+      {
+        "scene": "godrays",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 1,
+        "ms": 16.889,
+        "fps": 59.21,
+        "passes": 1.0,
+        "prepare_ms": 0.662,
+        "wait_ms": 4.969,
+        "readback_ms": 0.854,
+        "effects_ms": 3.402,
+        "pixel_hash": "d0a9e9b57df0b44b",
+        "depth_hash": "b1cde01d65ef6a33",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 11008,
+        "wall_pixels": 933996
+      },
+      {
+        "scene": "crowded",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 0,
+        "godrays": 0,
+        "ms": 10.982,
+        "fps": 91.06,
+        "passes": 1.0,
+        "prepare_ms": 0.627,
+        "wait_ms": 5.935,
+        "readback_ms": 0.734,
+        "effects_ms": 1.704,
+        "pixel_hash": "4cfb85da3f240665",
+        "depth_hash": "64b7c1b2f7eb3629",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 1816795,
+        "wall_pixels": 733
+      },
+      {
+        "scene": "crowded",
+        "decals": 1,
+        "reflections": 0,
+        "shadows": 1,
+        "godrays": 0,
+        "ms": 10.899,
+        "fps": 91.75,
+        "passes": 1.0,
+        "prepare_ms": 0.613,
+        "wait_ms": 5.545,
+        "readback_ms": 0.671,
+        "effects_ms": 2.046,
+        "pixel_hash": "4cfb85da3f240665",
+        "depth_hash": "64b7c1b2f7eb3629",
+        "water_hash": "97d30483e5dd6325",
+        "actor_pixels": 1816795,
+        "wall_pixels": 733
+      }
+    ]
+  },
+  "software": [
+    {
+      "level": 0,
+      "mode": 0,
+      "width": 960,
+      "height": 640,
+      "ms": 4.4937,
+      "pixels": "af3882ba7766a6a8",
+      "depth": "597789cef6158238",
+      "reflection_passes": 0
+    },
+    {
+      "level": 0,
+      "mode": 1,
+      "width": 960,
+      "height": 640,
+      "ms": 3.2258,
+      "pixels": "9919674501ff2adf",
+      "depth": "7061c31b7a5044da",
+      "reflection_passes": 0
+    },
+    {
+      "level": 0,
+      "mode": 2,
+      "width": 960,
+      "height": 640,
+      "ms": 18.4462,
+      "pixels": "1275a2f9b38a5bb1",
+      "depth": "597789cef6158238",
+      "reflection_passes": 1
+    },
+    {
+      "level": 0,
+      "mode": 3,
+      "width": 960,
+      "height": 640,
+      "ms": 21.6247,
+      "pixels": "d1af68bec4348a9d",
+      "depth": "7061c31b7a5044da",
+      "reflection_passes": 1
+    },
+    {
+      "level": 0,
+      "mode": 4,
+      "width": 1920,
+      "height": 1080,
+      "ms": 60.2996,
+      "pixels": "66f126c6407c4f2e",
+      "depth": "cbc42b22291a7db1",
+      "reflection_passes": 1
+    },
+    {
+      "level": 0,
+      "mode": 5,
+      "width": 1920,
+      "height": 1080,
+      "ms": 67.1863,
+      "pixels": "fd7fdc7881e4779a",
+      "depth": "9f21e315d16ed59b",
+      "reflection_passes": 1
+    },
+    {
+      "level": 6,
+      "mode": 0,
+      "width": 960,
+      "height": 640,
+      "ms": 4.4593,
+      "pixels": "943cc53994ddce2c",
+      "depth": "55f0263c514d3cfa",
+      "reflection_passes": 0
+    },
+    {
+      "level": 6,
+      "mode": 1,
+      "width": 960,
+      "height": 640,
+      "ms": 3.257,
+      "pixels": "191e8b6f6c28897b",
+      "depth": "b74c32f86769e3b8",
+      "reflection_passes": 0
+    },
+    {
+      "level": 6,
+      "mode": 2,
+      "width": 960,
+      "height": 640,
+      "ms": 16.4548,
+      "pixels": "c8a322645d33214b",
+      "depth": "55f0263c514d3cfa",
+      "reflection_passes": 1
+    },
+    {
+      "level": 6,
+      "mode": 3,
+      "width": 960,
+      "height": 640,
+      "ms": 20.2208,
+      "pixels": "79f643f6e435fef7",
+      "depth": "b74c32f86769e3b8",
+      "reflection_passes": 1
+    },
+    {
+      "level": 6,
+      "mode": 4,
+      "width": 1920,
+      "height": 1080,
+      "ms": 52.356,
+      "pixels": "7ff94e04b411d376",
+      "depth": "fa150b95a78535ad",
+      "reflection_passes": 1
+    },
+    {
+      "level": 6,
+      "mode": 5,
+      "width": 1920,
+      "height": 1080,
+      "ms": 63.5362,
+      "pixels": "ce9335d5ba62a4fd",
+      "depth": "30fd6b94866f5ab2",
+      "reflection_passes": 1
+    }
+  ],
+  "benchmark_limits": [
+    "Vulkan diagnostic: 60 frames/case, effects mask 0, validation disabled, no concurrent audit tests",
+    "Software diagnostic overlapped other validation; supplementary timing only",
+    "Neither measures gameplay, audio, presentation, or full campaign performance"
+  ],
+  "source_sha256": {
+    "tests/audit_net_admission.c": "39498f1753f4f9dac0e1001b442ff363a5c98a498b5c0f74422c655ebdab6cd0",
+    "scripts/audit-pc-modding.py": "d4f421ed4fb98fb2729b2a617c5c3e4fc31f50b796f46952563d685a180187b2",
+    "src/net.c": "3b0fac1012c1082a911a435fb55aa5377ef8678eab423c4d6b153b580cd71a6b",
+    "src/runtime_mod.c": "dbb3131ffb925bc340db9eccf7e35d85f0bd89f94ab1fcbfa8f533a4a80513a9",
+    "src/runtime_mod_flat.inc": "5400daa2631dc3bcaf6ea190724806901c80e26a78174575aff66440b23cc935",
+    "src/graphics_overrides.c": "42b9422e57152f559dee4b5f776e2f7e835292145fc4d6fbb12f3eadcae35e36",
+    "src/pc_scene.c": "67e38a05b8c387e7b861f4431c9c3dce4964d1d0adcefc905a2be75e08873812",
+    "platform/win32/vulkan_renderer.c": "2bfb2551076d51c5d2c06870681ea4ac9f9b1e65b4734872a9fe5850a35c02ab",
+    "platform/win32/vulkan_post.inc": "888ce12e709f4e1f1afa014ae92906830125dfb6c7ac5765b36d16853a048fa7",
+    "tests/bench_vulkan.c": "68816a5b1197b17c0662bbe7ae6e905ab7724f61f19a830c7ca30a6bec00b5fc",
+    "tests/bench_renderer.c": "fc5403fb6f4879a60701470adb14c65615732bf4c99ae43fce89b55a8c317bfc",
+    "src/audio/xm.c": "35042c42ac52383725a64bb0185fc586079f4c04ce987850dcc999cf25373c10",
+    "third_party/libxmp/src/loaders/xm_load.c": "82f59c8667b3e0986a68ff4be55995bb05c8374ab5347550b120f1d443bfb754"
+  },
+  "binary_sha256": {
+    "build/native-windows/Release/ssa_runtime_mod_check.exe": "a08ba77a093711a6863d73a36ddeb33ff84c7330a9c715962a77306d312119f9",
+    "build/native-windows/Release/ssa_native_game.exe": "2addce665507f5100eb2e97f1bd709635bd1b31dffd1c101527a16bf7a2b7f28",
+    "build/native-windows/Release/ssa_net_check.exe": "6d0b93d6c9854066870032b1cfbba2b373922e371ace131ce5506d2019741d46",
+    "build/native-windows/Release/ssa_vulkan_bench.exe": "c5a6f0e3a077a20cbb7312dc5573748888611367071f38deee4bd1fd46f084be",
+    "build/native-windows/Release/ssa_renderer_bench.exe": "2ca2aac095c42b3d0d291bf8a1d4a88401741ef331d5477868a26e1f1f566c6d",
+    "build/technical-audit-2026-10-27/net-admission.exe": "a975efda8d5da2ce4b1be9f01e993386e630eb9573c6d9215d50541050aa50f2"
+  }
+}

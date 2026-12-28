@@ -1,5 +1,26 @@
 # Optional floor and ceiling decals
 
+Vulkan acceleration (2026-10-27): surface fragment sampling mirrors shared
+semantic-ink atlases, hashes, palettes and animation clocks, with content-checked
+mod uploads and a bounded export of the shared edge index. Specialized pipelines
+avoid overhead on ordinary walls/actors. CPU sampling remains the fallback for
+indexed distance dithering or oversized edge indices; software/GBA behavior is
+unchanged. Eligible native RGB reflection compositing now also runs on Vulkan;
+godray/indexed/resampled views retain the CPU path. Main-view readbacks remain
+synchronous. See [reflection composition](vulkan-reflection-composition.md).
+See [audit repairs](pc-port-audit-repairs.md) for parity checks and measurements.
+
+Water distance fade (2026-10-26): Software and Vulkan again use the smooth
+384..768-unit strength fade. GBA/Original retains8x8 ordered coverage at two
+world units per texel, selecting half-alpha reflection or unchanged material.
+The indexed plane adapter and shared Original custom-map renderer enable this
+policy after begin; every begin resets it so renderer switches cannot retain
+GBA dithering. Near reflection colors still use single-nearest-palette mapping;
+animated decals bypass reflection blending. The GBA pattern is stable in world
+space. See water-distance-fade-validation.json for smooth midpoint, GBA density,
+indexed plane integration, policy reset and Software/Vulkan rendering checks.
+
+
 ## Random dry edge tiles (2026-10-21)
 
 Graphics > Surface decals also adds narrow, porous grime along floor/wall and
@@ -107,14 +128,14 @@ palette brightness preserves black transitions and color fades.
 point:24.8 world/camera coordinates,16.16 trigonometry,4-bit screen subpixels,
 and reciprocal-depth interpolation. Canonical endpoint/edge order avoids
 double-blending triangle seams and reversal-dependent rounding. The4352-byte
-blend table is prepared from the base palette at level load, not during fades.
+blend table for each of sky and lava is prepared from the base palette at level load, not during fades.
 Output indices then follow the live palette. No gameplay RNG or physics queries.
 
 `godrays_reference.c` uses the original120x120 indexed world canvas, completed
 wall opening clips and exact opaque sprite raster coverage. A28,800-byte actor
 depth mask stores camera depth in four-unit steps; fixed-screen art uses zero.
 Near-boundary sprite occlusion thus has four-unit precision. Including the
-palette table, the reference workspace is33,672 bytes. It runs after actors and
+palette tables and material descriptor, the32-bit reference workspace is38,036 bytes. It runs after actors and
 before hardware display/HUD composition. This makes the effect available in
 the GBA renderer without rendering a second3D scene or changing original sprites.
 
@@ -160,6 +181,38 @@ All ten Windows focused tests and6,076,743 Vulkan checks pass. ARM7TDMI objects
 remain integer-only (core8416 bytes, reference2380 bytes); native and GBA
 captures were inspected. Dithering adds64 bytes of constant texture data and
 perspective texture coordinates, with no new palette or per-level texture allocation.
+
+## Upward lava godrays (2026-10-26)
+
+The existing Godrays toggle enables warm upward curtains along lava/nonlava
+boundaries and the solid perimeter of lava sectors. Original Rome floor index35
+is lava; index255 black death pits remain excluded. Custom architecture uses its
+explicit surface type2 instead of inferring material from palette colors.
+Adjacent lava sectors produce no internal curtain. Geometry follows the same
+shared world edges and two-unit dither texels as sky rays. Lava shafts extend
+96 units above the higher of the lava floor and neighboring bank, then obey the
+solid ceiling cap. The original Praetorian Fort has256-unit-deep lava pits:
+ending96 units above the lava discarded the whole shaft below the clipped bank.
+The lava gradient starts at full strength at the ledge and fades upward, mirroring
+sky rays starting at a ceiling edge. Pit depth does not reduce its strength.
+A separate indexed warm blend table retains live palette fades.
+
+Solid ceilings cap the shaft with16 units of clearance; virtual sky ceilings
+never cap it. Raised neighboring floors define both the visible bottom and
+gradient origin. A sector with lava below and sky above can emit
+both effects independently. The GBA wall-clip cache includes direction and shaft
+bounds, so a sky clip cannot wrongly erase the lower lava curtain on the same
+line. Reflection-plane clipping preserves the gradient and texel phase.
+
+The Windows focused regression passes866,091 checks, including explicit custom
+materials, black-pit exclusion, reversed boundaries, internal edges, solid/sky
+ceiling limits, both effects together, GBA clipping and reflected output.
+Untouched Praetorian Fort sectors69 and75 additionally require changed visible
+pixels from their walkable banks in GBA, software and Vulkan, without material
+or sector-height overrides. Vulkan passes8,760,585 checks with zero validation errors; the combined sky/lava
+fixture has exact software/Vulkan pixel and depth agreement. ARM7TDMI compilation
+remains integer-only. See `lava-godrays-validation.json` for sanitizer scope;
+these are rendering fixtures, not a campaign playthrough or physical GBA test.
 
 ## Animated water edges (2026-10-21)
 
@@ -479,3 +532,39 @@ at height0. It is dry stone, so this level's material classification overrides
 the blue heuristic. Both renderers omit water reflections, glints and ripples;
 ordinary optional stain decals apply. Other levels keep their existing rules.
 The ROM-backed surface fixture checks the sector record and dry predicate.
+
+
+## Animated lava, reflections and material-colored rays (2026-10-28)
+
+Lava uses stored two-bit bubble and edge sheets under Surface Decals. Four
+32x32 bubble variants swell and burst at5 FPS, with hashed cell positions,
+phase offsets, empty cells and idle periods. Eight64x16 edge variants join at
+common endpoints. Both sample at2 world units per texel. The offline builder
+is `scripts/build-lava-decals.py`; preview PNGs live in `assets/lava-decals/`.
+No crust plates remain. Runtime ink0 is transparent;1 is original-palette white,
+2 is the same lighter-hue selection used by water, and3 is the surface itself.
+There are no dark/orange extra inks or palette modifications.
+
+Water Reflections also enables lava reflections: the existing mirrored scene,
+20% reflection/80% surface blend (reduced2026-10-29),384..768 distance fade, native smooth fade and Original coverage
+dithering are reused. Opaque decal texels exclude reflections, including
+surface-color ink. With decals disabled, the surface remains reflective.
+Sprite shadows are omitted on lava, matching water. Original Rome floor35 and
+explicit custom surface2 identify lava; black255 pits remain excluded. Mixed
+custom dry/lava colors use a spatial material check and CPU surface fallback.
+Existing mod decal replacements and package formats are unchanged; the new lava
+sheets are currently built-in assets, not new replacement targets.
+
+Upward rays interpolate toward their emitting sector's base color instead of a
+fixed orange tint. Indexed palette lookup and world-texel gradient dithering are
+shared across Original, Software, Vulkan and reflected views. A bounded four-entry
+cache covers additional custom lava colors; original35 uses its precomputed table.
+Tint tables use the unfaded palette, preserving live palette-effect behavior.
+Geometry, ledge origin, height and damage are unchanged.
+
+`ssa_native_lava_decals_check` covers stored-sheet admission, cadence and idle
+periods, allowed inks, joining edges, reflection masks and fade, indexed plane
+composition, tint-cache invalidation, and real Praetorian Fort pools69/75.
+Vulkan/CPU surface comparisons isolate lava from pre-existing dry-edge float
+rounding differences. Tests are focused rendering regressions, not a campaign
+playthrough or a claim of original GBA hardware execution.

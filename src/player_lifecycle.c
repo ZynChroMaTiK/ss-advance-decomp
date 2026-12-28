@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/player_lifecycle.h"
 #include <string.h>
 
@@ -20,7 +21,7 @@ static int valid(const SsaPlayerLifecycle *s, const SsaPlayerLifecycleGame *g,
         s->weapon_view && g && ops && ops->event && ops->select_spawn &&
         s->frame->entity == &s->player->entity &&
         s->frame->movement == &s->player->motion.movement &&
-        g->player_count >= 1 && g->player_count <= 4 &&
+        g->player_count >= 1 && g->player_count <= SSA_MAX_PLAYERS &&
         g->local_player < g->player_count &&
         s->player->entity.player_index < g->player_count;
 }
@@ -51,6 +52,7 @@ static int respawn(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
     int16_t health = p->inventory.health;
     int result;
     memset(&p->motion, 0, sizeof(p->motion));
+    e->blast_x=e->blast_y=0;
     p->motion.facing = facing; /* body +3F is not part of the cleared player */
     memset(&p->vertical, 0, sizeof(p->vertical));
     memset(&p->inventory, 0, sizeof(p->inventory));
@@ -71,7 +73,7 @@ static int respawn(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
     e->body.z = p->motion.z;
     p->motion.movement.flags |= 4;
     p->vertical.eye_offset = 96 * INT32_C(65536);
-    e->type = (uint16_t)(0xc9 + index);
+    e->type = (uint16_t)(0xc9 + (index & 3));
     e->player_index = index;
     e->radius = 32 * INT32_C(65536);
     e->body.height = 100 * INT32_C(65536);
@@ -109,7 +111,7 @@ static int respawn(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
 }
 
 static int death(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
-                  const SsaPlayerLifecycleOps *ops)
+                  const SsaPlayerLifecycleOps *ops, int wait)
 {
     SsaPlayerSpawn *p = s->player;
     uint16_t timer;
@@ -119,7 +121,7 @@ static int death(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
             p->entity.body.flags |= 0x20;
             if (event(s, g, ops, SSA_LIFECYCLE_ANIMATION, 0x68, 8, 0, 0) < 0)
                 return -1;
-            if (g->continue_flag == 1 && g->player_count == 1) {
+            if (!wait && g->continue_flag == 1 && g->player_count == 1 && !g->arena_mode) {
                 g->continue_flag = 0;
                 s->death_ticks = 500;
             } else {
@@ -141,8 +143,9 @@ static int death(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
         p->entity.body.flags |= 0x40;
     timer = (uint16_t)(s->death_ticks + g->ticks);
     s->death_ticks = timer;
+    if (wait) { if (timer>301) s->death_ticks=301; return 0; }
     if (timer > 590) {
-        if (g->continue_flag == 0 && g->player_count == 1) {
+        if (g->continue_flag == 0 && g->player_count == 1 && !g->arena_mode) {
             if (event(s, g, ops, SSA_LIFECYCLE_MODE, 10, 0, 0, 0) < 0 ||
                 event(s, g, ops, SSA_LIFECYCLE_NOTICE, 0xb4, 0, 0x40, 0) < 0)
                 return -1;
@@ -151,7 +154,7 @@ static int death(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
         }
     } else if ((uint16_t)(timer - 301) <= 98) {
         s->death_ticks = 0;
-        if (g->player_count > 1) {
+        if (g->player_count > 1 || g->arena_mode) {
             g->message_ticks = 0;
             if (g->exit_flag) g->input_state = 3;
             else return respawn(s, g, ops);
@@ -168,7 +171,7 @@ static int run(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
         s->weapon->flags != s->player->motion.movement.weapon_flags) return -1;
     s->updating = 1;
     sync(s);
-    result = reset ? respawn(s, g, ops) : death(s, g, ops);
+    result = reset==1 ? respawn(s, g, ops) : death(s, g, ops,reset==2);
     sync(s);
     s->updating = 0;
     return result;
@@ -179,3 +182,6 @@ int ssa_player_death_step(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
 int ssa_player_respawn(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
                          const SsaPlayerLifecycleOps *ops)
 { return run(s, g, ops, 1); }
+int ssa_player_death_wait(SsaPlayerLifecycle *s, SsaPlayerLifecycleGame *g,
+                         const SsaPlayerLifecycleOps *ops)
+{ return run(s, g, ops, 2); }

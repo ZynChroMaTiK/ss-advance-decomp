@@ -1,0 +1,81 @@
+{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "matching_engine":  "decomp.wtf compile_and_diff",
+    "new_exact":  [
+                      {
+                          "function":  "sub_080033D8",
+                          "score":  0,
+                          "bytes":  36
+                      },
+                      {
+                          "function":  "sub_080033FC",
+                          "score":  0,
+                          "bytes":  32
+                      }
+                  ],
+    "export":  {
+                   "path":  "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/decomp/serious-sam-3/source",
+                   "identical":  true,
+                   "matched":  86,
+                   "functions":  526,
+                   "fallback":  [
+
+                                ],
+                   "log":  "disassembling your copy (luvdis)\nidentical: build/game.gba matches baserom.gba byte for byte (86 of 526 functions in C)\n"
+               },
+    "original_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "rebuilt_rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "catalogue":  {
+                      "matched_bytes":  3254,
+                      "functions":  526,
+                      "bytes":  87648,
+                      "matched":  86,
+                      "complete_code_coverage":  false,
+                      "percent_bytes":  3.7125775830595109
+                  },
+    "validation":  {
+                       "scope":  "Recovered GBA C, not native Windows heap integration",
+                       "rom_sha1":  "4ff48d8c18b70a5184758f1917343ae85a70858e",
+                       "rom_comparisons":  {
+                                               "080033D8":  4096,
+                                               "080033FC":  6400,
+                                               "080033A4":  4096,
+                                               "0800341C":  6400
+                                           },
+                       "nested_high_checkpoint_sequences":  512,
+                       "ubsan":  true,
+                       "total_rom_comparisons":  20992,
+                       "source_sha256":  {
+                                             "recovered/memory_arena_allocate_low.c":  "1185b1c7ecc8ae843c027812a57f409299f3194b323e401a09cd49906eb0b41e",
+                                             "recovered/memory_arena_checkpoint_high.c":  "678605bb5f1c66c7b38918ece14cefeeb8d2dcdacedab4a2c96360ae079663bc",
+                                             "recovered/memory_arena_restore_low.c":  "033f5bacc50605d8811a17e6c00f7c4980bb34daee55924ebe10eea821b791b7",
+                                             "recovered/memory_arena_restore_high.c":  "1d35f0b60041af42f17869b2455fb9417c2779e73d8cf7c28c5ad2d399e49a9b",
+                                             "tests/test_recovered_memory_arena_rom.py":  "28d0bcba024d3dc5f7abd06038a38c7531a39e14e1f9c24f175675c7d7252cec"
+                                         }
+                   },
+    "nonmatching":  [
+                        {
+                            "function":  "sub_080033A4",
+                            "included_in_export":  false,
+                            "percent":  98.2,
+                            "claim_released":  true,
+                            "best_score":  45
+                        },
+                        {
+                            "function":  "sub_0800341C",
+                            "included_in_export":  false,
+                            "percent":  97.5,
+                            "claim_released":  true,
+                            "best_score":  50
+                        },
+                        {
+                            "function":  "sub_08013438",
+                            "included_in_export":  false,
+                            "percent":  98.2,
+                            "claim_released":  true,
+                            "best_score":  40
+                        }
+                    ],
+    "limits":  "Recovery-only; native gameplay and protocol0x5353410F unchanged. No campaign playthrough, Windows executable rebuild, release, commit or push. Incomplete catalogue is not whole-game port coverage."
+}

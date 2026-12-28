@@ -5,7 +5,7 @@
 typedef struct ReferenceJob {
     SsaGodrayReference *effect;
     const SsaActorScene *scene;
-    uint16_t walls[SSA_VISIBILITY_WALL_LIMIT];unsigned count,line;
+    uint16_t walls[SSA_VISIBILITY_WALL_LIMIT];unsigned count,line,upward;int shaft_bottom,shaft_top;
     int16_t top[120],bottom[120];uint8_t valid[120];
     int error;
 } ReferenceJob;
@@ -17,11 +17,16 @@ static int clipbyte(const uint8_t *p,size_t size,int origin,unsigned x,int *valu
 static void reference_span(void *context,const SsaGodraySpan *span){
     ReferenceJob *j=context;const SsaActorQueue *q=&j->scene->queue;unsigned n;
     int64_t iq=span->q,iv=span->vq,iu=span->uq;uint8_t *fb=j->scene->geometry->framebuffer+SSA_SCENE_FRAME_PREFIX;
-    if(j->line!=span->line){j->line=span->line;memset(j->valid,0,sizeof j->valid);}
+    const uint8_t (*blend)[256]=span->upward?ssa_godray_lava_table(&j->effect->palette,span->tint):j->effect->palette.blend;
+    if(j->line!=span->line || j->upward!=span->upward ||
+       j->shaft_bottom!=span->bottom || j->shaft_top!=span->top){
+        j->line=span->line;j->upward=span->upward;
+        j->shaft_bottom=span->bottom;j->shaft_top=span->top;memset(j->valid,0,sizeof j->valid);}
     for(n=0;n<span->count;++n,iq+=span->dq,iv+=span->dvq,iu+=span->duq){unsigned x=span->x+n,k;uint32_t depth;size_t at=span->y*120+x;
         unsigned shade;
         (void)ssa_godray_sample(iq/65536,iv/65536,&depth);
         shade=ssa_godray_dither(iq/65536,iv/65536,iu/65536,span->bottom,span->top);
+        if(span->upward)shade=SSA_GODRAY_STEPS-shade;
         int top=-1,bottom=120;int64_t scale;
         if(!shade || !depth || depth==UINT32_MAX)continue;
         if(j->effect->actor_depth[at]!=(uint16_t)65535 && depth/1024>=j->effect->actor_depth[at])continue;
@@ -45,7 +50,7 @@ static void reference_span(void *context,const SsaGodraySpan *span){
             }
             j->top[x]=(int16_t)top;j->bottom[x]=(int16_t)bottom;j->valid[x]=1;
         }
-        if((int)span->y>=j->top[x] && (int)span->y<j->bottom[x])fb[at]=j->effect->palette.blend[shade][fb[at]];
+        if((int)span->y>=j->top[x] && (int)span->y<j->bottom[x])fb[at]=blend[shade][fb[at]];
     }
 }
 int ssa_godrays_reference(SsaGodrayReference *e,const SsaActorScene *s,const SsaRenderCamera *c,const uint16_t colors[256]){
@@ -63,8 +68,9 @@ int ssa_godrays_reference(SsaGodrayReference *e,const SsaActorScene *s,const Ssa
         if(a->depth<=0 || a->projection>=s->queue.projection_count || a->clip_offset>=SSA_ACTOR_CLIP_WORDS)return -1;
         {uint32_t d=(uint32_t)(INT64_C(0x55b05a)/a->depth/4);depth=(uint16_t)(d>65534?65534:d);}
         if(s->queue.fixed_screen_mask&(UINT32_C(1)<<ai))depth=0;
-        if(ssa_actor_raster_depth(s->assets,&s->queue.projections[a->projection],s->queue.clip_words+a->clip_offset,
-            SSA_ACTOR_CLIP_WORDS-a->clip_offset,e->actor_depth,14400,depth)<0)return -1;}
+        if(ssa_actor_raster_depth_fade(s->assets,&s->queue.projections[a->projection],s->queue.clip_words+a->clip_offset,
+            SSA_ACTOR_CLIP_WORDS-a->clip_offset,e->actor_depth,14400,depth,s->queue.fades[a->projection])<0)return -1;}
+    camera.materials=&e->materials;
     camera.x=c->x/256;camera.y=c->y/256;camera.z=c->z/256;camera.sine=-c->sine;camera.cosine=c->cosine;
     camera.pitch_cosine=65536;camera.focal_x=0x55b05a/256;camera.focal_y=camera.focal_x*3/2;camera.width=camera.height=120;
     result=ssa_godrays_draw(s->geometry->visibility.map,&camera,&ops);

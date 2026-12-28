@@ -1,0 +1,13 @@
+{
+  "result": "pass",
+  "catalog_count": 3636,
+  "native": "PASS original graphics: 829589 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+  "all_targets_native": "PASS original graphics: 863892 checks, both families, aliases, sprites, skies, menus, NETRICSA, story and native rendering",
+  "frontend": "PASS graphics frontend: 657 checks, startup application, toggling/restoration, original level and three renderers",
+  "malformed_packages": 10,
+  "invalid_sources_rejected": 7,
+  "cache_changes": true,
+  "stale_cache_rejected": true,
+  "normal_profile_unchanged": true,
+  "rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+}

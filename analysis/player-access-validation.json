@@ -1,0 +1,652 @@
+{
+  "result": "pass",
+  "date": "2026-12-25",
+  "scope": "Shared native player storage access; behavior-preserving internal refactor",
+  "production_changes": [
+    "src/arena_checksum.c",
+    "src/coop_cd.c",
+    "src/coop_digest.c",
+    "src/coop_lifecycle.c",
+    "src/coop_motion.c",
+    "src/coop_pickups.c",
+    "src/coop_player_sounds.inc",
+    "src/coop_projectiles.c",
+    "src/coop_respawn.inc",
+    "src/coop_session.c",
+    "src/coop_weapons.c",
+    "src/native_alternates.inc",
+    "src/native_audio.inc",
+    "src/native_game.c",
+    "src/coop_preview.c",
+    "src/native_player_access.h"
+  ],
+  "public_api_or_layout_changes": false,
+  "test_source_changes": false,
+  "checks": {
+    "build-main-game": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 72.27137184143066
+    },
+    "build-main-checks": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_digest_values_check",
+        "ssa_coop_motion_check",
+        "ssa_coop_lifecycle_check",
+        "ssa_coop_weapons_check",
+        "ssa_coop_selection_check",
+        "ssa_coop_rockets_check",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "ssa_native_arena_check",
+        "ssa_native_weapon_switch_check",
+        "ssa_native_alternate_weapons_check",
+        "ssa_coop_cd_check",
+        "ssa_coop_checked_check",
+        "--parallel",
+        "3",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 252.4546480178833
+    },
+    "digest-before": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\before\\build\\native-windows\\Release\\ssa_coop_digest_values_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 1.2242393493652344
+    },
+    "digest-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_digest_values_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 2.747462511062622
+    },
+    "native_arena-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_arena_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 14.662438154220581
+    },
+    "native_weapon_switch-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_weapon_switch_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 4.154244422912598
+    },
+    "native_alternate_weapons-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_alternate_weapons_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 11.394839525222778
+    },
+    "fresh-fixtures": {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fresh-fixtures.py"
+      ],
+      "exit_code": 0,
+      "seconds": 444.1879279613495
+    },
+    "coop-motion-current-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_motion_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\motion\\movement-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\motion\\movement-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\motion\\movement-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 8.009730577468872
+    },
+    "coop-weapons-current-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_weapons_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\weapons\\weapons-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\weapons\\weapons-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\weapons\\weapons-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 11.94755482673645
+    },
+    "coop-selection-current-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_selection_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\selection\\selection-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\selection\\selection-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\selection\\selection-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 15.177831172943115
+    },
+    "coop-rockets-current-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_rockets_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\rockets\\rockets-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\rockets\\rockets-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\rockets\\rockets-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 21.880022287368774
+    },
+    "coop-cd-current-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_cd_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 15.54700779914856
+    },
+    "coop-lifecycle-current-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_lifecycle_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-16.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-16.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 15.845706701278687
+    },
+    "scheduler-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_checked_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "schedule"
+      ],
+      "exit_code": 0,
+      "seconds": 1.213550090789795
+    },
+    "frontend-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "61556",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\frontend-main\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 193.6595859527588
+    },
+    "arena-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 21.66923689842224
+    },
+    "portable-02": {
+      "command": [
+        "wsl",
+        "--exec",
+        "sh",
+        "build/player-access-2026-12-25/portable-02.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 40.183844327926636
+    },
+    "configure-no-vulkan": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF",
+        "-DSSA_BUILD_PLAYABILITY_CHECK=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 21.32703971862793
+    },
+    "build-no-vulkan-game": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 42.998626947402954
+    },
+    "build-no-vulkan-checks": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "ssa_coop_digest_values_check",
+        "--parallel",
+        "3",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 17.497588872909546
+    },
+    "digest-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan\\Release\\ssa_coop_digest_values_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6750760078430176
+    },
+    "frontend-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "65061",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\frontend-no-vulkan\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 141.26706099510193
+    },
+    "arena-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 16.792761087417603
+    },
+    "build-main-game-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 8.95349383354187
+    },
+    "build-main-checks-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_motion_check",
+        "ssa_coop_weapons_check",
+        "ssa_coop_selection_check",
+        "ssa_coop_rockets_check",
+        "ssa_coop_cd_check",
+        "ssa_coop_lifecycle_check",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "3",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 21.17376136779785
+    },
+    "coop-motion-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_motion_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\motion\\movement-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\motion\\movement-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\motion\\movement-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 2.9731476306915283
+    },
+    "coop-weapons-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_weapons_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\weapons\\weapons-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\weapons\\weapons-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\weapons\\weapons-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 4.249008417129517
+    },
+    "coop-selection-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_selection_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\selection\\selection-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\selection\\selection-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\selection\\selection-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 5.415192127227783
+    },
+    "coop-rockets-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_rockets_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\rockets\\rockets-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\rockets\\rockets-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\rockets\\rockets-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 5.804134130477905
+    },
+    "coop-cd-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_cd_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 3.919926166534424
+    },
+    "coop-lifecycle-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_lifecycle_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-16.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-16.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-16.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 3.0316002368927
+    },
+    "frontend-main-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "65259",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\frontend-main-final\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 143.3719835281372
+    },
+    "build-no-vulkan-game-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 7.69492506980896
+    },
+    "build-no-vulkan-checks-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "3",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 3.636796236038208
+    },
+    "frontend-no-vulkan-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "50762",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\frontend-no-vulkan-final\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 139.67146134376526
+    }
+  },
+  "summaries": {
+    "digest-before": [
+      "PASS digest values: 48 relocated observer comparisons, 1904 mutations, 208 atomic guards"
+    ],
+    "digest-main": [
+      "PASS digest values: 48 relocated observer comparisons, 1904 mutations, 208 atomic guards"
+    ],
+    "native_arena-main": [
+      "PASS all four arenas: 1/4/16 players, separate views, clear starts, death counts/respawn, Colt PvP kills and frag-limit finish"
+    ],
+    "native_weapon_switch-main": [
+      "{\"result\":\"pass\",\"checks\":3295,\"switch_cases\":20,\"waiting_frames\":506,\"weapons\":10,\"views\":2}"
+    ],
+    "native_alternate_weapons-main": [
+      "{\"result\":\"pass\",\"checks\":2328067,\"frames\":8266,\"pickups\":182,\"alternating_shots\":12,\"left_hand_transitions\":6,\"loadout_cases\":72,\"reloads\":9,\"reload_sounds\":17,\"reequips\":4,\"paired_clicks\":9,\"shotgun_cases\":8,\"pellets_checked\":84,\"shotgun_timing_cases\":3,\"shotgun_interval_ms\":1750,\"colt_shot_ms\":450,\"colt_reload_ms\":1070,\"dual_reload_ms\":1400}"
+    ],
+    "fresh-fixtures": [],
+    "coop-motion-current-main": [
+      "PASS co-op traversal: 44 observer/map views, 26400 agreed steps, 2/4/16 players, BSP/convex/wide, wall/scenery collision, peer push, jumping, pause/batch rejection, Original/Software/Vulkan and campaign isolation"
+    ],
+    "coop-weapons-current-main": [
+      "PASS co-op weapon pickups: 44 observer/map views, 32560 single-player baseline steps, nine original weapons, duplicate ammo, bounded ten-item burst/LIFO queue, original acquire/equip timing, three fatal/retry/restock cases, stale-fire/pause rejection, no attacks and Original/Software/Vulkan"
+    ],
+    "coop-selection-current-main": [
+      "PASS co-op weapon selection: 44 observer/map views, 33440 single-player baseline steps, direct IDs, repeated/reversed switches, 22 selection/pickup priority cases, unavailable/disabled/view gates, untouched teammates, atomic pause/rejection, three simultaneous team/fatal/retry cases, no attacks and Original/Software/Vulkan"
+    ],
+    "coop-rockets-current-main": [
+      "PASS co-op rockets: 44 observer/map cases, 31680 single-player baseline steps, 660 shots, 440 guards, 44 authored-slot reuse cases, 44 teammate cases, 44 self hits, 22 fatal retries, 3 full pools, 3 swap removals; original65 flight/impact, shared kills/Ankh, Original/Software/Vulkan"
+    ],
+    "coop-cd-current-main": [
+      "PASS co-op original CD: 44 observer/map views, 30800 single-player baseline steps, 44 explosions, 44 corpse releases, 3 real blast fatal/retry cases, pause/rejection and Original/Software/Vulkan"
+    ],
+    "coop-lifecycle-current-main": [
+      "PASS co-op lifecycle: 44 views, 28688 survivor steps, 44 respawns, 528 guards, 44 wipes/retries, 22 advances, 6 combat deaths"
+    ],
+    "scheduler-main": [
+      "PASS focused co-op scheduler: 24 samples, 24 commits, 308 waits"
+    ],
+    "frontend-main": [
+      "Co-op renderer checks: 84; resident checks: 140; borrowed-world checks: 686",
+      "PASS host co-op settings: all-off/all-on host policy, guest adoption, pitch packets, local GBA autoaim and third-person gate",
+      "PASS co-op controls: wheel fractions, queued events, number order, single/dual Colt, Q, focus/overlay clearing and pause during reveal",
+      "PASS solo co-op: capacity 1, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 1, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS original co-op: start 0, 2-of-2, FF 0, native renderers, 12 checked exits and completion",
+      "PASS original co-op: start 6, 2-of-4, FF 1, native renderers, 6 checked exits and completion",
+      "PASS original co-op: start 11, 2-of-2, FF 1, native renderers, 1 checked exits and completion",
+      "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+    ],
+    "arena-main": [
+      "PASS deathmatch local audio: 96000 frames during withheld peer commands",
+      "Resident arena checks: 96",
+      "PASS hidden Windows multiplayer menus: host/join/cancel, solo/two-player start, identity/colors, 300 synchronized ticks including live local pause, resize/resume/quit/disconnect"
+    ],
+    "portable-02": [
+      "PASS digest values: 48 relocated observer comparisons, 1904 mutations, 208 atomic guards"
+    ],
+    "digest-no-vulkan": [
+      "PASS digest values: 48 relocated observer comparisons, 1904 mutations, 208 atomic guards"
+    ],
+    "frontend-no-vulkan": [
+      "Co-op renderer checks: 56; resident checks: 0; borrowed-world checks: 266",
+      "PASS host co-op settings: all-off/all-on host policy, guest adoption, pitch packets, local GBA autoaim and third-person gate",
+      "PASS co-op controls: wheel fractions, queued events, number order, single/dual Colt, Q, focus/overlay clearing and pause during reveal",
+      "PASS solo co-op: capacity 1, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 1, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS original co-op: start 0, 2-of-2, FF 0, native renderers, 12 checked exits and completion",
+      "PASS original co-op: start 6, 2-of-4, FF 1, native renderers, 6 checked exits and completion",
+      "PASS original co-op: start 11, 2-of-2, FF 1, native renderers, 1 checked exits and completion",
+      "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+    ],
+    "arena-no-vulkan": [
+      "PASS deathmatch local audio: 96000 frames during withheld peer commands",
+      "Resident arena checks: 0",
+      "PASS hidden Windows multiplayer menus: host/join/cancel, solo/two-player start, identity/colors, 300 synchronized ticks including live local pause, resize/resume/quit/disconnect"
+    ],
+    "coop-motion-final": [
+      "PASS co-op traversal: 44 observer/map views, 26400 agreed steps, 2/4/16 players, BSP/convex/wide, wall/scenery collision, peer push, jumping, pause/batch rejection, Original/Software/Vulkan and campaign isolation"
+    ],
+    "coop-weapons-final": [
+      "PASS co-op weapon pickups: 44 observer/map views, 32560 single-player baseline steps, nine original weapons, duplicate ammo, bounded ten-item burst/LIFO queue, original acquire/equip timing, three fatal/retry/restock cases, stale-fire/pause rejection, no attacks and Original/Software/Vulkan"
+    ],
+    "coop-selection-final": [
+      "PASS co-op weapon selection: 44 observer/map views, 33440 single-player baseline steps, direct IDs, repeated/reversed switches, 22 selection/pickup priority cases, unavailable/disabled/view gates, untouched teammates, atomic pause/rejection, three simultaneous team/fatal/retry cases, no attacks and Original/Software/Vulkan"
+    ],
+    "coop-rockets-final": [
+      "PASS co-op rockets: 44 observer/map cases, 31680 single-player baseline steps, 660 shots, 440 guards, 44 authored-slot reuse cases, 44 teammate cases, 44 self hits, 22 fatal retries, 3 full pools, 3 swap removals; original65 flight/impact, shared kills/Ankh, Original/Software/Vulkan"
+    ],
+    "coop-cd-final": [
+      "PASS co-op original CD: 44 observer/map views, 30800 single-player baseline steps, 44 explosions, 44 corpse releases, 3 real blast fatal/retry cases, pause/rejection and Original/Software/Vulkan"
+    ],
+    "coop-lifecycle-final": [
+      "PASS co-op lifecycle: 44 views, 28688 survivor steps, 44 respawns, 528 guards, 44 wipes/retries, 22 advances, 6 combat deaths"
+    ],
+    "frontend-main-final": [
+      "Co-op renderer checks: 84; resident checks: 140; borrowed-world checks: 686",
+      "PASS host co-op settings: all-off/all-on host policy, guest adoption, pitch packets, local GBA autoaim and third-person gate",
+      "PASS co-op controls: wheel fractions, queued events, number order, single/dual Colt, Q, focus/overlay clearing and pause during reveal",
+      "PASS solo co-op: capacity 1, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 1, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS original co-op: start 0, 2-of-2, FF 0, native renderers, 12 checked exits and completion",
+      "PASS original co-op: start 6, 2-of-4, FF 1, native renderers, 6 checked exits and completion",
+      "PASS original co-op: start 11, 2-of-2, FF 1, native renderers, 1 checked exits and completion",
+      "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+    ],
+    "frontend-no-vulkan-final": [
+      "Co-op renderer checks: 56; resident checks: 0; borrowed-world checks: 266",
+      "PASS host co-op settings: all-off/all-on host policy, guest adoption, pitch packets, local GBA autoaim and third-person gate",
+      "PASS co-op controls: wheel fractions, queued events, number order, single/dual Colt, Q, focus/overlay clearing and pause during reveal",
+      "PASS solo co-op: capacity 1, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 0, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 1, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS solo co-op: capacity 2, FF 1, explicit start, renderers, fatal/veto/retry, two exits, completion",
+      "PASS original co-op: start 0, 2-of-2, FF 0, native renderers, 12 checked exits and completion",
+      "PASS original co-op: start 6, 2-of-4, FF 1, native renderers, 6 checked exits and completion",
+      "PASS original co-op: start 11, 2-of-2, FF 1, native renderers, 1 checked exits and completion",
+      "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+    ]
+  },
+  "final_entry_checks": [
+    "build-main-game-final",
+    "build-main-checks-final",
+    "coop-motion-final",
+    "coop-weapons-final",
+    "coop-selection-final",
+    "coop-rockets-final",
+    "coop-cd-final",
+    "coop-lifecycle-final",
+    "frontend-main-final",
+    "build-no-vulkan-game-final",
+    "build-no-vulkan-checks-final",
+    "frontend-no-vulkan-final"
+  ],
+  "canonical_output_identical": true,
+  "entry_rerun_output_identical": true,
+  "golden": "GOLDEN da9ea658bacdc35a8e4ff20da2ba72d670cf85639456de47da9f7e736778c3cbae6afd23ae223fa9b92a043675c0dc8e54040e2e3b963e23a541d1e659187730ab66bcafef9d758f61ed62fcc82a978dc2c114fe4aaa9739287c3677b4b074ff5033eb8cd64999d5d27ac97d2a118f17dc9f9261986508038501131cc27548ff0df92e2ea7b7c3c1bf593b4a557d4de0f6e26c0979f2e55422a31e289f1781e9",
+  "preservation": {
+    "result": "pass",
+    "historical_checked": 8266,
+    "historical_changed": [],
+    "protected_checked": 524,
+    "protected_changed": []
+  },
+  "retained_failures": {
+    "coop-motion-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_motion_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-motion\\movement-2.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-motion\\movement-4.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-motion\\movement-16.zip"
+      ],
+      "exit_code": 1,
+      "seconds": 4.820335149765015
+    },
+    "portable": {
+      "command": [
+        "wsl",
+        "--exec",
+        "sh",
+        "build/player-access-2026-12-25/portable.sh"
+      ],
+      "exit_code": 1,
+      "seconds": 69.11521244049072
+    }
+  },
+  "failure_note": "Old movement fixture rejected during unchanged package loading, before native gameplay. Fresh fixtures use the current compiler and original generators; all native assertions are retained. First portable link omitted the existing original-campaign validator dependency; final recipe links the real motion and level-script objects.",
+  "limitations": [
+    "No physical display/input/LAN or audio-listening acceptance",
+    "Existing canonical-state component sanitizer coverage, not full-engine sanitization",
+    "Focused native checks, not a new complete CTest or input-only campaign gate",
+    "No new frame-rate claim"
+  ]
+}

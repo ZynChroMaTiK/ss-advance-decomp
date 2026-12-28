@@ -1,4 +1,5 @@
 #include "ssa/slide.h"
+#include "ssa/ray_traversal.h"
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
@@ -72,6 +73,7 @@ void ssa_slide_free(SsaSlide *s) {
 static int wall_side(const SsaMapAssets *m,const uint8_t *l,int32_t x,int32_t y) {
     const uint8_t *v;
     if (u16(l+2)>=m->vertex_count || !(v=record(m,m->vertices,u16(l+2),4))) return -1;
+    if(m->wide_coordinates)return ((int64_t)y-(int64_t)s16(v+2)*65536)*s16(l+4)>=((int64_t)x-(int64_t)s16(v)*65536)*s16(l+6);
     return ssa_line_side(x,y,s16(v),s16(v+2),s16(l+4),s16(l+6));
 }
 static int collect(SsaSlide *s,const SsaTraceVector *t,uint16_t index) {
@@ -85,6 +87,10 @@ static int collect(SsaSlide *s,const SsaTraceVector *t,uint16_t index) {
     s->visited[index]=1;
     if (u16(l)>=m->vertex_count || u16(l+2)>=m->vertex_count ||
         !(v1=record(m,m->vertices,u16(l),4)) || !(v2=record(m,m->vertices,u16(l+2),4))) return -1;
+    if(m->wide_coordinates){SsaRayTraversal ray={0};ray.ray=*t;ray.wide_dx=t->dx;ray.wide_dy=t->dy;
+        f=ssa_ray_wide_fraction(&ray,(int64_t)s16(v1)*65536,(int64_t)s16(v1+2)*65536,
+            (int64_t)(s16(v2)-s16(v1))*65536,(int64_t)(s16(v2+2)-s16(v1+2))*65536);goto append;
+    }
     if (t->dx>0x100000 || t->dy>0x100000 || t->dx<-0x100000 || t->dy<-0x100000) {
         a=ssa_trace_side((int32_t)s16(v1)*65536,(int32_t)s16(v1+2)*65536,t);
         b=ssa_trace_side((int32_t)s16(v2)*65536,(int32_t)s16(v2+2)*65536,t);
@@ -96,6 +102,7 @@ static int collect(SsaSlide *s,const SsaTraceVector *t,uint16_t index) {
     wall.x=(int32_t)s16(v1)*65536; wall.y=(int32_t)s16(v1+2)*65536;
     wall.dx=(int32_t)s16(l+4)*65536; wall.dy=(int32_t)s16(l+6)*65536;
     f=ssa_trace_intercept(t,&wall);
+append:
     if ((uint32_t)f<=65536) {
         if (s->count>=s->capacity) return -1;
         s->intercepts[s->count].fraction=f; s->intercepts[s->count++].line=index;
@@ -105,6 +112,10 @@ static int collect(SsaSlide *s,const SsaTraceVector *t,uint16_t index) {
 static int cell(SsaSlide *s,const SsaTraceVector *t,const uint8_t *blocks,size_t words,int width,int height,int x,int y) {
     size_t cursor;
     if (x<0 || y<0 || x>=width || y>=height) return 1;
+    if(s->map->block_offsets){size_t cell=(size_t)y*(unsigned)width+(unsigned)x;uint32_t k;
+        for(k=s->map->block_offsets[cell];k<s->map->block_offsets[cell+1];++k)
+            if(collect(s,t,s->map->block_lines[k])!=1)return -1;
+        return 1;}
     cursor=(size_t)u16(blocks+2*(4+(size_t)y*(unsigned)width+(unsigned)x))+1;
     for (;;) {
         uint16_t line;
@@ -129,6 +140,11 @@ int ssa_slide_trace(SsaSlide *s,int32_t x,int32_t y,int32_t ex,int32_t ey) {
     if (width<=0 || height<=0 || (size_t)width*(unsigned)height>words-4) return -1;
     s->count=0; memset(s->visited,0,m->line_count);
     ox=(int32_t)s16(blocks)*65536; oy=(int32_t)s16(blocks+2)*65536;
+    if(m->wide_coordinates){
+        t.x=x;t.y=y;t.dx=sub(ex,x);t.dy=sub(ey,y);
+        for(i=0;i<m->line_count;++i)if(collect(s,&t,(uint16_t)i)!=1)return -1;
+        return 1;
+    }
     if (!((uint32_t)sub(x,ox)&0x7fffff)) x=add(x,65536);
     if (!((uint32_t)sub(y,oy)&0x7fffff)) y=add(y,65536);
     t.x=x; t.y=y; t.dx=sub(ex,x); t.dy=sub(ey,y);

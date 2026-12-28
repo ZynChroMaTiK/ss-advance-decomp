@@ -1,0 +1,11 @@
+{
+  "result": "pass",
+  "native": "PASS copied player sound capture:256 slots, overflow, invalid player/song/operation/count, disabled/null",
+  "source_sha256": {
+    "src/coop_player_sounds.c": "ffdcebaae7d7a83a2a5af7d385a1abf703a08429075eeca09dc09298c2e9702e",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "tests/test_coop_sound_capture.c": "e42e0fd7497178d6a409b09f7f8dc0cddea8b28cafc85ab1d98fbd3f7a196324",
+    "tests/test_coop_sound_capture.py": "949673c35268ab5ca69122859d5b05f50e6ded67d05a2772514691f7168cad61"
+  }
+}

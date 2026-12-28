@@ -1,0 +1,160 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serious Sam Advance v0.8.0 Beta 2 — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><a href="../#development">← Download &amp; help</a><a href="../#project">Project home</a><a href="beta2-release.md" download>Download text ↓</a></header><main id="reference" class="reference" tabindex="-1"><p class="reference-note">Beta 2 release notes · <a href="../#development">Download &amp; help</a></p><h1 id="serious-sam-advance-v080-beta-2">Serious Sam Advance v0.8.0 Beta 2</h1>
+<p>Beta 2 brings deathmatch and co-op, configurable keyboard/mouse and controller
+bindings, optional Classic gameplay and 22 achievements to the native Windows
+port. It also includes the rendering, audio, weapon and menu fixes made since
+Beta 1.</p>
+<h2 id="download-and-play">Download and play</h2>
+<p><strong>You need your own European Serious Sam Advance ROM. It is not included.</strong></p>
+<ol>
+<li>Extract <code>ss-advance-v0.8.0-beta.2-windows-x64.zip</code> into a writable folder.</li>
+<li>Put your ROM at <code>orig/SSA.gba</code>.</li>
+<li>Run <code>play-native.cmd</code>.</li>
+</ol>
+<p>No compiler, Vulkan SDK or emulator is needed. The Windows x64 package includes
+the SDL2 controller runtime. The supported ROM has SHA-1
+<code>4ff48d8c18b70a5184758f1917343ae85a70858e</code>.</p>
+<p><strong>Updating:</strong> back up your existing game folder first. Keep <code>save.dat</code>,
+<code>settings.dat</code>, <code>scores.dat</code>, <code>controls.dat</code>, <code>multiplayer.dat</code>,
+<code>achievements.dat</code>, <code>save.dat.mods</code> and <code>save.dat.serious</code> if present, along with
+your installed mods and optional music. Older settings are migrated when loaded;
+keep a backup if you want to return to Beta 1. <strong>Clear Data also clears achievements.</strong></p>
+<h2 id="new-since-beta-1">New since Beta 1</h2>
+<h3 id="deathmatch-and-co-op">Deathmatch and co-op</h3>
+<ul>
+<li>Choose <strong>Multiplayer → Host → Deathmatch / Co-op</strong>. Map lists, player limits
+and host-controlled settings are available for both modes.</li>
+<li>Co-op supports all twelve original Egypt and Rome levels, plus enabled custom
+campaigns. The host chooses the map, difficulty, minimum/maximum players
+(1–16), gameplay options and friendly fire. Hosting alone is supported.</li>
+<li>Lobby countdowns, player setup, scoreboards with ping, pause menus, respawn,
+weapon-wheel selection and single/dual Colt switching share behavior across modes.</li>
+<li>Each player keeps their own renderer, visual enhancements, HUD and control
+preferences. GBA, Software and Vulkan all work in multiplayer.</li>
+<li>Music and sound effects run locally; co-op's slowed/choppy audio has been fixed.</li>
+</ul>
+<p>Everyone must use <strong>the same Beta 2 build</strong> and a matching supported ROM. For
+custom campaigns, install and enable matching content on every computer; the
+game does not transfer files. Guests choose <strong>Multiplayer → Join</strong> and enter the
+host's IPv4 address and UDP port. The co-op host explicitly starts the ready lobby.</p>
+<h3 id="controls-and-menus">Controls and menus</h3>
+<ul>
+<li><strong>Options → Controls</strong> adds keyboard, mouse and Xbox/PlayStation controller
+bindings, sensitivity, dead zone, inversion and button-label settings.</li>
+<li>Controls are local to each player. Controller support uses SDL2; PS Vita
+remains a future target and is not included in this Windows release.</li>
+<li>Menus have more consistent spacing, colors and alignment. Percentage inputs
+use bars, toggles use checkboxes, and right-click cycles choices backward.</li>
+<li>Campaign, map, mod and achievement lists scroll. Scrollbars disappear when
+unnecessary, and locked original campaign levels stay hidden.</li>
+</ul>
+<h3 id="classic-gameplay-and-combat">Classic gameplay and combat</h3>
+<ul>
+<li><strong>Extras → Gameplay: Original / Classic</strong> is separate from <strong>Weapons:
+Original / Enhanced</strong> and <strong>HUD: Original / Classic</strong>.</li>
+<li>Classic adds Tourist, Easy, Normal, Hard and Serious difficulties, with Mental
+unlocked by completing the campaign on Serious. Difficulty affects more than
+enemy health, including damage, behavior and player regeneration.</li>
+<li>Explosions and werebull attacks apply horizontal knockback according to size.
+Shotguns push small enemies gently and do not push large enemies. Kamikaze
+chain reactions and boss behavior have been adjusted.</li>
+<li>Classic permits Prion boss infection. Ordinary blood sprays are twice as wide
+and high; chainsaw sprays keep their original size.</li>
+<li>Weapon intervals, shared projectile muzzle placement, sprite-based projectile
+collision bounds and the player cannonball timeout have been corrected.</li>
+<li>Keep corpses retains enemy remains. Multiplayer player corpses disappear on respawn.</li>
+</ul>
+<h3 id="achievements">Achievements</h3>
+<ul>
+<li><strong>22 achievements</strong>, including <strong>eight hidden discoveries</strong>, with individual
+pixel-art icons and progress in Extras. Hidden names and artwork stay concealed
+until unlocked.</li>
+<li>Notifications appear one at a time in menus and gameplay. <strong>Extras →
+Achievement popups</strong> can hide them without stopping progress tracking.</li>
+<li>Eligible kill achievements count your own co-op kills. Campaign, multiplayer,
+weapon and secret challenges each retain their own requirements.</li>
+</ul>
+<h3 id="rendering-mods-and-audio">Rendering, mods and audio</h3>
+<ul>
+<li>Shared singleplayer/multiplayer rendering improvements, Vulkan postprocessing
+changes and HUD caching reduce unnecessary work. Simulation stays at 60 Hz;
+presentation is independent. No particular frame rate is guaranteed.</li>
+<li>Fade transitions no longer impose a separate rendering limit. Pausing ends an
+active transition, and leaving gameplay restores the menus correctly.</li>
+<li>Mod loading shows its current phase and detailed image/graphics/compilation
+progress. Unchanged source content reuses cached preparation.</li>
+<li>Floor and ceiling stains have more varied placement and rounded contours.</li>
+<li>MIDI and SoundFont percussion mapping has been corrected. XM playback is
+supported when suitable local tracks are installed; no soundtrack or SoundFont
+bank is bundled.</li>
+<li>The final level-completion message can be dismissed without waiting for its
+song to end. Classic HUD and NETRICSA details have been refined.</li>
+</ul>
+<h2 id="mods">Mods</h2>
+<p>The package contains the runtime mod compiler and schemas. <strong>Source mods require
+Python 3.10 or newer</strong> on PATH, or an executable selected by <code>SSA_PYTHON</code>. Python
+is not required for the original campaign without source mods. Put supported
+archives or editable projects under <code>mods</code>, then manage them in <strong>Options → Mods</strong>.
+No example campaign, Heritage Graphics pack or standalone mod editor is bundled.</p>
+<h2 id="default-controls">Default controls</h2>
+<p>Rebind these in <strong>Options → Controls</strong>. Host rules still determine whether jump,
+third-person and enhanced weapons are enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WASD / mouse</td>
+<td>Move / look</td>
+</tr>
+<tr>
+<td>Left mouse / E</td>
+<td>Fire / use</td>
+</tr>
+<tr>
+<td>1–0 / mouse wheel / Q</td>
+<td>Select / cycle / previous weapon</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Reload enhanced Colts; request co-op respawn</td>
+</tr>
+<tr>
+<td>Space / H</td>
+<td>Jump / toggle third-person, when enabled</td>
+</tr>
+<tr>
+<td>Tab / N</td>
+<td>NETRICSA; hold for multiplayer scoreboard</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Automap, when enabled</td>
+</tr>
+<tr>
+<td>Esc / P</td>
+<td>Pause menu</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>Fullscreen / windowed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="beta-limitations">Beta limitations</h2>
+<p>This remains a beta with original-game differences and further playtesting needed.
+Multiplayer requires matching builds/content, does not support late joining or
+host migration, and a player leaving ends the session. A multiplayer pause menu
+does not pause everyone else's game. Physical LAN/router and physical controller
+coverage is limited; automated loopback and virtual-controller checks do not
+replace testing on real devices.</p>
+<p>Saves retain progress and preferences, not a mid-level position. High resolutions,
+reflections and optional effects can still be demanding. The release does not
+claim a new manual full-campaign playthrough or a universal 120 FPS result.</p>
+<p><a href="https://zynchromatik.github.io/ss-advance-decomp/">Website</a>
+· <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/issues">Report a bug</a>
+· <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp">Source</a></p>
+</main></body></html>

@@ -1,0 +1,44 @@
+[
+  {
+    "map": 1,
+    "renderer": "software",
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":77,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 180 sectors, 577 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+  },
+  {
+    "map": 1,
+    "renderer": "vulkan",
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":77,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 180 sectors, 577 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+  },
+  {
+    "map": 1,
+    "renderer": "original",
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":77,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 180 sectors, 577 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+  },
+  {
+    "map": 2,
+    "renderer": "software",
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":82,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 361 sectors, 1201 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+  },
+  {
+    "map": 2,
+    "renderer": "vulkan",
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":82,\"score\":0,\"hidden_window\":true,\"render_width\":480,\"render_height\":320,\"world_rays\":0,\"initial_width\":480,\"initial_height\":320,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 361 sectors, 1201 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+  },
+  {
+    "map": 2,
+    "renderer": "original",
+    "exit_code": 0,
+    "stdout": "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":82,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\n",
+    "stderr": "Vulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 361 sectors, 1201 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+  }
+]

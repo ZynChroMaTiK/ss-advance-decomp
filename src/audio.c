@@ -87,6 +87,7 @@ static void spatialize(SsaAudio *a,SsaAudioPlayer *p){
      * Local/UI/music playback remains unpositioned. */
     falloff=p->enemy_range?262144.0:65536.0;
     gain=falloff/(falloff+distance);
+    if(p->pcm_radius)gain=distance>=p->pcm_radius*256u?0:1.0-distance/(p->pcm_radius*256.0);
     p->target_left=gain*(pan>0?1-0.75*pan:1);
     p->target_right=gain*(pan<0?1+0.75*pan:1);
 }
@@ -98,11 +99,29 @@ int ssa_audio_listen(SsaAudio *a,const SsaAudioListener *listener){unsigned i;
     return 1;
 }
 static int signed8(unsigned n){return n<128?(int)n:(int)n-256;}
-static double ratio(const SsaAudio *a,double key){unsigned n;
+/* C3D84: interpolate the ROM's fixed-point pitch table, then take the high
+ * word of frequency*ratio. Keep both truncations; a floating equal-tempered
+ * approximation changes sample playback rates and incorrectly caps at127. */
+static uint32_t pcm_frequency(const SsaAudio *a,uint32_t frequency,unsigned key,unsigned fraction){
+    unsigned encoded;uint32_t first,second,factor;
+    key&=255;fraction&=255;
+    if(key>178){key=178;fraction=255;}
+    encoded=a->rom[0x3e8d94u+key];
+    first=u32(a->rom+0x3e8e48u+(encoded&15)*4)>>(encoded>>4);
+    encoded=a->rom[0x3e8d94u+key+1];
+    second=u32(a->rom+0x3e8e48u+(encoded&15)*4)>>(encoded>>4);
+    factor=first+(uint32_t)(((uint64_t)(second-first)*fraction)>>8);
+    return (uint32_t)(((uint64_t)frequency*factor)>>32);
+}
+static double pcm_step(const SsaAudio *a,SsaAudioVoice *v,double key){unsigned pitch;
     if(key<0)key=0;
-    if(key>127)key=127;
-    n=(unsigned)key;
-    return n==127?a->ratios[n]:a->ratios[n]+(a->ratios[n+1]-a->ratios[n])*(key-n);
+    if(key>=179)key=178+255.0/256;
+    pitch=(unsigned)(key*256);
+    if(v->pcm_pitch!=pitch){
+        v->pcm_pitch=pitch;
+        v->step=pcm_frequency(a,v->frequency,pitch>>8,pitch&255)/(double)a->sample_rate;
+    }
+    return v->step;
 }
 static void echo_voice(SsaAudioVoice *v){
     /* MP2K pseudo-echo holds the oscillator at a low envelope level. It is
@@ -124,13 +143,16 @@ static void stop_track(SsaAudio *a,unsigned player,unsigned track){unsigned i;
     for(i=0;i<SSA_AUDIO_VOICES;++i)if(a->voices[i].active && a->voices[i].player==player && a->voices[i].track==track)release_voice(&a->voices[i]);
 }
 static void stop_player(SsaAudio *a,unsigned player){unsigned i;
+    if(!player){a->original_xm=a->xm_style_current=NULL;a->xm_style_frames=0;}
     if(!player && a->synth.context)a->synth.reset(a->synth.context);
     memset(&a->players[player],0,sizeof(a->players[player]));
     for(i=0;i<SSA_AUDIO_VOICES;++i)if(a->voices[i].player==player)a->voices[i].active=0;
 }
 void ssa_audio_reset(SsaAudio *a){
     if(!a)return;
-    memset(a->players,0,sizeof(a->players));memset(a->voices,0,sizeof(a->voices));a->frame_samples=0;a->psg_clock=0;
+    a->xm=NULL;a->custom_music=a->xm_playing=0;a->xm_gain=1;
+    a->original_xm=a->xm_style_current=NULL;a->xm_style_frames=0;
+    memset(a->players,0,sizeof(a->players));memset(a->voices,0,sizeof(a->voices));a->frame_samples=0;a->psg_clock=0;a->wave_frame_counter=0;
     memset(&a->listener,0,sizeof(a->listener));a->listener_ready=0;
     a->music=(SsaAudioMusicState){0,0,0,0xffdc,0xffff};
     a->music_command=a->music_level=0;a->master_gain=1;a->effects_headroom_gain=a->world_headroom_gain=1;
@@ -152,9 +174,6 @@ int ssa_audio_init(SsaAudio *a,const uint8_t *rom,size_t size,unsigned rate){
         }
     }
     for(i=0;i<14;++i)if(u16(rom+LEVEL_SONGS+i*2)>=SSA_AUDIO_SONGS)return -1;
-    next.ratios[60]=1;
-    for(i=61;i<128;++i)next.ratios[i]=next.ratios[i-1]*1.0594630943592953;
-    for(i=60;i>0;--i)next.ratios[i-1]=next.ratios[i]/1.0594630943592953;
     next.loaded=1;ssa_audio_reset(&next);*a=next;return 1;
 }
 int ssa_audio_set_volume(SsaAudio *a,unsigned music,unsigned sounds){
@@ -201,7 +220,7 @@ static int player_busy(const SsaAudio *a,unsigned player){unsigned i;
     return 0;
 }
 static unsigned effect_player(SsaAudio *a,unsigned song,unsigned priority){
-    unsigned i,best=0,preferred=song_player(a,song);
+    unsigned i,best=0,preferred=song<SSA_AUDIO_SONGS?song_player(a,song):0;
     /* Keep the ROM route as a free-slot hint, never as exclusive ownership. */
     if(preferred && !player_busy(a,preferred))return preferred;
     for(i=1;i<SSA_AUDIO_PLAYERS;++i){
@@ -216,11 +235,11 @@ static unsigned effect_player(SsaAudio *a,unsigned song,unsigned priority){
 }
 /* C47CC and C3AC4: track volume/pan, then note velocity/rhythm pan.
  * Keep the driver's integer truncations and distinct left/right bytes. */
-static void voice_volume(const SsaAudio *a,const SsaAudioVoice *v,double mod,unsigned *left,unsigned *right){
+static void voice_volume(const SsaAudio *a,const SsaAudioVoice *v,unsigned *left,unsigned *right){
     const SsaAudioTrack *t=&a->players[v->player].tracks[v->track];
     unsigned volume=t->volume*64/32,l,r;int pan=((int)t->pan-64)*2;
-    if(t->mod_type==1){double scaled=volume*(1+mod);volume=scaled>65535?65535:scaled<0?0:(unsigned)scaled;}
-    if(t->mod_type==2)pan+=(int)(mod*128);
+    if(t->mod_type==1)volume=volume*(unsigned)(128+t->modulation)/128;
+    if(t->mod_type==2)pan+=t->modulation;
     if(pan< -128)pan=-128;
     if(pan>127)pan=127;
     l=((unsigned)(pan+128)*volume/256)&255;r=((unsigned)(127-pan)*volume/256)&255;
@@ -230,10 +249,22 @@ static void voice_volume(const SsaAudio *a,const SsaAudioVoice *v,double mod,uns
     *right=l>255?255:l;*left=r>255?255:r;
 }
 static unsigned psg_goal(const SsaAudio *a,const SsaAudioVoice *v){unsigned l,r;
-    voice_volume(a,v,0,&l,&r);return (l+r)/16>15?15:(l+r)/16;
+    voice_volume(a,v,&l,&r);return (l+r)/16>15?15:(l+r)/16;
 }
 static int floor_shift(int value,unsigned shift){
     int divisor=1<<shift;return value<0?-((-value+divisor-1)/divisor):value/divisor;
+}
+static void modulation_reset(SsaAudioTrack *t){t->lfo_phase=0;t->modulation=0;}
+/* C3936..C3988 runs after commands/waits, once per sequence tick. Disabled
+ * modulation freezes the delay too. Preserve the signed byte truncation. */
+static void modulation_tick(SsaAudioTrack *t){int phase,triangle;
+    if(!t->lfo_speed || !t->mod_depth)return;
+    if(t->lfo_wait){--t->lfo_wait;return;}
+    phase=(int)(t->lfo_phase+t->lfo_speed);t->lfo_phase=(unsigned)phase&255;
+    /* The descending branch uses the untruncated sum before its signed
+     * byte result is stored (observable with unusually large LFO speeds). */
+    triangle=signed8((unsigned)(phase-64)&255)<0?signed8((unsigned)phase&255):128-phase;
+    t->modulation=signed8((unsigned)floor_shift(triangle*(int)t->mod_depth,6)&255);
 }
 /* C4880 uses the same period register for pulses and the32-sample wave.
  * The wave oscillator completes a cycle at HALF the pulse frequency.
@@ -253,6 +284,29 @@ static unsigned psg_register(const SsaAudio *a,double key,unsigned rounded){
     result=2048+first+floor_shift((second-first)*(int)fraction,8);
     if(rounded)result=(result+1)&0x7fe;
     return (unsigned)result;
+}
+/* C4880's noise branch ignores fractional pitch and clamps to60 NR43
+ * entries. Noise does not use the pulse/wave period table or bit8 rounding. */
+static unsigned noise_register(const SsaAudio *a,double key){
+    unsigned index=key<21?0:key>=80?59:(unsigned)key-21;
+    return a->rom[0x3e8f2cu+index];
+}
+static double noise_sample(const SsaAudio *a,SsaAudioVoice *v,double key){
+    unsigned reg=noise_register(a,key),divisor=reg&7;
+    uint64_t period=(uint64_t)((divisor?divisor*2:1)<<(reg>>4))*a->sample_rate;
+    /* NR43 clocks the polynomial at524288/((r?2*r:1)<<s) Hz. Keep an
+     * integer-valued remainder in position (exact in double at these bounds)
+     * so output rate/buffer size cannot change its pitch. Fast noise can
+     * advance several times per output sample; never clamp it to one shift. */
+    /* A pitch change must not replay time already spent at the old divider
+     * as thousands of retroactive fast-noise transitions. Keep its remainder. */
+    if(v->position>=period)v->position=(double)((uint64_t)v->position%period);
+    v->position+=524288;
+    while(v->position>=period){unsigned bit=(v->lfsr^(v->lfsr>>1))&1;
+        v->position-=period;v->lfsr=(v->lfsr>>1)|(bit<<14);
+        if(v->duty&1)v->lfsr=(v->lfsr&~64u)|(bit<<6);
+    }
+    return (v->lfsr&1)?1:-1;
 }
 /* Apply the hardware DAC operation BEFORE centering. At25%, nibble15
  * becomes3, not3.75. Smooth gain overstates quieter wave instruments. */
@@ -291,9 +345,9 @@ static int start_note(SsaAudio *a,unsigned player,unsigned track,unsigned gate,u
         v.length=u32(a->rom+wave+12);v.loop=u32(a->rom+wave+8);v.wave=wave+16;
         v.looped=(a->rom[wave+3]&0x40)!=0;
         if(!v.length || !span(a,v.wave,v.length) || (v.looped && v.loop>=v.length))return -1;
-        v.step=(double)u32(a->rom+wave+4)/1024/a->sample_rate;
+        v.frequency=u32(a->rom+wave+4);v.pcm_pitch=UINT_MAX;
         if(a->rom[tone]&8)key=60;
-        if(!v.step || v.step>256)return -1;
+        if(!v.frequency || (double)v.frequency/1024/a->sample_rate>256)return -1;
     }else if(v.type==3){v.wave=offset(u32(a->rom+tone+4));if(!span(a,v.wave,16))return -1;}
     else if(v.type!=1 && v.type!=2 && v.type!=4)return -1;
     v.priority=a->players[player].priority+t->priority;if(v.priority>255)v.priority=255;
@@ -303,6 +357,9 @@ static int start_note(SsaAudio *a,unsigned player,unsigned track,unsigned gate,u
     v.key=(unsigned)key;v.velocity=t->velocity;v.gate=gate;v.tied=tied;v.player=player;v.track=track;
     v.echo_volume=t->echo_volume;v.echo_length=t->echo_length;
     v.active=1;v.lfsr=0x7fff;v.envelope=v.type?1:0;v.stage=0;
+    /* C3C4C reloads delay at note start, but resets phase/value only when
+     * that delay is nonzero. Undelayed vibrato carries through new notes. */
+    t->lfo_wait=t->lfo_delay;if(t->lfo_delay)modulation_reset(t);
     if(v.type){
         /* PSG rates count1/64-second steps; unlike PCM, zero attack/decay/
          * release skips that phase. Sustain is a4-bit level. */
@@ -311,9 +368,13 @@ static int start_note(SsaAudio *a,unsigned player,unsigned track,unsigned gate,u
         if(!v.attack){v.envelope_level=v.volume_goal;v.stage=1;v.envelope_wait=v.decay;
             if(!v.decay){v.stage=2;v.envelope_level=(v.volume_goal*v.sustain+15)/16;}}
         v.envelope=v.envelope_level/15.0;
-        if(v.stage==2 && !v.envelope_level)echo_voice(&v);
+        if(v.stage==2 && !v.envelope_level && (v.type!=3 || !v.sustain))echo_voice(&v);
+        /* Wave DAC levels are driven by CgbSound, not a hardware64Hz ADSR.
+         * Note setup consumes the first countdown step; sustain refreshes
+         * every seven driver steps even when the track volume changes. */
+        if(v.type==3 && v.stage<3)v.envelope_wait=v.stage==2?6:v.envelope_wait-1;
     }
-    a->voices[best]=v;t->lfo_phase=0;t->lfo_wait=t->lfo_delay;++a->notes;
+    a->voices[best]=v;++a->notes;
     if(!player){t->synth_on=1;t->synth_gate=gate;t->synth_tied=tied;t->synth_note=v.note;
         if(a->synth.context && a->synth.note(a->synth.context,track,t,&v)!=1)return -1;}
     return 1;
@@ -334,12 +395,12 @@ static int track_tick(SsaAudio *a,unsigned player,unsigned track){
     for(i=0;i<SSA_AUDIO_VOICES;++i){SsaAudioVoice *v=&a->voices[i];
         if(v->active && v->player==player && v->track==track && !v->tied && v->gate && !--v->gate)release_voice(v);
     }
-    if(t->wait && --t->wait)return 1;
+    if(t->wait && --t->wait){modulation_tick(t);return 1;}
     for(work=0;work<2048;++work){unsigned cmd,arg;uint32_t target;
         if(byte(a,t,&cmd)<0)return error(a,player,0x100);
         if(cmd<0x80){if(!t->running)return error(a,player,cmd);--t->pc;cmd=t->running;}
         else if(cmd>=0xbd)t->running=cmd;
-        if(cmd<=0xb0){t->wait=duration[cmd-0x80];if(t->wait)return 1;continue;}
+        if(cmd<=0xb0){t->wait=duration[cmd-0x80];if(t->wait){modulation_tick(t);return 1;}continue;}
         if(cmd>=0xcf){unsigned gate=duration[cmd-0xcf];
             if(span(a,t->pc,1) && a->rom[t->pc]<0x80)t->key=a->rom[t->pc++];
             if(span(a,t->pc,1) && a->rom[t->pc]<0x80)t->velocity=a->rom[t->pc++];
@@ -384,9 +445,9 @@ static int track_tick(SsaAudio *a,unsigned player,unsigned track){
         case 0xbf:t->pan=arg;break;
         case 0xc0:t->bend=(int)arg-64;break;
         case 0xc1:t->bend_range=arg;break;
-        case 0xc2:t->lfo_speed=arg;break;
+        case 0xc2:t->lfo_speed=arg;if(!arg)modulation_reset(t);break;
         case 0xc3:t->lfo_delay=arg;break;
-        case 0xc4:t->mod_depth=arg;break;
+        case 0xc4:t->mod_depth=arg;if(!arg)modulation_reset(t);break;
         case 0xc5:t->mod_type=arg;break;
         case 0xc8:t->tune=(int)arg-64;break;
         case 0xcd:{unsigned extension=arg;if(extension!=8 && extension!=9)return error(a,player,cmd);
@@ -398,12 +459,40 @@ static int track_tick(SsaAudio *a,unsigned player,unsigned track){
     }
     return error(a,player,0x101); /* Malformed zero-time loop, never hang audio. */
 }
+static int play_pcm(SsaAudio *a,unsigned song,const SsaPcm *s,uint64_t source,const SsaAudioPoint *position,unsigned radius,unsigned reuse){
+    unsigned i,count=0,old=0,player;SsaAudioPlayer *p;
+    if(!a || !a->loaded || !s || !s->data || !s->frames || radius>32000 || (position && (s->flags&4)))return -1;
+    for(i=1;i<SSA_AUDIO_PLAYERS;++i)if(a->players[i].pcm==s && a->players[i].active){
+        ++count;if(!old || a->players[i].serial<a->players[old].serial)old=i;}
+    /* Repeated ensure-playing calls must not restart another persistent emitter. */
+    if(!reuse && song==SSA_AUDIO_SONGS && (s->flags&2) && count>=s->voices){++a->effect_drops;return 0;}
+    player=reuse?reuse:count>=s->voices?old:effect_player(a,song,position==NULL);
+    if(!player || (player_busy(a,player) && (a->players[player].local_priority>(unsigned)(position==NULL) ||
+       (a->players[player].local_priority==(unsigned)(position==NULL) && a->players[player].priority>s->priority)))){++a->effect_drops;return 0;}
+    stop_player(a,player);p=&a->players[player];p->pcm=s;p->song=song;p->active=1;p->priority=s->priority;
+    p->pcm_loop=(s->flags&2)!=0;p->source_loop=p->pcm_loop;p->pcm_radius=radius;p->source=source;
+    p->local_priority=position==NULL;p->serial=++a->starts;
+    /* Original UI requests may start while existing gameplay players are paused. */
+    p->paused=song==SSA_AUDIO_SONGS && (a->music.flags&2)!=0;
+    if(position){p->position=*position;p->positioned=1;}spatialize(a,p);p->left=p->target_left;p->right=p->target_right;return 1;
+}
+int ssa_audio_pcm(SsaAudio *a,const SsaPcm *s,uint64_t source,const SsaAudioPoint *position,unsigned radius){
+    unsigned i;if(!a || !a->loaded || !s || !s->data || !source || radius>32000 || (position && (s->flags&4)))return -1;
+    if(s->flags&2)for(i=1;i<SSA_AUDIO_PLAYERS;++i){SsaAudioPlayer *p=&a->players[i];
+        if(p->active && p->pcm==s && p->source==source){if(position)p->position=*position;p->positioned=position!=NULL;p->pcm_radius=radius;spatialize(a,p);return 1;}}
+    return play_pcm(a,SSA_AUDIO_SONGS,s,source,position,radius,0);
+}
+void ssa_audio_set_sound_bank(SsaAudio *a,const SsaSoundBank *b){unsigned i;if(!a)return;
+    for(i=1;i<SSA_AUDIO_PLAYERS;++i)if(a->players[i].pcm)stop_player(a,i);a->original_sounds=b;
+}
 static int play_instance(SsaAudio *a,unsigned song,const SsaAudioPoint *position,unsigned reuse){
     SsaAudioPlayer *p;uint32_t h,bank;unsigned player,i;
     if(!a || !a->loaded || song>=SSA_AUDIO_SONGS)return -1;
+    if(song<SSA_SOUND_TARGETS && a->original_sounds && a->original_sounds->sounds[song].data)
+        return play_pcm(a,song,&a->original_sounds->sounds[song],0,position,0,reuse);
     h=offset(u32(a->rom+SONG_TABLE+song*8));if(!span(a,h,4))return -1;
     if(!a->rom[h])return 0;
-    if(song>=0x6e && !a->music_enabled)return 0;
+    if(song>=0x6e && (!a->music_enabled || a->custom_music))return 0;
     player=reuse?reuse:song>=0x6e?0:effect_player(a,song,position==NULL);
     if(song<0x6e && !player)return 0;
     p=&a->players[player];
@@ -411,6 +500,17 @@ static int play_instance(SsaAudio *a,unsigned song,const SsaAudioPoint *position
     p->local_priority=player && !position;
     p->left=p->right=p->target_left=p->target_right=1;
     ++a->starts;p->serial=player?a->starts:0;
+    if(!player && song>=SSA_MUSIC_FIRST && song<SSA_MUSIC_FIRST+SSA_AUDIO_XM_STYLE_TRACKS){
+        unsigned slot=song-SSA_MUSIC_FIRST;
+        SsaXm *replacement=slot<SSA_MUSIC_COUNT?a->original_tracks[slot]:NULL;
+        if(replacement){p->count=0;a->original_xm=replacement;a->original_xm_gain=a->original_gains[slot];
+            ssa_xm_restart(replacement);return 1;}
+        a->xm_style_current=a->xm_style_tracks[slot];
+        if(a->xm_style_current){
+            ssa_xm_restart(a->xm_style_current);
+            if(a->xm_style_enabled){a->original_xm=a->xm_style_current;a->original_xm_gain=a->xm_style_gains[slot];}
+        }
+    }
     if(position){p->position=*position;p->positioned=1;spatialize(a,p);
         p->left=p->target_left;p->right=p->target_right;}
     bank=offset(u32(a->rom+h+4));
@@ -422,6 +522,33 @@ static int play_instance(SsaAudio *a,unsigned song,const SsaAudioPoint *position
     return 1;
 }
 int ssa_audio_play(SsaAudio *a,unsigned song){return play_instance(a,song,NULL,0);}
+void ssa_audio_set_xm_style_music(SsaAudio *a,SsaXm *const tracks[SSA_AUDIO_XM_STYLE_TRACKS],const unsigned gains[SSA_AUDIO_XM_STYLE_TRACKS]){
+    unsigned i,active,song,paused;if(!a)return;
+    active=a->players[0].active;song=a->players[0].song;paused=a->players[0].paused;
+    if(!a->custom_music)stop_player(a,0);
+    for(i=0;i<SSA_AUDIO_XM_STYLE_TRACKS;++i){
+        a->xm_style_tracks[i]=tracks?tracks[i]:NULL;a->xm_style_gains[i]=gains?gains[i]:65536;
+    }
+    if(!a->custom_music && active){(void)ssa_audio_play(a,song);a->players[0].paused=paused;}
+}
+void ssa_audio_enable_xm_style(SsaAudio *a,unsigned enabled){
+    if(!a || a->xm_style_enabled==(unsigned)!!enabled)return;
+    a->xm_style_enabled=!!enabled;
+    /* The local XM and ROM sequencer share elapsed playback time. Selecting a
+     * style only changes the audible source; mod and custom music stay attached. */
+    if(!a->custom_music && a->xm_style_current){
+        a->original_xm=enabled && !ssa_xm_ended(a->xm_style_current)?a->xm_style_current:NULL;
+        a->original_xm_gain=a->xm_style_gains[a->players[0].song-SSA_MUSIC_FIRST];
+    }
+}
+void ssa_audio_set_original_music(SsaAudio *a,SsaXm *const tracks[SSA_MUSIC_COUNT],const unsigned gains[SSA_MUSIC_COUNT]){
+    unsigned i,active,song,paused;
+    if(!a)return;
+    active=a->players[0].active;paused=a->players[0].paused;song=a->players[0].song;
+    if(!a->custom_music)stop_player(a,0);
+    for(i=0;i<SSA_MUSIC_COUNT;++i){a->original_tracks[i]=tracks?tracks[i]:NULL;a->original_gains[i]=gains?gains[i]:65536;}
+    if(!a->custom_music && active){(void)ssa_audio_play(a,song);a->players[0].paused=paused;}
+}
 int ssa_audio_play_at(SsaAudio *a,unsigned song,const SsaAudioPoint *position){
     if(!position || song>=0x6e)return -1;
     return play_instance(a,song,position,0);
@@ -459,6 +586,7 @@ int ssa_audio_source(SsaAudio *a,SsaAudioSourceCommand command,unsigned song,
         for(i=1;i<SSA_AUDIO_PLAYERS;++i)if(a->players[i].serial==a->starts){
             SsaAudioPlayer *p=&a->players[i];
             p->source=source;p->source_loop=command==SSA_AUDIO_SOURCE_LOOP;
+            if(p->pcm)p->pcm_loop=p->source_loop;
             p->enemy_range=enemy;spatialize(a,p);p->left=p->target_left;p->right=p->target_right;
             p->cue_repeats=command==SSA_AUDIO_SOURCE_CUE_TWICE;return 1;}
         return -1;
@@ -502,6 +630,12 @@ int ssa_audio_music_select(const uint8_t *rom,size_t size,unsigned command,unsig
     }
     *song=selected;return 1;
 }
+void ssa_audio_set_xm(SsaAudio *a,SsaXm *xm,double gain,unsigned custom){
+    if(!a || !a->loaded)return;
+    stop_player(a,0);a->xm=xm;a->xm_gain=gain;a->custom_music=custom;a->xm_playing=xm!=NULL;
+    a->music_command=0;
+    a->music=(SsaAudioMusicState){0,0,0,0xffdc,0xffff};a->master_gain=1;
+}
 int ssa_audio_music(SsaAudio *a,unsigned command,unsigned level){unsigned song,i;int result;
     if(!a || !a->loaded)return -1;
     if(command==4 || command==5){
@@ -514,7 +648,13 @@ int ssa_audio_music(SsaAudio *a,unsigned command,unsigned level){unsigned song,i
         }
         return 1;
     }
-    if(command==6){for(i=0;i<SSA_AUDIO_PLAYERS;++i)stop_player(a,i);return 1;}
+    if(command==6){for(i=0;i<SSA_AUDIO_PLAYERS;++i)stop_player(a,i);a->xm_playing=0;return 1;}
+    if(a->custom_music){
+        if(command==2)a->xm_playing=a->xm!=NULL;
+        if(command==9 || command==10 || command==21)a->xm_playing=0;
+        if(command==9 || command==10)for(i=1;i<SSA_AUDIO_PLAYERS;++i)stop_player(a,i);
+        return 0;
+    }
     result=ssa_audio_music_select(a->rom,a->rom_size,command,level,a->music_enabled,&song);
     /* PC terminal screens freeze entity updates. Retire old effects here so
      * loops cannot outlive their controller, including in effects-only mode.
@@ -552,11 +692,37 @@ static void music_update(SsaAudio *a){int action;
         }
     }
 }
-static void envelope_frame(SsaAudio *a){unsigned i,p,t;
-    for(p=0;p<SSA_AUDIO_PLAYERS;++p)if(!a->players[p].paused)for(t=0;t<a->players[p].count;++t){SsaAudioTrack *track=&a->players[p].tracks[t];
-        if(track->lfo_wait)--track->lfo_wait;else track->lfo_phase=(track->lfo_phase+track->lfo_speed)&255;
-        if(!p && a->synth.context)a->synth.control(a->synth.context,t,track);
+/* One C4C08..C4D0C wave-envelope step. Unlike pulse/noise channels, wave
+ * hardware has no ADSR: the driver writes its quantized DAC volume itself. */
+static void wave_envelope_step(SsaAudio *a,SsaAudioVoice *v){unsigned target;
+    if(!v->envelope_wait){
+        v->volume_goal=psg_goal(a,v);target=(v->volume_goal*v->sustain+15)/16;
+        if(v->stage==0){
+            if(++v->envelope_level>=v->volume_goal){
+                v->envelope_level=v->volume_goal;v->stage=1;v->envelope_wait=v->decay;
+                if(!v->decay){
+                    if(!v->sustain){echo_voice(v);return;}
+                    v->stage=2;v->envelope_level=target;v->envelope_wait=7;
+                }
+            }else v->envelope_wait=v->attack;
+        }else if(v->stage==2){v->envelope_level=target;v->envelope_wait=7;}
+        else{
+            if(v->envelope_level)--v->envelope_level;
+            if(v->stage==1 && v->envelope_level<=target){
+                if(!v->sustain){echo_voice(v);return;}
+                v->stage=2;v->envelope_level=target;v->envelope_wait=7;
+            }else if(v->stage==3 && !v->envelope_level){echo_voice(v);return;}
+            else v->envelope_wait=v->stage==1?v->decay:v->release;
+        }
     }
+    v->envelope_wait=(v->envelope_wait-1)&255;
+    v->envelope=v->envelope_level/15.0;
+}
+static void envelope_frame(SsaAudio *a){unsigned i,extra;
+    /* C49F2: reload14 at zero, otherwise decrement; a resulting zero
+     * processes a second countdown step in this sound frame. */
+    a->wave_frame_counter=a->wave_frame_counter?a->wave_frame_counter-1:14;
+    extra=!a->wave_frame_counter;
     for(i=0;i<SSA_AUDIO_VOICES;++i){SsaAudioVoice *v=&a->voices[i];
         if(!v->active || a->players[v->player].paused)continue;
         /* Both tail lengths count sound frames, independently of tempo and
@@ -565,6 +731,9 @@ static void envelope_frame(SsaAudio *a){unsigned i,p,t;
             if(length<=1 || (v->type && signed8(v->echo_length)<=0))v->active=0;
             continue;
         }
+        if(v->type==3){wave_envelope_step(a,v);
+            if(extra && v->active && v->stage!=4)wave_envelope_step(a,v);
+            continue;}
         if(v->type)continue;
         switch(v->stage){
         case 0:v->envelope_level+=v->attack;
@@ -582,7 +751,7 @@ static void envelope_frame(SsaAudio *a){unsigned i,p,t;
 }
 static void psg_envelope_tick(SsaAudio *a){unsigned i;
     for(i=0;i<SSA_AUDIO_VOICES;++i){SsaAudioVoice *v=&a->voices[i];unsigned target;
-        if(!v->active || a->players[v->player].paused || !v->type || v->stage==4)continue;
+        if(!v->active || a->players[v->player].paused || !v->type || v->type==3 || v->stage==4)continue;
         v->volume_goal=psg_goal(a,v);
         target=(v->volume_goal*v->sustain+15)/16;
         if(v->stage==2){v->envelope_level=target;v->envelope=target/15.0;continue;}
@@ -600,14 +769,10 @@ static void psg_envelope_tick(SsaAudio *a){unsigned i;
     }
 }
 static double sample(SsaAudio *a,SsaAudioVoice *v,double *left,double *right){
-    SsaAudioTrack *t=&a->players[v->player].tracks[v->track];double value,key,mod=0,step;
+    SsaAudioTrack *t=&a->players[v->player].tracks[v->track];double value,key,step;
     unsigned n,next,l,r;
-    if(t->mod_depth && !t->lfo_wait){int phase=(int)t->lfo_phase;
-        int triangle=phase<64?phase:phase<192?128-phase:phase-256;
-        mod=(double)triangle*t->mod_depth/4096;
-    }
-    key=v->key+(double)t->bend*t->bend_range/64.0+t->tune/64.0+(t->mod_type==0?mod:0);
-    voice_volume(a,v,mod,&l,&r);
+    key=v->key+ssa_audio_track_pitch(t);
+    voice_volume(a,v,&l,&r);
     if(v->type==0){
         /* SoundMode master13: C3356 scales the8-bit envelope by14/16,
          * then multiplies each note-volume byte. FIFO output is signed8. */
@@ -621,7 +786,7 @@ static double sample(SsaAudio *a,SsaAudioVoice *v,double *left,double *right){
         n=(unsigned)v->position;next=n+1;
         if(next>=v->length)next=v->looped?v->loop:n;
         value=signed8(a->rom[v->wave+n]);value+=(signed8(a->rom[v->wave+next])-value)*(v->position-n);
-        v->position+=v->step*ratio(a,key);return value;
+        v->position+=pcm_step(a,v,key);return value;
     }
     /* SOUNDCNT_L=77, H=A90E: PSG100%, FIFO100%. In signed8 FIFO
      * units, a pulse/noise step spans four units per envelope level.
@@ -630,17 +795,15 @@ static double sample(SsaAudio *a,SsaAudioVoice *v,double *left,double *right){
     if(!l && !r)*left=*right=0;
     if(v->type==3){*left*=4;*right*=4;}
     else{*left*=v->envelope_level*2;*right*=v->envelope_level*2;}
-    if(v->type==4)step=261.6255653005986*ratio(a,key)*8/a->sample_rate;
-    else step=(v->type==3?65536.0:131072.0)/(2048-psg_register(a,key,v->psg_round_pitch))/a->sample_rate;
+    if(v->type==4)return noise_sample(a,v,key);
+    step=(v->type==3?65536.0:131072.0)/(2048-psg_register(a,key,v->psg_round_pitch))/a->sample_rate;
     if(step>0.95)step=0.95;
     v->position+=step;
-    if(v->position>=1){v->position-=1;if(v->type==4){unsigned bit=(v->lfsr^(v->lfsr>>1))&1;
-        v->lfsr=(v->lfsr>>1)|(bit<<14);if(v->duty&1)v->lfsr=(v->lfsr&~64u)|(bit<<6);}}
+    if(v->position>=1)v->position-=1;
     if(v->type==3){n=(unsigned)(v->position*32);value=a->rom[v->wave+n/2];
         n=(n&1)?((unsigned)value&15):((unsigned)value>>4);
         return wave_dac(a,v->envelope_level,n)-wave_dac(a,v->envelope_level,15)/2.0;
     }
-    if(v->type==4)return (v->lfsr&1)?1:-1;
     {static const double duty[4]={0.125,0.25,0.5,0.75};return v->position<duty[v->duty]?1:-1;}
 }
 /* Reserve headroom in order: music/menu, then local player effects, then world.
@@ -670,6 +833,7 @@ int ssa_audio_render(SsaAudio *a,int16_t *out,size_t frames){size_t n;unsigned p
                 if(player->cue_started!=2){
                     for(i=SSA_AUDIO_MUSIC_VOICES;i<SSA_AUDIO_VOICES;++i)
                         voices|=a->voices[i].active && a->voices[i].player==p;
+                    if(player->pcm && player->active)voices=1;
                     if(voices){player->cue_started=1;++player->cue_frames;}
                     else if(player->cue_started){player->cue_started=2;player->cue_gap=(player->cue_frames+1)/2;}
                     else if(!player->active)player->cue_repeats=0;
@@ -685,13 +849,19 @@ int ssa_audio_render(SsaAudio *a,int16_t *out,size_t frames){size_t n;unsigned p
             player->left+=(player->target_left-player->left)*(100.0/a->sample_rate);
             player->right+=(player->target_right-player->right)*(100.0/a->sample_rate);
             if(!player->active || player->paused)continue;
+            if(player->pcm)continue;
+            if(!p && a->original_xm && !a->xm_style_current)continue;
             player->clock+=(uint64_t)player->tempo*48;
             while(player->clock>=(uint64_t)a->sample_rate*60){
                 player->clock-=(uint64_t)a->sample_rate*60;
-                for(i=0;i<player->count;++i)if(track_tick(a,p,i)<0){stop_player(a,p);break;}
+                for(i=0;i<player->count;++i){
+                    if(track_tick(a,p,i)<0){stop_player(a,p);break;}
+                    if(!p && a->synth.context && player->tracks[i].active)
+                        a->synth.control(a->synth.context,i,&player->tracks[i]);
+                }
             }
             for(i=0;i<player->count;++i)active|=player->tracks[i].active;
-            if(!active)player->active=0;
+            if(!active && (p || !a->original_xm))player->active=0;
         }
         for(i=0;i<SSA_AUDIO_VOICES;++i)if(a->voices[i].active && !a->players[a->voices[i].player].paused){double l,r,value=sample(a,&a->voices[i],&l,&r)*128;
             SsaAudioPlayer *player=&a->players[a->voices[i].player];
@@ -718,7 +888,7 @@ int ssa_audio_render(SsaAudio *a,int16_t *out,size_t frames){size_t n;unsigned p
                 music_right+=value*r*(a->synth.context?1:player->right);}
             else{left+=value*l*player->left;right+=value*r*player->right;}
         }
-        if(a->synth.context && !a->players[0].paused){float stereo[2];double gain=32768*a->music_volume/100.0;
+        if(a->synth.context && !a->original_xm && !a->players[0].paused){float stereo[2];double gain=32768*a->music_volume/100.0;
             a->synth.sample(a->synth.context,stereo);music_left+=stereo[0]*gain;music_right+=stereo[1]*gain;}
         left*=a->master_gain;right*=a->master_gain;
         {
@@ -727,9 +897,48 @@ int ssa_audio_render(SsaAudio *a,int16_t *out,size_t frames){size_t n;unsigned p
             double gain=a->master_gain*(a->synth.context?
                 HYBRID_MUSIC_OUTPUT_GAIN*HYBRID_MUSIC_BUS_GAIN:ORIGINAL_MUSIC_OUTPUT_GAIN);
             double stereo[2]={music_left*gain,music_right*gain};
-            if(a->synth.context && a->synth.mix_music)a->synth.mix_music(a->synth.context,stereo);
+            if(a->synth.context && a->synth.mix_music && !a->original_xm)a->synth.mix_music(a->synth.context,stereo);
+            /* Keep the local default decoder current in every style. Advance
+             * neither transport during pause, and never mix the hidden source. */
+            double local_xm[2]={0,0};
+            if(a->xm_style_current && a->players[0].active && a->music_enabled && !a->players[0].paused){
+                ssa_xm_sample(a->xm_style_current,local_xm);++a->xm_style_frames;
+            }
+            if(a->original_xm){
+                double xm_gain=a->original_xm_gain/65536.0*a->master_gain*a->music_volume/100.0;
+                stereo[0]=stereo[1]=0;
+                if(a->music_enabled && !a->players[0].paused){
+                    if(a->original_xm==a->xm_style_current){stereo[0]=local_xm[0];stereo[1]=local_xm[1];}
+                    else ssa_xm_sample(a->original_xm,stereo);
+                    stereo[0]*=xm_gain;stereo[1]*=xm_gain;
+                    if(ssa_xm_ended(a->original_xm)){
+                        if(a->original_xm==a->xm_style_current)stop_player(a,0);
+                        else{a->original_xm=NULL;a->players[0].active=0;}
+                    }}
+            }
+            if(a->custom_music){
+                stereo[0]=stereo[1]=0;
+                if(a->xm_playing && a->music_enabled && !a->players[0].paused){
+                    ssa_xm_sample(a->xm,stereo);
+                    stereo[0]*=a->xm_gain*a->master_gain*a->music_volume/100.0;
+                    stereo[1]*=a->xm_gain*a->master_gain*a->music_volume/100.0;
+                }
+            }
             mix_effects(a,&left,&right,stereo[0],stereo[1],&a->music_headroom_gain);
             if(a->music_headroom_gain<1)++a->music_limited_frames;
+        }
+        for(p=1;p<SSA_AUDIO_PLAYERS;++p){SsaAudioPlayer *player=&a->players[p];const SsaPcm *s=player->pcm;double l,r,gain,fraction;unsigned at,next,channels;
+            if(!s || !player->active || player->paused)continue;
+            at=(unsigned)player->pcm_position;
+            if(at>=s->frames){if(!player->pcm_loop){player->active=0;continue;}
+                player->pcm_position-=s->frames*(at/s->frames);at=(unsigned)player->pcm_position;}
+            next=at+1;if(next>=s->frames)next=player->pcm_loop?0:at;
+            channels=(s->flags&1)?2:1;fraction=player->pcm_position-at;
+            l=(int16_t)u16(s->data+at*channels*2);r=(int16_t)u16(s->data+next*channels*2);l+=(r-l)*fraction;r=l;
+            if(channels==2){double tail;r=(int16_t)u16(s->data+at*4+2);tail=(int16_t)u16(s->data+next*4+2);r+=(tail-r)*fraction;}
+            player->pcm_position+=s->rate/(double)a->sample_rate;
+            gain=s->gain/65536.0*a->sound_volume/100.0;l*=gain*player->left;r*=gain*player->right;
+            if(player->local_priority){effects_left+=l;effects_right+=r;}else{world_left+=l;world_right+=r;}
         }
         effects_left*=a->master_gain;effects_right*=a->master_gain;
         world_left*=a->master_gain;world_right*=a->master_gain;

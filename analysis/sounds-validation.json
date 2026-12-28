@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-05",
+  "result": "pass",
+  "malformed_packages": 39,
+  "preview_versions": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "cancellation_at_every_admission_checkpoint": true,
+  "maximum_original_targets": 110,
+  "maximum_custom_sounds": 64,
+  "maximum_event_bindings_per_map": 64,
+  "maximum_emitters_per_map": 16,
+  "native": "owned PCM, exact mono/stereo samples, fallback, source loops, retirement, voice caps, volume, pause, falloff and cleanup; pause-menu requests and nonrestarting capped loops",
+  "threaded_frontend": "original layers/order/toggles, event dispatch, emitter start/stop and out-of-range retirement, pause, retry, return and arena isolation",
+  "installed_mods_changed": false
+}

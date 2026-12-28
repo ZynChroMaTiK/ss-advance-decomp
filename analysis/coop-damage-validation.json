@@ -1,0 +1,46 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: shared direct campaign damage accounting; 17 of18 delivered",
+  "native": "PASS co-op campaign damage: 44 observer/map views, 2325596 original single-player comparisons, 748 rejection guards, 88 boss-immunity policy checks, 1430784 self-hit comparisons, 715392 friendly-fire comparisons, 715612 protected teammate hits; per-player armor/difficulty/god/immunity, all12 enemy counters/rewards, repeated-hit protection, scoped melee, owner attribution, observer isolation; no audio/network or attack dispatch; Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "original_comparisons": 2325596,
+  "rejection_guards": 748,
+  "self_hit_comparisons": 1430784,
+  "friendly_fire_comparisons": 715392,
+  "protected_teammate_hits": 715612,
+  "boss_immunity_cases": 88,
+  "original_enemy_types": 12,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/combat_runtime.c": "8b907a9676a5e79f21f6285d79ee65b9a3a4d572f1f4938c4033a71c2125dbc1",
+    "include/ssa/combat_runtime.h": "c70909e5ae3e7ff00a3de9e6c87dc9755e0a54c322415dc47ff44980f62bc942",
+    "tests/test_coop_damage.c": "bd7e1b52912558300af51ca82d607ce64dd25f2a4ddff16b7a99ca2c512e23df",
+    "scripts/test-coop-damage.py": "e5ee5dd07082e1e582fff1cc918fb86c8f06d24d4a08fe41585ceca8b6dd5842"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_damage_check.exe": "89b3fe39924ffe6d29d65a091ce38d28a415feefc9a41a0dd9a50683ca26c6e9",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private direct damage adapter only. Original self-damage retained; teammate damage is a successful no-op by default and uses original rules with friendly fire enabled. Both policies and direct/owned-projectile attribution are tested. No enemy or weapon dispatch, projectile delivery, death lifecycle, carry/progression, audio, network authority, launch UI or playable co-op. Synthetic registered projectile types verify attribution only."
+}

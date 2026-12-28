@@ -19,9 +19,9 @@ int ssa_settings_equal(const SsaSettings *a,const SsaSettings *b){
 }
 int ssa_settings_encode(const SsaSettings *s,uint8_t *b,size_t n){uint32_t c;unsigned i;
     if(!ssa_settings_valid(s) || !b || n!=SSA_SETTINGS_BYTES)return -1;
-    /* v22 adds byte11 bit4 for presentation VSync; the16-byte CRC layout
-     * and all prior fields remain intact. Older records inherit default VSync. */
-    memcpy(b,"SSA",3);b[3]=22;
+    /* v26 uses byte11 bit7 to disable achievement popups. Older profiles
+     * retain notifications; the remaining saved fields keep their meanings. */
+    memcpy(b,"SSA",3);b[3]=26;
     b[4]=(uint8_t)(s->music_style|(s->renderer<<2)|(s->display_mode<<4)|(s->hud_style<<5)|(s->aspect_ratio<<6));
     b[5]=(uint8_t)(s->music_volume|(s->automap_enabled<<7));
     b[6]=(uint8_t)(s->sound_volume|(s->jump_enabled<<7));
@@ -31,13 +31,14 @@ int ssa_settings_encode(const SsaSettings *s,uint8_t *b,size_t n){uint32_t c;uns
     b[8]=b[9]=(uint8_t)s->mouse_sensitivity;
     b[10]=(uint8_t)(s->ingame_netricsa|(s->alternate_weapons<<1)|(s->weapon_bobbing<<2)|
         (s->surface_decals<<3)|(s->water_reflections<<4)|(s->mipmaps<<5)|(s->godrays<<6)|(s->sprite_shadows<<7));
-    b[11]=(uint8_t)(s->vulkan_antialiasing|(s->vulkan_anisotropic<<1)|(s->vulkan_ambient_occlusion<<2)|(s->vulkan_motion_blur<<3)|(s->vsync<<4));
+    b[11]=(uint8_t)(s->vulkan_antialiasing|(s->vulkan_anisotropic<<1)|(s->vulkan_ambient_occlusion<<2)|(s->vulkan_motion_blur<<3)|(s->vsync<<4)|(s->keep_corpses<<5)|(s->alternate_balance<<6)|(!s->achievement_popups<<7));
     c=crc(b);for(i=0;i<4;++i)b[12+i]=(uint8_t)(c>>(8*i));return 1;
 }
 int ssa_settings_decode(SsaSettings *s,const uint8_t *b,size_t n){uint32_t c=0;unsigned i,version;SsaSettings next;
     if(!s || !b || n!=SSA_SETTINGS_BYTES)return -1;
-    if(!memcmp(b,"SSA",3) && (b[3]>=18 && b[3]<=22)){
-        if((b[4]&128) || (b[3]==18 && (b[10]&128)) || (b[11] & (b[3]>=22?224:b[3]>=21?240:b[3]>=20?248:255)) || b[9]>SSA_MOUSE_RANGE)return -1;
+    if(!memcmp(b,"SSA",3) && (b[3]>=18 && b[3]<=26)){
+        if(b[3]<23 && (b[4]&3)==SSA_MUSIC_XM)return -1;
+        if((b[4]&128) || (b[3]==18 && (b[10]&128)) || (b[11] & (b[3]>=26?0:b[3]>=25?128:b[3]>=24?192:b[3]>=22?224:b[3]>=21?240:b[3]>=20?248:255)) || b[9]>SSA_MOUSE_RANGE)return -1;
         for(i=0;i<4;++i)c|=(uint32_t)b[12+i]<<(8*i);
         if(c!=crc(b))return -1;
         next=(SsaSettings)SSA_SETTINGS_DEFAULT;
@@ -54,6 +55,9 @@ int ssa_settings_decode(SsaSettings *s,const uint8_t *b,size_t n){uint32_t c=0;u
             next.vulkan_ambient_occlusion=(b[11]>>2)&1;}
         if(b[3]>=21)next.vulkan_motion_blur=(b[11]>>3)&1;
         if(b[3]>=22)next.vsync=(b[11]>>4)&1;
+        if(b[3]>=24)next.keep_corpses=(b[11]>>5)&1;
+        if(b[3]>=25)next.alternate_balance=(b[11]>>6)&1;
+        if(b[3]>=26)next.achievement_popups=!(b[11]&128);
         if(!ssa_settings_valid(&next))return -1;
         *s=next;return 1;
     }
@@ -64,12 +68,13 @@ int ssa_settings_decode(SsaSettings *s,const uint8_t *b,size_t n){uint32_t c=0;u
     if(c!=crc(b))return -1;
     next=(SsaSettings)SSA_SETTINGS_DEFAULT;
     /* Version1 predates renderer selection and used Software. */
-    if(version==1){if(b[9]>=SSA_MUSIC_STYLES)return -1;next.music_style=b[9];next.renderer=SSA_RENDER_SOFTWARE;}
+    if(version==1){if(b[9]>=SSA_MUSIC_XM)return -1;next.music_style=b[9];next.renderer=SSA_RENDER_SOFTWARE;}
     else{if(b[9]&(version==2?0xf0:version==3?0xe0:version==4?0xc0:version==5?0x80:0))return -1;next.music_style=b[9]&3;next.renderer=(b[9]>>2)&1;next.jump_enabled=(b[9]>>3)&1;
         if(version>=3)next.ingame_netricsa=(b[9]>>4)&1;
         if(version>=4)next.thirdperson_enabled=(b[9]>>5)&1;
         if(version>=5)next.display_mode=(b[9]>>6)&1;
         if(version>=6)next.alternate_weapons=(b[9]>>7)&1;}
+    if(next.music_style==SSA_MUSIC_XM)return -1;
     next.music_volume=version>=7?b[10]&127:b[10];next.sound_volume=version>=8?b[11]&127:b[11];
     if(version>=7)next.automap_enabled=b[10]>>7;
     if(version>=8)next.hud_style=b[11]>>7;

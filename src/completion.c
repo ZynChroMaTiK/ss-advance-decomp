@@ -6,6 +6,8 @@ static uint32_t word(const uint8_t *p)
 static int positive(uint32_t n){return n && n<UINT32_C(0x80000000);}
 static int signed_greater(uint32_t a,uint32_t b)
 {return (a^UINT32_C(0x80000000))>(b^UINT32_C(0x80000000));}
+uint32_t ssa_completion_par_seconds(const void *data,size_t size,unsigned level)
+{return data && size==0x800000 && level<12?word((const uint8_t *)data+0x44a610+level*4):0;}
 int ssa_completion_init(SsaCompletion *out,const void *data,size_t size,unsigned level,
     unsigned difficulty,uint32_t counter,uint32_t score,uint32_t elapsed,
     uint16_t flags,const int16_t ammo[8])
@@ -14,7 +16,7 @@ int ssa_completion_init(SsaCompletion *out,const void *data,size_t size,unsigned
     if(!out || !rom || size!=0x800000 || level>=12 || difficulty>=3 || !ammo)return -1;
     next.counter=counter;next.score=score;next.elapsed=elapsed;
     next.source_score=score;next.source_counter=counter;
-    next.par_seconds=word(rom+0x44a610+level*4);memcpy(next.ammo,ammo,sizeof next.ammo);
+    next.par_seconds=ssa_completion_par_seconds(rom,size,level);memcpy(next.ammo,ammo,sizeof next.ammo);
     next.flags=(uint16_t)(flags|0x12u);next.level=(uint16_t)level;next.difficulty=(uint8_t)difficulty;
     next.bonus_y=88;next.hold=60;next.flash=29;next.loaded=next.running=1;
     for(i=0;i<30;++i)next.blend_table[i]=(uint16_t)((unsigned)rom[0x44a5d4+i*2]|(unsigned)rom[0x44a5d5+i*2]<<8);

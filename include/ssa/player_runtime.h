@@ -18,6 +18,9 @@ typedef struct SsaPlayerRuntime {
     SsaViewPose pose;
     int32_t pitch; /* PC look, 65536 units/turn, positive up, limited to +/-80deg. */
     uint8_t free_aim; /* Set by vertical input; original autoaim until then. */
+    uint8_t remote_footsteps; /* PC audio: emit original step cadence for other players too. */
+    uint8_t arena_mode; /* Competitive respawn countdown also in solo practice. */
+    uint8_t contact_impulse; /* Private co-op enemy push awaiting movement/decay. */
     SsaMapCollision view_collision;
     unsigned updating;
 } SsaPlayerRuntime;

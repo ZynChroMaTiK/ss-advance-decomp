@@ -1,0 +1,19 @@
+{
+  "result": "pass",
+  "source_sha256": "f6cacd41960d0e0f63c0151095aa914971ccbaebf66b17030a61c239de9d4a74",
+  "maps": 6,
+  "episodes": 2,
+  "malformed_packages": 41,
+  "source_cache": true,
+  "linked": true,
+  "native": [
+    "PASS custom gameplay: 18851 checks, 6 maps, 75 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+    "PASS custom palettes: 27448 checks; exact Egypt/Rome effects/timing, authored colors, real hurt/UMT, automap restore, six maps",
+    "PASS custom gameplay: 18605 checks, 6 maps, 75 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+    "PASS campaign presentation: 18647 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+    "PASS campaign presentation: 18662 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+    "{\"result\":\"pass\",\"frames\":180,\"health\":100,\"entities\":31,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+  ],
+  "full_playthrough": false,
+  "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+}

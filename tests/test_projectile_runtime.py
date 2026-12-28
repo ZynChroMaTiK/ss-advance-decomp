@@ -1,12 +1,19 @@
 """Native weapon creation, projectile flight/impact and shared pool integration."""
 from pathlib import Path
-import hashlib,json,os,subprocess
+import ast,hashlib,json,os,subprocess
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build/native-tests';BUILD.mkdir(parents=True,exist_ok=True)
-sources=sorted((ROOT/'src').glob('*.c'))
+# Compile actual component dependencies with the same strict sanitizer flags.
+# The projectile fixture extends test_weapon_runtime.c; do not pull unrelated
+# platform frontends into this portable original-runtime gate.
+tree=ast.parse((ROOT/'tests/test_script_spawn.py').read_text())
+names=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='sources' for t in n.targets))
+tree=ast.parse((ROOT/'tests/test_weapon_runtime.py').read_text())
+names+=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.AugAssign) and isinstance(n.target,ast.Name) and n.target.id=='sources')
+sources=[ROOT/'src'/name for name in names]
 subprocess.run(['gcc','-std=c11','-O2','-Wall','-Wextra','-Werror','-pedantic',
  '-fsanitize=address,undefined','-fno-sanitize-recover=all','-no-pie','-I',str(ROOT/'include'),
- str(ROOT/'tests/test_projectile_runtime.c'),*map(str,sources),
+ str(ROOT/'tests/test_projectile_runtime.c'),*map(str,sources),'-lm',
  '-o',str(BUILD/'test_projectile_runtime')],check=True)
 rom=ROOT/'orig/SSA.gba';sha1=hashlib.sha1(rom.read_bytes()).hexdigest()
 assert sha1=='4ff48d8c18b70a5184758f1917343ae85a70858e'

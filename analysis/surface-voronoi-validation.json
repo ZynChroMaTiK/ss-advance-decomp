@@ -1,0 +1,100 @@
+{
+  "status": "pass, superseded by sparse tile-matching follow-up",
+  "scope": "initial weighted Voronoi placement, retaining prior density and doubled cells",
+  "production_sha256": {
+    "src/surface_decals.c": "9173bd9c025634d24464b2cc5b77573b1b5ca49283e0ab12cdb58c7d8d0414a5"
+  },
+  "main_and_no_vulkan_builds": "pass",
+  "surface_checks_per_build": 48003076,
+  "vulkan_checks": 15406761,
+  "vulkan_validation_errors": 0,
+  "component_sanitizers": "ASan/UBSan/leaks pass; exact Windows tables/sheets/captures",
+  "timings": [
+    {
+      "pair": 0,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 0.472305,
+      "checksum": 1944
+    },
+    {
+      "pair": 0,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 0.594101,
+      "checksum": 1820
+    },
+    {
+      "pair": 1,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 0.597171,
+      "checksum": 1820
+    },
+    {
+      "pair": 1,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 0.446735,
+      "checksum": 1944
+    },
+    {
+      "pair": 2,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 0.462164,
+      "checksum": 1944
+    },
+    {
+      "pair": 2,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 0.580389,
+      "checksum": 1820
+    },
+    {
+      "pair": 3,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 0.574506,
+      "checksum": 1820
+    },
+    {
+      "pair": 3,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 0.450221,
+      "checksum": 1944
+    },
+    {
+      "pair": 4,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 0.448072,
+      "checksum": 1944
+    },
+    {
+      "pair": 4,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 0.583626,
+      "checksum": 1820
+    },
+    {
+      "pair": 5,
+      "variant": "after",
+      "initializations": 256,
+      "mean_ms": 0.576952,
+      "checksum": 1820
+    },
+    {
+      "pair": 5,
+      "variant": "before",
+      "initializations": 256,
+      "mean_ms": 0.441184,
+      "checksum": 1944
+    }
+  ],
+  "evidence": "build\\surface-voronoi-2026-12-26",
+  "limitation": "user accepts outer shapes but requests smaller/sparser stains and less tile repetition; continue in surface-sparse-2026-12-26"
+}

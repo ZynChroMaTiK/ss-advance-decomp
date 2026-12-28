@@ -1,0 +1,116 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "scope": "Host menus/settings and removal of the multiplayer renderer row; base-campaign co-op adapter remains pending.",
+  "changes": [
+    "AGENTS.md",
+    "CMakeLists.txt",
+    "src/coop_agreement.c",
+    "src/coop_catalog_package.inc",
+    "src/coop_checked.c",
+    "src/coop_checked_frame.inc",
+    "src/coop_commands.c",
+    "src/coop_digest.c",
+    "src/coop_digest_session.inc",
+    "src/coop_internal.h",
+    "src/coop_motion.c",
+    "src/coop_preview.c",
+    "src/coop_relay.c",
+    "src/coop_session.c",
+    "src/coop_weapons.c",
+    "src/menu.c",
+    "src/menu_multiplayer.inc",
+    "src/native_alternates.inc",
+    "src/native_game.c",
+    "src/weapon_runtime.c",
+    "include/ssa/coop_checked.h",
+    "include/ssa/coop_commands.h",
+    "include/ssa/coop_preview.h",
+    "include/ssa/menu.h",
+    "include/ssa/native_game.h",
+    "platform/win32/game.c",
+    "platform/win32/game_coop.inc",
+    "platform/win32/game_coop_catalog.inc",
+    "tests/test_arena_selection_menu.c",
+    "tests/test_coop_frontend.c",
+    "tests/test_menu.c",
+    "tests/test_menu_multiplayer.c",
+    "tests/test_multiplayer_win32.c",
+    "tests/coop_acceptance/peer.c",
+    "build/native-windows/Release/ssa_native_game.exe",
+    "build/native-windows/Release/ssa_coop_frontend_check.exe",
+    "build/native-windows/Release/ssa_menu_multiplayer_check.exe",
+    "build/native-windows/Release/ssa_multiplayer_win32_check.exe",
+    "build/coop-acceptance/native/Release/ssa_coop_acceptance.exe"
+  ],
+  "new_files": [
+    "src/menu_host_lists.inc",
+    "tests/test_coop_host_rules.c"
+  ],
+  "evidence": {
+    "focused-main-01": {
+      "path": "build/host-menus-2026-12-23/focused-main-01/validation.json",
+      "sha256": "ac1d9e6f78dd71f23da3068dd0b9eac92678f0d770143c5d15fd79dbfb08edc1"
+    },
+    "focused-no-vulkan-01": {
+      "path": "build/host-menus-2026-12-23/focused-no-vulkan-01/validation.json",
+      "sha256": "12a394f855efd2e2eb2d603d484ff7b105bb85eda27b455b3ffafbfcdb8895e9"
+    },
+    "regression-01": {
+      "path": "build/host-menus-2026-12-23/regression-01/validation.json",
+      "sha256": "584320916684f47778065af8a7a053d7af71738841651d24f560bca3ed85c073"
+    },
+    "weapons-01": {
+      "path": "build/host-menus-2026-12-23/weapons-01/validation.json",
+      "sha256": "ba289fb0a0a3672ab03b70e91ff613ab1d07a64b32442e19ca2ff58303b6d71a"
+    },
+    "sanitizer-01": {
+      "path": "build/host-menus-2026-12-23/sanitizer-01/validation.json",
+      "sha256": "048b14a7eef774c3fe7145a63aeb2cb36e92267c466c000e02ea90fb386aff28"
+    }
+  },
+  "checks": {
+    "host_rule_assertions": 35113,
+    "host_rule_policies": 16,
+    "legacy_command_rounds": 1935,
+    "legacy_command_batches": 17415,
+    "ctests": 38,
+    "multiplayer_renderer_cases": 8,
+    "campaign_teams": 6,
+    "campaign_peers": 44,
+    "campaign_ticks": 3208
+  },
+  "compatibility": {
+    "legacy_commands": "SSACMD01 unchanged; mixed/extended commands use SSACMD02",
+    "packages": "SSACSP01/02 retained; SSACSP03 binds host rules to identity",
+    "default_rules": 6,
+    "lobby_and_transport_layouts": "unchanged"
+  },
+  "preservation": {
+    "before_snapshots": 900,
+    "historical_files": 1217,
+    "protected_files": 524,
+    "unchanged_from_initial": 522,
+    "profile_drift": [
+      {
+        "path": "save.dat.mods",
+        "before": "b408d1f72de415c021f4ccc78e726c247a42650e2479666af94d9a6f1d1f3ee2",
+        "after": "9aa717939b38e3be68dcba37844691ee2b9aacbc1b1b64f6c5111794f7b7f501",
+        "modified": 1798012288.503595
+      },
+      {
+        "path": "settings.dat",
+        "before": "83e97f5860c8154462ff7a7c80d94197e85d42a3b51c7359b19b82f286c4ca38",
+        "after": "60d2b235f27fa902d1e51fff0b6494271c219a044fe10298703053410da3d21b",
+        "modified": 1798012438.9906185
+      }
+    ],
+    "explanation": "Two profile files changed while the pre-existing game session was open. Current files were retained. All 524 files match the fresh pre-gate baseline."
+  },
+  "limitations": [
+    "Controlled hidden-window and UDP-loopback checks; no physical display/LAN/listening claim.",
+    "Component ASan/UBSan/leak checks, not full-engine sanitization.",
+    "No new performance claim.",
+    "Advance Remake Egypt/Rome co-op entries remain unavailable pending the separate base adapter decision."
+  ]
+}

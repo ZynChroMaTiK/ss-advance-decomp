@@ -1,0 +1,15 @@
+{
+  "result": "pass",
+  "native": "PASS effect capture: 1616 particle/capacity cases,4096 original knife RNG/position steps,256 copied cues, overflow, late invalid batch, muted history, valid drops and dispatch isolation",
+  "source_sha256": {
+    "src/coop_effect_sounds.c": "1176a438c65b953c9d277e1e7b997afa05b6aa94ab6d304c115e5fc1bedfaf88",
+    "src/particle_create.c": "5d79e5c8791ac33689229234a363cd1efd0165a236e15fc849f1fecb23d6e564",
+    "src/entity_pool.c": "0c83949cf474ab7477d9ae213f25bbe9efa9137c2d1b298caa0be7b7f7fb9745",
+    "tests/test_coop_effect_sound_capture.c": "9d657918845afb0cd38b1b1434fbbed791d1f2223514c15d5b57206e4f09e495",
+    "src/coop_effect_sounds.inc": "ddc7e063c949fc9f24ecdae580f110a5c52d03c6f4dc6528dcb3db03e08eef25",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "tests/test_coop_effect_sound_capture.py": "5a6a7cbfe8aa538e5128a1bc44df0869d2b9742c40b16dbf1ed0b7af03c5f6a6"
+  }
+}

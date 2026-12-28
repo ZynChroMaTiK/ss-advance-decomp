@@ -32,3 +32,25 @@ for old, new in fixes:
         raise SystemExit("Unexpected Luvdis version: patch does not apply")
 path.write_text(text)
 print("Luvdis stack bounds and output buffering fixes applied")
+
+# Keep the decomp.wtf candidate importer consistent with Thumb literal pools.
+# See patches/decomp-wtf-gba-literal-padding.patch for the upstream diff.
+engine = ROOT / "tools/decomp-wtf/src/decompnet/app/engine.py"
+old = """        while end + 4 <= limit and end in literals:
+            end += 4"""
+new = """        while True:
+            # Thumb returns can end on a halfword before an aligned pool.
+            # Admit only zero padding followed by a referenced literal;
+            # never consume bytes belonging to the next known function.
+            aligned = (end + 3) & ~3
+            if aligned not in literals or aligned + 4 > limit or any(rom[end:aligned]):
+                break
+            end = aligned + 4"""
+text = engine.read_text()
+if old in text:
+    if text.count(old) != 1:
+        raise SystemExit("Ambiguous GBA literal-pool patch")
+    engine.write_text(text.replace(old, new))
+elif new not in text:
+    raise SystemExit("Unexpected decomp.wtf candidate importer: patch does not apply")
+print("decomp.wtf aligned GBA literal-pool extent fix applied")

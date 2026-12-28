@@ -1,0 +1,897 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "production_files": [
+    "src/arena_session.c",
+    "src/coop_agreement.c",
+    "src/coop_agreement_internal.h",
+    "src/coop_checked.c",
+    "src/intermission.c",
+    "src/net.c",
+    "src/netricsa_scoreboard.inc",
+    "src/pc_overlay_bins.inc",
+    "src/pc_renderer.c",
+    "include/ssa/arena_session.h",
+    "include/ssa/coop_checked.h",
+    "include/ssa/net.h",
+    "include/ssa/netricsa.h",
+    "include/ssa/pc_hardware.h",
+    "include/ssa/pc_renderer.h",
+    "platform/vulkan/compose.comp",
+    "platform/win32/game.c",
+    "platform/win32/game_coop.inc",
+    "platform/win32/game_scene.inc",
+    "platform/win32/vulkan_compose.inc",
+    "include/ssa/ui_overlay.h"
+  ],
+  "source_changes": {
+    "src/arena_session.c": {
+      "before": "fb20332a1a942c41f70c00db4f32927e92e80bbc720db43c72e3a1696eff4ed2",
+      "after": "cdaaa5542c24d2cf4ffed06df2a795b4c1f970557db9fef51e38e16fc8ec00f1"
+    },
+    "src/coop_agreement.c": {
+      "before": "42fd19445cf96a18ae4e95ddec30d6fd1723ef31eea59a74b9d9199b1b03c652",
+      "after": "3cef32491960faf3dd2064e85510355298a0205a6f3eff4417f5b14e3aa779a9"
+    },
+    "src/coop_agreement_internal.h": {
+      "before": "f06e9ff9428b2606e9274e1148db6b3be15d27a4f36bfe21966451160b381d47",
+      "after": "4d4e26275442d4f5682201ebb410667a106de7df5001b1d2dcc6ee404358d7ab"
+    },
+    "src/coop_checked.c": {
+      "before": "da8dc1e3b19aa5c0e3db34ab128a6316b6e1892c216326bc20ca5ac3ba86be2a",
+      "after": "c905555ef999bce52df6a0330a88a0d6e6879d728106cb297fb5b5ba1d2002ec"
+    },
+    "src/intermission.c": {
+      "before": "68024a453b3fff13745583c4ab5dcc08290cb6443ea7daef11d2e422257060a5",
+      "after": "e786d56c235db11c5b7506c25a5b1e9d8db9913581d155c1fd937efaaa2122bb"
+    },
+    "src/net.c": {
+      "before": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+      "after": "e547fe83dfcd20bfbcc59ad6fb049a9f56e6034a9b137065cd581a702c878fa3"
+    },
+    "src/netricsa_scoreboard.inc": {
+      "before": "f51890cae74b9ab36d7c69ce1214d577b5e90f2678852871927a652b05e17246",
+      "after": "a42a82647bfaccf07247525e2c850a2b41ac39b613a1a52619bad4a5a53244bb"
+    },
+    "src/pc_overlay_bins.inc": {
+      "before": "156373d03053624d132b8206e3b819be06fd1d734b7c2c9a4cd0c8cdab2a281a",
+      "after": "7c72692094925fd9713f75d5bd14dbb6da58e2b46a9561ffb5bc218bf3ecb18b"
+    },
+    "src/pc_renderer.c": {
+      "before": "67a0164957b3599be94e797dd716deaa0b65e118a0688d498314f93488a1bab9",
+      "after": "510ab9369b674535820be3ff5b5dee0687e7194527db58bdf5cc14911945a3c8"
+    },
+    "include/ssa/arena_session.h": {
+      "before": "30aa7fca50e220e82b82c70d3b206fab9ac30da98b953b09e8963a104f2814dc",
+      "after": "d0dd0ef848b43399cbeea4c8b9b51c1183d3c1c6b4febc2452d1f15ceb41039d"
+    },
+    "include/ssa/coop_checked.h": {
+      "before": "37159a9711f9316d867eb9e165a6be32eb3ac0a953621bdeccf55359ec98f35c",
+      "after": "1a7b0a032e597385c65e31665185fee81c06eb911973c77ea8273012050a2ca1"
+    },
+    "include/ssa/net.h": {
+      "before": "4451b2c5799f40b47229d93bfce8b0a520645d4048b922184f539cd0f5090995",
+      "after": "c5ad40411645e178cba26b899488ad036d850ad55d6d200d3b6082188c6e94d8"
+    },
+    "include/ssa/netricsa.h": {
+      "before": "e92aa3a956731dbe01cb0a5c83b6959f2a84e9926e4c1363d1440951665dc668",
+      "after": "bd1867b286eed851c907867ddff58c65704ffc8dbc7e72ceddce926f3c89d473"
+    },
+    "include/ssa/pc_hardware.h": {
+      "before": "b565ec044c71eea74da2e8335a20ed8c1a57fee6ccf38b5cd1644f58ab0a2c6e",
+      "after": "c5a686764141e63c2921029f123d3a4ba0d078b7b2fea53aa10ef6ae2d1ff5d3"
+    },
+    "include/ssa/pc_renderer.h": {
+      "before": "4e2ce9665c633a61786f06db4037fa5a7b1a71b4fdba20ac3371f23e71dad9c0",
+      "after": "fc79e246bfa329bda7ca8532a914ab9c8bcf311f9af1fe299c14823251dff6f1"
+    },
+    "platform/vulkan/compose.comp": {
+      "before": "fc5c3438043157661c4be1a630ede81f44c0d70795c9f74907b543b47ea50f94",
+      "after": "78952e625064cb4b9b826bd2903dbee513087e1b3323a312ad5fd3bc09f40aae"
+    },
+    "platform/win32/game.c": {
+      "before": "b7dcec5d5ad02097fa1ac2c4a56a35be2626905c39db426130d58fbbc426ec92",
+      "after": "81c04e5dd0bc9b0e48bbf825639a98f3de862f646a186f264f7a84f0004b5c30"
+    },
+    "platform/win32/game_coop.inc": {
+      "before": "85843f238398f89266366e23a1e704c54c3f80c60f31250df40db92ae77c266c",
+      "after": "5a30ce7aebe9be3b304ae6770a0a8701e667effefce3a7d6810812696ba361af"
+    },
+    "platform/win32/game_scene.inc": {
+      "before": "f021bb54d3ea261021646b945ad458aa80d2968e066b9f7265a02cfc0e290734",
+      "after": "67c6f1529a54b34cff12f535c365d2e211f280fcd4de3e87a82eb0179582cde8"
+    },
+    "platform/win32/vulkan_compose.inc": {
+      "before": "fc3ce8fe5895c7d8df120af4236a07c2b8034aa9c8685bef1d6b8c6d666026da",
+      "after": "cf5b79900519a139d6392c33446f247dbd78cdb3535cbd194d3fd7cd76271f71"
+    },
+    "tests/coop_frontend_original.inc": {
+      "before": "864d1407f6d61f75ee4490c88f20d8caea2e1c64d9d4b12c7a42b530b239f03d",
+      "after": "4464168f2692a9989e862282d0b9cb1ce42369aaa44040cedb41271df0350a49"
+    },
+    "tests/test_coop_frontend.c": {
+      "before": "5dfb6c32e49bcd541ea5e826c058ae3d082507d36d1d30faf84e703a4d26f36a",
+      "after": "942dd0c31f7521767c6170ec27e9863fb70db844715d59411dd97b7110dd0beb"
+    },
+    "tests/test_multiplayer_win32.c": {
+      "before": "a9252a15ccd493449dce39bf2d172bb5661206edb7a87e84cc13af1dfd1fde98",
+      "after": "97313343b39ef655473be5d4bb1c6561d9cf351868a5c4836c03ae3ec3424fb0"
+    },
+    "tests/test_net.c": {
+      "before": "8439d53874a144a4301f617e7e0c7c09e3b89a30e61b06a48dddb2e6ce37df71",
+      "after": "63ed68e1da91ac3a828cce0a46bb6dc1a6557397a8b40140a5842300e57b6f78"
+    },
+    "tests/test_overlay_bins.c": {
+      "before": "cf1895a2ce14e33ea41275a4193d48902ec4a4758d6d40b262e6aa5692cbe357",
+      "after": "fc2d153d1808dc961b004c440e44583dfd4b4bd343a3610e169bd2b3d26d6070"
+    },
+    "AGENTS.md": {
+      "before": "739d8d6605e4acd6063fb476cd17b41a60d23772b07782feffe503d1c542861d",
+      "after": "63885bfd56f56b9f38d31bdcb14390130af508c5650f4deb48b0be9944f730ac"
+    },
+    "build/native-windows/Release/ssa_native_game.exe": {
+      "before": "c6d094f82713eb9456340d372cffc0bce4afea46b0a37b7acaf594c6ba84051a",
+      "after": "1d28c167812d05cd66e9db6c7fe335e1621005b27f89f0425767924afbe0686d"
+    }
+  },
+  "new_source": "include/ssa/ui_overlay.h",
+  "runs": {
+    "build-first": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_multiplayer_win32_check",
+        "ssa_coop_frontend_check",
+        "ssa_net_check",
+        "ssa_overlay_bins_check",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 51.453439712524414
+    },
+    "build-second": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_multiplayer_win32_check",
+        "ssa_coop_frontend_check",
+        "ssa_net_check",
+        "ssa_overlay_bins_check",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 1,
+      "seconds": 146.85677289962769
+    },
+    "coop-reentry-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 98.8825409412384
+    },
+    "frontend-diagnostic-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 62.10128855705261
+    },
+    "key-release-main-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 100.59650492668152
+    },
+    "key-release-main-coop": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "62046",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\key-release-main-coop\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 117.31579375267029
+    },
+    "key-release-no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/multiplayer-overlays-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 89.4481692314148
+    },
+    "key-release-no-vulkan-coop": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "57681",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\key-release-no-vulkan-coop\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 101.8479335308075
+    },
+    "main-arena-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 26.839792013168335
+    },
+    "main-arena-02": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 1,
+      "seconds": 31.921299695968628
+    },
+    "main-arena-complete": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 25.66213345527649
+    },
+    "main-build-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_multiplayer_win32_check",
+        "ssa_coop_frontend_check",
+        "ssa_net_check",
+        "ssa_net_admission_check",
+        "ssa_arena_session_check",
+        "ssa_coop_lobby_check",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 222.3340620994568
+    },
+    "main-coop-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "50313",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\main-coop-01\\setup.bmp"
+      ],
+      "exit_code": 1,
+      "seconds": 8.459343671798706
+    },
+    "main-coop-02": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "63425",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\main-coop-02\\setup.bmp"
+      ],
+      "exit_code": 1,
+      "seconds": 16.68933939933777
+    },
+    "main-coop-03": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "63135",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\main-coop-03\\setup.bmp"
+      ],
+      "exit_code": 1,
+      "seconds": 14.352399587631226
+    },
+    "main-coop-complete": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "49164",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\main-coop-complete\\setup.bmp"
+      ],
+      "exit_code": 1,
+      "seconds": 10.224055290222168
+    },
+    "main-coop-diagnostic": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "64764",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\main-coop-diagnostic\\setup.bmp"
+      ],
+      "exit_code": 1,
+      "seconds": 19.929455757141113
+    },
+    "main-coop-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "63606",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\main-coop-final\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 117.74261569976807
+    },
+    "main-frontends-complete-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 32.547857999801636
+    },
+    "net-final-sanitizer-build": {
+      "command": [
+        "wsl",
+        "--exec",
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-pedantic",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Iinclude",
+        "src/net.c",
+        "tests/test_net.c",
+        "-o",
+        "build/multiplayer-overlays-2026-12-24/net-final-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 37.46082353591919
+    },
+    "net-final-sanitizer-check": {
+      "command": [
+        "wsl",
+        "--exec",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1",
+        "build/multiplayer-overlays-2026-12-24/net-final-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 17.095420122146606
+    },
+    "net-sanitizer-build": {
+      "command": [
+        "wsl",
+        "--exec",
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-pedantic",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "-Iinclude",
+        "src/net.c",
+        "tests/test_net.c",
+        "-o",
+        "build/multiplayer-overlays-2026-12-24/net-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 27.210906505584717
+    },
+    "net-sanitizer-check": {
+      "command": [
+        "wsl",
+        "--exec",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1",
+        "build/multiplayer-overlays-2026-12-24/net-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 23.020214557647705
+    },
+    "network-ctest": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "build/native-windows",
+        "-C",
+        "Release",
+        "-R",
+        "^(network_transport|network_admission|arena_session|coop_host_lobby)$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 4.744213819503784
+    },
+    "no-vulkan-arena-complete": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\no-vulkan\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 19.555134773254395
+    },
+    "no-vulkan-arena-session": {
+      "command": [
+        "build/multiplayer-overlays-2026-12-24/no-vulkan/Release/ssa_arena_session_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 2.5263023376464844
+    },
+    "no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/multiplayer-overlays-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_multiplayer_win32_check",
+        "ssa_coop_frontend_check",
+        "ssa_net_check",
+        "ssa_arena_session_check",
+        "ssa_coop_lobby_check",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 415.4150106906891
+    },
+    "no-vulkan-configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        ".",
+        "-B",
+        "build/multiplayer-overlays-2026-12-24/no-vulkan",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 81.6016993522644
+    },
+    "no-vulkan-coop-complete": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "63109",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\multiplayer-overlays-2026-12-24\\no-vulkan-coop-complete\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 106.41660165786743
+    },
+    "no-vulkan-frontends-complete-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/multiplayer-overlays-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 33.21774196624756
+    },
+    "no-vulkan-lobby": {
+      "command": [
+        "build/multiplayer-overlays-2026-12-24/no-vulkan/Release/ssa_coop_lobby_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.9526369571685791
+    },
+    "no-vulkan-net": {
+      "command": [
+        "build/multiplayer-overlays-2026-12-24/no-vulkan/Release/ssa_net_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.15293097496032715
+    },
+    "original-pause-main-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 43.31539535522461
+    },
+    "original-pause-no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/multiplayer-overlays-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "--parallel",
+        "2",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 51.05759310722351
+    },
+    "overlay-sanitizer-build": {
+      "command": [
+        "wsl",
+        "--exec",
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-misleading-indentation",
+        "-pedantic",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-no-pie",
+        "tests/test_overlay_bins.c",
+        "-o",
+        "build/multiplayer-overlays-2026-12-24/overlay-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 44.529988288879395
+    },
+    "overlay-sanitizer-check": {
+      "command": [
+        "wsl",
+        "--exec",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1",
+        "build/multiplayer-overlays-2026-12-24/overlay-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 3.9714882373809814
+    }
+  },
+  "required": [
+    "key-release-main-build",
+    "key-release-no-vulkan-build",
+    "coop-reentry-build",
+    "no-vulkan-build",
+    "original-pause-main-build",
+    "original-pause-no-vulkan-build",
+    "main-frontends-complete-build",
+    "no-vulkan-frontends-complete-build",
+    "key-release-main-coop",
+    "key-release-no-vulkan-coop",
+    "main-arena-complete",
+    "no-vulkan-arena-complete",
+    "network-ctest",
+    "no-vulkan-net",
+    "no-vulkan-arena-session",
+    "no-vulkan-lobby",
+    "net-final-sanitizer-build",
+    "net-final-sanitizer-check",
+    "overlay-sanitizer-build",
+    "overlay-sanitizer-check"
+  ],
+  "preservation": {
+    "result": "pass",
+    "before_copies": 958,
+    "prior_sealed_files": 6938,
+    "allowed_live_changes": {
+      "AGENTS.md": {
+        "before": "739d8d6605e4acd6063fb476cd17b41a60d23772b07782feffe503d1c542861d",
+        "after": "63885bfd56f56b9f38d31bdcb14390130af508c5650f4deb48b0be9944f730ac"
+      },
+      "build/native-windows/Release/ssa_arena_session_check.exe": {
+        "before": "07fcaf534b9085d034ad7b3274743c48c4bc1c29d70cad4e9c359ae533925f46",
+        "after": "1c9a16a57c3f0186cff56d336b763c7006a9f656e8f52e5c4ffc6398bcb80376"
+      },
+      "build/native-windows/Release/ssa_coop_frontend_check.exe": {
+        "before": "7e63cbbf536402caf00ac77b24b4548df818ba2b41acba5bc0e053ecfbf806f2",
+        "after": "119673268eefe750e04ca1e3f6c3ed63724dece48402230101d2d906259439ab"
+      },
+      "build/native-windows/Release/ssa_coop_lobby_check.exe": {
+        "before": "98cf66721a2bcbd63d71876dc6540ee4bb78ba1697dbf1c3a14ed2f599eda3ad",
+        "after": "0dfafb7c84f974572de67423df2ecebf8196040cc6582c4090afbfc51e8826be"
+      },
+      "build/native-windows/Release/ssa_multiplayer_win32_check.exe": {
+        "before": "ef1228f15100a39a1c7cdfcdd41bab60fa7cf0fd1cede7780d4adec8979cc90b",
+        "after": "b3762901133501d57e74c041330905f3f4c4786a7c86367cd3adcd96860a0507"
+      },
+      "build/native-windows/Release/ssa_native_game.exe": {
+        "before": "c6d094f82713eb9456340d372cffc0bce4afea46b0a37b7acaf594c6ba84051a",
+        "after": "1d28c167812d05cd66e9db6c7fe335e1621005b27f89f0425767924afbe0686d"
+      },
+      "build/native-windows/Release/ssa_net_admission_check.exe": {
+        "before": "bd27faa5c0528648294938b5d6ff1b007843e27d9d7f4a2e106017360fa2610c",
+        "after": "fd50a4842b8341bbb4feb70c365891d9a1ebe5dfbda477b18fc9d1ee6583ef1d"
+      },
+      "build/native-windows/Release/ssa_net_check.exe": {
+        "before": "597eaf5f6055df509b2c15433836c74a6f8940e7729eda17a7842547ae6e212c",
+        "after": "7c0c6caab81e5687d2691ab2c9259d7877ca4a49d51989fcacccec99a2ce5e9a"
+      },
+      "include/ssa/arena_session.h": {
+        "before": "30aa7fca50e220e82b82c70d3b206fab9ac30da98b953b09e8963a104f2814dc",
+        "after": "d0dd0ef848b43399cbeea4c8b9b51c1183d3c1c6b4febc2452d1f15ceb41039d"
+      },
+      "include/ssa/coop_checked.h": {
+        "before": "37159a9711f9316d867eb9e165a6be32eb3ac0a953621bdeccf55359ec98f35c",
+        "after": "1a7b0a032e597385c65e31665185fee81c06eb911973c77ea8273012050a2ca1"
+      },
+      "include/ssa/net.h": {
+        "before": "4451b2c5799f40b47229d93bfce8b0a520645d4048b922184f539cd0f5090995",
+        "after": "c5ad40411645e178cba26b899488ad036d850ad55d6d200d3b6082188c6e94d8"
+      },
+      "include/ssa/netricsa.h": {
+        "before": "e92aa3a956731dbe01cb0a5c83b6959f2a84e9926e4c1363d1440951665dc668",
+        "after": "bd1867b286eed851c907867ddff58c65704ffc8dbc7e72ceddce926f3c89d473"
+      },
+      "include/ssa/pc_hardware.h": {
+        "before": "b565ec044c71eea74da2e8335a20ed8c1a57fee6ccf38b5cd1644f58ab0a2c6e",
+        "after": "c5a686764141e63c2921029f123d3a4ba0d078b7b2fea53aa10ef6ae2d1ff5d3"
+      },
+      "include/ssa/pc_renderer.h": {
+        "before": "4e2ce9665c633a61786f06db4037fa5a7b1a71b4fdba20ac3371f23e71dad9c0",
+        "after": "fc79e246bfa329bda7ca8532a914ab9c8bcf311f9af1fe299c14823251dff6f1"
+      },
+      "platform/vulkan/compose.comp": {
+        "before": "fc5c3438043157661c4be1a630ede81f44c0d70795c9f74907b543b47ea50f94",
+        "after": "78952e625064cb4b9b826bd2903dbee513087e1b3323a312ad5fd3bc09f40aae"
+      },
+      "platform/win32/game.c": {
+        "before": "b7dcec5d5ad02097fa1ac2c4a56a35be2626905c39db426130d58fbbc426ec92",
+        "after": "81c04e5dd0bc9b0e48bbf825639a98f3de862f646a186f264f7a84f0004b5c30"
+      },
+      "platform/win32/game_coop.inc": {
+        "before": "85843f238398f89266366e23a1e704c54c3f80c60f31250df40db92ae77c266c",
+        "after": "5a30ce7aebe9be3b304ae6770a0a8701e667effefce3a7d6810812696ba361af"
+      },
+      "platform/win32/game_scene.inc": {
+        "before": "f021bb54d3ea261021646b945ad458aa80d2968e066b9f7265a02cfc0e290734",
+        "after": "67c6f1529a54b34cff12f535c365d2e211f280fcd4de3e87a82eb0179582cde8"
+      },
+      "platform/win32/vulkan_compose.inc": {
+        "before": "fc3ce8fe5895c7d8df120af4236a07c2b8034aa9c8685bef1d6b8c6d666026da",
+        "after": "cf5b79900519a139d6392c33446f247dbd78cdb3535cbd194d3fd7cd76271f71"
+      },
+      "settings.dat": {
+        "before": "83e97f5860c8154462ff7a7c80d94197e85d42a3b51c7359b19b82f286c4ca38",
+        "after": "6a00c460b34ca1c0ab395f8bc15ea2463eff48939b3dff74eab31423d701dde5"
+      },
+      "src/arena_session.c": {
+        "before": "fb20332a1a942c41f70c00db4f32927e92e80bbc720db43c72e3a1696eff4ed2",
+        "after": "cdaaa5542c24d2cf4ffed06df2a795b4c1f970557db9fef51e38e16fc8ec00f1"
+      },
+      "src/coop_agreement.c": {
+        "before": "42fd19445cf96a18ae4e95ddec30d6fd1723ef31eea59a74b9d9199b1b03c652",
+        "after": "3cef32491960faf3dd2064e85510355298a0205a6f3eff4417f5b14e3aa779a9"
+      },
+      "src/coop_agreement_internal.h": {
+        "before": "f06e9ff9428b2606e9274e1148db6b3be15d27a4f36bfe21966451160b381d47",
+        "after": "4d4e26275442d4f5682201ebb410667a106de7df5001b1d2dcc6ee404358d7ab"
+      },
+      "src/coop_checked.c": {
+        "before": "da8dc1e3b19aa5c0e3db34ab128a6316b6e1892c216326bc20ca5ac3ba86be2a",
+        "after": "c905555ef999bce52df6a0330a88a0d6e6879d728106cb297fb5b5ba1d2002ec"
+      },
+      "src/intermission.c": {
+        "before": "68024a453b3fff13745583c4ab5dcc08290cb6443ea7daef11d2e422257060a5",
+        "after": "e786d56c235db11c5b7506c25a5b1e9d8db9913581d155c1fd937efaaa2122bb"
+      },
+      "src/net.c": {
+        "before": "72faeda3765810ddf3ee964df6e989d3f7cfdeb7564ad9d1aa16c221d5475643",
+        "after": "e547fe83dfcd20bfbcc59ad6fb049a9f56e6034a9b137065cd581a702c878fa3"
+      },
+      "src/netricsa_scoreboard.inc": {
+        "before": "f51890cae74b9ab36d7c69ce1214d577b5e90f2678852871927a652b05e17246",
+        "after": "a42a82647bfaccf07247525e2c850a2b41ac39b613a1a52619bad4a5a53244bb"
+      },
+      "src/pc_overlay_bins.inc": {
+        "before": "156373d03053624d132b8206e3b819be06fd1d734b7c2c9a4cd0c8cdab2a281a",
+        "after": "7c72692094925fd9713f75d5bd14dbb6da58e2b46a9561ffb5bc218bf3ecb18b"
+      },
+      "src/pc_renderer.c": {
+        "before": "67a0164957b3599be94e797dd716deaa0b65e118a0688d498314f93488a1bab9",
+        "after": "510ab9369b674535820be3ff5b5dee0687e7194527db58bdf5cc14911945a3c8"
+      },
+      "tests/coop_frontend_original.inc": {
+        "before": "864d1407f6d61f75ee4490c88f20d8caea2e1c64d9d4b12c7a42b530b239f03d",
+        "after": "4464168f2692a9989e862282d0b9cb1ce42369aaa44040cedb41271df0350a49"
+      },
+      "tests/test_coop_frontend.c": {
+        "before": "5dfb6c32e49bcd541ea5e826c058ae3d082507d36d1d30faf84e703a4d26f36a",
+        "after": "942dd0c31f7521767c6170ec27e9863fb70db844715d59411dd97b7110dd0beb"
+      },
+      "tests/test_multiplayer_win32.c": {
+        "before": "a9252a15ccd493449dce39bf2d172bb5661206edb7a87e84cc13af1dfd1fde98",
+        "after": "97313343b39ef655473be5d4bb1c6561d9cf351868a5c4836c03ae3ec3424fb0"
+      },
+      "tests/test_net.c": {
+        "before": "8439d53874a144a4301f617e7e0c7c09e3b89a30e61b06a48dddb2e6ce37df71",
+        "after": "63ed68e1da91ac3a828cce0a46bb6dc1a6557397a8b40140a5842300e57b6f78"
+      },
+      "tests/test_overlay_bins.c": {
+        "before": "cf1895a2ce14e33ea41275a4193d48902ec4a4758d6d40b262e6aa5692cbe357",
+        "after": "fc2d153d1808dc961b004c440e44583dfd4b4bd343a3610e169bd2b3d26d6070"
+      }
+    },
+    "protected_current_unchanged": 524,
+    "previous_protected_unchanged": 523,
+    "settings_observation": {
+      "path": "settings.dat",
+      "previous_seal": "83e97f5860c8154462ff7a7c80d94197e85d42a3b51c7359b19b82f286c4ca38",
+      "observed": "6a00c460b34ca1c0ab395f8bc15ea2463eff48939b3dff74eab31423d701dde5",
+      "note": "Observed difference from preceding task seal; retained, not restored. No initial fresh preference snapshot was made for this task."
+    }
+  },
+  "results": {
+    "coop": {
+      "key-release-main-coop": {
+        "renderer_checks": 84,
+        "resident_checks": 140,
+        "borrowed_world_checks": 630
+      },
+      "key-release-no-vulkan-coop": {
+        "renderer_checks": 56,
+        "resident_checks": 0,
+        "borrowed_world_checks": 266
+      }
+    },
+    "overlay_sanitizer_checks": 22397739,
+    "scoreboard_benchmark_1080p": [
+      {
+        "pair": 0,
+        "mode": "GPU-overlay",
+        "ms_per_frame": 15.802,
+        "materialize_bytes": 0,
+        "upload_bytes": 0
+      },
+      {
+        "pair": 0,
+        "mode": "CPU-reference",
+        "ms_per_frame": 144.903,
+        "materialize_bytes": 66355200,
+        "upload_bytes": 66355200
+      },
+      {
+        "pair": 1,
+        "mode": "CPU-reference",
+        "ms_per_frame": 38.452,
+        "materialize_bytes": 66355200,
+        "upload_bytes": 66355200
+      },
+      {
+        "pair": 1,
+        "mode": "GPU-overlay",
+        "ms_per_frame": 17.471,
+        "materialize_bytes": 0,
+        "upload_bytes": 0
+      },
+      {
+        "pair": 2,
+        "mode": "GPU-overlay",
+        "ms_per_frame": 20.444,
+        "materialize_bytes": 0,
+        "upload_bytes": 0
+      },
+      {
+        "pair": 2,
+        "mode": "CPU-reference",
+        "ms_per_frame": 54.807,
+        "materialize_bytes": 66355200,
+        "upload_bytes": 66355200
+      }
+    ],
+    "net": "three mapped peers,10ms polling RTT, host fan-out,5-second expiry; existing reliable loss/duplicate/admission checks",
+    "multiplayer_audio": "local clocks and ownership unchanged",
+    "framebuffer_transfer_avoided_per_1080p_scoreboard_frame": 16588800
+  },
+  "limits": [
+    "Local hidden-window measurements only; no universal FPS claim",
+    "No physical LAN/display/listening validation",
+    "Portable transport/overlay sanitizers only; no full-engine sanitizer claim",
+    "Original campaign fixture uses controlled exit/hazard injection; no new input-only full campaign acceptance"
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "status": "pass",
+  "date": "2026-12-26",
+  "production_files": [
+    "include/ssa/netricsa.h",
+    "src/netricsa.c"
+  ],
+  "test_files": [
+    "tests/test_achievement_menu.c",
+    "tests/test_achievement_frontend_win32.c"
+  ],
+  "changes": {
+    "transparent_frame_index": 0,
+    "preserve_destination": true,
+    "grid_phase_preserved_through_right_and_bottom_tiles": true,
+    "cached_overlay_path_unchanged": true
+  },
+  "builds": {
+    "native-windows": 0,
+    "native-vulkan-disabled": 0
+  },
+  "regressions": {
+    "native-windows": {
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-transparency-2026-12-26\\native-windows\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_netricsa": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_netricsa_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-vulkan-disabled": {
+      "achievement_menu": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-transparency-2026-12-26\\native-vulkan-disabled\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "native_netricsa": {
+        "code": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_netricsa_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    }
+  },
+  "render_checks": {
+    "all_pixels_match_baseline_or_opaque_toast": true,
+    "renderers": [
+      "GBA",
+      "Software",
+      "Vulkan"
+    ],
+    "vulkan_implicit_readback": false,
+    "scoreboard_overlay_transparent_holes_preserved": true
+  },
+  "captures": {
+    "exact_linux_main_no_vulkan_triplets": 89,
+    "all_prior_menu_captures_unchanged": 61,
+    "gameplay_main": 3,
+    "gameplay_no_vulkan": 2,
+    "gameplay_preview_fixture": "Contains the existing scoreboard tint and two sentinel pixels for composition testing."
+  },
+  "sanitizer": {
+    "scope": "Linux achievement/menu/NETRICSA components; ASan/UBSan/leaks",
+    "checks": 1918440,
+    "capture_checks": 5336218,
+    "status": "pass"
+  },
+  "protected_inputs": {
+    "checked": 527,
+    "changed": [
+      "achievements.dat"
+    ]
+  },
+  "profile_note": "achievements.dat changed at 14:00:51 UTC, before the native frontend checks at 14:03:51 UTC, while the user game had been running. Test storage is disabled. Current profile retained; not reverted.",
+  "sealed_prior_archives": {
+    "achievement-layout-2026-12-26": 330,
+    "achievements-2026-12-26": 535
+  },
+  "diagnostics_preserved": [
+    "Initial main link blocked by running executable; linked successfully after game closed.",
+    "Initial frontend capture helper name collided with embedded game function; renamed test helper and rebuilt successfully."
+  ],
+  "scope_limits": {
+    "full_ctest": false,
+    "campaign_playthrough": false,
+    "physical_display_or_input": false,
+    "fps_benchmark": false
+  },
+  "source_sha256": {
+    "include/ssa/netricsa.h": "62ba536fb24f5227942fb38109f3fdcf0ecdc7fa7601778b501f3eb4eb684287",
+    "src/netricsa.c": "48208e63fe56db8ef657018d0804bfa248d667cc4fad4d2759d3e5c7236a8fab",
+    "tests/test_achievement_menu.c": "f19fc2b3966f5aafc9dbb940125c6853d9c6ad4477e458285869406b9055f0b1",
+    "tests/test_achievement_frontend_win32.c": "f477eafca50d818abf0ce143e1c7c7d05ca408786f21f5803fa88c0110e384aa"
+  }
+}

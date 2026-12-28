@@ -17,8 +17,8 @@ int ssa_player_stops_moving(const SsaMovement *movement)
            (movement->flags & UINT16_C(0x10)) == 0;
 }
 
-int ssa_player_frame_step(SsaPlayerFrame *player, SsaPlayerFrameGame *game,
-                           const SsaPlayerFrameOps *ops)
+static int frame_step(SsaPlayerFrame *player, SsaPlayerFrameGame *game,
+                      const SsaPlayerFrameOps *ops, int arena)
 {
     SsaEntity *entity;
     enum SsaPlayerFrameStage stage;
@@ -26,7 +26,7 @@ int ssa_player_frame_step(SsaPlayerFrame *player, SsaPlayerFrameGame *game,
         !ops->stage || !ops->sector || !ops->animation)
         return -1;
     entity = player->entity;
-    if (game->player_count > 1 && (entity->body.flags & UINT16_C(0x80))) {
+    if ((arena || game->player_count > 1) && (entity->body.flags & UINT16_C(0x80))) {
         player->timer = (uint16_t)(player->timer - game->ticks);
         if (signed_timer(player->timer) <= 0) {
             if (game->protected_player != entity->player_index)
@@ -69,3 +69,11 @@ int ssa_player_frame_step(SsaPlayerFrame *player, SsaPlayerFrameGame *game,
     }
     return 0;
 }
+
+int ssa_player_frame_step(SsaPlayerFrame *player, SsaPlayerFrameGame *game,
+                          const SsaPlayerFrameOps *ops)
+{ return frame_step(player, game, ops, 0); }
+
+int ssa_player_frame_step_arena(SsaPlayerFrame *player, SsaPlayerFrameGame *game,
+                                const SsaPlayerFrameOps *ops)
+{ return frame_step(player, game, ops, 1); }

@@ -75,7 +75,7 @@ static void bind(CdCase *c,Fixture *f,const SsaMathTables *tables,int32_t speed)
     c->game.player=&f->players[0].entity;c->game.player_x=f->players[0].motion.x;c->game.player_y=f->players[0].motion.y;
     c->queries=(SsaEnemyNavigationOps){visible,nearest,path,NULL,NULL,NULL,c};
     c->ops=(SsaEnemyCdRuntimeOps){&c->queries,cd_event,c};
-    c->frame=(SsaEnemyCdFrame){1,speed,0,0};c->check_busy=1;
+    c->frame=(SsaEnemyCdFrame){1,speed,0,0,0};c->check_busy=1;
     CHECK(ssa_enemy_cd_runtime_init(&c->runtime,&f->spawn,first_owned(f),tables,&c->game,&c->walks)==0);
 }
 static int tick(CdCase *c,unsigned ticks) {

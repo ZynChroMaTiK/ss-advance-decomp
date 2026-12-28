@@ -43,7 +43,7 @@ int ssa_actor_queue_begin(SsaActorQueue *q,SsaWorldVisibility *v)
         previous=index;index=v->walls[index].next;
     }
     if(v->tail!=previous)return -1;
-    q->visibility=v;q->actor_count=q->projection_count=q->draw_count=0;q->clip_cursor=0;q->fixed_screen_mask=0;return 1;
+    q->visibility=v;q->actor_count=q->projection_count=q->draw_count=0;q->clip_cursor=0;q->fixed_screen_mask=0;memset(q->fades,0,sizeof q->fades);return 1;
 }
 int ssa_actor_queue_allocate(SsaActorQueue *q)
 {
@@ -217,8 +217,8 @@ int ssa_actor_queue_draw_layers(SsaActorQueue *q,const SsaActorAssets *assets,ui
         const SsaActorRecord *record=q->actors+q->draw_order[i-1];
         if(record->projection>=q->projection_count || record->clip_offset>=SSA_ACTOR_CLIP_WORDS)goto done;
         if(underlay && underlay(context,q,q->draw_order[i-1],framebuffer,size)<0)goto done;
-        if(ssa_actor_raster_draw(assets,q->projections+record->projection,
-            q->clip_words+record->clip_offset,SSA_ACTOR_CLIP_WORDS-record->clip_offset,framebuffer,size)<0)goto done;
+        if(ssa_actor_raster_draw_fade(assets,q->projections+record->projection,
+            q->clip_words+record->clip_offset,SSA_ACTOR_CLIP_WORDS-record->clip_offset,framebuffer,size,q->fades[record->projection])<0)goto done;
     }
     result=1;
 done:q->updating=0;return result;

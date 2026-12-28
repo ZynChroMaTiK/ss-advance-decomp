@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-06",
+  "result": "pass",
+  "scope": "retained entry 14: per-asset incremental compilation; entry 15 prepared-generation cleanup remains pending",
+  "python": {
+    "broad": {
+      "tests": 72,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "modules": [
+        "test_asset_cache",
+        "test_asset_stages",
+        "test_authoring",
+        "test_xm",
+        "test_sounds",
+        "test_original_music",
+        "test_event_music",
+        "test_unified_graphics",
+        "test_material_layers",
+        "test_static_objects",
+        "test_campaign_compiler",
+        "test_source_mod"
+      ]
+    },
+    "finalTargeted": {
+      "tests": 17,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "overlappingTests": 7,
+    "distinctPassingTests": 82,
+    "logs": [
+      "build/incremental-stages-final-python.log",
+      "build/incremental-stages-extra-python.log"
+    ]
+  },
+  "checks": [
+    "unchanged original target reuses conversion while edited target rebuilds",
+    "cached/uncached compiled bytes match",
+    "map placement edit reuses sprite pixels",
+    "cutscene text edit reuses presentation image",
+    "PCM and XM input changes invalidate cached work",
+    "palette policy and invalid source checks remain active",
+    "decoded metadata corruption repairs cache",
+    "duplicate ZIP members and expanded payload limit reject and rebuild",
+    "large valid artifacts bypass storage",
+    "generated palette proxies validate without cache pollution",
+    "cache ownership/count/size/age/retained-result tests",
+    "concurrent source preparation and warm no-staging behavior"
+  ],
+  "nativeCachedSprites": {
+    "decorative": {
+      "returncode": 0,
+      "output": "PASS: decorative static sprite, visible pixel delta 8256, 180 native frames, cylinder/height/pass-through, stable pool and malformed admission\n",
+      "artifacts": {
+        "hits": 9,
+        "misses": 7,
+        "pruned": 0,
+        "mapHits": 1,
+        "mapMisses": 1,
+        "materialHits": 2,
+        "materialMisses": 1,
+        "imageHits": 6,
+        "imageMisses": 4,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 0,
+        "spriteMisses": 1,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0,
+        "lock_depth": 0
+      }
+    },
+    "solid": {
+      "returncode": 0,
+      "output": "PASS: solid static sprite, visible pixel delta 8256, 180 native frames, cylinder/height/pass-through, stable pool and malformed admission\n",
+      "artifacts": {
+        "hits": 14,
+        "misses": 1,
+        "pruned": 0,
+        "mapHits": 1,
+        "mapMisses": 1,
+        "materialHits": 3,
+        "materialMisses": 0,
+        "imageHits": 9,
+        "imageMisses": 0,
+        "graphicsHits": 0,
+        "graphicsMisses": 0,
+        "spriteHits": 1,
+        "spriteMisses": 0,
+        "waveHits": 0,
+        "waveMisses": 0,
+        "xmHits": 0,
+        "xmMisses": 0,
+        "presentationHits": 0,
+        "presentationMisses": 0,
+        "lock_depth": 0
+      }
+    }
+  },
+  "nativeCachedAnimations": {
+    "decorative-sprites-validation.json": {
+      "result": "passed",
+      "native_malformed_cases": 17,
+      "source_malformed_cases": 3,
+      "log": "PASS shared decoration bank, eight full views, exact timed looping/finish, active clock/pause, stable scenery ownership and malformed admission\n"
+    },
+    "material-animation-validation.json": {
+      "result": "passed",
+      "source_malformed_cases": 9,
+      "native_malformed_cases": 17,
+      "log": "PASS animated opaque walls and masked fences, all mips, looping/finish, tick/pause, three renderers, fixed collision, campaign capability and malformed admission\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+    }
+  },
+  "editor": {
+    "selftest": {
+      "returncode": 0,
+      "output": "PASS: SSA configuration, native indexed save/load, all indices, duplicate colors, opaque/masked zero, partial-alpha and palette-change rejection\n"
+    },
+    "integration": {
+      "returncode": 0,
+      "output": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-35092\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-35092\n\n\nEditable GRO open/save/reopen: PASS\n"
+    }
+  },
+  "builds": {
+    "game": "build/incremental-stages-game-build.log",
+    "slade": "build/incremental-stages-editor-build.log",
+    "packagedBackendsMatchSource": {
+      "build/slade-ssa/bin/Release/ssa": true,
+      "build/native-windows/Release/mod-tools": true
+    }
+  },
+  "compatibilityRepair": {
+    "description": "Extended architecture mover dry-surface checks now resolve stable sector IDs and merge aliases. Numeric/stable/alias output is identical and lava movers remain rejected.",
+    "test": "test_architecture.ArchitectureTests.test_stable_mover_ids_and_merge_aliases_keep_surface_checks"
+  },
+  "profiling": {
+    "scope": "One small-map cold compile under cProfile, local observation only; not a general loading-speed benchmark",
+    "beforeSeconds": 15.165,
+    "afterSeconds": 1.244,
+    "cause": "Generated editor palette images produced hundreds of artifacts and repeated filesystem probes. Generated previews now validate directly; cleanup uses no-follow enumeration metadata.",
+    "logs": [
+      "build/asset-cache-profile.txt",
+      "build/asset-cache-profile-after.txt"
+    ]
+  },
+  "limits": [
+    "8 MiB per stored artifact; oversized legal authoring results bypass storage",
+    "Owned artifact cache stays at 512 MiB / 1024 entries / 30 days",
+    "Source definitions, geometry and native consumer admission remain authoritative",
+    "No prepared-generation pruning or live reload",
+    "No installed packs, ROM or saves changed; Asterion retained",
+    "Ten of eighteen retained features delivered; remaining work and replacement showcase unfinished"
+  ],
+  "sourceSha256": {
+    "asset_cache.py": "4e6694d385f66be6bb6b53ddfe699a118c19b70bfcb1ebfdb616203c744ddaf5",
+    "png_profile.py": "abd0a2940fd43d162b731666d1333c4ec5fce1c42e0ce071f1488db01ecb6138",
+    "base_graphics.py": "6aaf397e8ba0eec5b1dec3917b5f787349f9849bef231ff5a07138ddd1fcdcdb",
+    "static_objects.py": "4133630940c96e9d9b7a9b12dcc019f1369236ec136c7e4b0ed885fb07808dfc",
+    "decorative_sprites.py": "5415348d5aad3e31ec246680786447368349231e8dd65c78c11158e4bd8e5977",
+    "presentation_compiler.py": "e6e71826fd9df0dc0e6c8fdda3d51bb8c300bb3f9e1b1f89acc84133d670aabb",
+    "sound_compiler.py": "0a61e2f318a98cc7dbc946bd9485fe2a40ed3f6e72a0cc2ff248ebba88ba17b1",
+    "xm_profile.py": "2c729119d188a34406a5b317009cc1e1478ec962efd20bca6dafe850fc056522",
+    "source_mod.py": "02f808403877c2d9c27f314b5e9c2e78ebc83c5f834bafe97b514e06e69d5d4f",
+    "ssa_tool.py": "81b5ca5203ca051dc179afdea6a89540d7a5c89c0d52584bc99ade3dbb9cd013",
+    "map_compiler.py": "e8d0061a73f003d1dff76e549b546c109a82afdf282d75416800d3163c094301"
+  }
+}

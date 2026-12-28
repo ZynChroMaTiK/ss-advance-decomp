@@ -1,0 +1,299 @@
+{
+  "result": "pass",
+  "date": "2026-12-25",
+  "checks": {
+    "configure-no-vulkan": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        ".",
+        "-B",
+        "build/coop-difficulty-2026-12-25/no-vulkan",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF",
+        "-DSSA_BUILD_PLAYABILITY_CHECK=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 20.129101753234863
+    },
+    "build-no-vulkan-game": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/coop-difficulty-2026-12-25/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 47.27162146568298
+    },
+    "build-no-vulkan-checks": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/coop-difficulty-2026-12-25/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_difficulty_check",
+        "ssa_menu_multiplayer_check",
+        "ssa_coop_frontend_check",
+        "ssa_coop_catalog_check",
+        "ssa_coop_host_rules_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "4",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 22.723854303359985
+    },
+    "build-main-game-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "seconds": 11.221695184707642
+    },
+    "build-main-checks-final": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_difficulty_check",
+        "ssa_menu_multiplayer_check",
+        "ssa_coop_frontend_check",
+        "ssa_coop_catalog_check",
+        "ssa_coop_host_rules_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "4",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 21.42204713821411
+    },
+    "sanitizer": {
+      "command": [
+        "wsl",
+        "--exec",
+        "python3",
+        "build/coop-difficulty-2026-12-25/sanitizer.py"
+      ],
+      "exit_code": 0,
+      "seconds": 70.06190967559814
+    },
+    "difficulty-main-final": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_difficulty_check.exe",
+        "orig/SSA.gba",
+        "build/player-access-2026-12-25/fixtures/lifecycle/lifecycle-2.zip",
+        "build/player-access-2026-12-25/fixtures/cd/cd-2.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 4.982629299163818
+    },
+    "menu-main-final": {
+      "command": [
+        "build/native-windows/Release/ssa_menu_multiplayer_check.exe",
+        "orig/SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1861722469329834
+    },
+    "catalog-main": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_catalog_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip",
+        "build/coop-catalog-2026-12-23/karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 56.08688569068909
+    },
+    "host-rules-main-final": {
+      "command": [
+        "build/native-windows/Release/ssa_coop_host_rules_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip",
+        "build/host-menus-2026-12-23/weapons-2-before.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 2.9622349739074707
+    },
+    "frontend-main-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "51925",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-difficulty-2026-12-25\\frontend-main-final\\setup.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 199.36419892311096
+    },
+    "arena-main": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 15.078795909881592
+    },
+    "difficulty-no-vulkan-final": {
+      "command": [
+        "build/coop-difficulty-2026-12-25/no-vulkan/Release/ssa_coop_difficulty_check.exe",
+        "orig/SSA.gba",
+        "build/player-access-2026-12-25/fixtures/lifecycle/lifecycle-2.zip",
+        "build/player-access-2026-12-25/fixtures/cd/cd-2.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 4.134857177734375
+    },
+    "menu-no-vulkan-final": {
+      "command": [
+        "build/coop-difficulty-2026-12-25/no-vulkan/Release/ssa_menu_multiplayer_check.exe",
+        "orig/SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.19498705863952637
+    },
+    "catalog-no-vulkan": {
+      "command": [
+        "build/coop-difficulty-2026-12-25/no-vulkan/Release/ssa_coop_catalog_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip",
+        "build/coop-catalog-2026-12-23/karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 50.23481512069702
+    },
+    "host-rules-no-vulkan-final": {
+      "command": [
+        "build/coop-difficulty-2026-12-25/no-vulkan/Release/ssa_coop_host_rules_check.exe",
+        "orig/SSA.gba",
+        "build/coop-lobby-2026-12-23/final-checks-04/network-2-1.zip",
+        "build/host-menus-2026-12-23/weapons-2-before.zip"
+      ],
+      "exit_code": 0,
+      "seconds": 3.109928607940674
+    },
+    "frontend-no-vulkan-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-difficulty-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "58289",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-difficulty-2026-12-25\\frontend-no-vulkan-final\\setup.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ],
+      "exit_code": 0,
+      "seconds": 195.646555185318
+    },
+    "arena-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-difficulty-2026-12-25\\no-vulkan\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 16.868136882781982
+    }
+  },
+  "sanitizer": {
+    "result": "pass",
+    "compiler_flags": "-O1 -g -include limits.h -Wno-error=misleading-indentation -Wno-error=pedantic -Wno-error=parentheses",
+    "checks": {
+      "coop_difficulty": {
+        "code": 0,
+        "seconds": 11.511266231536865,
+        "output": "PASS co-op difficulty: 2407 checks; all3 choices, identity/legacy/malformed packages, subset/map/rules retention, damage, retry/advance/respawn agreement, all12 ROM loadouts and both observers\n",
+        "diagnostics": ""
+      },
+      "menu_multiplayer": {
+        "code": 0,
+        "seconds": 0.5403335094451904,
+        "output": "PASS scrolling indexes: seven pages, empty/short/full catalogs, row navigation, proportional bar pixels, track clicks, wheel bounds, locks and unchanged committed choices\nPASS multiplayer menu: navigation, text entry, mouse colors, bounds, host-only campaign/level selectors, lobby actions and saved profile validation\n",
+        "diagnostics": ""
+      }
+    }
+  },
+  "preservation": {
+    "result": "pass",
+    "historical_checked": 8631,
+    "historical_changed": [],
+    "protected_checked": 524,
+    "protected_changed": [
+      "scores.dat"
+    ],
+    "protected_baseline_matches": 523,
+    "retained_pretest_save": {
+      "path": "scores.dat",
+      "baseline_sha256": "e798fe084f3cf24e612d13c271cfa0d3581237b43f2540733aef7415801a8aeb",
+      "retained_sha256": "1d0ad513d81a412d61f4815ff2f0e536a949cd30dd1247d9af567a5551176ab9",
+      "file_modified_utc": "2026-12-24T23:18:49.362303+00:00",
+      "successful_rebuild_started_utc": "2026-12-24T23:20:11.259881+00:00",
+      "first_test_started_utc": "2026-12-24T23:21:09.110277+00:00",
+      "disposition": "Retained unchanged. Update predates the new executable and all tests, while the previous game was open/being closed. Exact writer is not independently attributed."
+    },
+    "scope": "All historical files and 523 protected inputs match the initial baseline; retain one pre-test score update without restoring it."
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "5791d5e882dc97f4315048aad8f579852834edaa2b325a3a720a2ff09b08d5ba",
+    "include/ssa/menu.h": "08b3ed3830cde0ab19dac3b47e68a3d0637269e1800fb822e0d9647dc7828186",
+    "include/ssa/coop_preview.h": "8882a6a084892fb1533e67299a142eaf327d65d296f60bf7cc06655808ccd943",
+    "include/ssa/native_game.h": "6dc7baa88d2e5368a139bed024f7e853a56ecd4eeaec42b39fac530a194e0a3f",
+    "src/menu.c": "60bd6d28b64ac459d29ecb813c40008eef2e356a729bf7618a568adadaee5aa7",
+    "src/menu_multiplayer_rows.inc": "fc71ecbcf5de088d4f39b5a37c8648ef33af092eeaf254c91ff4741dc240dbac",
+    "src/menu_multiplayer.inc": "70d656496811c1f3e106afe3b8d67329376b543080d4b30d4f51960364df03e5",
+    "src/coop_preview.c": "c7a8cdcc2db3fb6c1064147b3fc1eb14d02715886173cdd29c1bc66a885c2274",
+    "src/coop_catalog_package.inc": "75d011dbb95578fa7244d6f2e0e3c14d6d78c27e7ee93b2076d8628a3054829b",
+    "src/coop_original_package.inc": "2af715234fc244d851bdb60c1fda56cfc0262edfff1b9d37249cca51ee1fef48",
+    "src/native_coop_original.inc": "8caa8442ea51ca98d446f34c92c260098f5548a22e54f6a8dde0a84f16791884",
+    "src/coop_session.c": "7118364994f43324e177074d3d5933b5c9905fb599d7f3f6d1b7b67d7c21a956",
+    "platform/win32/game_coop_catalog.inc": "9605a34572c79aa7fd5aa8ec94ea42070214cfef5c77882eef4c28072c1e8209",
+    "platform/win32/game_coop.inc": "7acdd9bf923c34996e46d3e4babb9f0081d09f264288e6534bda6cd12aa5f9d2",
+    "tests/test_menu_multiplayer.c": "5e5e4dce78049208fb18067f9948b8853bc1cfd51391e2973ce7bb1c86e6475c",
+    "tests/test_coop_frontend.c": "7a360c12f441c2e521ab6bf08c0859a64b2e2bd7b37636a48fa8183f39d23e17",
+    "tests/coop_frontend_original.inc": "8daa8d33648cb789bf5ccd0a32b2549b3d35139147d1203f944d48b0ffb2c174",
+    "tests/test_coop_difficulty.c": "78d9205671777d3b105f158ed7711a1e4ab990342cb9b30578b4a2542bb01f94"
+  },
+  "binary_sha256": {
+    "build/native-windows/Release/ssa_native_game.exe": "4e1dc057d7995d03b79e7a7b1e132915f9cba9e7d551f82db8f9265215b295ac",
+    "build/coop-difficulty-2026-12-25/no-vulkan/Release/ssa_native_game.exe": "147db932860a790a29be626e5a8903aef96f78ac1f0efa0e71f555c8f37917d3"
+  },
+  "default_difficulty": 1,
+  "labels": [
+    "Tourist",
+    "Bring It On!",
+    "Serious!!!"
+  ],
+  "new_descriptors": [
+    "SSACSP04",
+    "SSACOR02"
+  ],
+  "compatibility": "Updated peers required for new frontend sessions; legacy inputs retain implicit Normal. Lobby/command layouts unchanged.",
+  "limits": "Controlled loopback/component tests; no physical display/input/LAN/listening, input-only campaign, full-engine sanitizer/full-CTest or new FPS claim."
+}

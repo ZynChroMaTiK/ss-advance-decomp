@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/spawn.h"
 #include <stdlib.h>
 #include <string.h>
@@ -28,7 +29,7 @@ int ssa_spawn_plan_load(SsaSpawnPlan *out,const SsaMapAssets *m,const SsaSpawnDe
                          unsigned level,unsigned players,size_t limit) {
     SsaSpawnPlan p={0}; unsigned type; size_t i;
     if (!out || out->map || out->objects || out->player_starts || out->teleport_starts ||
-        !m || !m->data || !defs || level>15 || !players || players>4 || limit>100 ||
+        !m || !m->data || !defs || level>15 || !players || players>SSA_MAX_PLAYERS || limit>100 ||
         m->things>m->size || m->thing_count>(m->size-m->things)/12) return 0;
     p.map=m;
     p.objects=calloc(limit?limit:1,sizeof(*p.objects));

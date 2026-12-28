@@ -1,0 +1,23 @@
+{
+  "result": "pass",
+  "date": "2026-11-06",
+  "roadmap_entry_7": "partial",
+  "entry-editor-result.txt": "PASS: sky/map-entry controls, compiled previews, fixed palette/source controls, family/profile compilation, invalid image/unusable weapon/ammo rejection, folder/GRO save/reopen and stale rejection",
+  "integration-result.txt": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-17628\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-17628\n\n\nEditable GRO open/save/reopen: PASS",
+  "native": [
+    "PASS: selected-family exact 4096 wall indices and explicit convex profile, edited title/health/armor/weapon/ammo, exact 76800 sky indices, native sky adoption/draw, owned package, entry checkpoint restoration and next-map inventory reset/original sky fallback",
+    "PASS: selected-family exact 4096 wall indices and explicit convex profile, edited title/health/armor/weapon/ammo, exact 76800 sky indices, native sky adoption/draw, owned package, entry checkpoint restoration and next-map inventory reset/original sky fallback"
+  ],
+  "editor_sha256": "b74d896959738b15fe7ce666b854ec28f6d650e1b7d1c9cbb46df29632a0330d",
+  "folder_and_gro_reopen": true,
+  "source_artwork_geometry_events_and_unrelated_assets_preserved": true,
+  "map_family_and_explicit_convex_profile_verified": true,
+  "only_selected_sky_and_map_settings_rewritten": true,
+  "installed_packs_changed": false,
+  "manual_editor_session": false,
+  "new_netricsa_support": false,
+  "previews": [
+    "build/slade-ssa/bin/Release/ssa-selftest/entry-preview-1.png",
+    "build/slade-ssa/bin/Release/ssa-selftest/entry-preview-3.png"
+  ]
+}

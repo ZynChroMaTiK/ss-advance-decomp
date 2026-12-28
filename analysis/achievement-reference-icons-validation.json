@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "icons_redrawn": 22,
+  "unchanged_menu_numbers": [
+    9,
+    23
+  ],
+  "format": "16x16 with 14x14 interior and one-pixel frame",
+  "palette_entries": 8,
+  "menu_checks_per_build": 5248266,
+  "exact_cross_build_captures": 85,
+  "unchanged_captures": [
+    "extras-0.ppm",
+    "locked-1.ppm",
+    "locked-detail-14.ppm",
+    "locked-detail-33.ppm",
+    "locked-detail-34.ppm",
+    "locked-detail-35.ppm",
+    "locked-detail-36.ppm",
+    "locked-detail-37.ppm",
+    "locked-detail-41.ppm",
+    "locked-detail-42.ppm",
+    "locked-detail-43.ppm",
+    "toast-14.ppm",
+    "toast-42.ppm",
+    "unlocked-detail-14.ppm",
+    "unlocked-detail-42.ppm"
+  ],
+  "hidden_placeholders_unchanged": 8,
+  "profiles_unchanged": 6,
+  "production_files": [
+    "src/achievement_icons.inc"
+  ],
+  "source_sha256": "98b807509065ed8da07472c2ed0990f5f40cb5ed236ddbf83050fb77271b5dd1",
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "d37d0ef11dba844878e2e5f0fa20ecf0fe440539aa1f170c7333d0dd5c42baa8",
+    "native-windows/ssa_achievement_menu_check.exe": "bf0de8c6723c986c71dd08f467963835a643b558133f3e0ee87c0705c602e841",
+    "native-vulkan-disabled/ssa_native_game.exe": "8b7b62d219bb2f8e9cf50777f2134e11f3a69353bf6812651adae80f38974d1f",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "a6551775ea0dc617776361d59d5aa40914022a098e3025775ee1cf3f005ef15b"
+  },
+  "changed_symbols": [
+    "SSA_ACH_PRION_KILL",
+    "SSA_ACH_CHAINSAW_BOSS",
+    "SSA_ACH_CANNON_GUNRILLAS",
+    "SSA_ACH_TOMMY_WINDOW",
+    "SSA_ACH_WASTE_TIME",
+    "SSA_ACH_THOUSAND",
+    "SSA_ACH_BESTIARY",
+    "SSA_ACH_EGYPT",
+    "SSA_ACH_ROME",
+    "SSA_ACH_COMPANY",
+    "SSA_ACH_FIRST_FRAG",
+    "SSA_ACH_FIRST_WIN",
+    "SSA_ACH_TEN_WINS",
+    "SSA_ACH_ARSENAL",
+    "SSA_ACH_PAR_LEVELS",
+    "SSA_ACH_PARTICIPATION",
+    "SSA_ACH_PARTY_ONE",
+    "SSA_ACH_BARRIER",
+    "SSA_ACH_SOFTLOCK",
+    "SSA_ACH_BOSS_PRION",
+    "SSA_ACH_XM",
+    "SSA_ACH_BLANK"
+  ],
+  "method": "Redrawn in the existing native pixel-grid format; no new raster-generation dependency."
+}

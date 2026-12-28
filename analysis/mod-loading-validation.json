@@ -1,0 +1,62 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "backend_files": [
+    "asset_cache.py",
+    "source_mod.py",
+    "ssa_tool.py"
+  ],
+  "deployed_tools": {
+    "asset_cache.py": "2f6acb054ce1bd0ce3d3d3ea2766ea31fa793d54c45bfd50534819bd90cf82f0",
+    "source_mod.py": "2926918964e855d6090199e3eb1bc30b8bc20a59c9121501ea3a857045b54b24",
+    "ssa_tool.py": "4aa79f441572b7051dd505ef40b4af619367a68c4be023206c978447c65ae78d"
+  },
+  "python_tests": {
+    "run": 63,
+    "passed": 62,
+    "skipped": 1,
+    "reason": "Windows symlink creation unavailable"
+  },
+  "final_inventory_tests": {
+    "Windows": 6,
+    "Linux_WSL": 6
+  },
+  "native_fixture": {
+    "result": "pass",
+    "checks": 3898
+  },
+  "native_startup": [
+    {
+      "case": "cold",
+      "seconds": 143.9194581999909,
+      "returncode": 0,
+      "output": "MOD Heritage Graphics: \nMOD Karnak Advance: \nPASS catalogue startup: 2 mods, 3303 resources, 142468 ms, title rendered\n"
+    },
+    {
+      "case": "warm",
+      "seconds": 8.214921600010712,
+      "returncode": 0,
+      "output": "MOD Heritage Graphics: \nMOD Karnak Advance: \nPASS catalogue startup: 2 mods, 3303 resources, 7562 ms, title rendered\n"
+    }
+  ],
+  "normal_cache_startup": {
+    "seconds": 7.277694299991708,
+    "returncode": 0,
+    "output": "MOD Heritage Graphics: \nMOD Karnak Advance: \nPASS catalogue startup: 2 mods, 3303 resources, 6704 ms, title rendered\n"
+  },
+  "heritage_package": {
+    "bytes": 10049214,
+    "before": "9e46ef9b6893b5da5d8cb0e5965a461ff51494b01c8aa292ae2fed704ed3b2a0",
+    "after": "9e46ef9b6893b5da5d8cb0e5965a461ff51494b01c8aa292ae2fed704ed3b2a0"
+  },
+  "preservation": {
+    "preserved_files": 524,
+    "changed": [],
+    "main_executable_unchanged": true
+  },
+  "limitations": [
+    "Diagnostic before/after compile timings overlap other work; not a controlled paired benchmark.",
+    "Hidden native windows; no physical display or listening claim.",
+    "Cold compilation still required after source or compiler changes."
+  ]
+}

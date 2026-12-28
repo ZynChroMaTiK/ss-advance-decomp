@@ -1,0 +1,48 @@
+{
+  "result": "pass",
+  "date": "2026-11-21",
+  "status": "entry17 partial: shared campaign blast planning; 17 of18 delivered",
+  "native": "PASS co-op blasts: 44 observer/map views, 50864 blast plans, 790704 original single-target evaluations, 616 atomic rejection guards; self-damage with friendly fire on/off, independent player scaling, original radius/reject/armor/rewards, boss immunity, pool-order independence, scoped/direct parity, no projectile or actor dispatch; Original/Software/Vulkan",
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "blast_plans": 50864,
+  "single_target_evaluations": 790704,
+  "rejection_guards": 616,
+  "friendly_fire_policies": [
+    false,
+    true
+  ],
+  "boss_immunity_cases": 88,
+  "pool_order_cases": 44,
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "source_sha256": {
+    "src/combat_runtime.c": "8b907a9676a5e79f21f6285d79ee65b9a3a4d572f1f4938c4033a71c2125dbc1",
+    "include/ssa/combat_runtime.h": "c70909e5ae3e7ff00a3de9e6c87dc9755e0a54c322415dc47ff44980f62bc942",
+    "tests/test_coop_blasts.c": "ee885e8d99e9fb15ca80694b499dd808025e20f8c0e3e465db3a88f7181e1c29",
+    "scripts/test-coop-blasts.py": "406222b43fe98f4e273731551792814666e9b1108b337d7dc5b67455f224bd06"
+  },
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_blasts_check.exe": "ce1e778c118565c917f08f013a3512483cc8524a2536ec3eecc5b2e3c34e7a8d",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e",
+    "build\\native-windows\\Release\\ssa_control_editor_check.exe": "dabdd95eedd2bf401b5cc6f8e16375a6d7b942e1d99967b6ee8f4cfaec3a3c9a",
+    "build\\native-windows\\Release\\ssa_encounter_editor_check.exe": "7e905fcc5e726cf1bd0fc94be7e69b512f29fdddde618101403aff87e2fa379b"
+  },
+  "limitations": "Private blast adapter only. Player-owned blasts retain original self-damage; teammate hits use the friendly-fire toggle. Both policies retain full read-only planning, including protected targets. Per-target co-op scaling deliberately prevents original running damage reduction from coupling different targets. No enemy or weapon dispatch, projectile delivery, death lifecycle, carry/progression, audio, network authority, launch UI or playable co-op. Synthetic registered projectile types verify attribution only."
+}

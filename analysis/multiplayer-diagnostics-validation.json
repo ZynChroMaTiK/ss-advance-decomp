@@ -1,0 +1,39 @@
+{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "change":  "Distinct first-failure diagnostics for multiplayer session termination",
+    "protocol":  "0x5353410F (unchanged)",
+    "validation":  {
+                       "windows_release_build":  "pass",
+                       "focused_ctest":  "16/16 passed",
+                       "hidden_windows_frontend":  "Real host departure while guest pause overlay is open; reason retained through close and returned menu; overlay cleanup",
+                       "network_sanitizers":  "GCC ASan+UBSan with leak detection enabled; transport and session suites passed",
+                       "network_coverage":  [
+                                                "Handshake/data/ACK loss and duplicate suppression",
+                                                "1/4/16-player sessions, 600 ordered frames each, packet loss/reordering",
+                                                "Departures in lobby/loading/running; guest departure keeps lobby alive",
+                                                "Unanswered incompatible handshake times out without guessing its cause",
+                                                "Heartbeats continue but missing simulation input reports stall",
+                                                "Malformed control reports protocol error",
+                                                "Checksum disagreement remains DESYNC through packet dispatch and subsequent polling"
+                                            ]
+                   },
+    "logs":  [
+                 "build/net-check/diagnostics-full-build.log",
+                 "build/net-check/diagnostics-focused.log",
+                 "build/native-windows/focused-tests.xml"
+             ],
+    "source_sha256":  {
+                          "include/ssa/net.h":  "4451b2c5799f40b47229d93bfce8b0a520645d4048b922184f539cd0f5090995",
+                          "include/ssa/arena_session.h":  "9f6b63717debc5626b41e56c6bd3de8f3b435bf188ab777a706ed814f9a1c0d6",
+                          "src/net.c":  "3b0fac1012c1082a911a435fb55aa5377ef8678eab423c4d6b153b580cd71a6b",
+                          "src/arena_session.c":  "f5acd5d9941e9769f02b193edaa67d0a714fd7107f404a0e4ce528909639efa3",
+                          "platform/win32/game_arena.inc":  "8c973ce2f926c214ec80093bcd5f9dc6e41f86e36404d5b2864068a8dcc2ae97",
+                          "platform/win32/game_multiplayer.inc":  "efffc9da134b8ce44798202bce142f2e550fbbe3a296d8570054955f399a073d",
+                          "platform/win32/game.c":  "b708932da950830db9cd45e380d974d6b4e1436af45c7a3f43c942a088a95b6c",
+                          "tests/test_net.c":  "8439d53874a144a4301f617e7e0c7c09e3b89a30e61b06a48dddb2e6ce37df71",
+                          "tests/test_arena_session.c":  "76e602b4c01456844cd9b46a2908a151860c1d46bad4b7d1823542b53063b719",
+                          "tests/test_multiplayer_win32.c":  "034ecfe33b347a3e51e21198084f47c59a653af22b8636d0c2dbda456b953b5b"
+                      },
+    "limits":  "No physical LAN/router playtest, campaign playthrough, new exact-C matching, release, commit or push. Packet layout, admission and gameplay unchanged."
+}

@@ -1,0 +1,15 @@
+{
+  "result": "pass",
+  "native": "PASS mover sound capture:26 snapshots of25 movers, copied positions, overflow,7 invalid cases, zero/disabled/null; source maintenance/drops, mute/re-enable, callback position, late rejection and dispatch isolation",
+  "source_sha256": {
+    "src/coop_mover_sounds.c": "995b23a27a0e5d53b03d9dd701195a96dc3b97cec684ee5c4d94c066a83b5a61",
+    "src/coop_internal.h": "8484b5ae09c526e666e6df829fecc593f618773ff243ab5aa0a90928661774fe",
+    "include/ssa/native_game.h": "9263bb196afa91c97950127d9307bcdc72df95742296a6748aa06ba52efd38ad",
+    "tests/test_coop_mover_sound_capture.c": "7f2ff9bcb32867391d071a38104911743f650dbb22d6476fab6db7ce5990daf1",
+    "tests/test_coop_mover_sound_capture.py": "342d6b5f85c7ce66187329a629dc3bbec0b9fd3a7d9689dfc5064b1835f40d5c",
+    "src/coop_mover_sounds.inc": "d85ba089962ddbdfe7c2eacc05d475717b40f5cc6b84b9be2b3f92fe8fb2bd85",
+    "include/ssa/coop_session.h": "7897d7bf34e7d7c528f03c486f946c458f384e65dfc9f26c36565e6af21e7a26",
+    "include/ssa/audio.h": "4f742be4e65f12356ef293e9bb3d9000ec4bdf268a1d050ece6b254944c998f0",
+    "include/ssa/map_assets.h": "f697fe845c3a1c56f4f0b05ce47e3bdc0f9fcc0c580d8080baa4cba608102e5f"
+  }
+}

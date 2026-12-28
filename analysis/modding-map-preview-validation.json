@@ -1,0 +1,97 @@
+{
+  "result": "pass",
+  "profile": "ssa.map-preview/1",
+  "checks": [
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_map_preview_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-map-preview.zip",
+        "corridor",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\wrong-leaf-sector.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\wrong-segment-side.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\wrong-normal.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\wrong-origin.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\leaf-list.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\segment-gap.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\bbox-clips-sector.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\zero-partition.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\outside-start.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\reserved-start-field.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\missing-texture.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\scripted-line.zip"
+      ],
+      "exit_code": 0,
+      "output": "PASS: static map corridor, 3 sectors, 3 leaves, 360 native frames, visited mask7, rendered mask7, jump, palette and package rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_map_preview_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\raised.zip",
+        "raised"
+      ],
+      "exit_code": 0,
+      "output": "PASS: static map raised, 3 sectors, 3 leaves, 360 native frames, visited mask6, rendered mask6, jump, palette and package rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_map_preview_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-map-split-preview.zip",
+        "split"
+      ],
+      "exit_code": 0,
+      "output": "PASS: static map split, 5 sectors, 6 leaves, 360 native frames, visited mask21, rendered mask31, jump, palette and package rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_map_preview_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\map-validation-nmysrybw\\triangle.zip",
+        "triangle"
+      ],
+      "exit_code": 0,
+      "output": "PASS: static map triangle, 1 sectors, 2 leaves, 360 native frames, visited mask1, rendered mask1, jump, palette and package rejection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--map-preview",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-map-preview.zip",
+        "--smoke",
+        "--smoke-frames",
+        "1",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-map-preview-software.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":1,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":2560,\"render_height\":1440,\"world_rays\":2560,\"initial_width\":2560,\"initial_height\":1440,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 3 sectors, 10 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--map-preview",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-map-preview.zip",
+        "--smoke",
+        "--smoke-frames",
+        "1",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-map-preview-original.bmp",
+        "--original-renderer"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":1,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nNative static-map preview: 3 sectors, 10 walls, custom indexed textures/palette. Escape exits; progress is disabled.\n"
+    }
+  ],
+  "snapshots": {
+    "software": "build\\ssa-map-preview-software.bmp",
+    "original": "build\\ssa-map-preview-original.bmp"
+  },
+  "targeted_invalid_packages": 12,
+  "preview_sha256": "d121ae6c3162e6cd7352fb47b438281d905d42266e478181f1bc4c1c6ec95702"
+}

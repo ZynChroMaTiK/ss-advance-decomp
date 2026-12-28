@@ -1,0 +1,468 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "production_behavior_files": [
+    "include/ssa/music_instrument.h"
+  ],
+  "build_file": "CMakeLists.txt",
+  "new_test": "tests/test_music_percussion.c",
+  "mapping_changes": [
+    {
+      "original_rhythm": 32,
+      "old_gm": 49,
+      "new_gm": 38,
+      "source_role": "snare",
+      "sf2_sample": "Fat Snare"
+    },
+    {
+      "original_rhythm": 38,
+      "old_gm": 51,
+      "new_gm": 49,
+      "source_role": "crash",
+      "sf2_sample": "Crash Cymbal"
+    }
+  ],
+  "source_sequences": 26,
+  "source_events": 43098,
+  "source_audit": "build/music-percussion-2026-12-24/source-audit.json",
+  "runs": {
+    "before-test-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_music_percussion_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 47.940882205963135,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/before-test-build.log"
+    },
+    "before-regression": {
+      "command": [
+        "build/native-windows/Release/ssa_music_percussion_check.exe",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2"
+      ],
+      "exit_code": 1,
+      "seconds": 0.17186975479125977,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/before-regression.log"
+    },
+    "main-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_music_percussion_check",
+        "ssa_native_audio_settings_check",
+        "ssa_native_audio_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 1,
+      "seconds": 10.846402645111084,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/main-build.log"
+    },
+    "audio-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_music_percussion_check",
+        "ssa_native_audio_settings_check",
+        "ssa_native_audio_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 9.439674139022827,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/audio-build.log"
+    },
+    "main-percussion": {
+      "command": [
+        "build/native-windows/Release/ssa_music_percussion_check.exe",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2"
+      ],
+      "exit_code": 1,
+      "seconds": 1.766660451889038,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/main-percussion.log"
+    },
+    "main-settings": {
+      "command": [
+        "build/native-windows/Release/ssa_native_audio_settings_check.exe",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2",
+        "build/music-percussion-2026-12-24/main-settings"
+      ],
+      "exit_code": 0,
+      "seconds": 8.571790933609009,
+      "results": [
+        {
+          "result": "pass",
+          "checks": 46190,
+          "music_sequences": 26,
+          "soundfont_seconds": 208,
+          "peak": 32760,
+          "hybrid_music": true,
+          "music_limited_frames": 460098,
+          "cpu_seconds": 8.48
+        }
+      ],
+      "log": "build/music-percussion-2026-12-24/main-settings.log"
+    },
+    "main-audio": {
+      "command": [
+        "build/native-windows/Release/ssa_native_audio_check.exe",
+        "orig/SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 15.264183759689331,
+      "results": [
+        {
+          "jump_events": 8,
+          "landing_events": 8,
+          "priority_cases": 7,
+          "world_audio_cases": 6,
+          "concurrency_cases": 6,
+          "effect_instances": 32,
+          "effect_voice_capacity": 64,
+          "result": "pass",
+          "checks": 716288,
+          "songs": 131,
+          "audible_songs": 131,
+          "catalog_frames": 35640000,
+          "catalog_peak": 32760,
+          "catalog_clipped_samples": 0,
+          "pcm_bus_gain": 2,
+          "effects_bus_gain": 1.5,
+          "music_bus_gain": 0.5,
+          "effects_scope_cases": 2310,
+          "max_pcm_voices": 2,
+          "max_psg_voices": 8,
+          "play_events": 2,
+          "stop_events": 1,
+          "walking_events": 23,
+          "airborne_frames": 312,
+          "blocked_or_idle_frames": 1284,
+          "intro_returns": 4,
+          "decoder_errors": 0
+        }
+      ],
+      "log": "build/music-percussion-2026-12-24/main-audio.log"
+    },
+    "percussion-rebuild": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_music_percussion_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 2.0600056648254395,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/percussion-rebuild.log"
+    },
+    "main-percussion-final": {
+      "command": [
+        "build/native-windows/Release/ssa_music_percussion_check.exe",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2"
+      ],
+      "exit_code": 0,
+      "seconds": 2.609982490539551,
+      "results": [
+        {
+          "result": "pass",
+          "checks": 75388,
+          "psg_entries": 14,
+          "pcm_entries_retained": 2,
+          "physical_audio": false,
+          "midi_note_ons": 17,
+          "midi_note_offs": 2
+        }
+      ],
+      "log": "build/music-percussion-2026-12-24/main-percussion-final.log"
+    },
+    "game-relink": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 10.24624252319336,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/game-relink.log"
+    },
+    "no-vulkan-configure": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        ".",
+        "-B",
+        "build/music-percussion-2026-12-24/no-vulkan",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF"
+      ],
+      "exit_code": 0,
+      "seconds": 19.84593415260315,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/no-vulkan-configure.log"
+    },
+    "no-vulkan-build": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/music-percussion-2026-12-24/no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "ssa_music_percussion_check",
+        "ssa_native_audio_settings_check",
+        "--parallel",
+        "8"
+      ],
+      "exit_code": 0,
+      "seconds": 55.669562578201294,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/no-vulkan-build.log"
+    },
+    "no-vulkan-percussion": {
+      "command": [
+        "build/music-percussion-2026-12-24/no-vulkan/Release/ssa_music_percussion_check.exe",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2"
+      ],
+      "exit_code": 0,
+      "seconds": 1.585547924041748,
+      "results": [
+        {
+          "result": "pass",
+          "checks": 75388,
+          "psg_entries": 14,
+          "pcm_entries_retained": 2,
+          "physical_audio": false,
+          "midi_note_ons": 17,
+          "midi_note_offs": 2
+        }
+      ],
+      "log": "build/music-percussion-2026-12-24/no-vulkan-percussion.log"
+    },
+    "no-vulkan-settings": {
+      "command": [
+        "build/music-percussion-2026-12-24/no-vulkan/Release/ssa_native_audio_settings_check.exe",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2",
+        "build/music-percussion-2026-12-24/no-vulkan-settings"
+      ],
+      "exit_code": 0,
+      "seconds": 7.379562854766846,
+      "results": [
+        {
+          "result": "pass",
+          "checks": 46190,
+          "music_sequences": 26,
+          "soundfont_seconds": 208,
+          "peak": 32760,
+          "hybrid_music": true,
+          "music_limited_frames": 460098,
+          "cpu_seconds": 7.29
+        }
+      ],
+      "log": "build/music-percussion-2026-12-24/no-vulkan-settings.log"
+    },
+    "sanitizer-build": {
+      "command": [
+        "wsl",
+        "--exec",
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-sanitize-recover=all",
+        "-fno-omit-frame-pointer",
+        "-no-pie",
+        "-Iinclude",
+        "tests/test_music_percussion.c",
+        "src/audio/soundfont.c",
+        "-lm",
+        "-o",
+        "build/music-percussion-2026-12-24/percussion-asan"
+      ],
+      "exit_code": 0,
+      "seconds": 6.1611549854278564,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/sanitizer-build.log"
+    },
+    "sanitizer-check": {
+      "command": [
+        "wsl",
+        "--exec",
+        "env",
+        "ASAN_OPTIONS=detect_leaks=1:halt_on_error=1",
+        "UBSAN_OPTIONS=halt_on_error=1",
+        "build/music-percussion-2026-12-24/percussion-asan",
+        "orig/SSA.gba",
+        "soundfonts/SC-55.sf2"
+      ],
+      "exit_code": 0,
+      "seconds": 13.058763980865479,
+      "results": [
+        {
+          "result": "pass",
+          "checks": 71598,
+          "psg_entries": 14,
+          "pcm_entries_retained": 2,
+          "physical_audio": false
+        }
+      ],
+      "log": "build/music-percussion-2026-12-24/sanitizer-check.log"
+    },
+    "main-ctest": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "build/native-windows",
+        "-C",
+        "Release",
+        "-R",
+        "^music_percussion$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8152685165405273,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/main-ctest.log"
+    },
+    "no-vulkan-ctest": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "build/music-percussion-2026-12-24/no-vulkan",
+        "-C",
+        "Release",
+        "-R",
+        "^music_percussion$",
+        "--output-on-failure"
+      ],
+      "exit_code": 0,
+      "seconds": 1.628495454788208,
+      "results": [],
+      "log": "build/music-percussion-2026-12-24/no-vulkan-ctest.log"
+    }
+  },
+  "settings_images": 45,
+  "settings_image_pixels": 1728000,
+  "preservation": {
+    "result": "pass",
+    "prior_files": 6468,
+    "prior_changed": {
+      "AGENTS.md": {
+        "before": "c661fc04e5ad0914fc7927b136caeb1fb6e6d070a4d67b8c9db2f6cef2071dd0",
+        "after": "ae438c94a34dce316f32f335b18f8e98a699432c388f2f92885c648eb41db838"
+      },
+      "build/native-windows/Release/ssa_native_audio_check.exe": {
+        "before": "65c12d4f943b78f243fda89f5cfc2b34ebcf5c3f3c22b9c5ae6768c3af46bda3",
+        "after": "890df5eca9a7dbf86687a6d638d5a7f549d7f156a937f46a1aab67f5a3adec59"
+      },
+      "build/native-windows/Release/ssa_native_audio_settings_check.exe": {
+        "before": "493a98d97eb1e3a2bcc4d96d51c9acdcfc14e6fea57aa9aa33b013d0660ae53e",
+        "after": "3763da61d61d3525eab8b2717d6ea76ea1b951e4c7849c3dea9477e9118f64eb"
+      },
+      "build/native-windows/Release/ssa_native_game.exe": {
+        "before": "84b1ae3ccfb2fba6cd1bafc8ed6e3e938b0f819ca5d747864b844557eaded3dc",
+        "after": "5a1c8e0f6679b8178cd322349de32ecb9641d07ae6f831c3b5e1d7a90d7c401a"
+      },
+      "CMakeLists.txt": {
+        "before": "7bd271ac6c55b4874a9f8a499c8fd13c4406f11de019a8f60b9fc8104907488b",
+        "after": "4bbd1074169e7d09727245c79f8bf4829c17dbb1ef7184fce6d845c3fe637c93"
+      },
+      "include/ssa/music_instrument.h": {
+        "before": "485cd06b76033ea185e83f2cd796935995876c9734b56a2dae4e54467ce15d4d",
+        "after": "000c63a81a9c3a4db24d6a9ff694da9ac3eab42fce664d69ca6ad52aa6b7ca44"
+      },
+      "multiplayer.dat": {
+        "before": "e38a4341ac0ce834b30bfcadd2be530520b1e10ef6b4f6e6575d1b2cc52e3602",
+        "after": "12bd4d6eb442fb96073b5c7359127320250c06a488388900d66c01718f0cbe97"
+      },
+      "settings.dat": {
+        "before": "60d2b235f27fa902d1e51fff0b6494271c219a044fe10298703053410da3d21b",
+        "after": "83e97f5860c8154462ff7a7c80d94197e85d42a3b51c7359b19b82f286c4ca38"
+      }
+    },
+    "protected_files": 524,
+    "protected_unchanged": 522,
+    "runtime_preference_changes": {
+      "multiplayer.dat": {
+        "before": "e38a4341ac0ce834b30bfcadd2be530520b1e10ef6b4f6e6575d1b2cc52e3602",
+        "after": "12bd4d6eb442fb96073b5c7359127320250c06a488388900d66c01718f0cbe97"
+      },
+      "settings.dat": {
+        "before": "60d2b235f27fa902d1e51fff0b6494271c219a044fe10298703053410da3d21b",
+        "after": "83e97f5860c8154462ff7a7c80d94197e85d42a3b51c7359b19b82f286c4ca38"
+      }
+    },
+    "runtime_note": "Observed after game closed; left intact, not restored. Validation commands do not write these preference paths.",
+    "soundfont_unchanged": true,
+    "adapter_sources_unchanged": true,
+    "before_copies_match": true
+  },
+  "unchanged": [
+    "Original/XM music",
+    "ROM PCM/SFX",
+    "other instrument mappings",
+    "note timing",
+    "velocity",
+    "volume balance",
+    "MIDI delay",
+    "audio ownership",
+    "renderers",
+    "gameplay",
+    "wire formats"
+  ],
+  "limits": [
+    "No physical MIDI/audio listening validation",
+    "No complete-engine sanitizer or broad renderer/network gate",
+    "GM arrangement is source-based interpretation, not recovered original instrument names"
+  ],
+  "artifacts": {
+    "include/ssa/music_instrument.h": "000c63a81a9c3a4db24d6a9ff694da9ac3eab42fce664d69ca6ad52aa6b7ca44",
+    "tests/test_music_percussion.c": "6584dc505f2b6c8df13f5212fb6b8b3781d29cfc1d0fff56426c40fca79a213a",
+    "CMakeLists.txt": "4bbd1074169e7d09727245c79f8bf4829c17dbb1ef7184fce6d845c3fe637c93",
+    "build/native-windows/Release/ssa_native_game.exe": "5a1c8e0f6679b8178cd322349de32ecb9641d07ae6f831c3b5e1d7a90d7c401a",
+    "build/native-windows/Release/ssa_music_percussion_check.exe": "d951b939caef5f44d4561f8dd9fa08abf95c33c3771e5d4c755800954eead94f"
+  }
+}

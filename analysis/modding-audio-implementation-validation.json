@@ -1,0 +1,60 @@
+{
+  "result": "pass",
+  "timestamp_utc": "2026-11-05T13:43:11.256546+00:00",
+  "python_tests": 50,
+  "python_modules": {
+    "test_original_music": 3,
+    "test_event_music": 2,
+    "test_xm": 3,
+    "test_source_mod": 11,
+    "test_runtime_mod": 6,
+    "test_asset_cache": 5,
+    "test_campaign_compiler": 5,
+    "test_package_resolver": 15
+  },
+  "test_runner_note": "Initial invocation also named two nonexistent test modules (test_campaign/test_link); corrected campaign/compiler and resolver names passed 20 tests. The other 30 tests passed in the original invocation.",
+  "native_build": "Full Windows Release build passed; original music checker rebuilt after adding combined-payload assertion.",
+  "slade_build": "Passed; packaged backend and four changed schemas compared byte-for-byte with source.",
+  "native_reports": [
+    "original-music-validation.json",
+    "event-music-validation.json",
+    "xm-music-validation.json",
+    "mod-browser-validation.json",
+    "combined-mod-validation.json"
+  ],
+  "logs": [
+    "build/original-music-final.log",
+    "build/event-music-final.log",
+    "build/native-windows/compile.log"
+  ],
+  "game_sha256": "1bd36a91198858a2abc06b2210a7dbe1a30fac7682ad139a60da582afdcec7d4",
+  "roadmap": {
+    "completed": [
+      1,
+      2,
+      3,
+      4,
+      11,
+      12
+    ],
+    "partial": [
+      14,
+      15
+    ],
+    "unimplemented": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13,
+      16,
+      17,
+      18
+    ]
+  },
+  "installed_mods_changed": false,
+  "manual_playthrough": false,
+  "remaining_scope_complete": false
+}

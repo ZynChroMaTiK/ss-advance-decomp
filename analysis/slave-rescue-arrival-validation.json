@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "effect": {
+    "particle_id": 5,
+    "animation_id": 89,
+    "sound_id": 100,
+    "placement": "Actual successful Gunrilla spawn position and floor",
+    "emission": "Once after successful spawn; ordinary particle-capacity fallback",
+    "singleplayer": "Existing scoped native particle creator outside the held script scope",
+    "coop": "Existing detached particle/audio capture path"
+  },
+  "close_and_lock_on_spawn": [
+    86,
+    89
+  ],
+  "open_on_death": [
+    86,
+    4,
+    8,
+    20,
+    25
+  ],
+  "door89_on_death": "Unchanged; remains closed/locked",
+  "new_coop_descriptor": "SSACOR16",
+  "legacy_preserved": "SSACOR01..15; 14 and 15 retain their previous door/effect behavior and exact relaunch bytes",
+  "checks": {
+    "rescue_each_build": 61466,
+    "difficulty_each_build": 2407,
+    "hidden_gameplay_each_build": 109547,
+    "main_original_campaign": 420876,
+    "original_scripts": 116
+  },
+  "both_game_executables_rebuilt": true,
+  "protected_changed": [
+    "achievements.dat",
+    "save.dat",
+    "scores.dat"
+  ],
+  "sources": {
+    "src/native_ledge_rescue.inc": "30dbbac8b835ce39c458bc3e3073859ffed3069a50b65d556ef65a0c850b5bc9",
+    "src/native_ledge_rescue.h": "dd7143c0d0ebb1f69646f66cf03ff540614cb4ac76319a5878d8312f87a7a903",
+    "src/native_game.c": "9572239c1d2859a77432eff7340f20f76abbb264c541e51783844ba25a22d476",
+    "src/coop_motion.c": "9dbb94c57f3f2df4f8be1c606f39750e0c650a42512c19edf6060a2af7b3912e",
+    "src/coop_original_package.inc": "d5b8a8181eaff896163e1c5b3061d79cdd5db376f700204b82efd9827d367c5d",
+    "src/coop_preview.c": "e4b73df5c7e6381a9c7575f62371bc1d6dfa64878c7dfdcb09f29f17ae0d0c70",
+    "src/coop_original_runtime.inc": "ed92729c136e3808359e9e2a90aede2e122ef4e4dd038b02a0a984c103c8ef92",
+    "include/ssa/coop_preview.h": "0f0cbf8bc88d80871681d5bddb0b44618694085952174b8bb49758ae989e1df4",
+    "include/ssa/native_game.h": "634e10bf5bbd6abdd0ea5db1adfba32fa43303e9fb5e49e8f6b5d40c74c1d578",
+    "tests/test_slave_rescue.c": "7622cc7eaf78f74fb928438eecd4ce1f24e6d28294ac784047edf791ce94fb8a"
+  },
+  "binaries": {
+    "build/native-windows/Release/ssa_native_game.exe": "0d7b3d5ba4003a7dc82c223bc4ba3a597847232e9c67ee00bf824dffea009b01",
+    "build/native-windows/Release/ssa_slave_rescue_check.exe": "dfdf4b5fbe9280dfa4fbd08f50c5354ffd81b79c275744dc6c52c79cde0f617b",
+    "build/native-windows/Release/ssa_coop_difficulty_check.exe": "cd846cdbac51dd38b60191a234e2ff074addccf0dac4f479f3b3002a185406d2",
+    "build/native-windows/Release/ssa_hidden_gameplay_check.exe": "d615ce9c6483c3faa1201dcde444081b165358505c058e6e6c9c77626c413a2d",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "225dab2a6ad37749df9b2b7bf160abf77a5b29d9a50188d0243ca463e023687f",
+    "build/native-vulkan-disabled/Release/ssa_slave_rescue_check.exe": "638b26952e84aef9464720a6eb1cfd4587634d1a329e574d0a6faa61f5167917",
+    "build/native-vulkan-disabled/Release/ssa_coop_difficulty_check.exe": "c28d47c1e867c67d0f000d790608ac04d0fa4711cc9fdb55270571eee9d12562",
+    "build/native-vulkan-disabled/Release/ssa_hidden_gameplay_check.exe": "c84ec7fce7f1cbca67bc6cc900600b91b178182e806b904f71055fecdc006cc2",
+    "build/native-windows/Release/ssa_coop_original_check.exe": "8aaf4400e74fcd04cc37b31e43161a0f82a8cdc5168902937730dd46ac86d8cd"
+  },
+  "limitations": [
+    "Controlled native tests, no physical-display/listening/LAN or FPS claim",
+    "New base co-op hosts require updated peers"
+  ]
+}

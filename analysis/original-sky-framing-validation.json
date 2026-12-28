@@ -1,0 +1,42 @@
+{
+  "result": "pass",
+  "originalSkyRows": [
+    0,
+    59
+  ],
+  "upperBankIgnored": true,
+  "nativeExtensionRetained": true,
+  "gameBuild": "Release successful",
+  "tests": {
+    "sky": {
+      "result": "pass",
+      "checks": 7772543,
+      "sky_pixels": 5183972,
+      "top_fill": 726377,
+      "bottom_fill": 1197226,
+      "artwork": 668383,
+      "depth_comparisons": 28000
+    },
+    "original": {
+      "sanitizer_assertions": 230826
+    },
+    "surface": {
+      "result": "pass",
+      "checks": 47886036,
+      "draws": 61,
+      "software_changed_pixels": 134904,
+      "renderers": 2,
+      "pitch_views": 3
+    },
+    "vulkan": {
+      "result": "pass",
+      "checks": 9149762,
+      "draws": 34,
+      "sprite_order_cases": 18,
+      "matching_pixels": 5442020,
+      "compared_pixels": 5444374,
+      "validation_errors": 0,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  }
+}

@@ -1,0 +1,3553 @@
+{
+  "result": "pass",
+  "date": "2026-11-07",
+  "roadmap_entry_10": "complete",
+  "unit_tests": "..........\n----------------------------------------------------------------------\nRan 10 tests in 85.967s\n\nOK\n",
+  "maps": [
+    {
+      "mapIndex": 0,
+      "family": "egypt",
+      "adaptedCells": 186,
+      "importedActors": 14,
+      "omittedActors": [
+        {
+          "thing": 15,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 3,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 5,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 21,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 26,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 28,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 36,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 37,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 62,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 63,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 87,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 88,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 157,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 158,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 186,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 187,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 200,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 201,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "a70e3810a42e1eee952e16294d37c666404896bff72498d3c61310a51fe7b5eb",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "8c426442101f06e9ff6c481ab4940da32a40831e62f4a161d7e1a5397fc40db2"
+      }
+    },
+    {
+      "mapIndex": 1,
+      "family": "egypt",
+      "adaptedCells": 229,
+      "importedActors": 43,
+      "omittedActors": [
+        {
+          "thing": 6,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 10,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 46,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [
+        {
+          "line": 560,
+          "side": 735,
+          "fromSector": 84,
+          "toSector": 85,
+          "reason": "Original side owner leaves sector85 open and an orphan edge in84; reassignment closes both boundaries without moving any wall."
+        }
+      ],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 5,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 7,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 10,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 13,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 60,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 79,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 101,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 103,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 104,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 105,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 107,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 108,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 0,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 1,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 18,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 19,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 29,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 30,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 37,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 38,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 41,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 42,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 58,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 59,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 92,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 93,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 95,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 96,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 402,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 403,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 416,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 417,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 530,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 531,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 683,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 684,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 692,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 693,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 696,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 697,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 698,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 699,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 712,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 713,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 714,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 715,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "41f168fc7f43ef82334a15517d7a6ccd789f6537847d84054ab712f1b1413779",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "098eadf0989396bcd4b2f86577169a54e775bb7a58f00000bc14da6bc4a56c35"
+      }
+    },
+    {
+      "mapIndex": 2,
+      "family": "egypt",
+      "adaptedCells": 224,
+      "importedActors": 64,
+      "omittedActors": [
+        {
+          "thing": 20,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 66,
+          "reason": "custom actor budget exceeded"
+        },
+        {
+          "thing": 67,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 15,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 16,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 18,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 25,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 49,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 63,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 66,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 68,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 69,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 83,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 7,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 11,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 28,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 29,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 31,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 33,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 36,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 42,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 54,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 57,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 62,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 87,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 99,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 100,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 115,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 116,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 119,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 120,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 122,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 123,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 193,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 225,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 226,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 340,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 341,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 449,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 450,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 479,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 480,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 486,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 487,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 492,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 696,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 697,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "6a06c1407baf1a38423f9691ff688d3170146c3af741566d330a3a3d02bf4b57",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "810c631c7d155a84d1a042997ad41d83499ddf559635e7f2ddfe9b01dadc56df"
+      }
+    },
+    {
+      "mapIndex": 3,
+      "family": "egypt",
+      "adaptedCells": 239,
+      "importedActors": 51,
+      "omittedActors": [
+        {
+          "thing": 2,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 6,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 53,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 55,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 2,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 4,
+          "originalCeiling": 192,
+          "adaptedCeiling": 320
+        },
+        {
+          "kind": "clearance",
+          "sector": 8,
+          "originalCeiling": 160,
+          "adaptedCeiling": 288
+        },
+        {
+          "kind": "clearance",
+          "sector": 20,
+          "originalCeiling": 192,
+          "adaptedCeiling": 320
+        },
+        {
+          "kind": "clearance",
+          "sector": 23,
+          "originalCeiling": 320,
+          "adaptedCeiling": 448
+        },
+        {
+          "kind": "clearance",
+          "sector": 25,
+          "originalCeiling": 192,
+          "adaptedCeiling": 320
+        },
+        {
+          "kind": "clearance",
+          "sector": 40,
+          "originalCeiling": 320,
+          "adaptedCeiling": 448
+        },
+        {
+          "kind": "clearance",
+          "sector": 84,
+          "originalCeiling": 32,
+          "adaptedCeiling": 160
+        },
+        {
+          "kind": "clearance",
+          "sector": 86,
+          "originalCeiling": 160,
+          "adaptedCeiling": 288
+        },
+        {
+          "kind": "clearance",
+          "sector": 89,
+          "originalCeiling": 160,
+          "adaptedCeiling": 288
+        },
+        {
+          "kind": "clearance",
+          "sector": 91,
+          "originalCeiling": 320,
+          "adaptedCeiling": 448
+        },
+        {
+          "kind": "omitted-portal-middle",
+          "line": 586,
+          "originalLine": 428,
+          "alias": "T047"
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 1,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 4,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 30,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 31,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 61,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 62,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 204,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 205,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 215,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 216,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 225,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 226,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 371,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 372,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 637,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 638,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 642,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 643,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 658,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 659,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 670,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 671,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "9ae83881bfb290adf80a334e5c08e273dd99b5f814a6048495d14557895aa135",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "26a4cf69f4175f6353617331e3c9f0b2a724868b22c6c0476d16e6a3cacaafe0"
+      }
+    },
+    {
+      "mapIndex": 4,
+      "family": "egypt",
+      "adaptedCells": 277,
+      "importedActors": 44,
+      "omittedActors": [
+        {
+          "thing": 1,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 3,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 10,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 15,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 25,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 50,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 4,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 31,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 44,
+          "original": 0,
+          "adapted": 76,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 45,
+          "original": 0,
+          "adapted": 76,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "clearance",
+          "sector": 49,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 50,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 59,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 76,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 79,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 82,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 87,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 88,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 89,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 106,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 65,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 66,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 106,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 107,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 226,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 227,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 328,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 329,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 332,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 333,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 365,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 366,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 418,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 419,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 433,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 434,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 499,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 500,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 532,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 533,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 534,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 535,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 559,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 560,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 695,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 696,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "7e59e3cb92a75227f04e7f9aef47a47e95ff8d5be263cb52f1f42dfd5e2ddcc4",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "8baf94ef4d9e0010aecb894d4ca976f6207934f0cd263e5a3f94f1d20e527b6d"
+      }
+    },
+    {
+      "mapIndex": 5,
+      "family": "egypt",
+      "adaptedCells": 157,
+      "importedActors": 6,
+      "omittedActors": [],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 10,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 16,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 17,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 23,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 26,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 27,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 28,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "clearance",
+          "sector": 44,
+          "originalCeiling": -64,
+          "adaptedCeiling": 64
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 63,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 64,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 66,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 67,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 153,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 154,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 155,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 156,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 239,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 240,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 288,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 289,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 295,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 296,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 301,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 302,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 381,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 382,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "46fa6f081af2d45b8f192a52ce601a81d667e8d56e9b6440d9e00b6deb89978e",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "3f6a60feeb1b3aeef34b2cb77588b7fa0faad4d32333dc656bd633b300741425"
+      }
+    },
+    {
+      "mapIndex": 6,
+      "family": "rome",
+      "adaptedCells": 201,
+      "importedActors": 19,
+      "omittedActors": [
+        {
+          "thing": 19,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 21,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 17,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 18,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 22,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 23,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 32,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 36,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 39,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 66,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 67,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 213,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 214,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 215,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 216,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 245,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 246,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 247,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 248,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 304,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 305,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 383,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 387,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 447,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 448,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "6b9fab8d21de84f03f2645fa036cf8338ebc42122d4dd6e5d71bc4882796a56c",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "5fcfa4397c20dbd5e8899c42499b96c63434368ce723c1eec2a8052f784f4bd0"
+      }
+    },
+    {
+      "mapIndex": 7,
+      "family": "rome",
+      "adaptedCells": 212,
+      "importedActors": 35,
+      "omittedActors": [
+        {
+          "thing": 1,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 2,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 38,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 13,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 14,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 16,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 31,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 33,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 34,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 56,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 60,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 63,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 65,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 100,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 101,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 115,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 116,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 119,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 120,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 130,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 131,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 256,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 257,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 276,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 277,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 281,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 282,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 462,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 463,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 477,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 478,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 531,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 532,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 539,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 540,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "63c195a560d6ec235cadee03d01b3a10b3cd9de4ef00642081925f865146480d",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "9a39f209f46940a6f6cdb355c92ed922647e2dfc4691cf14deaea154d33e55d2"
+      }
+    },
+    {
+      "mapIndex": 8,
+      "family": "rome",
+      "adaptedCells": 114,
+      "importedActors": 14,
+      "omittedActors": [
+        {
+          "thing": 1,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 4,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 16,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 18,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 19,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 20,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 9,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 10,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 11,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 12,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 18,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 19,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 21,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 22,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 24,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 30,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 161,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 162,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 169,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 170,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 185,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 186,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 192,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 193,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 241,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 242,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 260,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 261,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 268,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 269,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 274,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 275,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 282,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 283,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 333,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 334,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "57e8d7c9c2d39f674d7321f32c9b938691f58efdb287ccc6889acecf868c5831",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "9e012e808ecfad07889a151dfb635c95191ff89aa3898f15bcb8e615dd7750dd"
+      }
+    },
+    {
+      "mapIndex": 9,
+      "family": "rome",
+      "adaptedCells": 215,
+      "importedActors": 15,
+      "omittedActors": [
+        {
+          "thing": 10,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 12,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 186,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 187,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "380b3a29e81a6de2d47112aa8b6d1d141758e6c0fe4685bd99e0ada799940316",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "e46e2b0401db4e7e88ba8627687b2bcf57e3f58e6fd53a9a21284bffda3e8129"
+      }
+    },
+    {
+      "mapIndex": 10,
+      "family": "rome",
+      "adaptedCells": 287,
+      "importedActors": 28,
+      "omittedActors": [
+        {
+          "thing": 7,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 20,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 27,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 28,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 29,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 32,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 34,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 35,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 36,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 37,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 38,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 39,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 40,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 41,
+          "reason": "placement on a cell boundary or outside admitted geometry"
+        },
+        {
+          "thing": 43,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 14,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 23,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 27,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 28,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 33,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 34,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 36,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 37,
+          "originalCeiling": 128,
+          "adaptedCeiling": 256
+        },
+        {
+          "kind": "clearance",
+          "sector": 51,
+          "originalCeiling": -128,
+          "adaptedCeiling": 0
+        },
+        {
+          "kind": "clearance",
+          "sector": 56,
+          "originalCeiling": -128,
+          "adaptedCeiling": 0
+        },
+        {
+          "kind": "clearance",
+          "sector": 57,
+          "originalCeiling": -128,
+          "adaptedCeiling": 0
+        },
+        {
+          "kind": "clearance",
+          "sector": 59,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 69,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "clearance",
+          "sector": 71,
+          "originalCeiling": -128,
+          "adaptedCeiling": 0
+        },
+        {
+          "kind": "clearance",
+          "sector": 74,
+          "originalCeiling": -128,
+          "adaptedCeiling": 0
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 75,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 76,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 77,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 78,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 79,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 80,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 81,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "clearance",
+          "sector": 84,
+          "originalCeiling": -128,
+          "adaptedCeiling": 0
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 86,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 87,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 88,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 89,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 90,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 91,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 92,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 93,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 94,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "floor-selector",
+          "sector": 95,
+          "original": 35,
+          "adapted": 227,
+          "exactColor": false,
+          "reason": "Static preview does not import original hazard/sky floor behavior."
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 62,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 63,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 136,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 137,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 156,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 157,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 158,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 159,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 195,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 196,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 197,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 198,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 215,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 216,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 217,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 218,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 276,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 277,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 305,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 306,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 307,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 308,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 320,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 321,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 409,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 410,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 469,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 470,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 751,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 752,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "0bc4a0750d74b62c2fe99c86a3001436a5c5adc5293fe7cfe1f07578c16b31dd",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "1e30db6411346319702172c968c971a3a0c82145236ede2c85cd4ce783767665"
+      }
+    },
+    {
+      "mapIndex": 11,
+      "family": "rome",
+      "adaptedCells": 183,
+      "importedActors": 3,
+      "omittedActors": [
+        {
+          "thing": 1,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 2,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 3,
+          "reason": "original trigger binding requires manual adaptation"
+        },
+        {
+          "thing": 4,
+          "reason": "original trigger binding requires manual adaptation"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [
+        {
+          "kind": "clearance",
+          "sector": 1,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 7,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 8,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 11,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 13,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 14,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 15,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 63,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "clearance",
+          "sector": 64,
+          "originalCeiling": 64,
+          "adaptedCeiling": 192
+        },
+        {
+          "kind": "clearance",
+          "sector": 68,
+          "originalCeiling": 0,
+          "adaptedCeiling": 128
+        },
+        {
+          "kind": "clearance",
+          "sector": 75,
+          "originalCeiling": 256,
+          "adaptedCeiling": 384
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 3,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 4,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 46,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 47,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 52,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 53,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 66,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 67,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 75,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 76,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 81,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 82,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 83,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 84,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 402,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 403,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 411,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 412,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 501,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 502,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 558,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        },
+        {
+          "kind": "unsupported-line-policy",
+          "originalLine": 559,
+          "dontpegtop": false,
+          "dontpegbottom": true,
+          "blocking": false
+        }
+      ],
+      "compiledPreview": {
+        "map.wod": "d791da83dbbbb85fc7ce5e7e407afe435df1a0939d456ce69d235e25ae93f8c5",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "867f3d5caef9b021501687dcfada926db3731937a5810a38cab018ac2e0d3fdb"
+      }
+    },
+    {
+      "mapIndex": 12,
+      "family": "egypt",
+      "adaptedCells": 37,
+      "importedActors": 1,
+      "omittedActors": [
+        {
+          "thing": 2,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 3,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 4,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 5,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 6,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 7,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 8,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 9,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 10,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 11,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 12,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 13,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 14,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 15,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 16,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 17,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 18,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 19,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 20,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 21,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 22,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 23,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 24,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 25,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 26,
+          "reason": "unsupported original actor/marker type"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [],
+      "compiledPreview": {
+        "map.wod": "ec2e23532f52cd44fbe648e98ad535be0d1e390458b0b1eaa9a8b9124841263d",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "da604d07b84b68d08f64c442f462687337abfb71619e04ccac0c008f1ca893da"
+      }
+    },
+    {
+      "mapIndex": 13,
+      "family": "egypt",
+      "adaptedCells": 53,
+      "importedActors": 0,
+      "omittedActors": [
+        {
+          "thing": 1,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 2,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 3,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 4,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 5,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 6,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 7,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 8,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 9,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 10,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 11,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 12,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 13,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 14,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 15,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 16,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 17,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 18,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 19,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 20,
+          "reason": "unsupported original actor/marker type"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [],
+      "compiledPreview": {
+        "map.wod": "a03c8612d71d833fb938d5eba869a0adae0074352eeaea487f97bae470b00811",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "14c4621628ae5e4a0c107804fc934104ef9b90f21e93eef910539853c93ee5dc"
+      }
+    },
+    {
+      "mapIndex": 14,
+      "family": "rome",
+      "adaptedCells": 38,
+      "importedActors": 0,
+      "omittedActors": [
+        {
+          "thing": 0,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 1,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 2,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 3,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 4,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 5,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 6,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 7,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 8,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 9,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 10,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 11,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 12,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 13,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 14,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 15,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 16,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 17,
+          "reason": "unsupported original actor/marker type"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [],
+      "compiledPreview": {
+        "map.wod": "19e721c10cd133ccc19927c82fb4b0253a179c926e23afcbe20a87cd8b331902",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "89ed963386284e844dcd70982f82226187ed7beafd4ad332516a73d58d513aa3"
+      }
+    },
+    {
+      "mapIndex": 15,
+      "family": "rome",
+      "adaptedCells": 33,
+      "importedActors": 0,
+      "omittedActors": [
+        {
+          "thing": 1,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 2,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 3,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 4,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 5,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 6,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 7,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 8,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 9,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 10,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 11,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 12,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 13,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 14,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 15,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 16,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 17,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 18,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 19,
+          "reason": "unsupported original actor/marker type"
+        },
+        {
+          "thing": 20,
+          "reason": "unsupported original actor/marker type"
+        }
+      ],
+      "topologyRepairs": [],
+      "conversionChanges": [],
+      "compiledPreview": {
+        "map.wod": "7874940d36b594956c23b039f0b5b67733762caff9170a2e071c7db412708f3e",
+        "preview.json": "e226b6d226ac2692a7dcbe19a908f392797c15a5b5201e02549be475bd6c127f",
+        "scene.bin": "0de333a64009fe01d8130b9e1138e27fa8b1cc711c7b9b2d1919992057c23512"
+      }
+    }
+  ],
+  "native": "PASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map00.zip: 186 cells, 14 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map01.zip: 229 cells, 43 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map02.zip: 224 cells, 64 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map03.zip: 239 cells, 51 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map04.zip: 277 cells, 44 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map05.zip: 157 cells, 6 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map06.zip: 201 cells, 19 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map07.zip: 212 cells, 35 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map08.zip: 114 cells, 14 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map09.zip: 215 cells, 15 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map10.zip: 287 cells, 28 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map11.zip: 183 cells, 3 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map12.zip: 37 cells, 1 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map13.zip: 53 cells, 0 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map14.zip: 38 cells, 0 actors, 8 views in all renderers, 30 simulation ticks\nPASS C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\map15.zip: 33 cells, 0 actors, 7 views in all renderers, 30 simulation ticks\nPASS original import: 2685 cell queries, 127 views\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n",
+  "malformed_native": "PASS malformed imported preview rejection\n",
+  "native_editor": "PASS\nLegacy resource rejection and SSA graphics controls: PASS\nCreated SSA mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\project-42672\n\n\nmaps/first.udmf\n\n\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nInteractive map save path: PASS\n{\n  \"result\": \"pass\",\n  \"scope\": \"authoring-draft\",\n  \"assets\": 4,\n  \"errors\": [],\n  \"warnings\": [\n    \"Editor draft validation only: nested gameplay semantics, dependencies/overrides and runtime support are not certified.\",\n    \"nativecheck:map/first: interchange checked only; use Compile Map Preview for static-sector topology and WOD0 validation\"\n  ],\n  \"runtimeReady\": false\n}\n\n\nMap reference migration, copy, split, merge, undo/redo and failed-save atomicity: PASS\nCompiled static map preview: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\nRun the native game with --map-preview \"C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\native-map-preview.zip\". Use Save Mod Archive for an editable .gro campaign.\n\n\nGRO map reference editing: PASS\nOpened editable mod: C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\slade-ssa\\bin\\Release\\ssa-selftest\\gro-reopened-42672\n\n\nEditable GRO open/save/reopen: PASS\nImported original map 00 as a compiled map adaptation: C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\native-import-0\n186 cells; 14 supported actors.\nScripts, doors, hazards and progression are not reproduced. Review IMPORT-README.txt and import/original-map.json before use.\n\n\nOriginal map 0 folder map-editor open/save: PASS\nOriginal map 0 GRO map-editor open/save: PASS\nImported original map 06 as a compiled map adaptation: C:\\Users\\brian\\AppData\\Local\\Temp\\ssa-original-map-delivery-qycnpcp_\\native-import-6\n201 cells; 19 supported actors.\nScripts, doors, hazards and progression are not reproduced. Review IMPORT-README.txt and import/original-map.json before use.\n\n\nOriginal map 6 folder map-editor open/save: PASS\nOriginal map 6 GRO map-editor open/save: PASS\n",
+  "backend_files": 52,
+  "native_cell_total": 2685,
+  "all_16_native_admitted": true,
+  "all_original_wall_boundaries_preserved": true,
+  "original_map_1_owner_repair_explicit": true,
+  "geometry_draft_compatibility": true,
+  "actor_source_definitions_and_positions_editable": true,
+  "egypt_rome_folder_gro_map_save": true,
+  "source_restore_and_runtime_bytes_identical": true,
+  "original_scripts_executed": false,
+  "lossless_behavioral_conversion": false,
+  "full_manual_playthrough": false,
+  "installed_packs_changed": false,
+  "rom_and_saves_changed": false,
+  "editor_sha256": "e4baa898502225ae91c10aff0736303813741cf0ec919ac8675712d42719d27b",
+  "native_helper_sha256": "0631db1ee422e3986dc8da53d79cea8493499c1a1712e9e74c7263357ce73c5d",
+  "backend_sha256": {
+    "actor_editor.py": "aea80815e9ebec777b185bcb016812267ef42efeaecd88359c8c21bffed4ac44",
+    "asset_cache.py": "4e6694d385f66be6bb6b53ddfe699a118c19b70bfcb1ebfdb616203c744ddaf5",
+    "atlas_editor.py": "20701c270ce0713bf047e64b23dfac54a5efbac0d80a0928cac80bcd96d46c89",
+    "audio_editor.py": "28e0ebfbbd8823a0be5288782b64d86966aabaf883312a51491bc23fc43a98cc",
+    "base_graphics.py": "0d71366688d1a50fde13ae24ca52d5bcb8fff35bdba8c329150c4f554cd71de1",
+    "base_textures.py": "fa0553fbe89baabea011f417a617bb5288cb90f3fce506a5b649fb4ba3b4b721",
+    "bounded_zip.py": "07628a08db0eada13bf456c8819bb9ecc756fad35fa4ffcf45eafd1606a8b734",
+    "campaign_compiler.py": "909906e2857a15e88e5b6ae6854857220723bdb28b48f425b883aef7e451d289",
+    "catalog.py": "8c04cf674043ad3bf6b5c162a57b4e0fe38cb9a7a2a1cfef1c04d9cd1e6845d1",
+    "control_editor.py": "f19e94339b48c2ae0f975f3cb37ff7b536cc1e6b443c2a5cda4682b023202cb4",
+    "decal_graphics.py": "778528f5ab2428af97ce3b02f6c7f9189c072246f3dcf4b821cb989e944b8fa0",
+    "declaration_editor.py": "978e718869e5ab10fd7ef912ee60855f89d38e396fd5166db422e4fd1f24b33e",
+    "decorative_sprites.py": "5415348d5aad3e31ec246680786447368349231e8dd65c78c11158e4bd8e5977",
+    "definition_checks.py": "c321b10f84b613695094416182191a6dfd879d480db306c8c7e32f7206695406",
+    "encounter_editor.py": "c6635f2f67c39f1f1ff12a8295127b49820149fdbd2d8968d7c3fad8cb2b40c5",
+    "entry_editor.py": "4852ec91a3ce9f6db3d74995420c7a1415f5981f3f137284cb0d5f3b9e81ea06",
+    "event_compiler.py": "64f67f865d45656433bcc4c94f664b78587baefa68e054c8e918616835e148c2",
+    "event_music.py": "b4f45ef8d2424dbe4eb232ab45c197e6db7adcc50a4ee0611e8b5faeadf12f02",
+    "exit_editor.py": "f2d1789bae6df4cdbff388af85b2c07bf158969a88c0213e0cbf0e2436829bdc",
+    "family_editor.py": "c7f1ae098da31b0c35683175e0a12abce91922c099add5d2879496ff9960f027",
+    "flat_mod.py": "fa3375aeb418c0cb2634db67324f007434976ae24531255224373c342c87e8ec",
+    "frozen_files.py": "5506430ac955348839181f586cbfc625d70263a82b2058a765eb377df9232863",
+    "gameplay_compiler.py": "38a72dee27c2ae2c4f310fd8ad078d48985cdb0718807952088a208898a55057",
+    "graphics_editor.py": "344aa813d6799d63ad82eebea76371d9a53367154d359a6aab66097a06e3e286",
+    "map_compiler.py": "e8d0061a73f003d1dff76e549b546c109a82afdf282d75416800d3163c094301",
+    "map_references.py": "d1190c2cbea0e8a6b966c9f6303ab7566c9afb5e27cafcb9eb29a0370b64546f",
+    "map_source.py": "89325d851e9bac5179aff1aa9b2e7d2dc46c8a18df7c60d47bbbaa475089df71",
+    "material_animation.py": "52499ae33a7b89f7fc7f37ec7bfd43a25e5fdc2d92ca9912ca7c952b9fb5fe10",
+    "material_editor.py": "5ab1f770ffae4db0c2b839b02c80775e998aca1b93d52047c447a4980350395e",
+    "material_image.py": "37af14f62f8aba9a7bf10fc6d553f38a9ac22c70d0f2be5dde132bb2a1c14124",
+    "mod_browser.py": "5b9074292cbafea136e81d0661982ae288e4f23b09edd542987752c0d6047d5a",
+    "original_maps.py": "cb9394fa07b081db8e6577ffb92fcdb58b553ccb7cd09e4f0f6815b8d742ac31",
+    "original_map_adaptation.py": "79da9b016df9097313d92d7d07fda1e4679e7b33601b80a21bc96281761f144e",
+    "original_music.py": "6598a49002fe8b1276d981703b8deef1cc5933b3777e89d12e270bc5300e4bab",
+    "package_editor.py": "f4e0efedd126a220e0de82423f89061c5a6c120f30d2f7f47ad4d73c238401b3",
+    "package_resolver.py": "f3321c16999b66b543d3fd9602858c2953dc640e447164044fbf284a02d5c561",
+    "png_profile.py": "abd0a2940fd43d162b731666d1333c4ec5fce1c42e0ce071f1488db01ecb6138",
+    "prepared_cache.py": "417cf218c39ca517897393e11ffee4b4a1a76161ff0a4f6f396379cdf8907126",
+    "presentation_compiler.py": "e6e71826fd9df0dc0e6c8fdda3d51bb8c300bb3f9e1b1f89acc84133d670aabb",
+    "profile_editor.py": "c3b9ceb04ec0b6dcb5f83a074421203bddb70aaae145a5988085f3c7aa584772",
+    "room_compiler.py": "b331fc9c0a0c10e6bdaa0622469604e5220e0724d36f044e70cc3f59a35a1713",
+    "runtime_mod.py": "72871b1626b4d1f19d1e1920ad22d1418f44efbbac52ae2b40c9695be223a0cc",
+    "sound_compiler.py": "0a61e2f318a98cc7dbc946bd9485fe2a40ed3f6e72a0cc2ff248ebba88ba17b1",
+    "source_mod.py": "cd6ff7cdbd39d98a6fac8b47cd188d70b763bec45454caee3d126750adbf3bbf",
+    "sprite_editor.py": "63270d0778558e3a90592dc2e28669fc414f359921eb656761915c0953ea00a4",
+    "ssa_tool.py": "f1aba6a596afb3dfe30d74f32f891d62861e60b7ac5ca796c3a53087e83318a3",
+    "static_objects.py": "4133630940c96e9d9b7a9b12dcc019f1369236ec136c7e4b0ed885fb07808dfc",
+    "story_editor.py": "2b6e8b097ae446dc7d5f9fa76352e028160c60b87aab606e2fbdb851d8bd517e",
+    "xm_profile.py": "2c729119d188a34406a5b317009cc1e1478ec962efd20bca6dafe850fc056522",
+    "decal_defaults.bin.z": "89038ec97802471f41935aa012b6553b7fb4e56dbb77f0fa7a0f0261e69c850d",
+    "original-map-cells.bin.z": "642c0c235e6d42c0848eb73a0431bd991a37f60b290bf44081bb01b19eb02948",
+    "sky_extensions.bin.z": "e695b4fcc23bd022d9c7434e1ac2351a61793531ee33b48e612c1654141bb8e5"
+  },
+  "retained_complete": 14,
+  "retained_total": 18,
+  "completed_scope": "Bounded original ROM map importer: editable sector drafts and native-admitted convex map previews; original behavioral conversion is explicitly limited.",
+  "draft_native_regression": {
+    "result": "pass",
+    "scope": "geometry-draft-mode",
+    "evidence": "analysis/original-map-import-validation.json",
+    "editor_sha256": "e4baa898502225ae91c10aff0736303813741cf0ec919ac8675712d42719d27b"
+  }
+}

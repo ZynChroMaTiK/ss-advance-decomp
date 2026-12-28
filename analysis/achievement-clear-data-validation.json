@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-27",
+  "result": "pass",
+  "feature": "Clear Data includes achievements",
+  "builds": [
+    "native-windows Release",
+    "native-vulkan-disabled Release"
+  ],
+  "storage_checks_each": 80,
+  "frontend_checks": {
+    "native-windows": 11959534,
+    "native-vulkan-disabled": 6601022
+  },
+  "shared_captures_exact": 86,
+  "protected_files": 29,
+  "protected_changed": [],
+  "coverage": [
+    "No/Back leave achievements intact",
+    "Clear resets all saved achievement fields and committed baseline",
+    "Immediate notification/tracker/seen-bit reset",
+    "Disk reload and autosave remain empty",
+    "Fresh awards can unlock and notify again",
+    "Writer lock contention and read-only target retain state",
+    "Explicit Clear Data can repair a corrupt achievement profile; normal saves still refuse corruption"
+  ],
+  "scope": "Four production files; no achievement format, game logic, rendering or network changes",
+  "limits": [
+    "Tests use temporary profiles; user data was not cleared",
+    "No physical display/input, full CTest, full-engine sanitizer or performance claim"
+  ],
+  "logs": "Expected error in frontend logs comes from the injected writer-lock failure."
+}

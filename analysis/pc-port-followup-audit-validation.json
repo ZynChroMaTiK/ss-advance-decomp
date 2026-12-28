@@ -1,0 +1,248 @@
+{
+  "date": "2026-10-27",
+  "scope": "Read-only production audit; audit script/reports and isolated build artifacts only",
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "P1",
+      "evidence": "native editor write/save control-flow review; no disk-failure injection"
+    },
+    {
+      "id": "F2",
+      "priority": "P2",
+      "evidence": "three reproduced 116-byte archives abort mixed catalogue"
+    },
+    {
+      "id": "F3",
+      "priority": "P2",
+      "evidence": "native editor open/lazy-load code review; no resource-exhaustion run"
+    },
+    {
+      "id": "F4",
+      "priority": "P2 performance",
+      "evidence": "unprofiled warm-cache timing; disabled-source work confirmed in code"
+    },
+    {
+      "id": "F5",
+      "priority": "P2 performance",
+      "evidence": "current code plus prior alternating-order benchmark; fresh correctness run"
+    }
+  ],
+  "probes": {
+    "patched-data": {
+      "zip_bytes": 116,
+      "escaped_exception": "NotImplementedError",
+      "message": "compressed patched data (flag bit 5)",
+      "isolated": false
+    },
+    "strong-encryption": {
+      "zip_bytes": 116,
+      "escaped_exception": "NotImplementedError",
+      "message": "strong encryption (flag bit 6)",
+      "isolated": false
+    },
+    "extract-version": {
+      "zip_bytes": 116,
+      "escaped_exception": "NotImplementedError",
+      "message": "zip file version 9.9",
+      "isolated": false
+    }
+  },
+  "source_sha256": {
+    "editors/slade-ssa/backend/bounded_zip.py": "2b530e20b35365df38e525d6ac99e721f2d7bc229d118f79e4a67dbc966d66ad",
+    "editors/slade-ssa/backend/mod_browser.py": "fd569300c58abdefae52a78d5df67026ebed6ae926b09a1a510619e46e3be75f",
+    "editors/slade-ssa/backend/package_resolver.py": "1bfb88f719678cd3ad0e95ff7057fbbcf418a86cf11ca4f0cf7065bd0e8a9410",
+    "editors/slade-ssa/backend/source_mod.py": "b2d5dbc437787abd202e23bb26bf3278b001b6c5e5640ae4147e8903af6b2e3a",
+    "editors/slade-ssa/overlay/src/MainEditor/SSA/SSAIntegration.cpp": "c2a80e303632b156fe599c6c71f424350e6eba33e1aff1803594975d7c54b599",
+    "tools/slade-ssa/src/Archive/Formats/ZipArchive.cpp": "9b80d476a974f5901cfdf785a3a9805f6cf35e2b57ac1e4c4b00040a9b09a62d",
+    "tools/slade-ssa/src/Archive/Archive.cpp": "b7304568785bea8d2b2949c2af1985f45dd0284715cca20942bbc6ef8e645cbf",
+    "platform/win32/game_mod_browser.inc": "9ca6e38f4c883178b81aa19c31c3c32062c84d244ce658da47779ab25d1b7bef",
+    "platform/win32/vulkan_renderer.c": "8173f1f53f8f68137ec77c8000d37ba19a43f2b29276837650286f6c4e3d6ff5",
+    "src/pc_scene.c": "62e1f962b16be40067d7d2701a5853b38ae077f83df9cf3232efe1eb47817f71"
+  },
+  "unchanged_inputs": {
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "mods/heritage-graphics.gro": "b34218b550f6dc7c19880ae892cee0e0b850f7a1c4d780663ba7708cd4c8064d",
+    "mods/asterion-signal.gro": "5fa3aa57ced4e4f334655f70c197897aa51aa267f8e6809c1bebf8d45ee5cf57"
+  },
+  "release_game_sha256": "1323f62319d91dab50a6286dde0ffaf2f25d68764b72824b44fc73b19cf2cda2",
+  "checks": [
+    {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "editors/slade-ssa/tests",
+        "-p",
+        "test_input_limits.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.66,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-0.log",
+      "tail": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.897s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "editors/slade-ssa/tests",
+        "-p",
+        "test_source_mod.py"
+      ],
+      "exit_code": 0,
+      "seconds": 19.632,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-1.log",
+      "tail": "..........\n----------------------------------------------------------------------\nRan 10 tests in 19.437s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "editors/slade-ssa/tests",
+        "-p",
+        "test_mod_browser.py"
+      ],
+      "exit_code": 0,
+      "seconds": 5.46,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-2.log",
+      "tail": "......\n----------------------------------------------------------------------\nRan 6 tests in 5.266s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_net_admission_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.881,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-3.log",
+      "tail": "{\"pending_player_slots\":0,\"sender_sockets\":1,\"legitimate_join_blocked\":false,\"connected_before_timeout\":true}\nchallenge burst limit / forged READY / expired READY / shared-IP endpoints: pass\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_net_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.074,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-4.log",
+      "tail": "PASS UDP loopback: handshake/data/ACK loss, duplicate suppression, ordered echo, backpressure, 3 peers, compatibility rejection, timeout and disconnect\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_arena_session_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.455,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-5.log",
+      "tail": "PASS ordered UDP arena: 1/4/16 players, 600 frames each, synchronized usernames, loss/reordering, ready/start and desync detection\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_vulkan_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 1.602,
+      "log": "build\\technical-audit-2026-10-27\\followup-check-6.log",
+      "tail": "3707\nGPU surface parity phase5: 0 color / 0 mask differences of 273707\nGPU surface parity phase6: 0 color / 0 mask differences of 273707\nGPU surface parity phase7: 0 color / 0 mask differences of 273707\nGPU surface parity phase8: 0 color / 0 mask differences of 273707\nGPU surface parity phase9: 0 color / 0 mask differences of 273707\nGPU surface parity phase10: 0 color / 0 mask differences of 273707\nGPU surface parity phase11: 0 color / 0 mask differences of 273707\nGPU surface parity phase12: 0 color / 0 mask differences of 273707\nGPU surface parity phase13: 0 color / 0 mask differences of 273707\nGPU surface parity phase14: 0 color / 0 mask differences of 273707\nGPU surface parity phase15: 0 color / 0 mask differences of 273707\nGPU reflection parity: 12 scene views, two-height standalone, indexed/godray fallback; 13 accelerated passes\nVulkan/software 480x320 pitch-4096: 99.670% identical\nVulkan/software 480x320 pitch0: 99.926% identical\nVulkan/software 480x320 pitch0: 99.916% identical\n"
+    }
+  ],
+  "python_test_count": 19,
+  "vulkan": {
+    "result": "pass",
+    "checks": 8842776,
+    "draws": 34,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5442020,
+    "compared_pixels": 5444374,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "startup_unprofiled": [
+    {
+      "source": "heritage-graphics.gro",
+      "phase": "warm-unprofiled",
+      "seconds": 8.610331299947575,
+      "cache_hit": true,
+      "snapshots": [
+        {
+          "files": 3581,
+          "bytes": 7398631,
+          "seconds": 6.184838699991815
+        }
+      ]
+    },
+    {
+      "source": "asterion-signal.gro",
+      "phase": "warm-unprofiled",
+      "seconds": 1.1082618000218645,
+      "cache_hit": true,
+      "snapshots": [
+        {
+          "files": 244,
+          "bytes": 9706600,
+          "seconds": 0.44562489993404597
+        }
+      ]
+    }
+  ],
+  "startup_profiled_evidence": "build/technical-audit-2026-10-27/followup-startup.json",
+  "preceding_reflection_benchmark": {
+    "source": "analysis/vulkan-reflection-composition-validation.json",
+    "rerun_this_audit": false,
+    "data": {
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "width": 1920,
+      "height": 1080,
+      "frames": 90,
+      "cases": [
+        {
+          "shadows": 0,
+          "hashes_equal": true,
+          "cpu_mean_ms": 21.01,
+          "gpu_mean_ms": 19.016,
+          "cpu_median_ms": 20.958,
+          "gpu_median_ms": 18.647,
+          "cpu_readback_mib": 60.745,
+          "gpu_readback_mib": 43.79,
+          "cpu_upload_mib": 12.149,
+          "gpu_upload_mib": 16.389,
+          "accelerated_passes": 90
+        },
+        {
+          "shadows": 1,
+          "hashes_equal": true,
+          "cpu_mean_ms": 23.212,
+          "gpu_mean_ms": 20.346,
+          "cpu_median_ms": 22.582,
+          "gpu_median_ms": 19.937,
+          "cpu_readback_mib": 60.745,
+          "gpu_readback_mib": 43.79,
+          "cpu_upload_mib": 12.149,
+          "gpu_upload_mib": 16.389,
+          "accelerated_passes": 90
+        }
+      ]
+    }
+  },
+  "dependency_provenance": {
+    "name": "libxmp",
+    "tag": "libxmp-4.7.4",
+    "commit": "5d4f6aa2c7dcdf8e9cd8129fe579d45b36a302da",
+    "verified_official_git_tag": true,
+    "complete_CVE_audit": false
+  },
+  "limitations": [
+    "No disk-failure injection",
+    "No editor memory-exhaustion run",
+    "No full campaign playthrough",
+    "No Internet penetration test",
+    "No complete dependency CVE assessment"
+  ]
+}

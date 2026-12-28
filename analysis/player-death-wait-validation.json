@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "native": "PASS death wait: 44 cases, 13200 original comparisons, 2904000 held ticks",
+  "source_sha256": {
+    "src/player_lifecycle.c": "714cba70fd13b8d26702afa5b3ef7f16c6901bbf120036c26abe1980a9cfe859",
+    "include/ssa/player_lifecycle.h": "42830080f81927ffe3340e45fc96a76eba7982569bb3b65ff1e293e6ffb292fe",
+    "tests/test_player_death_wait.c": "928624fe5ff6777f3a1e5c402a3dd3d23f470821b37a737c93447d927f52b267",
+    "tests/test_player_death_wait.py": "f2cd40773d9a99ce1196c420eedcf63ed20e18bdd3ae8098b7cfd7d5298df63c"
+  }
+}

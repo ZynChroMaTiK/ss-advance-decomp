@@ -2,6 +2,7 @@
 #define SSA_COMBAT_DAMAGE_H
 #include "ssa/world.h"
 #include "ssa/inventory.h"
+#include "ssa/enemy_balance.h"
 
 typedef struct SsaCombatDamageTarget {
     SsaEntity *entity;
@@ -19,7 +20,11 @@ typedef struct SsaCombatDamage {
     uint16_t local_player, local_flags; /* 0300464E and that player's +BC. */
     uint8_t player_count, winner, difficulty, god_mode, kill_limit;
     unsigned updating;
+    unsigned arena_mode; /* PC solo arena uses competitive damage rules. */
+    unsigned alternate_balance; /* SsaEnemyBalance revision;0 original, never arena. */
+    unsigned balance_difficulty; /* SE1 index; original difficulty remains Advance's0..2. */
 } SsaCombatDamage;
+static inline unsigned ssa_combat_difficulty(const SsaCombatDamage *g){return ssa_balance_classic(g->alternate_balance)?g->balance_difficulty:g->difficulty;}
 typedef enum SsaCombatDamageEvent {
     SSA_COMBAT_DAMAGE_NETWORK,   /* 5850: a=target player index,b=damage u16. */
     SSA_COMBAT_DAMAGE_SOUND,     /* 8D5C: a=15 or16, after hurt_flash=9. */

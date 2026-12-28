@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "imported_icons": 22,
+  "changed_icons": 19,
+  "changed_symbols": [
+    "SSA_ACH_PRION_KILL",
+    "SSA_ACH_CHAINSAW_BOSS",
+    "SSA_ACH_CANNON_GUNRILLAS",
+    "SSA_ACH_TOMMY_WINDOW",
+    "SSA_ACH_SHIRTLESS",
+    "SSA_ACH_WASTE_TIME",
+    "SSA_ACH_BESTIARY",
+    "SSA_ACH_EGYPT",
+    "SSA_ACH_ROME",
+    "SSA_ACH_COMPANY",
+    "SSA_ACH_FIRST_FRAG",
+    "SSA_ACH_FIRST_WIN",
+    "SSA_ACH_DUAL",
+    "SSA_ACH_ARSENAL",
+    "SSA_ACH_PAR_LEVELS",
+    "SSA_ACH_BARRIER",
+    "SSA_ACH_SOFTLOCK",
+    "SSA_ACH_XM",
+    "SSA_ACH_BLANK"
+  ],
+  "includes_latest_15_groovy": true,
+  "png_dimensions": [
+    16,
+    16
+  ],
+  "pngs_preserved": 22,
+  "all_source_pixels_match_game": true,
+  "palette_frame_hidden_and_dimming_unchanged": true,
+  "catalogue_and_unlock_logic_unchanged": true,
+  "active_achievements": 22,
+  "secret_count": 8,
+  "importer_cases": 7,
+  "menu_checks": {
+    "native-windows": 4882685,
+    "native-vulkan-disabled": 4882685
+  },
+  "exact_cross_build_captures": 79,
+  "exact_concealed_captures": 8,
+  "profiles_unchanged": 6,
+  "sources": {
+    "src/achievement_icons.inc": "4741172c2733f3174a7a9e1512bbe59838c4077393e5c6839d762b6fa57d4141",
+    "src/achievements.c": "4ef1391174a47fb526bac7ee62e35e74e8f29afa34c05b80a0b5bf37f1b8ad4a",
+    "include/ssa/achievements.h": "8c728b11b9039cce0246c422fe18ec7317b7dcd1cbfc35b7ff1ecb820b7ad04e",
+    "scripts/import-achievement-icons.py": "79af990a9719749ebe71ea4d71c9eb4e94cc139bcdf846be9d9bb850efb8f822",
+    "assets/achievements/README.md": "aa5b5ca7a689d244efbf2f6c1333444da527887e3b1228fa1dd2dd581228afc1"
+  },
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "3b206bb1a18e08da5756aa87e90308f7d81dfe179cf812d4f8dbcf9ba2ffd69b",
+    "native-windows/ssa_achievement_menu_check.exe": "8167c2adfa8911460a49991023044d4119b1b6e7090373308b6c533e94bafd51",
+    "native-vulkan-disabled/ssa_native_game.exe": "eb90e4afe0dba294f165eceaf58c26dffdf658636186c93e61cd21a866c20ce5",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "3f67fc5a521f731090dda2b4165d774e64027e68182feb1b698424166754ac51"
+  },
+  "input_hashes": {
+    "01-i-see-dead-people.png": "2ede37a76ebbcad9cd80e1d85e429ee0b2dfa51efab1066df62071647609bafb",
+    "02-gotta-kill-em-all.png": "089eb3db61544c5f491540b1f54908d45a84c5ab405ca2ada10dfbfa7a76a1af",
+    "03-walk-like-an-egyptian.png": "c4b61b1d8236e199eb354ec74270aaa3e97b024f026968876bc4b122071d4dfd",
+    "04-are-you-not-entertained.png": "837afd26691c27304b93046c9a22cdd6f697ae85482fec98b177c5e43d869e6f",
+    "05-bad-boys.png": "a6bd89681ecb5b86448d6c269f18dfd86265dbbdd2ed08f85ba492a10230ccd2",
+    "06-who-wants-some.png": "a733e31d949bda71b93c58d784c02e1f90a8d60b1402910695dfd2c9ed3bc5a9",
+    "07-you-da-man.png": "5f6da13bfe6a7d585d199bf5216966a22b12a6c9f90bf060ffc5848f08c8c13e",
+    "08-hail-to-the-king-baby.png": "10d4a862bc5535d98e9e1bc6dfcd6bcdc83fcd407f9bf4870bac4aed29476f6a",
+    "09-double-the-gun-double-the-fun.png": "60c45da8028ca7f3f8f41c6798ca6c3ea0cf5a7b012022c458b2a559c2d3c5ea",
+    "10-guns-lots-of-guns.png": "e64ad6c2c9be90e155ef3f91ac0bf454338ee4df73f32fa56ca15df4bf78c000",
+    "11-i-am-speed.png": "fe7dbb81d21e9fa1c74ead57dc7720ed9fc706bfe6005309b96dd4992d5c8a52",
+    "14-assuming-direct-control.png": "c7198445572a3f1e9d0c529575bec5631ec1b4f7279190423e0fa52fa65187f5",
+    "15-groovy.png": "2f8b598be47b97923a9dec7ecd6d2ec5b2bb65b801e05c119bea56a4ab9f7f6b",
+    "16-planet-of-the-apes.png": "c2d13aded294184a07a8dadd5202a6ff134f36d0a5c3567da9bc700ec629afef",
+    "17-you-shall-not-pass.png": "df1ca6f299f6809e436a61fd430f47a61c56c88d6dd78f3814514cf22171bcd0",
+    "18-dicks-out-for-harambe.png": "d9d0d59b111e74d8bb96fa13f19c9ce7979d604699188abf5c88fe166efecb0b",
+    "19-unlimited-power.png": "e6db47ccbfb236d6076d8d96dd1d47f49157ef6ec643259fcc5d4e7c3ba9b42c",
+    "20-back-on-track.png": "783b7b18246d1d00ebead35f22aba9d7d5690e3fc99f421a93f8ace7114e88c8",
+    "21-shooting-blanks.png": "0609ba118ac3a19ca2b5871368990c2d8826251633adca476502ce84ea295cb6",
+    "22-window-shopping.png": "676c26f919deee1dbfb0c83e15d8081e20929e3dbc2242cd0383e76facc545b1",
+    "23-pencil-erasers.png": "52f5763b6bce3a4448ed4377f34eb758d0d6d07fb4a01128b45d16f820de7828",
+    "24-waste-of-time.png": "3cc335fc9278764927fcd6d0fe85910e1b43983c3144b390ddadcb1f8c64c83a"
+  },
+  "initial_check_note": "The first input-hash check observed the user save to 15-groovy.png; that confirmed update is included in the final import."
+}

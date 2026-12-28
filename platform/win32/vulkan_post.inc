@@ -1,30 +1,32 @@
 /* GPU scene-only FXAA/SSAO/camera motion blur. Created lazily; all-Off pays no allocation,
  * transfer or dispatch cost. Shares the already-idle command pool/fence. */
-typedef struct PostPush {
-    uint32_t width,height,flags,pass;
-    float focal,previous_focal,exposure,padding;
-    float previous[3][4];
-} PostPush;
-static int post_pipeline_new(SsaVulkanRenderer *v)
+static int post_pipeline_new(SsaVulkanRenderer *v,unsigned image)
 {
-    VkDescriptorSetLayoutBinding bindings[2]={{0,VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,1,VK_SHADER_STAGE_COMPUTE_BIT,NULL},
-        {1,VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,1,VK_SHADER_STAGE_COMPUTE_BIT,NULL}};
+    VkPipeline *pipeline_out=image?&v->post_image.pipeline:&v->post_pipeline;
+    VkPipelineLayout *layout_out=image?&v->post_image.layout:&v->post_layout;
+    VkDescriptorSetLayout *descriptors=image?&v->post_image.descriptors:&v->post_descriptors;
+    VkDescriptorPool *pool_out=image?&v->post_image.pool:&v->post_pool;
+    VkDescriptorSet *set=image?&v->post_image.set:&v->post_set;
+    VkDescriptorSetLayoutBinding bindings[3]={{0,VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,1,VK_SHADER_STAGE_COMPUTE_BIT,NULL},
+        {1,VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,1,VK_SHADER_STAGE_COMPUTE_BIT,NULL},
+        {2,VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,1,VK_SHADER_STAGE_COMPUTE_BIT,NULL}};
     VkDescriptorSetLayoutCreateInfo di={VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO};
-    VkDescriptorPoolSize size={VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,2};VkDescriptorPoolCreateInfo pool={VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
+    VkDescriptorPoolSize sizes[2]={{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,image?2u:3u},{VK_DESCRIPTOR_TYPE_STORAGE_IMAGE,1}};VkDescriptorPoolCreateInfo pool={VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};
     VkDescriptorSetAllocateInfo alloc={VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO};
     VkPushConstantRange push={VK_SHADER_STAGE_COMPUTE_BIT,0,sizeof(PostPush)};VkPipelineLayoutCreateInfo layout={VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO};
     VkShaderModuleCreateInfo shader={VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};VkShaderModule module;
     VkComputePipelineCreateInfo pipeline={VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};VkResult result;
-    di.bindingCount=2;di.pBindings=bindings;OK(V(CreateDescriptorSetLayout)(v->device,&di,NULL,&v->post_descriptors));
-    pool.maxSets=1;pool.poolSizeCount=1;pool.pPoolSizes=&size;OK(V(CreateDescriptorPool)(v->device,&pool,NULL,&v->post_pool));
-    alloc.descriptorPool=v->post_pool;alloc.descriptorSetCount=1;alloc.pSetLayouts=&v->post_descriptors;
-    OK(V(AllocateDescriptorSets)(v->device,&alloc,&v->post_set));
-    layout.setLayoutCount=1;layout.pSetLayouts=&v->post_descriptors;layout.pushConstantRangeCount=1;layout.pPushConstantRanges=&push;
-    OK(V(CreatePipelineLayout)(v->device,&layout,NULL,&v->post_layout));
-    shader.codeSize=sizeof ssa_post_comp;shader.pCode=ssa_post_comp;OK(V(CreateShaderModule)(v->device,&shader,NULL,&module));
-    pipeline.layout=v->post_layout;pipeline.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+    if(image)bindings[2].descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_IMAGE;
+    di.bindingCount=3;di.pBindings=bindings;OK(V(CreateDescriptorSetLayout)(v->device,&di,NULL,descriptors));
+    pool.maxSets=1;pool.poolSizeCount=image?2:1;pool.pPoolSizes=sizes;OK(V(CreateDescriptorPool)(v->device,&pool,NULL,pool_out));
+    alloc.descriptorPool=*pool_out;alloc.descriptorSetCount=1;alloc.pSetLayouts=descriptors;
+    OK(V(AllocateDescriptorSets)(v->device,&alloc,set));
+    layout.setLayoutCount=1;layout.pSetLayouts=descriptors;layout.pushConstantRangeCount=1;layout.pPushConstantRanges=&push;
+    OK(V(CreatePipelineLayout)(v->device,&layout,NULL,layout_out));
+    shader.codeSize=image?sizeof ssa_post_image_comp:sizeof ssa_post_comp;shader.pCode=image?ssa_post_image_comp:ssa_post_comp;OK(V(CreateShaderModule)(v->device,&shader,NULL,&module));
+    pipeline.layout=*layout_out;pipeline.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
     pipeline.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;pipeline.stage.module=module;pipeline.stage.pName="main";
-    result=V(CreateComputePipelines)(v->device,VK_NULL_HANDLE,1,&pipeline,NULL,&v->post_pipeline);
+    result=V(CreateComputePipelines)(v->device,VK_NULL_HANDLE,1,&pipeline,NULL,pipeline_out);
     V(DestroyShaderModule)(v->device,module,NULL);return result==VK_SUCCESS;
 }
 /* Reproject the current camera into the previous view. Only velocity is
@@ -72,13 +74,14 @@ static int post_submit(SsaVulkanRenderer *v,SsaPcRenderer *r,double focal)
     /* At most two image regions: each pass reads the previous result and
      * writes the other region. AO -> AA -> blur can reuse the AO region. */
     VkDeviceSize samples_offset=(bytes+15)&~(VkDeviceSize)15;
+    push.sample_offset=(uint32_t)(samples_offset/sizeof(SsaPcSample));
     VkDeviceSize input_bytes=needs_samples?samples_offset+n*sizeof(SsaPcSample):bytes;
     VkDeviceSize work_bytes=bytes*(passes>1?2:1);
     /* Host samples are an explicit standalone/test override. Normal scene
      * samples were copied directly from the main-view attachment on the GPU. */
     const unsigned host_samples=needs_samples && r->effect_samples!=NULL;
     VkDeviceSize upload_bytes=host_samples?input_bytes:bytes;
-    VkDescriptorBufferInfo buffers[2];VkWriteDescriptorSet writes[2]={{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET},{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET}};
+    VkDescriptorBufferInfo buffers[3];VkWriteDescriptorSet writes[3]={{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET},{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET},{VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET}};
     VkCommandBufferBeginInfo begin_info={VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};VkMemoryBarrier barrier={VK_STRUCTURE_TYPE_MEMORY_BARRIER};
     VkBufferCopy copy={0,0,upload_bytes};VkSubmitInfo submit_info={VK_STRUCTURE_TYPE_SUBMIT_INFO};
     unsigned gx=(r->width+7)/8,gy=(r->height+7)/8;
@@ -86,7 +89,7 @@ static int post_submit(SsaVulkanRenderer *v,SsaPcRenderer *r,double focal)
        gx>v->properties.limits.maxComputeWorkGroupCount[0] || gy>v->properties.limits.maxComputeWorkGroupCount[1] ||
        (host_samples && r->effect_capacity<n) ||
        (needs_samples && !host_samples && (v->post_target!=r || v->post_width!=r->width || v->post_height!=r->height)))return 0;
-    if(!v->post_pipeline && !post_pipeline_new(v))return 0;
+    if(!v->post_pipeline && !post_pipeline_new(v,0))return 0;
     if(!buffer_size(v,&v->upload,upload_bytes,VK_BUFFER_USAGE_TRANSFER_SRC_BIT,BUFFER_UPLOAD) ||
        !buffer_size(v,&v->readback,bytes,VK_BUFFER_USAGE_TRANSFER_DST_BIT,BUFFER_READBACK) ||
        !buffer_size(v,&v->post_input,input_bytes,VK_BUFFER_USAGE_STORAGE_BUFFER_BIT|VK_BUFFER_USAGE_TRANSFER_DST_BIT,BUFFER_DEVICE) ||
@@ -94,9 +97,12 @@ static int post_submit(SsaVulkanRenderer *v,SsaPcRenderer *r,double focal)
     memcpy(v->upload.mapped,r->pixels,(size_t)bytes);
     if(host_samples)memcpy((uint8_t *)v->upload.mapped+samples_offset,r->effect_samples,n*sizeof(*r->effect_samples));
     buffers[0]=(VkDescriptorBufferInfo){v->post_input.buffer,0,input_bytes};buffers[1]=(VkDescriptorBufferInfo){v->post_work.buffer,0,work_bytes};
-    for(unsigned i=0;i<2;++i){writes[i].dstSet=v->post_set;writes[i].dstBinding=i;writes[i].descriptorCount=1;
+    /* Keep the existing aligned host/capture layout without requiring its
+     * sample offset to satisfy minStorageBufferOffsetAlignment. */
+    buffers[2]=buffers[0];
+    for(unsigned i=0;i<3;++i){writes[i].dstSet=v->post_set;writes[i].dstBinding=i;writes[i].descriptorCount=1;
         writes[i].descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;writes[i].pBufferInfo=&buffers[i];}
-    V(UpdateDescriptorSets)(v->device,2,writes,0,NULL);OK(V(ResetCommandPool)(v->device,v->pool,0));
+    V(UpdateDescriptorSets)(v->device,3,writes,0,NULL);OK(V(ResetCommandPool)(v->device,v->pool,0));
     begin_info.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;OK(V(BeginCommandBuffer)(v->commands,&begin_info));
     V(CmdCopyBuffer)(v->commands,v->upload.buffer,v->post_input.buffer,1,&copy);
     barrier.srcAccessMask=VK_ACCESS_TRANSFER_WRITE_BIT;barrier.dstAccessMask=VK_ACCESS_SHADER_READ_BIT;
@@ -135,6 +141,6 @@ static int postprocess(void *context,SsaPcRenderer *r,double focal)
 {
     SsaVulkanRenderer *v=context;double start=wall_time();int result;
     if(!(r->hardware_features&(SSA_PC_AA|SSA_PC_AO|SSA_PC_MOTION)))return 1;
-    result=post_submit(v,r,focal);v->timing.effects+=wall_time()-start;
+    result=wait_pending(v) && post_submit(v,r,focal);v->timing.effects+=wall_time()-start;
     if(!result){v->failed=1;return -1;}return 1;
 }

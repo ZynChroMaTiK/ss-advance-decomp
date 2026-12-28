@@ -1,0 +1,68 @@
+{
+  "result": "pass",
+  "source_sha256": "40344727931c859b9141b78291fac7c9d55c70ed9fb4dd7d704cb46c57a692b2",
+  "palette_indices_preserved": 256,
+  "fence_size": [
+    128,
+    128
+  ],
+  "fence_transparent_pixels": 10861,
+  "story_leading_blank_rows": {
+    "intro": 3,
+    "chapter-end": 2,
+    "ending": 2
+  },
+  "levels": [
+    {
+      "id": "arrival-court",
+      "rooms": 11
+    },
+    {
+      "id": "meridian-gallery",
+      "rooms": 13
+    },
+    {
+      "id": "lens-of-asterion",
+      "rooms": 12
+    }
+  ],
+  "music": [
+    {
+      "name": "arrival-court",
+      "authored_gain": 1.6,
+      "frames": 2688000,
+      "rate": 24000,
+      "peak": 9082,
+      "rms": 1626.97,
+      "clipped": 0,
+      "stereo_difference": 415.56,
+      "longest_silence_seconds": 0.0016
+    },
+    {
+      "name": "meridian-gallery",
+      "authored_gain": 1.6,
+      "frames": 2496000,
+      "rate": 24000,
+      "peak": 8910,
+      "rms": 1545.15,
+      "clipped": 0,
+      "stereo_difference": 404.16,
+      "longest_silence_seconds": 0.001
+    },
+    {
+      "name": "lens-of-asterion",
+      "authored_gain": 1.6,
+      "frames": 2352000,
+      "rate": 24000,
+      "peak": 9376,
+      "rms": 1624.23,
+      "clipped": 0,
+      "stereo_difference": 413.16,
+      "longest_silence_seconds": 0.001
+    }
+  ],
+  "presentation_checks_per_source": 8666,
+  "original_story_checks": 87851,
+  "full_playthrough": false,
+  "subjective_music_listening": false
+}

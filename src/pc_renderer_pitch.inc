@@ -33,9 +33,9 @@ static void pitch_triangle(SsaPcRenderer *r,const Camera *c,PitchVertex a,PitchV
         if(!r->hardware_error && r->hardware->triangle(r->hardware->context,vertices,m)<0)r->hardware_error=1;
         return;
     }
-    double ax=r->width/2.0+a.x*c->focal/a.z,ay=r->height/2.0-a.y*c->focal/a.z;
-    double bx=r->width/2.0+b.x*c->focal/b.z,by=r->height/2.0-b.y*c->focal/b.z;
-    double dx=r->width/2.0+d.x*c->focal/d.z,dy=r->height/2.0-d.y*c->focal/d.z;
+    double ax=r->width/2.0+a.x*c->focal/a.z,ay=r->height/2.0-a.y*c->focal*c->aspect/a.z;
+    double bx=r->width/2.0+b.x*c->focal/b.z,by=r->height/2.0-b.y*c->focal*c->aspect/b.z;
+    double dx=r->width/2.0+d.x*c->focal/d.z,dy=r->height/2.0-d.y*c->focal*c->aspect/d.z;
     double area=orient(ax,ay,bx,by,dx,dy),minx=ax,maxx=ax,miny=ay,maxy=ay;
     double aq=1/a.z,bq=1/b.z,dq=1/d.z,qx,ux,vx,qy,uy,vy;
     double au=a.u*aq,bu=b.u*bq,du=d.u*dq,av=a.v*aq,bv=b.v*bq,dv=d.v*dq;
@@ -64,7 +64,11 @@ static void pitch_triangle(SsaPcRenderer *r,const Camera *c,PitchVertex a,PitchV
         double py=y+0.5,lo=DBL_MAX,hi=-DBL_MAX,wa,wb,q,uq,vq;int left,right,x;
         for(i=0;i<3;++i){unsigned j=(i+1)%3;
             if((yy[i]<=py && py<yy[j]) || (yy[j]<=py && py<yy[i])){
-                double crossing=xx[i]+(xx[j]-xx[i])*(py-yy[i])/(yy[j]-yy[i]);
+                /* Evaluate shared edges in the same direction in both triangles.
+                 * Opposite arithmetic order can round a pixel-center crossing
+                 * to either side and leave a one-pixel sky crack. */
+                unsigned low=yy[i]<yy[j]?i:j,high=low==i?j:i;
+                double crossing=xx[low]+(xx[high]-xx[low])*(py-yy[low])/(yy[high]-yy[low]);
                 if(crossing<lo)lo=crossing;
                 if(crossing>hi)hi=crossing;
             }}
@@ -74,10 +78,10 @@ static void pitch_triangle(SsaPcRenderer *r,const Camera *c,PitchVertex a,PitchV
         q=dq+wa*(aq-dq)+wb*(bq-dq);uq=du+wa*(au-du)+wb*(bu-du);vq=dv+wa*(av-dv)+wb*(bv-dv);
         for(x=left;x<right;++x,q+=qx,uq+=ux,vq+=vx){
         double z;size_t at=(size_t)y*r->width+(unsigned)x;unsigned color=m->color;
-        if(q<=0 || (!m->actor && q*((double)r->depth[at]+0.001)<1))continue;
+        if(q<=0 || ((!m->actor || m->depth_test) && q*((double)r->depth[at]+0.001)<(m->depth_test==2?0.99998:1.0)))continue;
         z=1/q;
         if(m->pixels){double u=uq*z,v=vq*z;
-            if(m->transparent && (u<0 || v<0 || u>=m->width || v>=m->height))continue;
+            if(m->transparent==1 && (u<0 || v<0 || u>=m->width || v>=m->height))continue;
             {const uint8_t *pixels=m->pixels;unsigned width=m->width,height=m->height;
                 if(m->mip_pixels[0]){double dux=(ux-u*qx)*z,dvx=(vx-v*qx)*z,duy=(uy-u*qy)*z,dvy=(vy-v*qy)*z;
                     double footprint2=fmax(dux*dux+dvx*dvx,duy*duy+dvy*dvy);
@@ -87,10 +91,15 @@ static void pitch_triangle(SsaPcRenderer *r,const Camera *c,PitchVertex a,PitchV
                 color=pixels[(size_t)wrap(u,width)*height+wrap(v,height)];}
             if(m->transparent && !color)continue;
         }
+        if(!ssa_sprite_fade_visible(m->fade,(unsigned)x,(unsigned)y))continue;
+        if(m->shadow){
+            r->pixels[at]=ssa_sprite_shadow_rgb(r->pixels[at],(255*(100-color*11)+50)/100);
+            ++r->actor_pixels;continue; /* Preserve the underlying surface/depth. */
+        }
         if(c->water && at<c->water->capacity)c->water->mask[at]=0;
-        if(m->decals==1 && c->water && ssa_surface_decals_water(c->water->decals,color,m->height_z))
+        if(m->decals==1 && c->water && ssa_surface_decals_liquid(c->water->decals,color,m->height_z))
             r->pixels[at]=rgb(ssa_water_rgb_cached(c->water,c->samples,(uint8_t)color,uq*z,vq*z,m->height_z,z,at));
-        else {if(m->decals && c->decals && !(m->decals==1 && ssa_surface_decals_water(c->decals,color,m->height_z)))
+        else {if(m->decals && c->decals && !(m->decals==1 && ssa_surface_decals_liquid(c->decals,color,m->height_z)))
                 color=ssa_surface_decals_sample_cached(c->decals,c->samples,m->decals-1,(uint8_t)color,uq*z,vq*z,m->height_z,z);
             if(!m->sky)r->pixels[at]=c->palette[color];}
         r->depth[at]=(float)z;
@@ -123,7 +132,7 @@ static int flat_sky(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c)
 {
     SsaPcGeometry *cache=r->geometry;
     unsigned x,y,top=c->top,bottom=c->bottom;
-    const uint8_t *sky=g->sky.pixels[ssa_texture_assets_family(g->level)];
+    unsigned family=ssa_texture_assets_family(g->level);
     if(cache->sky_width!=r->width || cache->sky_height!=r->height){
         size_t count=(size_t)r->width+r->height;uint32_t *axes;
         if(count>SIZE_MAX/sizeof(*axes))return -1;
@@ -133,17 +142,24 @@ static int flat_sky(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c)
     }
     /* Independent axes keep texture rows/columns straight at every pitch.
      * Refresh both lookups without reallocating as yaw/pitch change. */
-    for(x=0;x<r->width;++x)cache->sky_axes[x]=sky_column(g,r,x);
-    for(y=top;y<bottom;++y)cache->sky_axes[r->width+y]=sky_row(r,y,c->sky_shift)*768;
-    for(y=top;y<bottom;++y){const uint8_t *row=sky+cache->sky_axes[r->width+y];
+    for(x=0;x<r->width;++x)cache->sky_axes[x]=sky_column(r,c,x);
+    for(y=top;y<bottom;++y)cache->sky_axes[r->width+y]=sky_row(r,y,c->sky_shift,g->sky.upper_enabled[family],c->original_sky);
+    if(r->hardware){r->hardware_error=0;
+        if(r->hardware->begin(r->hardware->context,r,c->palette,c->focal,c->top,c->bottom)<0)return -1;
+        if(r->hardware->surfaces && r->hardware->surfaces(r->hardware->context,c->decals,c->water)<0)return -1;
+        if(r->hardware->background){const uint8_t *art[180];int result;
+            for(y=0;y<180;++y)art[y]=ssa_sky_row_pixels(&g->sky,family,y);
+            result=r->hardware->background(r->hardware->context,r,cache->sky_axes,cache->sky_axes+r->width,art);
+            if(result)return result;
+        }
+    }
+    for(y=top;y<bottom;++y){const uint8_t *row=ssa_sky_row_pixels(&g->sky,family,cache->sky_axes[r->width+y]);
         uint32_t *out=r->pixels+(size_t)y*r->width;
         /* Upscaled/clamped sky rows are identical within this draw. Copy
          * their resolved colors; never retain them across palette changes. */
         if(y>top && cache->sky_axes[r->width+y]==cache->sky_axes[r->width+y-1])
             memcpy(out,out-r->width,(size_t)r->width*sizeof(*out));
         else for(x=0;x<r->width;++x)out[x]=c->palette[row[cache->sky_axes[x]]];}
-    if(r->hardware){r->hardware_error=0;
-        if(r->hardware->begin(r->hardware->context,r,c->palette,c->focal,c->top,c->bottom)<0)return -1;}
     return 1;
 }
 static unsigned pitch_clip(PitchPoint *out,const PitchPoint *p,unsigned n,
@@ -156,6 +172,56 @@ static unsigned pitch_clip(PitchPoint *out,const PitchPoint *p,unsigned n,
         if(ai)out[count++]=a;
         if(ai!=bi){double t=da/(da-db);out[count++]=(PitchPoint){a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t};}}
     return count;
+}
+static int pitch_add_plane(SsaPcGeometry *cache,PitchPoint a,PitchPoint b,PitchPoint c,unsigned sector){
+    if(cache->count==cache->capacity){
+        size_t cap=cache->capacity?cache->capacity*2:256;
+        PitchPlane *planes;
+        if(cap>SIZE_MAX/sizeof(*planes))return -1;
+        planes=realloc(cache->planes,cap*sizeof(*planes));
+        if(!planes)return -1;
+        cache->planes=planes;cache->capacity=cap;
+    }
+    cache->planes[cache->count++]=(PitchPlane){{a,b,c},sector};
+    return 1;
+}
+static double pitch_turn(PitchPoint a,PitchPoint b,PitchPoint p){
+    return (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
+}
+/* Triangulate the authored clockwise outline once, keeping re-entrant
+ * corners out of the floor and ceiling. No plane extension across voids. */
+static int pitch_sector(SsaPcGeometry *cache,const SsaMapAssets *m,unsigned index){
+    const uint8_t *leaf=m->data+m->leaves+8*index;
+    unsigned n=u16(leaf),first=u16(leaf+2),i;
+    PitchPoint points[512];
+    if(n<3 || n>512 || first+n>m->segment_count)return -1;
+    for(i=0;i<n;i++){
+        const uint8_t *seg=m->data+m->segments+16*(first+i);
+        const uint8_t *v=m->data+m->vertices+4*u16(seg);
+        points[i]=(PitchPoint){s16(v),s16(v+2)};
+    }
+    while(n>=3){
+        for(i=0;i<n;i++){
+            unsigned prev=(i+n-1)%n,next=(i+1)%n,j;
+            PitchPoint a=points[prev],b=points[i],c=points[next];
+            double turn=pitch_turn(a,b,c);
+            if(turn>0)continue;
+            if(turn<0){
+                for(j=0;j<n;j++){
+                    PitchPoint q=points[j];
+                    if(j!=prev && j!=i && j!=next && pitch_turn(a,b,q)<=0 &&
+                       pitch_turn(b,c,q)<=0 && pitch_turn(c,a,q)<=0)break;
+                }
+                if(j<n)continue;
+                if(pitch_add_plane(cache,a,b,c,index)<0)return -1;
+            }
+            memmove(points+i,points+i+1,(n-i-1)*sizeof(*points));
+            break;
+        }
+        if(i==n)return -1;
+        n--;
+    }
+    return 1;
 }
 static int pitched_leaf(SsaPcGeometry *cache,const SsaNativeGame *g,
     unsigned index,const PitchPoint *points,unsigned count)
@@ -178,11 +244,7 @@ static int pitched_leaf(SsaPcGeometry *cache,const SsaNativeGame *g,
         swap=a;a=b;b=swap;
     }
     for(i=1;i+1<count;++i){
-        if(cache->count==cache->capacity){size_t cap=cache->capacity?cache->capacity*2:256;PitchPlane *p;
-            if(cap>SIZE_MAX/sizeof(*p)){free(a<b?a:b);return -1;}
-            p=realloc(cache->planes,cap*sizeof(*p));if(!p){free(a<b?a:b);return -1;}
-            cache->planes=p;cache->capacity=cap;}
-        cache->planes[cache->count++]=(PitchPlane){{a[0],a[i],a[i+1]},u16(leaf+4)};
+        if(pitch_add_plane(cache,a[0],a[i],a[i+1],u16(leaf+4))<0){free(a<b?a:b);return -1;}
     }
     free(a<b?a:b);return 1;
 }
@@ -217,18 +279,24 @@ static int pitched_geometry(SsaPcRenderer *r,const SsaNativeGame *g)
     const PitchPoint bounds[4]={{-32768,-32768},{32767,-32768},{32767,32767},{-32768,32767}};
     if(r->geometry && r->geometry->signature==signature)return 1;
     cache=calloc(1,sizeof(*cache));if(!cache)return -1;
-    if(pitched_bsp(cache,g,m->node_count?m->node_count-1u:0x8000u,bounds,4,m->node_count+1)<0){free(cache->planes);free(cache);return -1;}
+    if(m->sector_tree){unsigned i;for(i=0;i<m->leaf_count;++i)
+        if(pitch_sector(cache,m,i)<0){free(cache->planes);free(cache);return -1;}}
+    else if(pitched_bsp(cache,g,m->node_count?m->node_count-1u:0x8000u,bounds,4,m->node_count+1)<0){free(cache->planes);free(cache);return -1;}
     cache->signature=signature;geometry_free(r);r->geometry=cache;++r->geometry_builds;return 1;
 }
 static void pitched_planes(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c)
 {
-    size_t i;unsigned j,k;PitchMaterial material={0};
-    for(i=0;i<r->geometry->count;++i){const PitchPlane *p=&r->geometry->planes[i];
+    size_t i;unsigned pass,j,k;PitchMaterial material={0};
+    /* Sky is a depth mask over the flat background. Submit it before opaque
+     * planes so a nearer sky cannot retain a previously painted distant roof.
+     * The ordering is identical for software, indexed and hardware draws. */
+    for(pass=0;pass<2;++pass)for(i=0;i<r->geometry->count;++i){const PitchPlane *p=&r->geometry->planes[i];
         const uint8_t *sector=g->map.data+g->map.sectors+(size_t)p->sector*20;
         for(j=0;j<2;++j){int height=s16(sector+j*2);PitchVertex tri[3];
             if(c->clip && height<=c->clip_z)continue;
             if((!j && c->z<height) || (j && c->z>height))continue;
             material.color=sector[10+j];material.sky=!material.color;
+            if(material.sky!=(pass==0))continue;
             material.decals=(c->decals || c->water) && material.color?j+1:0;material.height_z=height;
             for(k=0;k<3;++k)tri[k]=pitch_vertex(c,p->p[k].x,p->p[k].y,height,p->p[k].x,p->p[k].y);
             pitch_polygon(r,c,tri,3,&material);
@@ -240,6 +308,10 @@ static void pitched_wall(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c
 {
     const SsaTextureImage *im=texture(g,side,layer);PitchMaterial material={0};PitchVertex q[4];
     if(high<=low)return;
+    if(g->map.masked_portals && layer==SSA_MAP_SIDE_MIDDLE){
+        unsigned i;for(i=0;i<g->map.line_count;++i){const uint8_t *l=g->map.data+g->map.lines+40*i;
+            if((u16(l+26)&4) && (u16(l+8)==side || u16(l+10)==side)){material.transparent=2;break;}}
+    }
     if(im){unsigned level;material.pixels=im->pixels;material.width=im->width;material.height=im->height;
         if(g->mipmaps || g->gba_view)for(level=1;level<3;++level){const SsaTextureImage *lower=texture_level(g,side,layer,level);
             if(!lower)lower=im;
@@ -250,10 +322,32 @@ static void pitched_wall(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c
     q[3]=pitch_vertex(c,ax,ay,high,along/2,(origin-high)/2);
     pitch_polygon(r,c,q,4,&material);
 }
+/* A sky height step is a depth-only curtain, not an upper wall. Submit it
+ * before opaque geometry so distant buildings cannot leak through the sky. */
+static void pitched_sky_boundaries(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c)
+{
+    const SsaMapAssets *m=&g->map;unsigned i;PitchMaterial sky={0};sky.sky=1;
+    if(!m->sector_tree)return;
+    for(i=0;i<m->line_count;++i){const uint8_t *l=m->data+m->lines+(size_t)i*40,*a,*b,*front,*back;
+        unsigned f=u16(l+12),s=u16(l+14);int low,high;PitchVertex q[4];
+        if(!(u16(l+26)&4) || f>=m->sector_count || s>=m->sector_count)continue;
+        front=m->data+m->sectors+(size_t)f*20;back=m->data+m->sectors+(size_t)s*20;
+        if(front[11] || back[11])continue;
+        low=s16(front+2);high=s16(back+2);if(low==high)continue;
+        if(low>high){int t=low;low=high;high=t;}
+        a=m->data+m->vertices+(size_t)u16(l)*4;b=m->data+m->vertices+(size_t)u16(l+2)*4;
+        q[0]=pitch_vertex(c,s16(a),s16(a+2),low,0,0);
+        q[1]=pitch_vertex(c,s16(b),s16(b+2),low,0,0);
+        q[2]=pitch_vertex(c,s16(b),s16(b+2),high,0,0);
+        q[3]=pitch_vertex(c,s16(a),s16(a+2),high,0,0);
+        pitch_polygon(r,c,q,4,&sky);
+    }
+}
 static int pitched_world(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c)
 {
     const SsaMapAssets *m=&g->map;unsigned i;
     if(flat_sky(r,g,c)<0)return -1;
+    pitched_sky_boundaries(r,g,c);
     pitched_planes(r,g,c);
     for(i=0;i<m->line_count;++i){const uint8_t *l=m->data+m->lines+(size_t)i*40,*a,*b,*s,*side,*back;
         unsigned direction,si,sector,flags=u16(l+26);double ax,ay,bx,by,len,along,origin;int ff,fc,bf,bc;
@@ -267,12 +361,31 @@ static int pitched_world(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c
         ff=s16(s);fc=s16(s+2);len=length(bx-ax,by-ay);along=s16(side);
         if(!(flags&4)){const SsaTextureImage *im=texture(g,si,SSA_MAP_SIDE_MIDDLE);
             origin=(flags&16) && im?ff+im->height*2.0:fc;
+            if(m->sector_tree){unsigned k;for(k=0;k<g->custom.mover_count;++k){const SsaCustomMover *v=&g->custom.movers[k];
+                if(!v->kind && v->sector==sector){origin=v->upper;break;}}}
             pitched_wall(r,g,c,ax,ay,bx,by,ff,fc,origin+s16(side+2),along,len,si,SSA_MAP_SIDE_MIDDLE);continue;}
         sector=u16(l+12+(direction^1u)*2);if(sector>=m->sector_count)continue;
         back=m->data+m->sectors+(size_t)sector*20;bf=s16(back);bc=s16(back+2);
-        if(bc<fc){const SsaTextureImage *im=texture(g,si,SSA_MAP_SIDE_UPPER);
+        /* Doom-style sector-tree maps join adjacent sky ceilings across height
+         * changes. Keep the physical heights and indoor doorway lintels. */
+        if(bc<fc && !(m->sector_tree && !s[11] && !back[11])){const SsaTextureImage *im=texture(g,si,SSA_MAP_SIDE_UPPER);
+            int split_door=0;
             origin=(flags&8) || !u16(l+36)?fc:bc+(im?im->height*2.0:0);
-            pitched_wall(r,g,c,ax,ay,bx,by,bc>ff?bc:ff,fc,origin+s16(side+2),along,len,si,SSA_MAP_SIDE_UPPER);}
+            if(m->sector_tree){unsigned k;for(k=0;k<g->custom.mover_count;++k){const SsaCustomMover *v=&g->custom.movers[k];
+                if(!v->kind && v->sector==sector){origin=bc+(im?im->height*2.0:0);
+                    if(m->wide_coordinates){unsigned jamb=u16(l+8+(direction^1u)*2);
+                        double stop=v->upper<fc?v->upper:fc;
+                        if(stop>bc && stop>ff)pitched_wall(r,g,c,ax,ay,bx,by,bc>ff?bc:ff,stop,origin+s16(side+2),along,len,si,SSA_MAP_SIDE_UPPER);
+                        /* The moving slab ends at its authored upper stop.
+                         * Keep the fixed lintel above it on the inner wall art. */
+                        if(fc>stop)pitched_wall(r,g,c,ax,ay,bx,by,stop>ff?stop:ff,fc,fc,along,len,jamb,SSA_MAP_SIDE_UPPER);
+                        split_door=1;
+                    }
+                    break;}}}
+            if(!split_door)pitched_wall(r,g,c,ax,ay,bx,by,bc>ff?bc:ff,fc,origin+s16(side+2),along,len,si,SSA_MAP_SIDE_UPPER);}
+        if(m->masked_portals && u16(side+6)!=65535){
+            double low=ff>bf?ff:bf,high=fc<bc?fc:bc,top=high;
+            pitched_wall(r,g,c,ax,ay,bx,by,low,high,top,along,len,si,SSA_MAP_SIDE_MIDDLE);}
         if(bf>ff)pitched_wall(r,g,c,ax,ay,bx,by,ff,bf<fc?bf:fc,bf+s16(side+2),along,len,si,SSA_MAP_SIDE_LOWER);
     }
     return 1; /* This path rasterizes geometry; it does not cast column rays. */
@@ -366,7 +479,7 @@ static void actor_silhouette(SsaPcRenderer *r,const SsaNativeGame *g,const Camer
         }
     }
 }
-static void pitched_actor(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c,const SsaActorSource *s)
+static void pitched_actor(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *c,const SsaActorSource *s,unsigned overlay)
 {
     const SsaActorResource *resource;const SsaActorImage *im;const SsaBody *body;
     unsigned dirs,flip=0,image,bit;int dir,cut=0;uint16_t facing;double unit,left,right,top,bottom;
@@ -378,18 +491,24 @@ static void pitched_actor(SsaPcRenderer *r,const SsaNativeGame *g,const Camera *
     facing=(uint16_t)((unsigned)s->facing*256+((s->flags&16)?32768:0));
     dir=((unsigned)(uint16_t)(facing-ssa_direction(&g->math,(int16_t)(body->x/65536-(int)c->x),
         (int16_t)(body->y/65536-(int)c->y)))+0x800)>>12;dir&=15;
-    if(dir>8){dir=16-dir;flip=1;}
+    if(resource->decorative && resource->directions==8){dir=(((unsigned)(uint16_t)(facing-ssa_direction(&g->math,(int16_t)(body->x/65536-(int)c->x),
+        (int16_t)(body->y/65536-(int)c->y)))+0x1000)>>13)&7;}
+    else {if(dir>8){dir=16-dir;flip=1;}
     dirs=resource->directions-1u;if(!dirs){dir=0;flip=0;}else while(dirs<=7){dirs*=2;dir/=2;}
+    }
+    double sprite_scale=(s->double_size?2.0:1.0)/(s->half_size?2.0:1.0);
     image=(unsigned)s->frame+1+(unsigned)dir*resource->frames;
     {double depth=(body->x/65536.0-c->x)*c->sine+(body->y/65536.0-c->y)*c->cosine;
-        bit=actor_mip(g,resource,c->focal/fmax(.05,depth),&image);}
+        bit=actor_mip(g,resource,c->focal/fmax(.05,depth)*sprite_scale,&image);}
     im=ssa_actor_assets_image(&g->actor_assets,s->animation,image);if(!im)return;
-    unit=actor_unit(bit);
+    unit=actor_unit(bit)*sprite_scale;
     if(body->step_adjust){cut=body->floor+body->step_adjust-body->z/65536;if(cut<0)cut=0;}
     if(cut>=(int)im->height)return;
     left=(flip?-(im->origin_x+(int)im->width):im->origin_x)*unit;right=left+im->width*unit;
     top=body->z/65536.0-im->origin_y*unit;bottom=top-(im->height-cut)*unit;
     material.pixels=im->pixels;material.width=im->width;material.height=im->height;material.transparent=material.actor=1;
+    material.fade=s->fade;
+    material.depth_test=g->map.masked_portals?(overlay?2:1):0;
     actor_silhouette(r,g,c,body,left,right,top,bottom,flip,unit,&material);
 }
 
@@ -403,7 +522,7 @@ static void pitched_shadow(SsaPcRenderer *r,const SsaNativeGame *g,const Camera 
     v=&c->shadows->sprites[c->shadows->indices[source]];radius=v->radius;
     ground=s->entity->body;ground.z=v->floor*65536;ground.height=0;
     material.pixels=v->pixels;material.width=SSA_SHADOW_WIDTH;material.height=SSA_SHADOW_HEIGHT;
-    material.transparent=material.actor=1;
+    material.shadow=material.transparent=material.actor=1;material.depth_test=g->map.masked_portals;
     actor_silhouette(r,g,c,&ground,-radius,radius,v->floor+radius*.25,v->floor-radius*.25,0,
         radius*2/SSA_SHADOW_WIDTH,&material);
 }

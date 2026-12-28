@@ -62,7 +62,9 @@ int ssa_intermission_init(SsaIntermission *s,const SsaNativeGame *g,unsigned lan
     memset(s,0,sizeof(*s));s->game=g;s->completion=completion;
     s->classic=g->hud_style==SSA_HUD_CLASSIC;
     if(s->classic){
-        if(ssa_map_view_init(&s->text,g->rom,g->rom_size,g->level,language,g->damage.difficulty)!=1)return -1;
+        /* Only fonts/palette are used here. Arena maps have no campaign-map
+         * presentation record, so use the shared font canvas from level0. */
+        if(ssa_map_view_init(&s->text,g->rom,g->rom_size,g->arena_mode || g->coop_visuals.enabled?0:g->level,language,g->damage.difficulty)!=1)return -1;
         /* The overlay's zero means transparent. Keep opaque black font
          * outlines distinguishable without changing their RGB555 color. */
         for(i=0;i<256;++i)s->text.palette[i]|=0x8000;
@@ -75,11 +77,23 @@ int ssa_intermission_init(SsaIntermission *s,const SsaNativeGame *g,unsigned lan
     s->bonus=s->hud;
     for(i=0;i<42;++i)if(make(s,13,i,48,0x800)<0)return -1;
     if(completion){
+        SsaPaletteEffect palette=g->palette_effect;uint32_t request=UINT32_C(0x20000002);
+        /* Original02564 requests2000001F and waits for0750C to reach count2
+         * before entering the tally. Select that same final ROM palette here;
+         * never mutate the live game's hurt/weapon effect or OBJ palette. */
+        if(g->room_preview){SsaCustomPaletteEffect custom=g->preview_effect;
+            if(ssa_palette_effect_custom_step(&custom,&palette,&request,0)<0)return -1;
+            /* Authored colors can differ from the reference family. Preserve
+             * its brightness adjustment, but remove residual custom hues. */
+            for(i=0;i<256;++i){unsigned c=palette.colors[i],gray=((c&31)+((c>>5)&31)+((c>>10)&31))/3;
+                palette.colors[i]=(uint16_t)(gray|(gray<<5)|(gray<<10));}
+        }else if(ssa_palette_effect_step(&palette,&request,0)<0)return -1;
+        memcpy(s->background_palette,palette.colors,sizeof s->background_palette);
         if(ssa_native_completion_init(&s->tally,g)!=1)return -1;
         for(i=0;i<8;++i)if(make(s,9,i,8,0x1000)<0)return -1;
         for(i=0;i<8;++i)if(make(s,10,i,120,0x1000)<0)return -1;
     }else{
-        if(g->finished || g->players[0].inventory.health<=0)return -1;
+        if(!g->arena_mode && !g->coop_visuals.enabled && (g->finished || g->players[g->local_player].inventory.health<=0))return -1;
         s->pause.flags=(uint16_t)(g->frame_game.flags&~0x900u);
         if(ssa_pause_step(&s->pause,0x80000)<0 || message(s,0xb1,PAUSE_TOP)<0)return -1;
         for(i=0;i<s->pause.event_count;++i)if(s->pause.events[i]<256)s->commands[s->command_count++]=s->pause.events[i];
@@ -98,8 +112,10 @@ int ssa_intermission_step(SsaIntermission *s,uint32_t held,uint32_t pressed,unsi
         if((pressed&1) && (s->tally.stage==1 || s->tally.stage==4)){
             s->tally.score+=s->tally.pending;s->tally.pending=0;s->tally.hold=0;
         }
-        finished=voice_finished && (s->final_visible_ticks>=180 ||
-            (s->final_visible_ticks>=60 && (pressed&1)));
+        /* A fresh confirm may leave while music is still playing. With no
+         * confirm, retain the full reading window and natural music finish. */
+        finished=(voice_finished && s->final_visible_ticks>=180) ||
+            (s->final_visible_ticks>=60 && (pressed&1));
         result=ssa_completion_step(&s->tally,held,pressed,finished,&ops);if(result<0)return -1;
     }else{
         if(ssa_pause_step(&s->pause,pressed)<0)return -1;
@@ -160,7 +176,9 @@ int ssa_intermission_overlay(SsaIntermission *s,const uint32_t *back,unsigned w,
        ssa_display_compose(&registers,world,sizeof(world),palette,s->game->sprite_assets.palette,&s->oam,
         s->cache.tiles,sizeof(s->cache.tiles),layer,38400)<0)return -1;
     alpha=s->completion?(s->tally.blend&31):16;if(alpha>16)alpha=16;
-    shade=s->completion && s->frame<30?32-s->frame*16/30:16;
+    /* Completion already uses the ROM's dark grayscale palette. A second
+     * half-brightness pass would crush its remaining detail. Pause stays dim. */
+    shade=s->completion?32:16;
     for(i=0;i<(size_t)w*h;++i){unsigned c=back[i];
         out[i]=((((c>>16)&255)*shade/32)<<16)|((((c>>8)&255)*shade/32)<<8)|((c&255)*shade/32);}
     for(y=0;y<(unsigned)height;++y)for(x=0;x<(unsigned)width;++x){

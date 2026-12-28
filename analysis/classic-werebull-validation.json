@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-26",
+  "result": "pass",
+  "revision": 6,
+  "native_validation_stage": "Before explicit-zero initializer correction (identical C initialization semantics); final focused suites and binaries rebuilt afterward",
+  "builds": {
+    "build-main": 0,
+    "werebull-main": 0,
+    "blast-main": 0,
+    "chain-main": 0,
+    "build-no-vulkan": 0,
+    "werebull-no-vulkan": 0,
+    "blast-no-vulkan": 0,
+    "chain-no-vulkan": 0
+  },
+  "native": {
+    "balance-main": 0,
+    "corpses-main": 0,
+    "frontend-main": 0
+  },
+  "werebull_checks_per_build": 11026,
+  "chain_checks_per_build": 13531,
+  "blast_checks_per_build": 6898,
+  "balance_main_checks": 4378353,
+  "corpse_checks": 10086,
+  "frontend_counts": {
+    "renderer": 84,
+    "resident": 140,
+    "borrowed_world": 686
+  },
+  "sanitizers": {
+    "asan": true,
+    "ubsan": true,
+    "leaks": true,
+    "classic_werebull": 11026,
+    "classic_kamikaze": 13531,
+    "classic_blast": 6898,
+    "enemy_balance": 4378353
+  },
+  "prior_archive_verified_files": 421,
+  "explosion_measurements_unchanged": true,
+  "evidence": "build/classic-werebull-2026-12-26",
+  "source_sha256": {
+    "AGENTS.md": "0f89652a74c57a4235d8a635d4405dd7ca35c924c66146ec66e5433db877cd51",
+    "analysis/classic-werebull-2026-12-26.md": "e12d1ea3732f688489767df2d43daaef6eaca5ea7d1680c1e779de91dc70ce09",
+    "CMakeLists.txt": "9707ea5f7def6cea630b2b799ae9fa82f686a66f5b21de785ea7b94a76811c04",
+    "include/ssa/coop_preview.h": "4cdd5be597eefca578d484c97241d5b97b45fe7d7107bd40211dd9b968c33a61",
+    "include/ssa/enemy_balance.h": "9f93ae9cefc8b2347a64d741fbdecbc7fafc8c03f81e182cda9b1fda5aad1bab",
+    "platform/win32/game_coop_catalog.inc": "cf4f68cb37a13e65d2a86eac248f66770675f1cfdf350b715fde30090d294991",
+    "src/combat_kamikaze.inc": "f7dd0da98c0f0640b8f01a050e1794e4ff435590d255ece48d82dfefb244dc50",
+    "src/combat_runtime.c": "8171864e1af3ac7628f151af22810a6bf53f56c5c0d3a56ce9df8aebcf172627",
+    "src/coop_catalog_package.inc": "ccc6ff17d004003838bdaffa5b5fd64b9753681036496fa7f85768625e1cdf65",
+    "src/coop_original_package.inc": "9a1ce97fa7efc70cf87382beb9523ba512aab101f08114a0bc203f47baf95c14",
+    "src/coop_preview.c": "37740cf2ac6777c2e1e75346a66af8158e73a4c26d7845347e84fa72a4d66c6e",
+    "src/enemy_control_runtime.c": "c5433a2de0acfe281427384da7143ccbd16a294004a7a549e2ec16f9c23fd97e",
+    "src/native_game.c": "30fcf45b455b5317debb71d7361df928e9295ffb2e67269a3d1db34a94786c48",
+    "tests/test_classic_kamikaze.c": "d3ad4d16b23c13bf453f718be8237930f3c4a01969f30c647eee052488ee2484",
+    "tests/test_classic_werebull.c": "5cfe6520af2be4533f4bca2aa5ea4ea5c1377ba0ce09f0cef8ee49e2233e1b66",
+    "tests/test_coop_frontend.c": "8b09a9b96ccb694835be57dfff6219d40e064d3c1c3b6de48b09e027b35908bb"
+  },
+  "limitations": [
+    "Horizontal SE1 contact-kick adaptation: circle contact normal, estimated mass and Advance damping; existing damage/cadence/steering retained",
+    "No full-engine sanitizer/physical display/LAN/listening/FPS/whole-campaign acceptance claim",
+    "No-Vulkan broader balance/corpse/frontend executables rebuilt; main build ran those broader fixtures"
+  ]
+}

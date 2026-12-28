@@ -1,0 +1,77 @@
+{
+  "main_installed": false,
+  "main_staged_executable": "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-tint-2026-12-27\\ready\\ssa_native_game.exe",
+  "blocker": "Running game holds the main Release executable open; close request pending.",
+  "no_vulkan_installed": true,
+  "build_checks": {
+    "native-windows-checks": {
+      "achievement_menu": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-tint-2026-12-27\\native-windows-checks\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      },
+      "native_netricsa": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_netricsa_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    },
+    "native-vulkan-disabled": {
+      "achievement_menu": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-tint-2026-12-27\\native-vulkan-disabled\\captures"
+        ]
+      },
+      "achievement_frontend": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ]
+      },
+      "native_netricsa": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_netricsa_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ]
+      }
+    }
+  },
+  "sanitizers": {
+    "overlay": {
+      "returncode": 0,
+      "output": "PASS overlay bins: 22397739 checks, 200 deterministic random frames and capacity/input guards\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1406503 checks, 0 captures, 20 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "images": {
+    "cross_build_exact_captures": 74,
+    "unchanged_menu_icon_frame_captures": 65
+  },
+  "profile_files_checked": 6,
+  "profile_files_changed": [
+    "achievements.dat",
+    "save.dat",
+    "scores.dat"
+  ]
+}

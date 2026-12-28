@@ -26,6 +26,7 @@ typedef struct SsaPlayerLifecycleGame {
     uint16_t message_ticks, input_state; /* game +76 / input +14 */
     uint8_t ticks, player_count, local_player;
     uint8_t continue_flag, exit_flag; /* game +7C / +7D */
+    uint8_t arena_mode; /* PC solo arena retains multiplayer respawn policy. */
 } SsaPlayerLifecycleGame;
 
 enum SsaPlayerLifecycleEvent {
@@ -62,6 +63,11 @@ typedef struct SsaPlayerLifecycleOps {
  * Death respawns natively through the same ops, rather than a respawn stub.
  * Runtime must reset its native-only jump latch/camera pose after respawn. */
 int ssa_player_death_step(SsaPlayerLifecycle *, SsaPlayerLifecycleGame *,
+                            const SsaPlayerLifecycleOps *);
+/* Original death pose/camera, capped at the original301-tick respawn boundary.
+ * Never selects a spawn or changes global continue/input/mode. Explicit respawn
+ * remains a separate caller operation. The ordinary original entry is unchanged. */
+int ssa_player_death_wait(SsaPlayerLifecycle *, SsaPlayerLifecycleGame *,
                             const SsaPlayerLifecycleOps *);
 int ssa_player_respawn(SsaPlayerLifecycle *, SsaPlayerLifecycleGame *,
                          const SsaPlayerLifecycleOps *);

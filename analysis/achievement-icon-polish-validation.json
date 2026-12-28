@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "changed_icons": [
+    6,
+    8,
+    10,
+    11,
+    14,
+    16,
+    18,
+    20,
+    21,
+    24
+  ],
+  "unchanged_icons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    13,
+    15,
+    17,
+    19,
+    22,
+    23
+  ],
+  "titles_descriptions_triggers_unchanged": true,
+  "palette_frame_hidden_and_dimming_unchanged": true,
+  "checks_by_build": {
+    "native-windows": 5248266,
+    "native-vulkan-disabled": 5248266
+  },
+  "exact_cross_build_captures": 85,
+  "icon_exports_match_game": 24,
+  "explanations": 24,
+  "unchanged_profiles": 6,
+  "production_files_changed": [
+    "src/achievement_icons.inc"
+  ],
+  "sources": {
+    "src/achievement_icons.inc": "90523ae76858711e067b5151dc20ecc16f667994318e3a57f2ca3d8dd0896c89",
+    "src/achievements.c": "560422c24811f6b09ca21479c1dcac755c465c2178bc8c84db5cfc85ad6764d1",
+    "include/ssa/achievements.h": "1c52164c95d1bdd7f6804c18a2094f54194c853a3e2bd4907b994bc49432c76e"
+  },
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "27af88a10dfc037cfd435c49e4b8baa0f4d609c6879905632a75b3a463d06595",
+    "native-windows/ssa_achievement_menu_check.exe": "ee180ef09073de4b003955bf92a9a8d6639b37f8a90a791aed64f88e38318678",
+    "native-vulkan-disabled/ssa_native_game.exe": "e895a67bb6d466ff2cc138cdeef29569458ea1a81313e32c8686f0ba2860b6f5",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "6d021c66448bfa142b191d118e26f7c46382b57cfb0697aeab60bc1878351b6a"
+  },
+  "scope": "Native achievement artwork, menu captures and review export. No gameplay, audio, physical display or performance claim."
+}

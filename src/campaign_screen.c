@@ -27,14 +27,21 @@ static int decode(SsaCampaignScreen *s,uint32_t address,uint8_t *out,size_t byte
 }
 int ssa_campaign_screen_lines(const SsaCampaignScreen *s,unsigned id)
 {
+    if(s && s->custom_count)return id && id<=s->custom_count?(int)s->custom_lines[id-1]:-1;
     const uint8_t *p=text(s,id);int count=1;if(!p)return -1;
     while(*p)if(*p++==10)++count;
     return count;
 }
 int ssa_campaign_screen_row(const SsaCampaignScreen *s,unsigned id,unsigned row,uint8_t out[768])
 {
-    const uint8_t *p=text(s,id);unsigned line=0,palette=0,x=2,y,chars=0;
+    const uint8_t *p;unsigned line=0,palette=0,x=2,y,chars=0;
     uint8_t pixels[8][256]={{0}};
+    if(s && s->custom_count){
+        if(!id || id>s->custom_count || !out)return -1;
+        if(row>=s->custom_lines[id-1]){memset(out,0,768);return 1;}
+        palette=row<s->custom_heading[id-1]?1:0;
+        p=(const uint8_t *)s->custom_text[id-1][row];row=0;
+    }else p=text(s,id);
     if(!p || !out || row>65535)return -1;
     /* Prefix palettes persist across lines, including ones skipped by18D70. */
     for(;;){
@@ -107,6 +114,35 @@ int ssa_campaign_screen_init(SsaCampaignScreen *out,const uint8_t *rom,size_t si
     s->fade_volume=0xf00;s->fade_step=-64;s->fading=1;s->commands[s->command_count++]=11;
     *out=*s;result=1;
 done:free(s);return result;
+}
+static unsigned custom_width(const SsaCampaignScreen *s,unsigned c){unsigned g=s->rom[0x44c264+c],w;
+    if(!g)return 5;
+    w=s->rom[0xb7ea9+2*g];return (w>8?1:w)+1;
+}
+int ssa_campaign_screen_init_custom(SsaCampaignScreen *s,const uint8_t *rom,size_t size,
+    unsigned language,unsigned music,const SsaCampaignPanel *panels,unsigned count){unsigned i;
+    if(!s || !panels || !count || count>4)return -1;
+    if(ssa_campaign_screen_init(s,rom,size,0,language,music)!=1)return -1;
+    memset(s->story.records,0,sizeof(s->story.records));s->custom_count=count;
+    for(i=0;i<count;++i){const char *p=panels[i].text;unsigned row=0;
+        if(!p || !panels[i].rgb555 || !panels[i].hold_ticks || panels[i].hold_ticks>36000)return -1;
+        while(*p && row<256){char *out=s->custom_text[i][row++];unsigned n=0,width=0,last=0;
+            while(*p && *p!='\n' && n<31){unsigned w=custom_width(s,(unsigned char)*p);
+                if(width+w>94){if(last){p-=n-last;n=last;}break;}
+                width+=w;out[n++]=*p++;if(out[n-1]==' ')last=n;
+            }
+            out[n]=0;
+            if(*p=='\n')++p;else while(*p==' ')++p;
+        }
+        if(*p || !row)return -1;
+        {unsigned heading=0;while(heading<row && !s->custom_text[i][heading][0])++heading;
+            while(heading<row && s->custom_text[i][heading][0])++heading;
+            if(heading<row)s->custom_heading[i]=heading;}
+        s->custom_lines[i]=row;s->custom_pixels[i]=panels[i].rgb555;
+        s->story.records[i][0]=i%3;s->story.records[i][1]=(i+1)%3;
+        s->story.records[i][2]=panels[i].hold_ticks;s->story.records[i][3]=i;s->story.records[i][4]=i+1;
+    }
+    return 1;
 }
 int ssa_campaign_screen_step(SsaCampaignScreen *s,uint32_t input)
 {
@@ -184,7 +220,10 @@ int ssa_campaign_screen_draw(const SsaCampaignScreen *s,uint16_t *out,size_t pix
             int dx=s->draw_positions[q][0]+(int)x,dy=s->draw_positions[q][1]+(int)y;
             unsigned sx=x+(q&1)*64,sy=y+(q&2)*32,at=((sy/8)*16+sx/8)*64+(sy&7)*8+(sx&7);
             unsigned color=s->panels[s->story.image][at];
-            if(color && dx>=0 && dx<240 && dy>=0 && dy<160)out[(unsigned)dy*240+(unsigned)dx]=s->palette[color];
+            if(s->custom_count){
+                const uint8_t *rgb=s->custom_pixels[s->story.image];
+                if(dx>=0 && dx<240 && dy>=0 && dy<160)out[(unsigned)dy*240+(unsigned)dx]=(uint16_t)u16(rgb+2*(sy*128+sx));
+            }else if(color && dx>=0 && dx<240 && dy>=0 && dy<160)out[(unsigned)dy*240+(unsigned)dx]=s->palette[color];
         }
     }
     if(s->text_enabled && (s->story.counter&32) && prompt(s,out)!=1)return -1;

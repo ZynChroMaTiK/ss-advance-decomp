@@ -1,0 +1,242 @@
+{
+  "status": "pass",
+  "date": "2026-12-26",
+  "production_files": [
+    "CMakeLists.txt",
+    "include/ssa/achievements.h",
+    "include/ssa/menu.h",
+    "src/achievements.c",
+    "src/achievement_icons.inc",
+    "src/menu_achievements.inc",
+    "src/menu.c",
+    "platform/win32/achievements_win32.h",
+    "platform/win32/achievements_win32.c",
+    "platform/win32/game_achievements.inc",
+    "platform/win32/game.c",
+    "platform/win32/game_arena.inc",
+    "platform/win32/game_coop.inc",
+    "platform/win32/game_scene.inc",
+    "platform/win32/game_screens.inc"
+  ],
+  "achievements": 28,
+  "renamed_with_series_references": 18,
+  "icon_size": [
+    16,
+    16
+  ],
+  "shared_icon_palette_colors": 8,
+  "menu_location": "Options > Extras > Achievements",
+  "save": "achievements.dat / SSACHV01 / 64 bytes",
+  "builds": {
+    "native-windows": 0,
+    "native-vulkan-disabled": 0
+  },
+  "regressions": {
+    "native-windows-achievements": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+      ]
+    },
+    "native-windows-achievement_storage": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+      ]
+    },
+    "native-windows-achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievements-2026-12-26\\captures-native-windows"
+      ]
+    },
+    "native-windows-achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-windows-native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-windows-controls_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_controls_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-windows-menu_multiplayer": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_multiplayer_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-windows-menu_presentation_win32": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_presentation_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-windows-screen_effects_win32": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "pause"
+      ]
+    },
+    "native-vulkan-disabled-achievements": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+      ]
+    },
+    "native-vulkan-disabled-achievement_storage": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+      ]
+    },
+    "native-vulkan-disabled-achievement_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievements-2026-12-26\\captures-native-vulkan-disabled"
+      ]
+    },
+    "native-vulkan-disabled-achievement_frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--no-vulkan"
+      ]
+    },
+    "native-vulkan-disabled-native_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-vulkan-disabled-controls_menu": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_controls_menu_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-vulkan-disabled-menu_multiplayer": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_menu_multiplayer_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ]
+    },
+    "native-vulkan-disabled-menu_presentation_win32": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_menu_presentation_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--no-vulkan"
+      ]
+    },
+    "native-vulkan-disabled-screen_effects_win32": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "pause",
+        "--no-vulkan"
+      ]
+    },
+    "coop-frontend": {
+      "code": 0,
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "53739",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievements-2026-12-26\\coop\\setup.bmp",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-catalog-2026-12-23\\karnak-loaded-before.bin"
+      ]
+    }
+  },
+  "final_text_checks": {
+    "native-windows": {
+      "tracker_checks": 1592,
+      "menu_checks": 4614239,
+      "frontend_checks": 15516
+    },
+    "native-vulkan-disabled": {
+      "tracker_checks": 1592,
+      "menu_checks": 4614239,
+      "frontend_checks": 10515
+    }
+  },
+  "captures": {
+    "per_build": 61,
+    "exact_pairs": 61,
+    "new_square_art": true,
+    "full_names_fit_small_font": true
+  },
+  "sanitizers": {
+    "tracker": {
+      "checks": 1592,
+      "log": "sanitizer/achievements.log"
+    },
+    "final_menu": {
+      "checks": 2271717,
+      "log": "sanitizer/menu-reference.log"
+    },
+    "scope": "Linux ASan/UBSan/leak component checks"
+  },
+  "coop_frontend": {
+    "renderers": 84,
+    "resident_draws": 140,
+    "borrowed_world_checks": 686,
+    "scope": "existing controlled host/join, respawn, veto, retry, base/custom exit/completion and loaded-campaign fixtures"
+  },
+  "gpu_notification_no_readback": true,
+  "protected_inputs_unchanged": 526,
+  "prior_archives_unchanged": {
+    "menu-center-2026-12-26": 433,
+    "shotgun-tuning-2026-12-26": 124
+  },
+  "full_ctest_suite_run": false,
+  "physical_display_or_input_test": false,
+  "fps_benchmark": false,
+  "diagnostics_preserved": [
+    "First menu fixture omitted deferred draw-page step; corrected without relaxing assertions.",
+    "First isolated menu sanitizer link omitted multiplayer_config.c; corrected link retained."
+  ],
+  "source_sha256": {
+    "CMakeLists.txt": "b71293669a1d2530fbff32092f1b16a1ec96a85e32f564f2476ea0b3ce594cae",
+    "include/ssa/achievements.h": "13ff601a37c2dedb38f3b030c976cde8ca509e5796b395992c67692c2ee4ecdc",
+    "include/ssa/menu.h": "6f2874ba4b04c650a68cc00c928e29511b907e4627359c6b0dea4d559d90f534",
+    "src/achievements.c": "cc38c0d394780d010ae2889dcfd68ff37bbe486a415ee3729361a68660378d77",
+    "src/achievement_icons.inc": "efd6c94d07c4f8db9cbac32d5c1dc578cfc1dfeba787d48ab74ea5a9c7c20072",
+    "src/menu_achievements.inc": "3670eade5daf8016a3d0200ce1d1ce68f19ba82acc313898d60e941bd87ae310",
+    "src/menu.c": "a6d308f8c460f1a18d23fbfca56ebf4ed0c7511b9ea3416d12a5ea2cfbb815de",
+    "platform/win32/achievements_win32.h": "bf47a7ceb6f65982810926f360c4640fcfdb536f236207e43c75da8389ec9d5d",
+    "platform/win32/achievements_win32.c": "025d0d2aa19c73934dd38e33ce3790a4e1e9299acedd47ad6b976379514535f0",
+    "platform/win32/game_achievements.inc": "ee8b221d65cd364dfca069b5852ca371e22c813c8a7e8eef8c16499d21176c75",
+    "platform/win32/game.c": "c28af1c2e1a2c2f35a20ef4ea29a63842f53808f364d7dc0a342c0097d803aea",
+    "platform/win32/game_arena.inc": "0b24aac8c0be046bc27fd8970b48d0581bf1be6411a2e5a6ee1a05140ba77949",
+    "platform/win32/game_coop.inc": "7cb1fefe6f7c0d0abf62f42d1f7a471c18024bf0c77719275f0e6fc6da8e4830",
+    "platform/win32/game_scene.inc": "2324eb81d458f1dcc74278c53de6cb5f1793ab72006996a3a5b1fa89f9939e67",
+    "platform/win32/game_screens.inc": "6846ff540ab56508bf73e780960f7e787d7b3552223a72c6cb1953a082842cb2"
+  }
+}

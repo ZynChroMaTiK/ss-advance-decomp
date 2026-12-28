@@ -36,7 +36,7 @@ class Entity(C.Structure):
                 ("player_index", C.c_uint8), ("leaf", C.c_int), ("sector", C.c_int),
                 ("cell", C.c_size_t), ("owner", C.c_void_p),
                 ("block_next", C.c_void_p), ("block_previous", C.c_void_p),
-                ("sector_next", C.c_void_p), ("sector_previous", C.c_void_p)]
+                ("sector_next", C.c_void_p), ("sector_previous", C.c_void_p)]+[(n,C.c_int32) for n in ('blast_x','blast_y')]
 class Movement(C.Structure):
     _fields_ = [("keys", C.c_uint32), ("weapon_flags", C.c_uint32)] + [
         (n, C.c_int32) for n in ("turn_velocity", "forward_velocity", "strafe_velocity", "impulse", "velocity_x", "velocity_y")] + [

@@ -9,9 +9,9 @@
   "rom_pcm_master": 13,
   "test_only_arm_execution": true,
   "source_sha256": {
-    "src/audio.c": "f0a492179f155387cad911d71c143d11f3074e2dd444b2daf21e653c0ee75893",
-    "include/ssa/audio.h": "ac206e701b9b4af0d109e4bafeeefa012304558d5ec675cffeba1babb6983ddd",
-    "tests/audio_channels_oracle.c": "917442628d4d0f3cc2a369e6b30180189994eff4c6f5b40705604f949140feee",
+    "src/audio.c": "bcf6a722524133e03c136878e643d81f9b960e93168a163216390e65c287efd7",
+    "include/ssa/audio.h": "a68b08bb62a3104e8b8967816316befbc40b249ea720e3449c2cb728d992277e",
+    "tests/audio_channels_oracle.c": "41c2fc961a6b305c7eda53a5466cea4903e0e27e69ee9b7aa08ea556752d5292",
     "tests/test_audio_channels.py": "5b4d089150e9f69e1cf380ae11f11d84ede5782f66effde2d8f3ed5a8d67b177"
   }
 }

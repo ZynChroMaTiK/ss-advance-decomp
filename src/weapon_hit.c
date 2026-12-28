@@ -19,6 +19,10 @@ static void impact(HitCall *c,int32_t fraction,SsaEntity *target) {
     c->hit->impact=1;c->hit->target=target;
     c->hit->x=add(a->traversal.ray.x,fx(a->traversal.ray.dx,fraction));
     c->hit->y=add(a->traversal.ray.y,fx(a->traversal.ray.dy,fraction));
+    if(a->traversal.wide_coordinates){
+        c->hit->x=(int32_t)(a->traversal.ray.x+a->traversal.wide_dx*fraction/65536);
+        c->hit->y=(int32_t)(a->traversal.ray.y+a->traversal.wide_dy*fraction/65536);
+    }
     c->hit->z=add(a->shoot_z,fx(a->marker,fx(fraction,a->range)));
 }
 static int plane_hit(HitCall *c,int32_t end) {
@@ -129,7 +133,7 @@ int ssa_weapon_hit_query_unlimited(SsaWeaponAim *a,SsaEntity *source,uint16_t he
         if(range<512*65536)return 1;
         x=a->end_x;y=a->end_y;height+=(int64_t)range*slope/65536;
         if((int64_t)x<a->world->origin_x || (int64_t)y<a->world->origin_y ||
-           (int64_t)x>=(int64_t)a->world->origin_x+(int64_t)a->world->width*128*65536 ||
-           (int64_t)y>=(int64_t)a->world->origin_y+(int64_t)a->world->height*128*65536)return 1;
+           (int64_t)x>=(int64_t)a->world->origin_x+(int64_t)a->world->width*(a->walls.map->wide_coordinates?256:128)*65536 ||
+           (int64_t)y>=(int64_t)a->world->origin_y+(int64_t)a->world->height*(a->walls.map->wide_coordinates?256:128)*65536)return 1;
     }
 }

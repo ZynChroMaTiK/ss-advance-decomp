@@ -13,6 +13,8 @@ typedef struct SsaClassicHudText {
 int ssa_classic_hud_text_load(SsaClassicHudText *,const uint8_t *rom,size_t);
 int ssa_classic_hud_text(const SsaClassicHudText *,const SsaSpriteAssets *,
     const char *text,int y,uint8_t *canvas,uint8_t *background,size_t capacity);
+int ssa_classic_hud_text_green(const SsaClassicHudText *,const SsaSpriteAssets *,
+    const char *text,int y,uint8_t *canvas,uint8_t *background,size_t capacity);
 
 /* Reconstructed prototype layout using retained ROM sprites. Transparent
  * indexed240x160 canvas; original assets/palette remain borrowed and unchanged.

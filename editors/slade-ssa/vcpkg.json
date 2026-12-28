@@ -1,0 +1,10 @@
+{
+  "name": "slade-ssa",
+  "version-string": "0.1.0",
+  "builtin-baseline": "62159a45e18f3a9ac0548628dcaf74fcb60c6ff9",
+  "dependencies": [
+    "wxwidgets",
+    { "name": "sfml", "default-features": false, "features": ["audio", "network", "window"] },
+    "ftgl", "mpg123", "libwebp", "lua"
+  ]
+}

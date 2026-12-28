@@ -10,7 +10,21 @@ typedef struct SsaRayTraversal {
     size_t count, capacity;
     int32_t blocking_fraction;
     unsigned updating;
+    unsigned wide_coordinates;
+    int64_t wide_dx,wide_dy;
 } SsaRayTraversal;
+
+/* Wide custom maps: inclusive segment intersection in fixed coordinate space.
+ * Uses double cross products to avoid overflowing signed64 at opposite bounds. */
+static inline int32_t ssa_ray_wide_fraction(const SsaRayTraversal *s,int64_t x,int64_t y,int64_t dx,int64_t dy) {
+    double rx=(double)s->wide_dx,ry=(double)s->wide_dy;
+    double qx=(double)(x-s->ray.x),qy=(double)(y-s->ray.y);
+    double den=rx*dy-ry*dx,t,u;
+    if(!den)return -1;
+    t=(qx*dy-qy*dx)/den;u=(qx*ry-qy*rx)/den;
+    if(t<0 || t>1 || u<0 || u>1)return -1;
+    return (int32_t)(t*65536);
+}
 typedef int (*SsaRayCollectCell)(void *context, SsaRayTraversal *traversal,
                                 int32_t x, int32_t y);
 typedef int (*SsaRayPredicate)(void *context, const SsaRayIntercept *intercept);

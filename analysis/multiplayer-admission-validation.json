@@ -1,0 +1,33 @@
+﻿{
+    "date":  "2026-10-24",
+    "result":  "pass",
+    "change":  "Separate accepted lobby capacity and display roster rows from pending transport slots",
+    "protocol":  "0x5353410F (unchanged)",
+    "validation":  {
+                       "baseline":  "New incomplete-handshake regression fails polling the legitimate guest before the fix",
+                       "windows_release_build":  "pass",
+                       "focused_ctest":  "16/16 passed, including real hidden Windows multiplayer frontend",
+                       "sanitizers":  "GCC ASan+UBSan session suite passed with leak detection enabled",
+                       "admission":  [
+                                         "Incomplete HELLO reserves transport slot0 without joining",
+                                         "Guest in transport slot1 joins a two-player lobby",
+                                         "Both peers display the correct name and color",
+                                         "Orphan timeout does not cancel countdown",
+                                         "Compacted roster exchanges 60 agreed frames",
+                                         "Full lobby and running match reject extra guests without disconnecting accepted peers"
+                                     ],
+                       "existing_coverage":  "1/4/16-player sessions with 600 frames each, packet loss/reordering, lobby refill, minimum/full countdown, failure reasons and desync detection"
+                   },
+    "logs":  [
+                 "build/net-check/admission-before.log",
+                 "build/net-check/admission-full-build.log",
+                 "build/net-check/admission-session-build.log",
+                 "build/net-check/admission-focused.log",
+                 "build/net-check/admission-sanitizer.log"
+             ],
+    "source_sha256":  {
+                          "src/arena_session.c":  "1a2d24789d50c17a8c0d9294c4dfd27d3107e650876712d9e955beef0673629a",
+                          "tests/test_arena_session.c":  "924a1f9628cd53c3fdf410c134b4d49c09eac3d0d5e5e5f2675cda9778bfd684"
+                      },
+    "limits":  "No physical LAN/router session, campaign playthrough, new exact-C recovery, release, commit or push. Fixed-roster CLI admission unchanged."
+}

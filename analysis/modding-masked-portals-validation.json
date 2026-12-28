@@ -1,0 +1,108 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_masked_portals_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences-solid.zip",
+        "solid",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\unpaired.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\vertical-offset.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\opaque-reuse.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\unknown-flags.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\unknown-scene-flags.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\missing-sprite-flag.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\old-magic.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\trailing.zip"
+      ],
+      "exit_code": 0,
+      "output": "PASS: solid masked portals, three renderers, pitch, actor occlusion/holes, 180 movement frames and 8 malformed maps\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_runtime_mod_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences.ssamod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\repacked.ssamod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\release.ssamod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\masked-portals-v1.ssamod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\static-sprites-v1.ssamod"
+      ],
+      "exit_code": 0,
+      "output": "PASS: runtime mod kind1, owned consumer playback, metadata-independent identity, release-bound checkpoints and 2 malformed packages\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--mod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences.ssamod",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences-software.bmp"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":2,\"score\":0,\"hidden_window\":true,\"render_width\":2560,\"render_height\":1440,\"world_rays\":0,\"initial_width\":2560,\"initial_height\":1440,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.0 (campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--mod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences.ssamod",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences-original.bmp",
+        "--original-renderer"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":2,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nRuntime mod: campaign 0.1.0 (campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--mod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences.ssamod",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--snapshot",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\ssa-fences-vulkan.bmp",
+        "--vulkan"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":2,\"score\":0,\"hidden_window\":true,\"render_width\":2560,\"render_height\":1440,\"world_rays\":0,\"initial_width\":2560,\"initial_height\":1440,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nRuntime mod: campaign 0.1.0 (campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+    },
+    {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_game.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--mod",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\masked-portals-vfm_0j5b\\no-objects.ssamod",
+        "--smoke",
+        "--smoke-frames",
+        "2",
+        "--mute",
+        "--original-renderer"
+      ],
+      "exit_code": 0,
+      "output": "{\"result\":\"pass\",\"frames\":2,\"health\":100,\"entities\":1,\"score\":0,\"hidden_window\":true,\"render_width\":240,\"render_height\":160,\"world_rays\":0,\"initial_width\":240,\"initial_height\":160,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":0}\nRuntime mod: campaign 0.1.0 (campaign).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: Two-map campaign; map 1/2 (campaign:map/first). Resume uses map-entry checkpoints.\n"
+    }
+  ],
+  "snapshots": {
+    "software": "build\\ssa-fences-software.bmp",
+    "original": "build\\ssa-fences-original.bmp",
+    "vulkan": "build\\ssa-fences-vulkan.bmp"
+  },
+  "malformed_maps": 8,
+  "rom_sha256": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258"
+}

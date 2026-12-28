@@ -1,0 +1,1005 @@
+{
+  "result": "pass",
+  "date": "2026-12-24",
+  "feature": "Original Serious Sam Advance co-op, all twelve levels, 1..16 players",
+  "gate": {
+    "result": "pass",
+    "checks": {
+      "main-build-final": {
+        "command": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+          "--build",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows",
+          "--config",
+          "Release",
+          "--parallel",
+          "4"
+        ],
+        "code": 0,
+        "seconds": 29.0598600000003
+      },
+      "other-builds": {
+        "command": [
+          "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\build-rest.py"
+        ],
+        "code": 0,
+        "seconds": 132.42643000000044
+      },
+      "original-main": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_original_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "code": 0,
+        "seconds": 130.4653973000004
+      },
+      "play-main-1": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "1"
+        ],
+        "code": 0,
+        "seconds": 1.3181672000000617
+      },
+      "play-main-2": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "2"
+        ],
+        "code": 0,
+        "seconds": 1.336486100000002
+      },
+      "original-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_coop_original_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "code": 0,
+        "seconds": 127.55508760000066
+      },
+      "play-no-vulkan-1": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "1"
+        ],
+        "code": 0,
+        "seconds": 1.2970767999995587
+      },
+      "play-no-vulkan-2": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "2"
+        ],
+        "code": 0,
+        "seconds": 1.3223868000004586
+      },
+      "multiplayer": {
+        "command": [
+          "C:\\Users\\brian\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\scripts\\verify-multiplayer-renderers.py",
+          "--evidence-dir",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\gate-01\\multiplayer",
+          "--native",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release",
+          "--no-vulkan",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release"
+        ],
+        "code": 0,
+        "seconds": 78.94457809999949
+      },
+      "ctest": {
+        "command": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+          "--test-dir",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\gate-01\\ctest",
+          "-C",
+          "Release",
+          "--output-on-failure"
+        ],
+        "code": 0,
+        "seconds": 40.088407899999766
+      },
+      "presentation-main": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_presentation_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "code": 0,
+        "seconds": 1.4734715999993568
+      },
+      "pause-main": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "pause"
+        ],
+        "code": 0,
+        "seconds": 1.4709109999994325
+      },
+      "images-main": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "images"
+        ],
+        "code": 0,
+        "seconds": 1.3983918000003541
+      },
+      "clock-main": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "clock"
+        ],
+        "code": 0,
+        "seconds": 3.095965299999989
+      },
+      "death-clock-main": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "death-clock"
+        ],
+        "code": 0,
+        "seconds": 4.177729300000465
+      },
+      "presentation-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_menu_presentation_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "--no-vulkan"
+        ],
+        "code": 0,
+        "seconds": 0.20251199999984237
+      },
+      "pause-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "pause",
+          "--no-vulkan"
+        ],
+        "code": 0,
+        "seconds": 0.3372676000008141
+      },
+      "images-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "images",
+          "--no-vulkan"
+        ],
+        "code": 0,
+        "seconds": 0.35012209999968036
+      },
+      "clock-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "clock",
+          "--no-vulkan"
+        ],
+        "code": 0,
+        "seconds": 5.104137700000138
+      },
+      "death-clock-no-vulkan": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "death-clock",
+          "--no-vulkan"
+        ],
+        "code": 0,
+        "seconds": 7.199479500000052
+      },
+      "vulkan-pipeline": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_vulkan_pipeline_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "code": 0,
+        "seconds": 1.8593897000000652
+      },
+      "vulkan-compose": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_vulkan_compose_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "code": 0,
+        "seconds": 5.084123000000545
+      },
+      "vulkan-effects": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_vulkan_effects_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+        ],
+        "code": 0,
+        "seconds": 5.559287300000506
+      },
+      "weapons-rockets": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_rockets_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-rockets\\rockets-2.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-rockets\\rockets-4.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-rockets\\rockets-16.zip"
+        ],
+        "code": 0,
+        "seconds": 5.682984099999885
+      },
+      "weapons-cannon": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_cannon_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-cannon\\cannon-2.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-cannon\\cannon-4.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-cannon\\cannon-16.zip"
+        ],
+        "code": 0,
+        "seconds": 6.10167040000033
+      },
+      "weapons-prion": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_prion_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-prion\\prion-2.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-prion\\prion-4.zip",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-prion\\prion-16.zip"
+        ],
+        "code": 0,
+        "seconds": 6.052134500000648
+      }
+    },
+    "custom_teams": [
+      {
+        "players": 2,
+        "friendly_fire": 0,
+        "lost_then_duplicated": [],
+        "renderers": [
+          "Software",
+          "Original"
+        ],
+        "ticks": 3208,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              1032,
+              5
+            ],
+            [
+              2,
+              1073,
+              4
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 3,
+            "tick": 990,
+            "digest": "038c4a641223fe59d76844cecfca0f8bc1c828cbd8c9cad0cd28fdc0ff6a592b"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 4,
+            "tick": 41,
+            "digest": "c8e230cbffb17492a0b211a7dfd12a3a12c95a85087b1b4668afa852f1006c62"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 5,
+            "tick": 1068,
+            "digest": "f10e9bc567917994b11df7ddd3587b2c36a5a8989e148d531eb74964923d74f5"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 6,
+            "tick": 1109,
+            "digest": "94e3f30ff59d75657af46632c2f531d1f153f23b49857fb12c4d34a81a8df066"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 7,
+            "tick": 1109,
+            "digest": "3f836400810955a4a29f1f190a22658e633e63898b3f35191c14b59f86e86169"
+          }
+        ]
+      },
+      {
+        "players": 2,
+        "friendly_fire": 1,
+        "lost_then_duplicated": [
+          "ACK",
+          "HELLO",
+          "checksum",
+          "command",
+          "vote"
+        ],
+        "renderers": [
+          "Vulkan",
+          "Original"
+        ],
+        "ticks": 3208,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              1032,
+              5
+            ],
+            [
+              2,
+              1073,
+              4
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 4,
+            "tick": 990,
+            "digest": "2435ef9d55e5ef1e592ceaaf8a0507ba13b95b556b8f27c5e2d770abffb00122"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 5,
+            "tick": 41,
+            "digest": "a333b781c3ddb457e2341fc8bf5355e9ea8606ff0594d12f07e38e9acc211432"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 6,
+            "tick": 1068,
+            "digest": "ee3599a30ac5136b13b25c396a3d79f8591b82de9d5d3a32f9af903204802296"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 7,
+            "tick": 1109,
+            "digest": "6d2b37f105c1c7b3b76a63233d30e079fc12d9a2fd159cd35ef4a27e23d854d9"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 8,
+            "tick": 1109,
+            "digest": "81ec3d931c690415051dfb8b297098bfbc8c3a4e62adc94861bfe1e9d354b4f9"
+          }
+        ]
+      },
+      {
+        "players": 4,
+        "friendly_fire": 0,
+        "lost_then_duplicated": [],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software"
+        ],
+        "ticks": 3208,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              1032,
+              5
+            ],
+            [
+              2,
+              1073,
+              4
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 3,
+            "tick": 990,
+            "digest": "09bff3c506bf97dd6a3b0cd158a2bfc2e047c10d473c3cd6bcac9c34f450221e"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 4,
+            "tick": 41,
+            "digest": "5cc066009ef3d5cdd3f19f07312b02a66a0aa527f99457b3b09ee46b98b87de0"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 5,
+            "tick": 1068,
+            "digest": "899b384b6aae65e382db0091a98690b7317bcdccf0682e1405c429475aaa8ed1"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 6,
+            "tick": 1109,
+            "digest": "1a41452b4a8808d556f0681e16935986b83fe79466d0a015f6084a6efb9cae6e"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 7,
+            "tick": 1109,
+            "digest": "fa091189eddffa73c4953d734f735dfad561ce2611e046946579bd872765ca8f"
+          }
+        ]
+      },
+      {
+        "players": 4,
+        "friendly_fire": 1,
+        "lost_then_duplicated": [
+          "ACK",
+          "HELLO",
+          "checksum",
+          "command",
+          "vote"
+        ],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software"
+        ],
+        "ticks": 3208,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              1032,
+              5
+            ],
+            [
+              2,
+              1073,
+              4
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 4,
+            "tick": 990,
+            "digest": "7746230af9d24ed601f6302e247b8cc8fc4c3b116c7771a0f8dbe6cdd4b99ac3"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 5,
+            "tick": 41,
+            "digest": "61fa27e2eedb2b2f2fd723d51f5e8c0c2c465798b631c36efad61b52f2f92221"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 6,
+            "tick": 1068,
+            "digest": "7301229f74ac2dca8d669d6420e55ebfe016b5259cbb74c92526cdf0197ca8c5"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 7,
+            "tick": 1109,
+            "digest": "22a99937015922ba86b919358087b37135e9c94add90d905c421f545db36b5e2"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 8,
+            "tick": 1109,
+            "digest": "867ce23dafe32cb196ba7283884b0024dd17bc679f9f47b8ac219dd15f7a83de"
+          }
+        ]
+      },
+      {
+        "players": 16,
+        "friendly_fire": 0,
+        "lost_then_duplicated": [],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software"
+        ],
+        "ticks": 3208,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              1032,
+              5
+            ],
+            [
+              2,
+              1073,
+              4
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 3,
+            "tick": 990,
+            "digest": "0abf15387141bb69765edc58eb895d05bf74c8547c0552148b8959613788aebb"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 4,
+            "tick": 41,
+            "digest": "ae9f2510db15a92c6f58e12ede8077f18df929f796ded5ad52f38deb24de7ff6"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 5,
+            "tick": 1068,
+            "digest": "0c16fb9ef6a56a3e95fef7516007a7d1d040d62198255e139a1e621ff31da867"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 6,
+            "tick": 1109,
+            "digest": "a0c1126bcc4ffe156ce4a78044f27326f0d33e5e62d285bab4316ea656b9e634"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 7,
+            "tick": 1109,
+            "digest": "5667a2df5c2839ccbea1d1a5af12c9c9045e9b2e9681dbd19419fad05d67f256"
+          }
+        ]
+      },
+      {
+        "players": 16,
+        "friendly_fire": 1,
+        "lost_then_duplicated": [
+          "ACK",
+          "HELLO",
+          "checksum",
+          "command",
+          "vote"
+        ],
+        "renderers": [
+          "Software",
+          "Original",
+          "Vulkan",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software",
+          "Software"
+        ],
+        "ticks": 3208,
+        "observations": {
+          "DEAD": [
+            [
+              150,
+              98
+            ]
+          ],
+          "RESTORED": [
+            [
+              457,
+              98
+            ]
+          ],
+          "HIT": [
+            [
+              1,
+              134,
+              199
+            ],
+            [
+              2,
+              182,
+              199
+            ]
+          ],
+          "KILLS": [
+            [
+              1,
+              1032,
+              5
+            ],
+            [
+              2,
+              1073,
+              4
+            ]
+          ]
+        },
+        "boundaries": [
+          {
+            "kind": "WIPE",
+            "map": 0,
+            "generation": 4,
+            "tick": 990,
+            "digest": "217fcd700a6a88486f73b80ad7fad964cf8f60169aeb830d4c79c7925d89b317"
+          },
+          {
+            "kind": "EXIT",
+            "map": 0,
+            "generation": 5,
+            "tick": 41,
+            "digest": "7987394838ab42859a5c04ad467c21bd6d899c4e88b1cbfeb3e81f404dbc1c1c"
+          },
+          {
+            "kind": "EXIT",
+            "map": 1,
+            "generation": 6,
+            "tick": 1068,
+            "digest": "04c07480df298024fa61161e510c1e24c94bec205b91367a48a22fd7b3cd3993"
+          },
+          {
+            "kind": "EXIT",
+            "map": 2,
+            "generation": 7,
+            "tick": 1109,
+            "digest": "d36925930a03c0157f48dd860fa6654c514d4a53e2b134000bfbcc33247fdc65"
+          },
+          {
+            "kind": "COMPLETE",
+            "map": 2,
+            "generation": 8,
+            "tick": 1109,
+            "digest": "d2e52ad9aede6f2adc11ab2164fef2ec033b8ce9cc9e73d4dc7a83c4e7972434"
+          }
+        ]
+      }
+    ],
+    "protected_files_unchanged": 524
+  },
+  "sanitizer": {
+    "result": "pass",
+    "flags": "-O1 -g -include limits.h -Wno-error=misleading-indentation -Wno-error=pedantic -Wno-error=parentheses",
+    "checks": {
+      "sound-enemy": {
+        "code": 0
+      },
+      "sound-mover": {
+        "code": 0
+      },
+      "original": {
+        "code": 0,
+        "seconds": 422.376581514
+      },
+      "play-solo": {
+        "code": 0,
+        "seconds": 5.189887474999978
+      },
+      "play-team": {
+        "code": 0,
+        "seconds": 4.43990530100001
+      }
+    }
+  },
+  "post_gate_test_refinement": {
+    "result": "pass",
+    "reason": "Require every teammate alive at the native exit. The initial follower died; preserve that failed assertion. Add ordinary aim/fire inputs for the follower. Production code unchanged.",
+    "checks": {
+      "play-survival-combat-main-1": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "1"
+        ],
+        "code": 0,
+        "seconds": 1.2414200999992318
+      },
+      "play-survival-combat-main-2": {
+        "command": [
+          "build/native-windows/Release/ssa_coop_original_play_check.exe",
+          "15000",
+          "2"
+        ],
+        "code": 0,
+        "seconds": 1.3381686000011541
+      },
+      "play-survival-combat-no-vulkan-1": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "1"
+        ],
+        "code": 0,
+        "seconds": 1.2620988999988185
+      },
+      "play-survival-combat-no-vulkan-2": {
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-original-2026-12-24\\no-vulkan\\Release\\ssa_coop_original_play_check.exe",
+          "15000",
+          "2"
+        ],
+        "code": 0,
+        "seconds": 1.2732319999995525
+      }
+    },
+    "sanitizer": {
+      "result": "pass",
+      "flags": "-O1 -g -include limits.h -Wno-error=misleading-indentation -Wno-error=pedantic -Wno-error=parentheses",
+      "checks": {
+        "play-solo": {
+          "code": 0,
+          "seconds": 3.9904976629999993
+        },
+        "play-team": {
+          "code": 0,
+          "seconds": 4.290525792000004
+        }
+      }
+    },
+    "final_observations": {
+      "1": {
+        "result": "pass",
+        "frames": 5409,
+        "finished": 1,
+        "score": 24000,
+        "collected": 8,
+        "spawned": 19,
+        "health": 94,
+        "pistol_shots": 12,
+        "shotgun_shots": 21,
+        "live_enemies": 0,
+        "open_groups": 0,
+        "unreachable_pickups": 2677
+      },
+      "2": {
+        "result": "pass",
+        "frames": 4805,
+        "finished": 1,
+        "score": 22000,
+        "collected": 7,
+        "spawned": 19,
+        "health": 100,
+        "pistol_shots": 10,
+        "shotgun_shots": 21,
+        "live_enemies": 0,
+        "open_groups": 0,
+        "unreachable_pickups": 2610
+      }
+    },
+    "changes": {
+      "tests/test_coop_original_play.c": {
+        "before": "21758961317ff2489c9ce6caf9e8bdb29b16ffbadfe90f820c2b1858587c5cc5",
+        "after": "3f188ead8623ee65074c009ab9b329a6d419e80ee348741b00f635a8bc30adf0"
+      },
+      "build/native-windows/Release/ssa_coop_original_play_check.exe": {
+        "before": "e20bc37021b2ea1dfd5750ad2d67d1c1d8596a50d1af4ec3565400e422b86a3d",
+        "after": "cd6b86b7ecd32315705c7ffe8c7ad5eeba4f4e5b91326c4ac19a3c293972edb6"
+      },
+      "build/coop-original-2026-12-24/no-vulkan/Release/ssa_coop_original_play_check.exe": {
+        "before": "f4855cb58d9b1c6fe21674295a49fb73489f308d086eaf83b6a893e6b7b23e7e",
+        "after": "dd6857c94f5b6354847b711ff290aae5e759501451e9b7ca8bb50814853cf899"
+      }
+    },
+    "other_gate_inputs_unchanged": 1411
+  },
+  "protected_files_unchanged": 524,
+  "historical_reports_unchanged": 838,
+  "changed_files": {
+    "src/coop_catalog_package.inc": "cb1215210f99ac0b9483268cab28a50d7cd2d04168f51d57f186f81a0d9f7fe1",
+    "src/coop_cd.c": "2cf16cf830b7b328a0d7d994ae7b3e46383c77c709e306952698197719134f83",
+    "src/coop_digest.c": "39f1e8d6dc0e15f525e715f8487b1530791b976070e982366e69394078f504e0",
+    "src/coop_enemy_sounds.c": "9d69803c89a465c9ab12e1a7b4d3c80f54393218ba9537ef53b58df4d948a822",
+    "src/coop_enemy_sounds.inc": "add8fea86a39117a0525b79722f9a4bb73056260f1f288384c6f58913dc72751",
+    "src/coop_internal.h": "eeb2be44775a76f5bc4016f46ce9b0936a0b6d5f488fb9fb0f6ce68cd51ee6e0",
+    "src/coop_melee.c": "309ce54acd67cbf4eba4159b06a0ea93731709f98ed5fb883d18032d3fa34477",
+    "src/coop_motion.c": "4a9d1d1b83bf95b2d941bfadcf2fb7664b03c354b21f532633d828e694f5e92c",
+    "src/coop_mover_sounds.c": "28d3b1fd6057b8565febd7144212458f200aa89768c2100bfd5796c58d9f2de1",
+    "src/coop_music.inc": "61c3f4931c3041e369807c227056c691cf236ba72cadd73d333d7edbc234b7ef",
+    "src/coop_original_package.inc": "029f3cb766428f8e1d8c2713194146ff1528440f3048344d431be7b18311e7f4",
+    "src/coop_original_runtime.inc": "a4ce86bbfca3feb5271f368487ac319eb1a1af6346fc6e097265258ad3ea03e1",
+    "src/coop_pickups.c": "5e0a53ebe4fbbbfc7cc7465e09da10f778bdd3d7422fabd908a87ea1b60c9fdf",
+    "src/coop_preview.c": "e6192ae4017ba9e7b5c8da19c656468ab5ec1ca09d8c3eda15592306b10a45d0",
+    "src/coop_projectiles.c": "fe3fcd8d86273815f5633c8fda1f55c17c9e9d28de078343adfeafd76e075cb0",
+    "src/coop_session.c": "0881262cbfea35e4655b306a03e3b84d48777017431db1c1bcb9f3fdf2529a88",
+    "src/coop_visuals.inc": "d587192605e1efe5fffdd30e6f562e49197f33e36faa8a6728a0d2059eec4099",
+    "src/coop_weapons.c": "fdac91e472e8a6a83c7f921ef5f3bd12490d7197397104c98a82cf088d9c2d08",
+    "src/enemy_control_runtime.c": "7c9eb42afb6c8a90a223d339095eeae8f872ffd198c26ae13341128c27ffc54d",
+    "src/level_runtime.c": "635cd7eb1673b1a484d9003f95b9d54ec549cacab01cf572f7aee08d92b2b1a2",
+    "src/native_coop_original.inc": "8a3114fb8596a584b89cd609338c631bb8291a73735bb456dcfcdc5987372bbc",
+    "src/native_game.c": "8c469dfe491f7a724b2a2e86871ca83695429ed169556f73f672b17827968ed6",
+    "src/pickup_runtime.c": "18b7389dffa09aaee2b613078bb4a5c6333e2a748ce194eef81317f053db17e5",
+    "src/projectile_runtime.c": "5cfa108e0e1f8c288853fc378005947d906e838dc0288729140672b0d89e87e2",
+    "include/ssa/combat_runtime.h": "fbf2f3979482d0f54755cf57d8d55186d6b403dea74b61def586df53b6da9b1d",
+    "include/ssa/coop_preview.h": "f574b689c2e835be8a735bf5d71d9b47ecc6f072dd2a85a14eec81ade2b66346",
+    "include/ssa/level_runtime.h": "5593dd9c499a8dd8c76bbcdf6bba63bd60f292a5a75a5db41725907b698d8008",
+    "include/ssa/native_game.h": "5d4715bf681122bb220189a110f8ce9b8af1dae8971cc2d88e6ea2e074887e83",
+    "platform/win32/game_coop_catalog.inc": "8ce41a3bb2f4934bd72a490d0c0d6baa8b34563eab1b26a5a14d1d88751c804e",
+    "tests/coop_frontend_original.inc": "864d1407f6d61f75ee4490c88f20d8caea2e1c64d9d4b12c7a42b530b239f03d",
+    "tests/coop_original_cases.inc": "45235fa640b2992298bae55f94536398794470df318df3ad9066772b11f0fbad",
+    "tests/test_coop_enemy_sound_capture.c": "a7915648acaf2f6ad75a154d4fc67463eaa79c16ddb70dbddd8cf9e903bb5fbe",
+    "tests/test_coop_frontend.c": "615f77b2c99c8664b16133612c6207c46ab601467038d761d40d8b7cb26fb2dd",
+    "tests/test_coop_mover_sound_capture.c": "0f2ce694230023987912fa10ecfa72602b1f0b827582317bd9bab9e43e5bd808",
+    "tests/test_coop_original.c": "c8e692d9d97a836a4dffa38f49f7ed31f62e06010975681e32ec66bff3983cdf",
+    "tests/test_coop_original_play.c": "3f188ead8623ee65074c009ab9b329a6d419e80ee348741b00f635a8bc30adf0",
+    "CMakeLists.txt": "03c2ebb16a7cb9a3b201b0212896f453893dc7e49ac3849bdc185d061d23f3e1",
+    "AGENTS.md": "52f0fa28ce66ba756db6561dda89dcd841f1a571ae35bd49b0cd6de6d9938fe0",
+    "README.md": "b9b1cd5e0eb9cb2f091ee24c55c790b31f97c55e7355dec4cf258758bd540521",
+    "DEVELOPMENT.md": "b42d2f0781ecdd9c22da65aa80cd6412cc5a750cacb39d298f9657d176981659"
+  },
+  "evidence": "build/coop-original-2026-12-24",
+  "scope": "Input-only completion is demonstrated for original level 0 with one and two players. Other original maps/scripts, exits and native loopback transitions use controlled integration fixtures. No full original campaign input-only, physical LAN/display/listening, FPS or full-engine sanitizer claim.",
+  "original_main": {
+    "result": "pass",
+    "checks": 420876
+  },
+  "original_no-vulkan": {
+    "result": "pass",
+    "checks": 420876
+  },
+  "original_linux": {
+    "result": "pass",
+    "checks": 420876
+  }
+}

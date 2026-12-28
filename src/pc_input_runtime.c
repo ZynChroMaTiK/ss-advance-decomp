@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/pc_input_runtime.h"
 #include <string.h>
 
@@ -5,7 +6,7 @@ static int ready(const SsaPcInputRuntime *r) {
     unsigned i;
     if(!(r && r->input && r->input->yaw_per_count>0 && r->game && r->game->frame &&
         r->game->frame->game && r->game->entities && r->game->entities->combat &&
-        r->game->entities->combat->player_count<=4 &&
+        r->game->entities->combat->player_count<=SSA_MAX_PLAYERS &&
         r->player_index<r->game->entities->combat->player_count &&
         r->game->entities->players[r->player_index] &&
         r->game->entities->players[r->player_index]->runtime))return 0;
@@ -18,7 +19,11 @@ static void policy(SsaPcInputRuntime *r) {
     ssa_pc_input_enable(r->input,r->controls_enabled &&
         !(r->game->frame->game->flags&1) && r->game->life_game.input_state!=3 &&
         (r->game->entities->players[r->player_index]->runtime->player->motion.movement.flags&4));
-    if((!r->input->enabled || !r->input->focused) && r->game->weapons[r->player_index]){
+    /* Arena OS/menu events only affect future input samples. Clearing shared
+     * shot buffers here would mutate this peer before the agreed neutral
+     * command reaches everybody (possibly after an older queued command). */
+    if(!r->game->entities->combat->arena_authority &&
+       (!r->input->enabled || !r->input->focused) && r->game->weapons[r->player_index]){
         r->game->weapons[r->player_index]->fire_pending_weapon=0;
         r->game->weapons[r->player_index]->time_strike_empty_pending=0;
         r->game->weapons[r->player_index]->colt_pair_pending=0;
@@ -87,6 +92,9 @@ int ssa_pc_input_runtime_distribute(SsaPcInputRuntime *r) {
     if(!ready(r) || !r->polled || !r->game->updating || !r->game->external_active ||
         r->game->stage!=SSA_FRAME_DISTRIBUTE || !r->game->weapon_game ||
         r->poll_serial!=r->game->step_serial)return -1;
+    /* This is the recovered four-slot local/serial distributor. PC arenas
+     * distribute their complete agreed roster in native_game's frame adapter. */
+    if(r->player_index>=4 || r->game->entities->combat->player_count>4)return -1;
     g=r->game;d.player_count=(uint8_t)g->entities->combat->player_count;
     policy(r);
     if(!r->input->enabled || !r->input->focused) {

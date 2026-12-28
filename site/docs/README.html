@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serious Sam Advance for PC — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><a href="../#development">← Download &amp; help</a><a href="../#project">Project home</a><a href="README.md" download>Download text ↓</a></header><main id="reference" class="reference" tabindex="-1"><p class="reference-note">Need help getting started? Try the <a href="README.html">player guide</a>. These notes include older work; the <a href="../#features">game overview</a> explains what’s ready now.</p><h1 id="serious-sam-advance-for-pc">Serious Sam Advance for PC</h1>
 <p>This is a fan-made Windows port of the GBA game. It keeps the original levels,
-weapons, enemies and music, with keyboard and mouse controls and a few optional
-extras. You can play all twelve campaign levels.</p>
-<p><strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.1">Download v0.8.0 Beta 1</a></strong>
+weapons, enemies and music, with configurable keyboard, mouse and controller inputs. Beta 2 includes all
+twelve campaign levels, deathmatch, co-op, Classic gameplay and achievements.</p>
+<p><strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2">Download v0.8.0 Beta 2</a></strong>
 · <a href="https://zynchromatik.github.io/ss-advance-decomp/">Website</a>
 · <a href="https://zynchromatik.github.io/ss-advance-decomp/#levels/1/3d">Explore the maps</a></p>
 <p>It’s now a beta, so you’ll find bugs and unfinished bits. The game runs
@@ -19,7 +19,10 @@ won’t work. The download doesn’t include a ROM.</p>
 </ol>
 <p>The download is ready to run once you add your ROM. Extra SoundFont music is
 optional; you can stick with the original music. If you’re updating, keep
-<code>save.dat</code>, <code>settings.dat</code> and <code>scores.dat</code> so you don’t lose your unlocks, settings or records.</p>
+<code>save.dat</code>, <code>settings.dat</code>, <code>scores.dat</code>, <code>controls.dat</code>, <code>multiplayer.dat</code>,
+<code>achievements.dat</code>, <code>save.dat.mods</code> and <code>save.dat.serious</code> if present, along with
+your mods and optional music. Back up the old folder before updating; older
+settings migrate when loaded.</p>
 <p>If the game cannot load your ROM, check its region and filename. The supported
 European ROM has SHA-1 <code>4ff48d8c18b70a5184758f1917343ae85a70858e</code>.
 This fingerprint is only needed if you want to check the file you have.</p>
@@ -37,10 +40,120 @@ This fingerprint is only needed if you want to check the file you have.</p>
 <li>English, German and French menus.</li>
 <li>Optional dual Colts and alternate double-shotgun behavior.</li>
 </ul>
-<p>Multiplayer isn’t ready yet. There are also
-bugs and differences from the GBA game to work through. All levels are open for
-playtesting, so please report anything that goes wrong.</p>
+<p>Beta 2 includes <strong>1–16-player UDP deathmatch and co-op</strong>. Deathmatch supports
+the four original competitive maps and custom arenas; co-op supports the
+original campaign and loaded custom campaigns.
+There are still bugs and differences from the GBA game to work through.</p>
+<h2 id="co-op-campaigns">Co-op campaigns</h2>
+<p>Run <code>play-native.cmd</code> and choose <strong>Multiplayer &gt; Host &gt; Co-op</strong>. The host
+opens <strong>Map</strong>, selects a campaign and starting level, sets <strong>Min players</strong> and
+<strong>Max players</strong> (1 to 16), and chooses <strong>Create lobby</strong>. <strong>Serious Sam Advance</strong>
+contains all twelve original campaign levels, with their original maps and
+scripts. Enabled loaded custom campaigns appear alongside it. <strong>Settings</strong>
+contains the host's difficulty and gameplay rules, including Friendly fire.</p>
+<p>Guests use <strong>Multiplayer &gt; Join</strong>, enter the host's IPv4 address and UDP port,
+and choose <strong>Connect</strong>. The game detects the session type. Campaign and game
+rules come from the host; guests receive a free start slot automatically.
+The game matches the original ROM or enabled local custom campaign. Files are
+not transferred over the network, so everyone needs the same build and matching
+ROM; custom campaigns must also be installed and enabled on each computer.</p>
+<p>Once the minimum team has matching content, the host chooses <strong>Start game</strong>. The
+lobby does not start automatically, and there is no 30-second deadline for
+choosing files in a connected lobby. Cancelling returns to Multiplayer.</p>
+<p>Press <strong>R</strong> after an individual death to request a respawn with your current
+weapons and ammo. Original campaign respawns find a safe spot near the death
+location or a living teammate, avoiding a return to a sealed entrance room.
+Custom campaigns keep their authored respawn positions. On a team wipe
+or map exit, <strong>Enter</strong> accepts the team
+decision and <strong>N</strong> declines. Every player must agree. <strong>Esc</strong> opens a leave
+prompt during play. Leaving ends the session for everyone.</p>
+<p>See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/coop-original-2026-12-24.md">original campaign co-op</a> for current
+implementation and validation details, and the
+<a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/coop-playthrough-2026-12-24.md">co-op playthrough audit</a> for respawn and
+progression repairs and remaining full-campaign test coverage. Six teams
+completed <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/coop-acceptance.md">automated three-map campaigns</a>
+on Windows loopback with both Friendly fire settings. Testing on a physical
+LAN remains unverified.</p>
+<h2 id="deathmatch">Deathmatch</h2>
+<p>Everyone needs the same build and their own supported ROM. Open <strong>Multiplayer</strong>
+from the main menu:</p>
+<ul>
+<li><strong>Player configuration:</strong> type your username and choose one of sixteen colors,
+including black. Preferences are saved in <code>multiplayer.dat</code>.</li>
+<li><strong>Host &gt; Deathmatch:</strong> select one of the four original arenas, a player limit of 1–16,
+a kill limit of 1-100, and a UDP port. <strong>Min players</strong> and <strong>Max players</strong>
+include the host (1-16, defaults 2/4). Start game becomes available when the
+minimum is present; clicking it begins the 10-second countdown. Reaching
+Max players starts it automatically. A departure cancels the countdown;
+click Start again or refill the lobby to restart it. The lobby shows joined usernames and player colors. Joining
+after a match starts is not supported.</li>
+<li><strong>Join:</strong> type the host's IPv4 address and UDP port, then select <strong>Connect</strong>.
+Escape cancels connecting. During a match, Esc/P opens Resume/Quit;
+confirming Quit returns to Multiplayer.</li>
+</ul>
+<p>Keyboard arrows/Enter and mouse selection work throughout; typing replaces the
+selected text field, with Left/Right, Home/End, Backspace and Delete for editing.
+Host player and kill limits can also be typed. Enter or leaving the field clamps
+them to1–16 players and1–100 kills; an empty value becomes1.
+Clear Data also resets multiplayer preferences. Late joins are not supported.</p>
+<p>The command-line path remains available and waits for the exact requested count:</p>
+<pre><code class="language-bat">play-native.cmd --host 2 --arena 0 --port 25600 --frag-limit 20 --name &quot;Sam&quot;
+play-native.cmd --join 192.168.1.100 --port 25600 --name &quot;Brian&quot;
+</code></pre>
+<p>Replace the join address with the host's IPv4 address. <code>--host</code> accepts 1–16
+players (<code>--host 1</code> starts solo arena practice). <code>--arena</code> selects a map, numbered
+0–3. Play begins when
+everyone has connected and loaded. For Internet play, forward <strong>UDP 25600</strong> to
+the host PC and allow the game through its firewall; guests use the host's
+public IPv4 address. Clients do not need forwarded ports.</p>
+<p><strong>Host &gt; Deathmatch &gt; Settings</strong> controls vertical aim, third-person view, jumping and
+Enhanced weapons for everyone in the match. The defaults retain original
+auto-aim and weapons, with jumping off and third-person available. Automap stays
+disabled and is not offered. Matches fade to black before loading, then fade into
+the arena once everyone is ready. Your selected Original or Classic HUD is used during multiplayer.
+Campaign preferences and saves stay unchanged. Death automatically respawns you;
+the first player to the frag limit wins. <strong>Esc/P opens a local pause menu; the
+match and music continue, and your player remains vulnerable.</strong> A player
+disconnect ends the match; joining an ongoing match and host migration are not
+implemented.</p>
+<p>Set your username in Player configuration or with <code>--name &quot;Your name&quot;</code> (up to24 printable ASCII characters).
+CLI <code>--color 0..15</code> chooses the same colors as the menu.
+Hold <strong>Tab</strong> or <strong>N</strong> for the live NETRICSA scoreboard: player color, username,
+kills, deaths and ping. Release to close; gameplay continues while it is open.
+At the kill limit, final standings open automatically with the winner's name.
+Press <strong>Enter</strong> or <strong>Esc</strong> to return to Multiplayer.
+Aim at another player to show their username in green above pickup messages.
+Both texts can appear together, with either HUD style.
+Living players also display their equipped weapon's original pickup sprite
+above their character (the chainsaw uses its NETRICSA artwork).</p>
+<p>Local tests cover separate Windows game processes and simulated packet loss.
+Physical LAN and Internet/router tests still need manual validation.
+When a session ends unexpectedly, the menu distinguishes a player departure,
+connection timeout, stalled input and a game-state disagreement.
+See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/multiplayer.md">networking details and validation</a>.</p>
 <h2 id="controls">Controls</h2>
+<p>Open <strong>Options &gt; Controls</strong> to rebind keyboard/mouse inputs and Xbox or
+PlayStation controllers. Each action supports two keyboard/mouse bindings and
+one controller binding. Choose a row and press Enter or A/Cross to bind; Escape
+cancels. Left/Right selects a keyboard binding slot. Delete clears a binding;
+X/Square also clears controller bindings. Assigning an input moves it from its
+previous action. Restore defaults is available for all controls or just the controller.</p>
+<p>Controller settings include device selection, look sensitivity, dead zone,
+inverted look, swapped sticks, and automatic or manual Xbox/PlayStation button
+labels. Left stick moves and right stick looks by default. RT/R2 fires, LT/L2
+uses, A/Cross jumps, X/Square reloads or respawns, LB/L1 and RB/R1 cycle weapons,
+Y/Triangle recalls the last weapon, B/Circle changes view, and Menu/Options pauses.
+View/Share opens NETRICSA or holds the multiplayer scoreboard; D-pad Up selects
+Colts (including the single/dual toggle when available). In menus, D-pad/left
+stick navigates, A/Cross confirms, and B/Circle goes back. At co-op team votes,
+A/Cross accepts and B/Circle declines.</p>
+<p>Bindings are local to each player and work in singleplayer, deathmatch and co-op.
+Host rules still determine which gameplay features are enabled. Esc, F5 and F11
+retain their fixed functions; Alt+F4 remains the window-close shortcut. Preferences
+are stored separately in <code>controls.dat</code> (<code>&lt;save-path&gt;.controls</code> with <code>--save-file</code>).
+Windows controller support uses the bundled SDL2 runtime. The portable input
+layer is ready for a future PS Vita backend; a Vita port is not included yet.</p>
+<p>Default keyboard/mouse controls:</p>
 <table>
 <thead>
 <tr>
@@ -106,10 +219,20 @@ playtesting, so please report anything that goes wrong.</p>
 <h2 id="make-it-yours">Options</h2>
 <p>Open <strong>Options → Graphics</strong> for Display Mode, Renderer, Aspect Ratio, Mipmapping,
 Surface decals, Water reflections, Godrays and Sprite shadows.
-<strong>Options → Settings</strong> contains Language, Mouse sensitivity, Field of View,
+<strong>Options → Settings</strong> contains Language, Field of View,
 Music Style, Music Volume and Sounds Volume. Set a volume to 0% to mute it.
+Music Style cycles <strong>Original / XM / SoundFont / MIDI</strong> (available backends).
+XM plays suitable installed local tracks, with Original fallback where a track
+is unavailable. No XM soundtrack is bundled. Custom campaigns can play their
+authored XM tracks.
+See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/xm-music.md">XM mod music</a> for the map music slot and format limits.
 Default volumes are 80% music and 100% sounds; existing saved choices are retained.
 <strong>Renderer</strong> offers <strong>Software</strong>, <strong>GBA</strong>, and <strong>Vulkan</strong> on supported hardware.
+Choose it in <strong>Options &gt; Graphics</strong> before hosting or joining deathmatch or
+co-op. Players can use different renderers in the
+same session; this choice does not change the host's game rules. Vulkan-disabled
+builds offer Software and GBA. Custom-arena launches also retain the selected
+renderer instead of forcing Software.
 Vulkan draws world geometry and sprites on the GPU, with the existing HUD and
 effects composition. Vulkan is the default, with automatic Software fallback
 if unavailable; unavailable Vulkan is hidden from the choices. Existing saved
@@ -124,14 +247,14 @@ Vulkan also offers optional <strong>Antialiasing</strong>, <strong>Anisotropic f
 <strong>Ambient occlusion</strong> and <strong>Motion blur</strong>, all Off by default. Anisotropic filtering
 keeps magnified textures sharp; ambient occlusion follows world texels. Motion blur
 affects the scene while keeping weapons and HUD sharp.
-<strong>Mouse sensitivity</strong> adjusts horizontal and vertical aiming together from
+<strong>Mouse sensitivity</strong> in <strong>Options → Controls</strong> adjusts horizontal and vertical aiming together from
 <strong>10% to 300%</strong>, with <strong>100%</strong> preserving the previous PC control speed.
 <strong>Mipmapping</strong> uses the original smaller texture and sprite images at distance.
 It is enabled for fresh settings and always enabled in GBA mode.
 <strong>Field of view</strong> adjusts native rendering from <strong>60° to 120°</strong>, defaulting to
 <strong>70°</strong> (the existing view). This is the horizontal angle at 3:2; wider displays
 show more to the sides. GBA rendering keeps its fixed view and disables this slider.</p>
-<p>Music choices are <strong>Original</strong>, <strong>SoundFont</strong> and <strong>MIDI</strong>. SoundFont uses an
+<p>Additional music choices include <strong>XM</strong>, <strong>SoundFont</strong> and <strong>MIDI</strong> when available. SoundFont uses an
 optional instrument file; MIDI uses the Windows GS synthesizer. You’ll only see choices
 that work on your computer. See the
 <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/soundfonts/README.md">SoundFont setup guide</a> if you want to try it.</p>
@@ -139,6 +262,9 @@ that work on your computer. See the
 NETRICSA and the automap on or off. <strong>Weapon bobbing</strong> moves first-person weapons
 and their muzzle flashes together. <strong>Jump</strong>, <strong>Enhanced weapons</strong>, <strong>Automap</strong>
 and <strong>Weapon bobbing</strong> are off by default.
+Player-fired rockets, Prion shots and cannonballs use collision sizes derived
+from their sprites, including height clearance. Their visible launch position
+stays aligned with the view weapon in all renderers.
 In Graphics, <strong>Surface decals</strong> adds connected stains and edge details on floors
 and ceilings, plus animated glints, ripples and shoreline waves on water.
 <strong>Water reflections</strong> adds scenery reflections with 50% alpha blending, at full
@@ -149,9 +275,26 @@ independent, off by default and available in all three renderers.
 <strong>Vertical aim</strong> is on by default for vertical mouse aiming. Turn it off for
 original GBA auto-aim and the target-following crosshair; GBA rendering always
 retains original aiming.
-Extras are ordered: HUD, Vertical aim, Third-person, Jump, Automap, In-game
-NETRICSA, Enhanced weapons and Weapon bobbing.
-The <strong>HUD</strong> row switches between <strong>Original</strong> (default) and <strong>Classic</strong>, a usable
+Extras groups gameplay choices first, then HUD and convenience settings.
+<strong>Gameplay: Original / Classic</strong> changes enemy behavior and difficulty rules
+independently of <strong>Weapons: Original / Enhanced</strong> and the HUD. Classic offers
+Tourist, Easy, Normal, Hard and Serious, with Mental unlocked after completing
+the campaign on Serious. Difficulty affects damage, behavior and player health
+regeneration as well as enemy health. Explosions and werebull attacks apply
+horizontal knockback; shotgun knockback is limited to smaller enemies.
+Classic doubles ordinary blood-spray size while keeping chainsaw sprays unchanged.</p>
+<p><strong>Options &gt; Extras &gt; Achievements</strong> contains 22 awards and their requirements,
+progress and pixel-art icons. Eight hidden awards conceal their names and artwork
+until unlocked. Campaign milestones, deathmatch results, weapon challenges and
+secret discoveries have their own mode requirements. Eligible enemy-kill totals
+count your own co-op kills. <strong>I Am Speed</strong> requires all twelve original levels
+with bonus time left on Normal or higher; qualifying levels are saved across runs.
+Classic gameplay also permits Prion boss infection; Original keeps boss immunity.</p>
+<p>Progress saves automatically in <code>achievements.dat</code>. Notifications appear one at
+a time in menus and gameplay; <strong>Achievement popups</strong> in Extras can disable them
+without stopping progress. <strong>Clear Data in Settings also clears achievements.</strong>
+God-mode runs and automated smoke tests do not earn achievements.</p>
+<p>The <strong>HUD</strong> row switches between <strong>Original</strong> (default) and <strong>Classic</strong>, a usable
 green HUD built from the retained older artwork. Its custom crosshair changes
 from green to yellow to red with the target enemy's remaining health. All graphics modes support it,
 and the game saves your choice.
@@ -194,6 +337,110 @@ before returning to Main. No restart confirmation is required.</p>
 graphics/music settings and the log if you have it.</p>
 <p><strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/issues">Report a problem</a></strong>
 · <a href="https://zynchromatik.github.io/ss-advance-decomp/#features">See what is planned</a></p>
+<h2 id="modding">Modding</h2>
+<p>Source mods require Python 3.10+ on PATH, or <code>SSA_PYTHON</code> pointing to its executable.
+The Windows package includes runtime mod tools and schemas; the standalone editor
+and example content described below are separate downloads/source tools.</p>
+<p>Original multiplayer arenas can use an explicit replacement pack on every peer:
+add <code>--arena-mod &quot;C:\Mods\ArenaArtwork.gro&quot;</code> to <code>--host</code> or <code>--join</code>.
+The game checks the full package identity before play and rejects mismatches.
+Custom arena previews now use <code>--arena-preview compiled.zip</code> with Host/Join,
+including <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/custom-arena-items.md">original pickups and item pads</a>.
+Saved folders/GRO can launch with <code>--arena-source PATH --arena-id namespace:map/name</code>;
+see <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/custom-arena-source.md">arena source launch</a>.
+Supported arena assets now use the existing <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/arena-editor-validation.md">asset inspectors</a>
+with arena-specific validation before saving.
+SLADE also provides <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/arena-settings.md">Arena Settings, Compile Arena Preview and Play Arena</a>
+for saved folders/GRO; Play Arena starts solo practice and returns to editing on exit.
+<strong>Export Arena Mod</strong> now delivers <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/arena-runtime-packages.md">single-arena runtime packages</a>
+for explicit <code>--arena-mod</code> Host/Join. <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/arena-discovery.md">Native arena catalogue discovery</a>
+feeds the Multiplayer menu's Arena selection page.
+See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/custom-arena-network.md">custom arena launching</a> and
+<a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/multiplayer-mod-compatibility.md">multiplayer mod compatibility</a>.</p>
+<p>The archive extension is now <code>.gro</code> (formerly <code>.ssm</code>). Existing <code>.ssm</code> files
+remain readable and can be renamed directly: both contain the same editable ZIP
+with root <code>mod.json</code> (<code>ssa.mod</code>). New editor saves and examples use <code>.gro</code>.
+This does not make unrelated Serious Engine <code>.gro</code> archives compatible.</p>
+<p><strong><code>.gro</code> is the unified editable format for all modding.</strong> Its intended scope
+includes replacing existing content, adding new content, and combining both in
+one mod: graphics, audio, maps, campaigns, enemies, weapons, items, gameplay and
+presentation. The editor and game share the same archive and root <code>mod.json</code>.
+Import commands are starting templates within this format.</p>
+<p>Support is being implemented incrementally. The current compiler handles custom
+campaigns and original-graphics replacements through separate internal consumers;
+combining a campaign with original-asset replacements in one package is still an
+implementation gap. See the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-formats.md">unified format design</a>
+for the intended scope and the individual guides for working features.</p>
+<p><strong>Original graphics mods</strong> can now replace world sprites, weapon/HUD sprites,
+both skies, menu graphics/fonts, NETRICSA artwork and story panels, as well as
+walls. In SLADE SSA use <strong>SSA &gt; New Mod &gt; Original asset replacements</strong>, edit the imported
+indexed PNGs, and save a <code>.gro</code>. Keep original dimensions and palettes; only
+changed images are compiled. See the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-original-graphics.md">graphics mod guide</a>
+for target names, mip handling, conflicts and current limits.
+Texture-only packs use this same format: choose a walls-only import in the same
+command. Existing texture mods still load automatically; <strong>Convert Legacy Texture
+Mod</strong> optionally saves them with the unified manifest.</p>
+<p>The local <strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/assets/heritage-graphics/README.md">Heritage Graphics pack</a></strong> is
+<code>mods/heritage-graphics.gro</code>: higher-detail artwork at the original sizes and
+palettes, covering both chapters, actors, weapons/original HUD, skies and presentation art.
+Classic HUD stays original; wall materials retain original color directions and lighting variants.
+It also replaces floor/ceiling stains and edges, water glints, ripples and shore
+waves; turn on <strong>Surface decals</strong> in Graphics to see them.
+Restart the game and enable it in <strong>Options &gt; Mods</strong>. Its PNGs are directly
+editable in SLADE SSA. Modified original runs retain the existing restriction on
+writing original campaign progress and high scores.</p>
+<p><strong>New Mod</strong> offers a basic workspace or an original-asset replacement template.
+<strong>Import Original Assets</strong> adds selected artwork to an existing mod folder or
+saved <code>.gro</code>, preserving edits. Import as editing references for campaign work,
+or register replacement targets in an original-asset replacement mod.</p>
+<p>Put editable <code>.gro</code> files or plain project folders into <code>mods</code> beside the launcher.
+For example, <code>mods/karnak-advance/mod.json</code> registers the folder and
+<code>mods/karnak-advance/maps/karnak.udmf</code> holds the editable map. Keep the
+original archive outside <code>mods</code> to avoid duplicate IDs. Save directly in the
+folder and launch normally without repacking. See the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/mods/README.txt">folder guide</a>.</p>
+<p>The animated <strong>Loading mods</strong> screen prepares changed
+content. <strong>Options → Mods</strong> enables/disables installed mods; <strong>Single Player →
+Custom campaigns</strong> lists enabled campaigns and their levels. Each campaign's
+first level is unlocked; finishing a level unlocks the next. Preferences and
+custom unlocks are saved separately in <code>save.dat.mods</code>. Restart after editing
+installed sources. Clear Data is now in <strong>Options → Settings</strong> and clears these
+preferences and unlocks too. <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/mod-browser.md">Details</a>.</p>
+<p>Save your mod in <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/README.md">SLADE SSA</a>, then play it directly:</p>
+<pre><code class="language-powershell">.\play-native.cmd --mod &quot;C:\Mods\MyCampaign.gro&quot;
+</code></pre>
+<p>The same editable <code>.gro</code> archive works in the editor and game, with <code>mod.json</code>
+inside. Mod folders and linked profile JSON also work. The game prepares saved
+source automatically and caches it under <code>%LOCALAPPDATA%\SeriousSamAdvance\Cache\Mods</code>.
+Every load checks source contents, dependencies and compiler changes; unchanged
+mods reuse the cache, and missing or corrupt cached data is rebuilt.
+Use <code>play-mod.cmd &quot;C:\Mods\MyCampaign&quot;</code> for a fresh isolated test session.
+Source loading requires Python 3.10+ and a built game. Legacy <code>.ssaproj</code> and
+<code>.ssamod</code> remain readable. See the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-source-mods.md">editable mod workflow</a>
+and <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-runtime-packages.md">supported content</a>.</p>
+<h3 id="optional-example--copper-tide">Optional example · Copper Tide</h3>
+<p>In <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/examples/copper-tide/README.md">Copper Tide</a>, work your way
+upstream through three maps to restart the river. Enable <code>copper-tide.gro</code> under
+<strong>Options → Mods</strong> and pick <strong>Single Player → Custom campaigns → Copper Tide</strong>.
+Turn left, approach the red sun on the wall and press <strong>E</strong> to unlock the gate.
+The pack also changes an original wall and selected sound and music slots.
+Enable the separate <code>dry-dock.gro</code> to play <strong>Dry Dock</strong> in competitive multiplayer.</p>
+<p>For co-op, enable the campaign on each PC; the host selects <strong>Copper Tide</strong>
+under <strong>Co-op &gt; Map</strong> and sets the player limits.
+The portable bundle is <code>build/Copper-Tide-1.0.0.zip</code>.
+The <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/examples/copper-tide/README.md">project guide</a>
+maps all 18 roadmap features to assets and editing exercises. See the
+<a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/copper-tide.md">build and test notes</a> for reproducible checks.</p>
+<h3 id="earlier-campaign">Earlier campaign</h3>
+<p><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/examples/asterion-signal/README.md">The Asterion Signal</a> is a
+six-map combat campaign with Egypt and Rome episodes, separate palettes and sky
+artwork, branching rooms, terraces, props, fences and XM music. It includes original
+enemies and pickups, encounter conditions, starting equipment, tactical/strategic
+NETRICSA pages, moving doors/lifts and original-style introduction/chapter/ending screens.
+Collect the final golden ankh after defeating its defenders to finish.
+Its editable pack is <code>asterion-signal.gro</code>. Enemy and pickup definitions use
+original controllers; arbitrary new AI and inventory effects are not supported.
+See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-gameplay.md">gameplay authoring</a> and the
+<a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-campaign-presentation.md">campaign presentation format</a>.</p>
 <h2 id="build-from-a-fresh-checkout">Building it yourself</h2>
 <p>Want to work on the code? Here’s how to build it.</p>
 <p>Install Git and Visual Studio 2022 Build Tools with the <strong>C++ desktop workload</strong>
@@ -214,7 +461,7 @@ frontend screens without running campaign playthroughs. See
 <p>The game source is in <code>src/</code>, <code>include/ssa/</code> and <code>platform/</code>. The website is in
 <code>site/</code>. Tests and research notes explain how the port compares with the original.</p>
 <ul>
-<li><a href="DEVELOPMENT.html">Build setup and earlier development notes</a></li>
+<li><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/DEVELOPMENT.md">Build setup and earlier development notes</a></li>
 <li><a href="porting.html">Current porting notes</a></li>
 <li><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/recovered/snapshot/README.md">Code recovered from the GBA game</a></li>
 <li><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/site/README.md">Website editing guide</a></li>

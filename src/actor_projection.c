@@ -1,3 +1,4 @@
+#include "ssa/player_colors.h"
 #include "ssa/actor_projection.h"
 #include <limits.h>
 
@@ -20,6 +21,18 @@ static int valid(const SsaActorProjector *p){
         p->queue->visibility->map->data &&
         p->queue->visibility->wall_count<=SSA_VISIBILITY_WALL_LIMIT;
 }
+int ssa_actor_overhead(const SsaActorSource *source,SsaActorSource *badge,SsaEntity *body){
+    int64_t z;
+    if(!source || !badge || !body || !source->entity || !source->overhead_animation ||
+       (source->flags&(0x80|0x2000)))return 0;
+    *body=*source->entity;
+    z=(int64_t)body->body.z+body->body.height+24*65536;
+    body->body.z=z<INT32_MIN?INT32_MIN:z>INT32_MAX?INT32_MAX:(int32_t)z;
+    body->body.height=48*65536;body->body.step_adjust=0;
+    *badge=(SsaActorSource){.entity=body,.animation=source->overhead_animation,
+        .frame=source->overhead_frame,.half_size=1};
+    return 1;
+}
 static int emit(SsaActorProjector *p,const SsaActorSource *s,int32_t x,int32_t y,
                 int32_t w,int32_t h,uint32_t frame,int32_t scale,int32_t depth,int fixed){
     const SsaBody *b=&s->entity->body;SsaActorProjection *v;int32_t left=x,width=w;unsigned index;int actor;
@@ -29,6 +42,7 @@ static int emit(SsaActorProjector *p,const SsaActorSource *s,int32_t x,int32_t y
     if(width<=0)return 1;
     index=p->queue->projection_count++;v=&p->queue->projections[index];
     v->x=half((uint32_t)x);v->y=half((uint32_t)y);v->width=half((uint32_t)w);v->height=half((uint32_t)h);
+    p->queue->fades[index]=s->fade;
     v->frame_flags=frame;v->scale=scale;
     v->world_x=fixed?0:half((uint32_t)b->x>>16);v->world_y=fixed?0:half((uint32_t)b->y>>16);
     v->bottom_z=half((uint32_t)b->z>>16);v->top_z=half((uint32_t)add(b->z,b->height)>>16);
@@ -64,6 +78,9 @@ static int project(SsaActorProjector *p,const SsaActorSource *s,int fixed,int sc
     if(depth<0)return 1;
     scale=bits(p->assets->reciprocal[(uint32_t)depth>>16]>>8);
     scale=bits((uint32_t)mul(0x55b05a,scale,16)>>8);
+    {int32_t world_scale=scale;
+    if(s->half_size)scale/=2;
+    if(s->double_size)scale=add(scale,scale);
     if(r->mip_flags&1){++mip;mscale=mul(scale,0xaaaa,16);if(scale>0x5fff)goto chosen;}
     if(r->mip_flags&2){++mip;mscale=scale;if(scale>0x3fff)goto chosen;}
     if(r->mip_flags&4){++mip;mscale=mul(scale,0x15555,16);if(scale>0x2fff)goto chosen;}
@@ -71,14 +88,18 @@ static int project(SsaActorProjector *p,const SsaActorSource *s,int fixed,int sc
     if(r->mip_flags&16){++mip;mscale=bits((uint32_t)scale<<2);}
 chosen:
     --mip;mscale=asr(mscale,3);
+    scale=world_scale;}
     x=add(mul(asr(lateral,16),scale,16),60);
     y=asr(sub(60*4096,mul(asr(sub(b->z,p->camera->z),4),add(scale,asr(scale,1)),16)),12);
     facing=(uint16_t)((unsigned)s->facing<<8);if(s->flags&16)facing=(uint16_t)(facing+0x8000);
     dir=(int32_t)(((uint32_t)(uint16_t)(facing-ssa_direction(p->math,half((uint32_t)dx>>16),half((uint32_t)dy>>16)))+0x800)>>12);
-    dir&=15;if(dir>8){dir=16-dir;flip=1;}
+    dir&=15;
+    if(r->decorative && r->directions==8){dir=(((unsigned)(uint16_t)(facing-ssa_direction(p->math,half((uint32_t)dx>>16),half((uint32_t)dy>>16)))+0x1000)>>13)&7;}
+    else {if(dir>8){dir=16-dir;flip=1;}
     if(!r->directions || !r->mip_flags)return -1;
     dirs=(uint16_t)(r->directions-1);
     if(!dirs){dir=0;flip=0;}else while(dirs<=7){dirs=(uint16_t)(dirs*2);dir=asr(dir,1);}
+    }
     image=(uint32_t)((int32_t)s->frame+1+dir*r->frames+mip*(int32_t)(r->frames*r->directions));
     if(bits(image)>3000)return 1;
     im=ssa_actor_assets_image(p->assets,s->animation,image);if(!im)return -1;
@@ -96,7 +117,7 @@ int ssa_actor_project(SsaActorProjector *p,const SsaActorSource *s,int fixed){
 }
 static int collect_offsets(SsaActorProjector *p,const SsaWorld *world,const SsaActorSource *sources,size_t count,const int32_t *z_offsets,int screen_mirror,int screen_x,int screen_y){
     size_t i,j,steps=0;unsigned sector;int rc=1;const SsaWorldVisibility *v;
-    if(!valid(p)||!world||world->query_active||!world->collision.map||!world->sectors||(!sources&&count))return -1;
+    if(count>SSA_ACTOR_SOURCE_LIMIT||!valid(p)||!world||world->query_active||!world->collision.map||!world->sectors||(!sources&&count))return -1;
     v=p->queue->visibility;if(!v||v->updating||v->map!=world->collision.map||!v->sector_visited||v->sector_words<((size_t)v->map->sector_count+15)/16)return -1;
     for(i=0;i<count;++i){if(!sources[i].entity)return -1;for(j=0;j<i;++j)if(sources[i].entity==sources[j].entity)return -1;}
     p->updating=1;p->queue->clip_cursor=0;
@@ -110,7 +131,20 @@ static int collect_offsets(SsaActorProjector *p,const SsaWorld *world,const SsaA
             if(z_offsets && z_offsets[i]){int64_t z=(int64_t)e->body.z+z_offsets[i];
                 display=*e;display.body.z=z<INT32_MIN?INT32_MIN:z>INT32_MAX?INT32_MAX:(int32_t)z;view.entity=&display;}
             rc=project(p,&view,(view.flags&0x2000)!=0,screen_mirror,screen_x,screen_y);if(rc<0)goto done;
-            if(view.flags&16){second=view;second.animation=(uint16_t)(second.animation+5u*(second.owner+1u));rc=project(p,&second,0,0,0,0);if(rc<0)goto done;}
+            if((view.flags&16) && view.owner!=SSA_PLAYER_SHIRTLESS){second=view;second.animation=(uint16_t)(ssa_player_overlay(second.animation,second.owner));rc=project(p,&second,0,0,0,0);if(rc<0)goto done;}
+            {SsaEntity badge_body;
+                if(ssa_actor_overhead(&view,&second,&badge_body)){
+                    rc=project(p,&second,0,0,0,0);if(rc<0)goto done;}}
+        }
+    }
+    /* Detached bodies retain original sector visibility and wall clipping,
+     * while live bodies retain priority within the original32-projection budget. */
+    for(i=0;i<count;++i)if(sources[i].render_only){const SsaEntity *e=sources[i].entity;
+        if(e->owner || e->sector<0 || (unsigned)e->sector>=v->map->sector_count){rc=-1;goto done;}
+        sector=(unsigned)e->sector;
+        int fixed=(sources[i].flags&0x2000)!=0;
+        if(fixed || (v->sector_visited[sector/16]&(1u<<(sector%16)))){
+            rc=project(p,&sources[i],fixed,screen_mirror,screen_x,screen_y);if(rc<0)goto done;
         }
     }
 done:p->updating=0;return rc;

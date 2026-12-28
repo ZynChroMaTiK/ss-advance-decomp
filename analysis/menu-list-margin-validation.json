@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "list_top": 32,
+  "list_height": 112,
+  "footer_top": 144,
+  "bottom_margin": 8,
+  "captures": 333,
+  "unchanged_list_headers": 108,
+  "unchanged_non_list_captures": 225,
+  "main_no_vulkan_builds": "pass",
+  "focused_suites_per_build": 6,
+  "prior_sealed_artifacts_unchanged": 1023,
+  "full_suite_run": false,
+  "evidence": "build/menu-list-margin-2026-12-26"
+}

@@ -1,0 +1,77 @@
+{
+  "result": "pass",
+  "main_ctests": 49,
+  "no_vulkan_direct_suites": {
+    "ssa_native_menu_check": {
+      "exit_code": 0,
+      "seconds": 2.759
+    },
+    "ssa_controls_check": {
+      "exit_code": 0,
+      "seconds": 0.126
+    },
+    "ssa_controls_menu_check": {
+      "exit_code": 0,
+      "seconds": 0.105
+    },
+    "ssa_gamepad_device_check": {
+      "exit_code": 0,
+      "seconds": 0.339
+    },
+    "ssa_controls_frontend_check": {
+      "exit_code": 0,
+      "seconds": 0.204
+    },
+    "ssa_menu_multiplayer_check": {
+      "exit_code": 0,
+      "seconds": 0.415
+    },
+    "ssa_multiplayer_win32_check": {
+      "exit_code": 0,
+      "seconds": 17.802
+    }
+  },
+  "coop_frontends": {
+    "coop-main-02": {
+      "exit_code": 0,
+      "seconds": 225.953
+    },
+    "coop-novk-02": {
+      "exit_code": 0,
+      "seconds": 220.075
+    }
+  },
+  "qpc_final_builds": {
+    "native-windows-ssa_native_game": 0,
+    "native-windows-ssa_controls_frontend_check": 0,
+    "native-windows-ssa_multiplayer_win32_check": 0,
+    "native-windows-ssa_coop_frontend_check": 0,
+    "native-vulkan-disabled-ssa_native_game": 0,
+    "native-vulkan-disabled-ssa_controls_frontend_check": 0,
+    "native-vulkan-disabled-ssa_multiplayer_win32_check": 0,
+    "native-vulkan-disabled-ssa_coop_frontend_check": 0
+  },
+  "focused_checks": {
+    "portable_controls": 6201,
+    "controls_menu": 907,
+    "virtual_xbox_playstation": 117,
+    "frontend_controls": 89,
+    "native_menu_each_build": 76990
+  },
+  "sanitizers": "Portable controls: ASan/UBSan/leak, non-PIE O1, 6201 checks.",
+  "protected_inputs_unchanged": 525,
+  "prior_sealed_artifacts_unchanged": 121,
+  "no_vulkan_ctest": "BUILD_TESTING was OFF; the no-tests result is not acceptance. Seven suites were run directly instead.",
+  "preserved_diagnostics": [
+    "Initial include-order build error; fixed before tests.",
+    "Initial menu-scroll expectation corrected to existing viewport selection behavior.",
+    "Initial PIE ASan run emitted repeated fatal signals and was stopped; a fresh non-PIE O1 sanitizer build passed. Cause not established.",
+    "New deathmatch probe initially inherited a renderer-selected scoreboard; neutral setup and restoration preserve prior fixture state.",
+    "New co-op probe initially followed F11 focus release; explicit focus restoration fixes its setup. Original command assertions remain."
+  ],
+  "limitations": [
+    "Physical Xbox/PlayStation USB/Bluetooth hardware not tested; virtual SDL devices and injected hidden-window input used.",
+    "PS Vita backend/SDK integration remains planned.",
+    "No renderer FPS, physical display/LAN/listening, whole-campaign or full-engine sanitizer claim."
+  ]
+}

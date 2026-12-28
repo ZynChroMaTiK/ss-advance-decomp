@@ -17,7 +17,7 @@ static void diagnostics_audio(App *a,unsigned frames)
 {
     if(a->audio_test && frames>=20 && !a->audio_test_sound){
         if(a->game->audio_ops.play)a->game->audio_ops.play(a->game->audio_ops.context,0x14);
-        if(a->audio.device){uint64_t before;unsigned muted;SsaAudioPlayer music;
+        if(ssa_win32_audio_active(&a->audio)){uint64_t before;unsigned muted;SsaAudioPlayer music;
             EnterCriticalSection(&a->audio.mutex);muted=a->audio.mixer.muted;music=a->audio.mixer.players[0];
             a->audio_test_level_starts=a->no_music?!music.active:music.active && music.song==0x73 && a->audio.mixer.music_command==2;
             a->game->audio_ops.play(a->game->audio_ops.context,13);
@@ -37,17 +37,17 @@ static void diagnostics_audio(App *a,unsigned frames)
         }
         a->audio_test_sound=1;
     }
-    if(a->audio_test && a->audio.device && frames>=30 && !a->audio_test_fade){
+    if(a->audio_test && ssa_win32_audio_active(&a->audio) && frames>=30 && !a->audio_test_fade){
         EnterCriticalSection(&a->audio.mutex);
         if(ssa_audio_fade(&a->audio.mixer,0)==1)a->audio_test_fade=1;
         LeaveCriticalSection(&a->audio.mutex);
     }
-    if(a->audio_test && a->audio.device && frames>=40 && a->audio_test_fade==1){
+    if(a->audio_test && ssa_win32_audio_active(&a->audio) && frames>=40 && a->audio_test_fade==1){
         EnterCriticalSection(&a->audio.mutex);
         if(a->audio.mixer.master_gain<1 && a->audio.mixer.music.flags&4)a->audio_test_fade=2;
         LeaveCriticalSection(&a->audio.mutex);
     }
-    if(a->audio_test && frames>=40 && a->audio_test_footsteps==1 && a->audio.device){SsaAudioPlayer music;
+    if(a->audio_test && frames>=40 && a->audio_test_footsteps==1 && ssa_win32_audio_active(&a->audio)){SsaAudioPlayer music;
         EnterCriticalSection(&a->audio.mutex);music=a->audio.mixer.players[0];
         a->game->audio_ops.play(a->game->audio_ops.context,14);
         if(!memcmp(&music,&a->audio.mixer.players[0],sizeof(music)) &&
@@ -55,7 +55,7 @@ static void diagnostics_audio(App *a,unsigned frames)
            audio_test_latest(&a->audio.mixer,14)->song==14)a->audio_test_footsteps=2;
         LeaveCriticalSection(&a->audio.mutex);
     }
-    if(a->audio_test && frames>=80 && !a->audio_test_spatial && a->audio.device){SsaAudioPlayer music;SsaAudioPoint point;
+    if(a->audio_test && frames>=80 && !a->audio_test_spatial && ssa_win32_audio_active(&a->audio)){SsaAudioPlayer music;SsaAudioPoint point;
         EnterCriticalSection(&a->audio.mutex);music=a->audio.mixer.players[0];point=a->audio.mixer.listener.position;
         /* The level-clear cue ran before restart. A sticky failure here
          * must not be hidden by the later explicit level-music callback. */
@@ -68,7 +68,7 @@ static void diagnostics_audio(App *a,unsigned frames)
            !memcmp(&music,&a->audio.mixer.players[0],sizeof(music)))a->audio_test_spatial=1;
         LeaveCriticalSection(&a->audio.mutex);
     }
-    if(a->audio_test && frames>=90 && a->audio_test_spatial==1 && a->audio.device){SsaAudioPoint point;uint64_t notes;
+    if(a->audio_test && frames>=90 && a->audio_test_spatial==1 && ssa_win32_audio_active(&a->audio)){SsaAudioPoint point;uint64_t notes;
         EnterCriticalSection(&a->audio.mutex);notes=a->audio.mixer.notes;point=a->audio.mixer.listener.position;
         point.x-=a->audio.mixer.listener.right_x*256;point.y-=a->audio.mixer.listener.right_y*256;
         a->game->audio_ops.move(a->game->audio_ops.context,0x14,&point);
@@ -76,7 +76,7 @@ static void diagnostics_audio(App *a,unsigned frames)
             a->audio_test_spatial=2;
         LeaveCriticalSection(&a->audio.mutex);
     }
-    if(a->audio_test && a->audio.device && a->audio_test_music<3){
+    if(a->audio_test && ssa_win32_audio_active(&a->audio) && a->audio_test_music<3){
         static const unsigned at[]={45,100,110},command[]={9,10,2},song[]={0x78,0x81,0x73};
         unsigned step=a->audio_test_music;
         if(frames>=at[step]){SsaAudioPlayer *player;
@@ -105,8 +105,8 @@ static int diagnostics_menu_input(App *a)
                 if(t==2){SendMessageW(a->window,WM_KEYDOWN,VK_ESCAPE,0);a->menu_options_test=1;}
             }else if(!a->menu_language_test){if(t==2)SendMessageW(a->window,WM_KEYDOWN,VK_RETURN,0);}
             else if(a->password_test){if(t==2){SendMessageW(a->window,WM_KEYDOWN,VK_ESCAPE,0);a->menu_options_test=1;}}
-            else if(t==4 || t==6 || t==8 || t==10)SendMessageW(a->window,WM_KEYDOWN,VK_DOWN,0);
-            else if(t==12)SendMessageW(a->window,WM_KEYDOWN,VK_RETURN,0);
+            else if(t==4 || t==6 || t==8 || t==10 || t==12)SendMessageW(a->window,WM_KEYDOWN,VK_DOWN,0);
+            else if(t==14)SendMessageW(a->window,WM_KEYDOWN,VK_RETURN,0);
         }
         else if(p==SSA_MENU_SETTINGS && (a->menu_test || a->password_test) && t>=2 && !(t&1)){
             if(a->menu->language!=wanted_language)SendMessageW(a->window,WM_KEYDOWN,VK_RIGHT,0);
@@ -209,7 +209,7 @@ static int diagnostics_story_input(App *a)
         if(t==145)SendMessageW(a->window,WM_KEYDOWN,VK_RIGHT,0);
         if(t==150)SendMessageW(a->window,WM_KEYUP,VK_RIGHT,0);
         if(t==160)SendMessageW(a->window,WM_LBUTTONDOWN,MK_LBUTTON,0);
-        if(a->audio.device && !a->story->story.mode){
+        if(ssa_win32_audio_active(&a->audio) && !a->story->story.mode){
             unsigned song=0;int valid;
             EnterCriticalSection(&a->audio.mutex);
             valid=a->no_music?!a->audio.mixer.players[0].active:

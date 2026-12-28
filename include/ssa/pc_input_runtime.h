@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #ifndef SSA_PC_INPUT_RUNTIME_H
 #define SSA_PC_INPUT_RUNTIME_H
 #include "ssa/pc_input.h"
@@ -9,7 +10,7 @@ typedef struct SsaPcInputRuntime {
     SsaGameRuntime *game;
     SsaPcInputSample sample;
     unsigned player_index;
-    uint16_t unused_flags[4];
+    uint16_t unused_flags[SSA_MAX_PLAYERS];
     int last_error;
     uint8_t controls_enabled,polled;
     uint8_t sampled;

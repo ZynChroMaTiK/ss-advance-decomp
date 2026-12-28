@@ -1,0 +1,309 @@
+{
+  "icons": [
+    {
+      "number": 1,
+      "name": "I See Dead People",
+      "id": 2,
+      "symbol": "SSA_ACH_THOUSAND",
+      "secret": false,
+      "file": "01-i-see-dead-people.png",
+      "sheet_column": 0,
+      "sheet_row": 0,
+      "previous_number": 1
+    },
+    {
+      "number": 2,
+      "name": "Gotta Kill 'Em All",
+      "id": 3,
+      "symbol": "SSA_ACH_BESTIARY",
+      "secret": false,
+      "file": "02-gotta-kill-em-all.png",
+      "sheet_column": 1,
+      "sheet_row": 0,
+      "previous_number": 2
+    },
+    {
+      "number": 3,
+      "name": "Walk Like an Egyptian",
+      "id": 28,
+      "symbol": "SSA_ACH_EGYPT",
+      "secret": false,
+      "file": "03-walk-like-an-egyptian.png",
+      "sheet_column": 2,
+      "sheet_row": 0,
+      "previous_number": 3
+    },
+    {
+      "number": 4,
+      "name": "Are You Not Entertained?",
+      "id": 29,
+      "symbol": "SSA_ACH_ROME",
+      "secret": false,
+      "file": "04-are-you-not-entertained.png",
+      "sheet_column": 3,
+      "sheet_row": 0,
+      "previous_number": 4
+    },
+    {
+      "number": 5,
+      "name": "Bad Boys",
+      "id": 6,
+      "symbol": "SSA_ACH_COMPANY",
+      "secret": false,
+      "file": "05-bad-boys.png",
+      "sheet_column": 4,
+      "sheet_row": 0,
+      "previous_number": 5
+    },
+    {
+      "number": 6,
+      "name": "Who Wants Some?",
+      "id": 7,
+      "symbol": "SSA_ACH_FIRST_FRAG",
+      "secret": false,
+      "file": "06-who-wants-some.png",
+      "sheet_column": 5,
+      "sheet_row": 0,
+      "previous_number": 6
+    },
+    {
+      "number": 7,
+      "name": "You Da Man!",
+      "id": 8,
+      "symbol": "SSA_ACH_FIRST_WIN",
+      "secret": false,
+      "file": "07-you-da-man.png",
+      "sheet_column": 0,
+      "sheet_row": 1,
+      "previous_number": 7
+    },
+    {
+      "number": 8,
+      "name": "Hail to the King, Baby!",
+      "id": 9,
+      "symbol": "SSA_ACH_TEN_WINS",
+      "secret": false,
+      "file": "08-hail-to-the-king-baby.png",
+      "sheet_column": 1,
+      "sheet_row": 1,
+      "previous_number": 8
+    },
+    {
+      "number": 9,
+      "name": "Double the Gun, Double the Fun",
+      "id": 14,
+      "symbol": "SSA_ACH_DUAL",
+      "secret": false,
+      "file": "09-double-the-gun-double-the-fun.png",
+      "sheet_column": 2,
+      "sheet_row": 1,
+      "previous_number": 9
+    },
+    {
+      "number": 10,
+      "name": "Guns. Lots of Guns.",
+      "id": 15,
+      "symbol": "SSA_ACH_ARSENAL",
+      "secret": false,
+      "file": "10-guns-lots-of-guns.png",
+      "sheet_column": 3,
+      "sheet_row": 1,
+      "previous_number": 10
+    },
+    {
+      "number": 11,
+      "name": "I Am Speed",
+      "id": 32,
+      "symbol": "SSA_ACH_PAR_LEVELS",
+      "secret": false,
+      "file": "11-i-am-speed.png",
+      "sheet_column": 4,
+      "sheet_row": 1,
+      "previous_number": 11
+    },
+    {
+      "number": 12,
+      "name": "Assuming Direct Control",
+      "id": 38,
+      "symbol": "SSA_ACH_PRION_KILL",
+      "secret": false,
+      "file": "14-assuming-direct-control.png",
+      "sheet_column": 5,
+      "sheet_row": 1,
+      "previous_number": 14
+    },
+    {
+      "number": 13,
+      "name": "Groovy!",
+      "id": 39,
+      "symbol": "SSA_ACH_CHAINSAW_BOSS",
+      "secret": false,
+      "file": "15-groovy.png",
+      "sheet_column": 0,
+      "sheet_row": 2,
+      "previous_number": 15
+    },
+    {
+      "number": 14,
+      "name": "Planet of the Apes",
+      "id": 40,
+      "symbol": "SSA_ACH_CANNON_GUNRILLAS",
+      "secret": false,
+      "file": "16-planet-of-the-apes.png",
+      "sheet_column": 1,
+      "sheet_row": 2,
+      "previous_number": 16
+    },
+    {
+      "number": 15,
+      "name": "You Shall Not Pass!",
+      "id": 33,
+      "symbol": "SSA_ACH_BARRIER",
+      "secret": true,
+      "file": "17-you-shall-not-pass.png",
+      "sheet_column": 2,
+      "sheet_row": 2,
+      "previous_number": 17
+    },
+    {
+      "number": 16,
+      "name": "Dicks Out for Harambe",
+      "id": 34,
+      "symbol": "SSA_ACH_SOFTLOCK",
+      "secret": true,
+      "file": "18-dicks-out-for-harambe.png",
+      "sheet_column": 3,
+      "sheet_row": 2,
+      "previous_number": 18
+    },
+    {
+      "number": 17,
+      "name": "Unlimited Power!",
+      "id": 35,
+      "symbol": "SSA_ACH_BOSS_PRION",
+      "secret": true,
+      "file": "19-unlimited-power.png",
+      "sheet_column": 4,
+      "sheet_row": 2,
+      "previous_number": 19
+    },
+    {
+      "number": 18,
+      "name": "Back on Track",
+      "id": 36,
+      "symbol": "SSA_ACH_XM",
+      "secret": true,
+      "file": "20-back-on-track.png",
+      "sheet_column": 5,
+      "sheet_row": 2,
+      "previous_number": 20
+    },
+    {
+      "number": 19,
+      "name": "Shooting Blanks",
+      "id": 37,
+      "symbol": "SSA_ACH_BLANK",
+      "secret": true,
+      "file": "21-shooting-blanks.png",
+      "sheet_column": 0,
+      "sheet_row": 3,
+      "previous_number": 21
+    },
+    {
+      "number": 20,
+      "name": "Window Shopping",
+      "id": 41,
+      "symbol": "SSA_ACH_TOMMY_WINDOW",
+      "secret": true,
+      "file": "22-window-shopping.png",
+      "sheet_column": 1,
+      "sheet_row": 3,
+      "previous_number": 22
+    },
+    {
+      "number": 21,
+      "name": "Pencil Erasers",
+      "id": 42,
+      "symbol": "SSA_ACH_SHIRTLESS",
+      "secret": true,
+      "file": "23-pencil-erasers.png",
+      "sheet_column": 2,
+      "sheet_row": 3,
+      "previous_number": 23
+    },
+    {
+      "number": 22,
+      "name": "Waste of Time",
+      "id": 43,
+      "symbol": "SSA_ACH_WASTE_TIME",
+      "secret": true,
+      "file": "24-waste-of-time.png",
+      "sheet_column": 3,
+      "sheet_row": 3,
+      "previous_number": 24
+    }
+  ],
+  "palette_rgb": [
+    [
+      16,
+      8,
+      8
+    ],
+    [
+      65,
+      32,
+      16
+    ],
+    [
+      131,
+      74,
+      32
+    ],
+    [
+      230,
+      164,
+      49
+    ],
+    [
+      255,
+      238,
+      180
+    ],
+    [
+      131,
+      139,
+      139
+    ],
+    [
+      131,
+      32,
+      16
+    ],
+    [
+      238,
+      49,
+      32
+    ]
+  ],
+  "palette_gba_bgr555": [
+    1058,
+    2184,
+    4400,
+    6812,
+    23487,
+    17968,
+    2192,
+    4317
+  ],
+  "framed_icon_size": [
+    16,
+    16
+  ],
+  "interior_size": [
+    14,
+    14
+  ],
+  "sheet_columns": 6,
+  "sheet_rows": 4,
+  "filenames": "Stable editing filenames; use number for current menu order."
+}

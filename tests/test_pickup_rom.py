@@ -44,7 +44,9 @@ class Ops(C.Structure):
     _fields_ = [("event", EVENT), ("remove", REMOVE), ("nearest", NEAREST), ("context", C.c_void_p)]
 class Game(C.Structure):
     _fields_ = [("rules", C.POINTER(Rules)), ("ops", Ops), ("collected", C.c_uint32),
-                ("player_count", C.c_uint8), ("local_player", C.c_uint8)]
+                ("player_count", C.c_uint8), ("local_player", C.c_uint8),
+                ("ordered_arena", C.c_uint8), ("balance_revision", C.c_uint),
+                ("balance_difficulty", C.c_uint)]
 
 lib = C.CDLL(str(BUILD / "libssa_pickup.so"))
 lib.ssa_pickup_touch.argtypes = [C.POINTER(Game), C.POINTER(Player), C.POINTER(Pickup), C.c_uint32]

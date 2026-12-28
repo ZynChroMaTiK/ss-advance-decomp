@@ -1,0 +1,392 @@
+{
+  "result": "pass",
+  "date": "2026-12-25",
+  "scope": "Shared session controls, ordinary weapon-switch logic, co-op launch countdown and frontend transitions; bounded rendering and gameplay sharing audit",
+  "builds": [
+    "main Release with Vulkan",
+    "fresh no-Vulkan Release"
+  ],
+  "checks": {
+    "build-reset-core-07": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 40.53179335594177
+    },
+    "build-final-frontends-09": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "build/native-windows",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "--parallel",
+        "3",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 50.30049276351929
+    },
+    "shared-native-final": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_session_controls_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6045117378234863
+    },
+    "frontend-main-02": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "49379",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\frontend-main-02\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 215.43245434761047
+    },
+    "arena-main-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 22.529375076293945
+    },
+    "effects-images-main-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "images"
+      ],
+      "exit_code": 0,
+      "seconds": 10.957560777664185
+    },
+    "effects-pause-main-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "pause"
+      ],
+      "exit_code": 0,
+      "seconds": 7.950265407562256
+    },
+    "effects-clock-main-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "clock"
+      ],
+      "exit_code": 0,
+      "seconds": 6.082817077636719
+    },
+    "menu-main-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_menu_presentation_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 6.137243747711182
+    },
+    "network-ctest-main": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/ctest.exe",
+        "--test-dir",
+        "build/native-windows",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "-R",
+        "^(coop_host_lobby|arena_session|network_transport|network_admission|shared_session_controls)$"
+      ],
+      "exit_code": 0,
+      "seconds": 5.810155153274536
+    },
+    "lobby-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_lobby_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 1.360246181488037
+    },
+    "wheel-02": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_weapon_wheel_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.2676548957824707
+    },
+    "switch-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_weapon_switch_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3491888046264648
+    },
+    "alternates-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_alternate_weapons_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 5.897516489028931
+    },
+    "scheduler-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_checked_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "schedule"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0473370552062988
+    },
+    "portable-controls-04": {
+      "command": [
+        "wsl",
+        "--exec",
+        "sh",
+        "build/coop-launch-controls-2026-12-25/portable-final.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 16.769246339797974
+    },
+    "configure-no-vulkan": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "-S",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp",
+        "-B",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan",
+        "-G",
+        "Visual Studio 17 2022",
+        "-A",
+        "x64",
+        "-DSSA_VULKAN=OFF",
+        "-DSSA_BUILD_PLAYABILITY_CHECK=ON"
+      ],
+      "exit_code": 0,
+      "seconds": 57.206376791000366
+    },
+    "build-no-vulkan-core": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_native_game",
+        "--parallel",
+        "3"
+      ],
+      "exit_code": 0,
+      "seconds": 176.98447012901306
+    },
+    "build-no-vulkan-checks": {
+      "command": [
+        "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe",
+        "--build",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan",
+        "--config",
+        "Release",
+        "--target",
+        "ssa_coop_frontend_check",
+        "ssa_multiplayer_win32_check",
+        "ssa_native_weapon_wheel_check",
+        "ssa_coop_lobby_check",
+        "ssa_session_controls_check",
+        "ssa_coop_checked_check",
+        "ssa_screen_effects_win32_check",
+        "ssa_menu_presentation_win32_check",
+        "ssa_native_weapon_switch_check",
+        "ssa_native_alternate_weapons_check",
+        "ssa_arena_session_check",
+        "--parallel",
+        "3",
+        "--",
+        "/p:BuildProjectReferences=false"
+      ],
+      "exit_code": 0,
+      "seconds": 214.31019043922424
+    },
+    "shared-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_session_controls_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 1.50897216796875
+    },
+    "lobby-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_coop_lobby_check.exe"
+      ],
+      "exit_code": 0,
+      "seconds": 1.889434576034546
+    },
+    "wheel-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_native_weapon_wheel_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 0.41788339614868164
+    },
+    "switch-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_native_weapon_switch_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 3.019752025604248
+    },
+    "alternates-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_native_alternate_weapons_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 10.009268999099731
+    },
+    "scheduler-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_coop_checked_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "schedule"
+      ],
+      "exit_code": 0,
+      "seconds": 2.727349281311035
+    },
+    "frontend-no-vulkan-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_coop_frontend_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+        "56865",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\frontend-no-vulkan-01\\setup.bmp"
+      ],
+      "exit_code": 0,
+      "seconds": 196.82893753051758
+    },
+    "arena-no-vulkan-01": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_multiplayer_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+      ],
+      "exit_code": 0,
+      "seconds": 18.846085786819458
+    },
+    "effects-images-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "images",
+        "--no-vulkan"
+      ],
+      "exit_code": 0,
+      "seconds": 2.0677149295806885
+    },
+    "effects-pause-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "pause",
+        "--no-vulkan"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1193873882293701
+    },
+    "effects-clock-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_screen_effects_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "clock",
+        "--no-vulkan"
+      ],
+      "exit_code": 0,
+      "seconds": 5.8560707569122314
+    },
+    "menu-no-vulkan": {
+      "command": [
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-launch-controls-2026-12-25\\no-vulkan\\Release\\ssa_menu_presentation_win32_check.exe",
+        "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+        "--no-vulkan"
+      ],
+      "exit_code": 0,
+      "seconds": 1.196410894393921
+    }
+  },
+  "counts": {
+    "shared_controls_per_build": 1390960,
+    "portable_asan_ubsan_leak_checks": 1390960,
+    "lobby_checks_per_build": 390439,
+    "wheel_checks_per_build": 31086,
+    "switch_checks_per_build": 3295,
+    "alternate_weapon_checks_per_build": 2328067,
+    "scheduler_per_build": {
+      "samples": 24,
+      "commits": 24,
+      "waits": 308
+    },
+    "main_coop": {
+      "renderer": 84,
+      "resident": 140,
+      "borrowed_world": 686
+    },
+    "no_vulkan_coop": {
+      "renderer": 56,
+      "resident": 0,
+      "borrowed_world": 266
+    },
+    "controlled_original_script_exits_per_build": 19,
+    "deathmatch_synchronized_ticks_per_build": 300,
+    "local_audio_frames_per_build": 96000,
+    "main_focused_ctests_passed": 5,
+    "main_effects": {
+      "images": 32114160,
+      "pause": 1366,
+      "clock": 19,
+      "menus": 1288
+    },
+    "no_vulkan_effects": {
+      "images": 15116985,
+      "pause": 908,
+      "clock": 22,
+      "menus": 784
+    }
+  },
+  "preservation": {
+    "result": "pass",
+    "historical_checked": 7351,
+    "historical_changed": [],
+    "protected_checked": 524,
+    "protected_changed": []
+  },
+  "compatibility": "Countdown-enabled co-op sessions require updated peers; existing messages retain their meanings and headless callers retain zero-delay default.",
+  "remaining_audit_candidate": "Repeated local/remote player accessors; mode-specific full-roster validation and ownership remain intentionally separate.",
+  "limitations": [
+    "Controlled native hidden-window tests; no physical display/input/LAN/listening acceptance",
+    "Component sanitizers only; no full-engine sanitizer claim",
+    "Five focused CTests, not a new full CTest gate",
+    "No new input-only full campaign acceptance or universal FPS claim",
+    "Earlier DEADLYSIGNAL sanitizer attempt has an undetermined cause; failed evidence retained"
+  ]
+}

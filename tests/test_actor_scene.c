@@ -96,10 +96,10 @@ static size_t sources(Fixture *f)
         const SsaActorAnimation *a=ssa_map_actor_animation(&f->actors,i);
         CHECK(o && a);
         f->sources[i]=(SsaActorSource){&o->entity,a->animation,a->frame,
-            o->entity.body.flags,o->facing,o->entity.player_index};
+            o->entity.body.flags,o->facing,o->entity.player_index,0,0,0,0};
     }
     f->sources[n]=(SsaActorSource){&p->entity,f->player_animation.animation,
-        f->player_animation.frame,p->entity.body.flags,p->motion.facing,p->entity.player_index};
+        f->player_animation.frame,p->entity.body.flags,p->motion.facing,p->entity.player_index,0,0,0,0};
     if(f->pose.third_person)f->sources[n].flags&=UINT16_C(0xff7f);
     CHECK((p->entity.body.flags&0x80)!=0);
     CHECK(((f->sources[n].flags&0x80)==0)==!!f->pose.third_person);
@@ -144,7 +144,7 @@ static void key(Fixture *f,int keycode,int down)
 static void tick(Fixture *f,unsigned index)
 {
     SsaPlayerSpawn *p=&f->players[0];const SsaEntity *players[1]={&p->entity};
-    SsaMotionFrame frame={players,1,1,0,0};SsaMotionOptions options;
+    SsaMotionFrame frame={players,1,1,0,0};SsaMotionOptions options={0};
     SsaPcInputSample sample;int32_t x=p->entity.body.x,y=p->entity.body.y;
     if(index==0)key(f,'W',1);
     if(index==24)key(f,'W',0);
@@ -202,7 +202,7 @@ static void bad_calls(Fixture *f)
     GUARD(ssa_actor_scene_draw(NULL,&f->render.camera,0,f->sources,n)==-1);
     GUARD(ssa_actor_scene_draw(&f->scene,NULL,0,f->sources,n)==-1);
     GUARD(ssa_actor_scene_draw(&f->scene,&f->render.camera,0,NULL,n)==-1);
-    GUARD(ssa_actor_scene_draw(&f->scene,&f->render.camera,0,f->sources,101)==-1);
+    GUARD(ssa_actor_scene_draw(&f->scene,&f->render.camera,0,f->sources,SSA_ACTOR_SOURCE_LIMIT+1)==-1);
     for(i=0;i<sizeof(locks)/sizeof(locks[0]);++i) {
         *locks[i]=1;
         GUARD(ssa_actor_scene_draw(&f->scene,&f->render.camera,0,f->sources,n)==-1);

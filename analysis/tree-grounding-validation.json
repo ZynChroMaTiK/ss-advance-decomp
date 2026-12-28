@@ -1,0 +1,93 @@
+{
+  "result": "pass",
+  "source_sha256": "7f9fcd4d1fe4df466d294829a93a53be64619b2cc499cb307c481563b5d75fa4",
+  "backup": "build\\tree-grounding\\previous.ssm",
+  "assets": {
+    "sprites": [
+      {
+        "sprite": "palm",
+        "size": [
+          64,
+          96
+        ],
+        "bottom_contact_pixels": 23
+      },
+      {
+        "sprite": "cypress",
+        "size": [
+          64,
+          96
+        ],
+        "bottom_contact_pixels": 20
+      },
+      {
+        "sprite": "papyrus",
+        "size": [
+          64,
+          64
+        ],
+        "bottom_contact_pixels": 31
+      },
+      {
+        "sprite": "olive",
+        "size": [
+          64,
+          96
+        ],
+        "bottom_contact_pixels": 24
+      },
+      {
+        "sprite": "rome-palm",
+        "size": [
+          64,
+          96
+        ],
+        "bottom_contact_pixels": 23
+      },
+      {
+        "sprite": "rome-cypress",
+        "size": [
+          64,
+          96
+        ],
+        "bottom_contact_pixels": 20
+      },
+      {
+        "sprite": "rome-papyrus",
+        "size": [
+          64,
+          64
+        ],
+        "bottom_contact_pixels": 31
+      },
+      {
+        "sprite": "rome-olive",
+        "size": [
+          64,
+          96
+        ],
+        "bottom_contact_pixels": 24
+      }
+    ],
+    "changed": [
+      "images/cypress.png",
+      "images/olive.png",
+      "images/palm.png",
+      "images/papyrus.png",
+      "images/rome-cypress.png",
+      "images/rome-olive.png",
+      "images/rome-palm.png",
+      "images/rome-papyrus.png"
+    ]
+  },
+  "frontend_checks": 18620,
+  "renderers": [
+    "Software",
+    "GBA",
+    "Vulkan"
+  ],
+  "screenshots": "build/asterion-validation/roots*.bmp",
+  "before_screenshots": "build/tree-grounding/roots*.bmp",
+  "geometry_collision_and_palette_unchanged": true,
+  "full_playthrough": false
+}

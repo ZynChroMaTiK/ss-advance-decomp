@@ -31,6 +31,8 @@ typedef struct SsaPickupGame {
     SsaPickupOps ops;
     uint32_t collected;
     uint8_t player_count, local_player;
+    uint8_t ordered_arena; /* Contacts are already ordered by the PC session. */
+    unsigned balance_revision,balance_difficulty;
 } SsaPickupGame;
 
 /* Full dispatcher control flow and native inventory helpers. event/remove are

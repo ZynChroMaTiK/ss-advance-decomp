@@ -1,0 +1,1089 @@
+{
+  "result": "pass",
+  "pack_sha256": "8bd73d56a089e09a19ca3e5c38610cbb51125ce4d24ccd87e90583dc6b0cf51b",
+  "textures": {
+    "KFRAME": {
+      "output": [
+        128,
+        128
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/w025.png"
+    },
+    "W000": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall01.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        320.0,
+        320.00000000000114
+      ],
+      "repeat": [
+        256,
+        256
+      ],
+      "sheet": [
+        256,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W001": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\FloorWS08.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        40.00000000000974,
+        40.0
+      ],
+      "repeat": [
+        32,
+        32
+      ],
+      "sheet": [
+        32,
+        32
+      ],
+      "transposed": true,
+      "common_reduction": 1
+    },
+    "W002": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall01.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        320.0,
+        320.00000000000114
+      ],
+      "repeat": [
+        256,
+        256
+      ],
+      "sheet": [
+        256,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W003": {
+      "output": [
+        64,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge01.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        51.2,
+        25.6
+      ],
+      "repeat": [
+        64,
+        32
+      ],
+      "sheet": [
+        64,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W004": {
+      "output": [
+        64,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge01.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        51.2,
+        25.6
+      ],
+      "repeat": [
+        64,
+        32
+      ],
+      "sheet": [
+        64,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W005": {
+      "output": [
+        64,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall01.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        90.50966799187921,
+        64.0
+      ],
+      "repeat": [
+        64,
+        64
+      ],
+      "sheet": [
+        64,
+        64
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W006": {
+      "output": [
+        64,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall01.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        63.99999999999743,
+        64.0
+      ],
+      "repeat": [
+        64,
+        64
+      ],
+      "sheet": [
+        64,
+        64
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W007": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\ChambersOfHorus\\WallEdge07.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        20.0,
+        10.0
+      ],
+      "repeat": [
+        16,
+        8
+      ],
+      "sheet": [
+        32,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W008": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\FloorWS08.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        40.000000000000284,
+        40.000000000000284
+      ],
+      "repeat": [
+        32,
+        32
+      ],
+      "sheet": [
+        32,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W009": {
+      "output": [
+        32,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge07.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        32.79999921798708,
+        65.59999843597416
+      ],
+      "repeat": [
+        32,
+        64
+      ],
+      "sheet": [
+        32,
+        64
+      ],
+      "transposed": true,
+      "common_reduction": 1
+    },
+    "W010": {
+      "output": [
+        512,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall07.tex",
+      "source_pixels": [
+        512,
+        256
+      ],
+      "authored_repeat": [
+        479.99998569488565,
+        239.99997138977392
+      ],
+      "repeat": [
+        512,
+        256
+      ],
+      "sheet": [
+        512,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W011": {
+      "output": [
+        512,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall07.tex",
+      "source_pixels": [
+        512,
+        256
+      ],
+      "authored_repeat": [
+        479.99994277954784,
+        239.99997138977392
+      ],
+      "repeat": [
+        512,
+        256
+      ],
+      "sheet": [
+        512,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W012": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall02.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        239.99999284744283,
+        239.99999284744283
+      ],
+      "repeat": [
+        256,
+        256
+      ],
+      "sheet": [
+        256,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W013": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall02.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        239.99999284744283,
+        239.99999284744283
+      ],
+      "repeat": [
+        256,
+        256
+      ],
+      "sheet": [
+        256,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W014": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\FloorWS08.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        40.0,
+        40.0
+      ],
+      "repeat": [
+        32,
+        32
+      ],
+      "sheet": [
+        32,
+        32
+      ],
+      "transposed": true,
+      "common_reduction": 1
+    },
+    "W015": {
+      "output": [
+        64,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\FloorWS08.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        66.66666666666667,
+        40.0
+      ],
+      "repeat": [
+        64,
+        64
+      ],
+      "sheet": [
+        64,
+        64
+      ],
+      "transposed": true,
+      "common_reduction": 1
+    },
+    "W016": {
+      "output": [
+        256,
+        128
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\RichYards\\Wall03.tex",
+      "source_pixels": [
+        512,
+        256
+      ],
+      "authored_repeat": [
+        320.0,
+        160.00000000000028
+      ],
+      "repeat": [
+        256,
+        128
+      ],
+      "sheet": [
+        256,
+        128
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W017": {
+      "output": [
+        256,
+        128
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge01.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        8438.142694822018,
+        25.6
+      ],
+      "repeat": [
+        256,
+        128
+      ],
+      "sheet": [
+        256,
+        128
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W018": {
+      "output": [
+        256,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\SliderProfil01.tex",
+      "source_pixels": [
+        512,
+        128
+      ],
+      "authored_repeat": [
+        255.99992675783574,
+        63.999981689458934
+      ],
+      "repeat": [
+        256,
+        64
+      ],
+      "sheet": [
+        256,
+        64
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W019": {
+      "output": [
+        256,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\SliderProfil01.tex",
+      "source_pixels": [
+        512,
+        128
+      ],
+      "authored_repeat": [
+        256.0,
+        63.999981689458934
+      ],
+      "repeat": [
+        256,
+        64
+      ],
+      "sheet": [
+        256,
+        64
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W020": {
+      "output": [
+        256,
+        128
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall07.tex",
+      "source_pixels": [
+        512,
+        256
+      ],
+      "authored_repeat": [
+        324.41405888147165,
+        160.00000000000057
+      ],
+      "repeat": [
+        256,
+        128
+      ],
+      "sheet": [
+        256,
+        128
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W021": {
+      "output": [
+        512,
+        512
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall02.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        399.99999403953564,
+        399.99999403953916
+      ],
+      "repeat": [
+        512,
+        512
+      ],
+      "sheet": [
+        512,
+        512
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W022": {
+      "output": [
+        512,
+        512
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall02.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        399.99999403953916,
+        399.99999403953916
+      ],
+      "repeat": [
+        512,
+        512
+      ],
+      "sheet": [
+        512,
+        512
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W023": {
+      "output": [
+        64,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\AmonComplex\\WallEdge05.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        79.99999999999986,
+        40.0
+      ],
+      "repeat": [
+        64,
+        32
+      ],
+      "sheet": [
+        64,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W024": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\PoolWall02.tex",
+      "source_pixels": [
+        256,
+        256
+      ],
+      "authored_repeat": [
+        319.99999999999227,
+        312.0000185966503
+      ],
+      "repeat": [
+        256,
+        256
+      ],
+      "sheet": [
+        256,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W025": {
+      "output": [
+        128,
+        128
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakAproaching\\BaseWall01_256.tex",
+      "source_pixels": [
+        256,
+        256
+      ],
+      "authored_repeat": [
+        160.0,
+        160.0
+      ],
+      "repeat": [
+        128,
+        128
+      ],
+      "sheet": [
+        128,
+        128
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W026": {
+      "output": [
+        64,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\AmonComplex\\WallEdge03.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        80.0,
+        40.0
+      ],
+      "repeat": [
+        64,
+        32
+      ],
+      "sheet": [
+        64,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W027": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge02.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        40.0,
+        20.0
+      ],
+      "repeat": [
+        32,
+        16
+      ],
+      "sheet": [
+        32,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W028": {
+      "output": [
+        512,
+        512
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Wall01.tex",
+      "source_pixels": [
+        512,
+        512
+      ],
+      "authored_repeat": [
+        217735491.6853471,
+        121.91902448595614
+      ],
+      "repeat": [
+        512,
+        512
+      ],
+      "sheet": [
+        512,
+        512
+      ],
+      "transposed": true,
+      "common_reduction": 1
+    },
+    "W029": {
+      "output": [
+        256,
+        512
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Pillar01Vertical copy.tex",
+      "source_pixels": [
+        256,
+        512
+      ],
+      "authored_repeat": [
+        399.99999403953564,
+        799.9999880790783
+      ],
+      "repeat": [
+        256,
+        512
+      ],
+      "sheet": [
+        256,
+        512
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W030": {
+      "output": [
+        64,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\Collumn05.tex",
+      "source_pixels": [
+        128,
+        512
+      ],
+      "authored_repeat": [
+        80.0,
+        320.00000000000114
+      ],
+      "repeat": [
+        64,
+        256
+      ],
+      "sheet": [
+        64,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W031": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\Wall07.tex",
+      "source_pixels": [
+        256,
+        256
+      ],
+      "authored_repeat": [
+        320.0,
+        319.99965667761444
+      ],
+      "repeat": [
+        256,
+        256
+      ],
+      "sheet": [
+        256,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W032": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge07.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        8.19999980449677,
+        4.099999902248385
+      ],
+      "repeat": [
+        8,
+        4
+      ],
+      "sheet": [
+        32,
+        32
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W033": {
+      "output": [
+        64,
+        128
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\WallEdge03.tex",
+      "source_pixels": [
+        256,
+        128
+      ],
+      "authored_repeat": [
+        89.99999932944947,
+        179.9999986588955
+      ],
+      "repeat": [
+        64,
+        128
+      ],
+      "sheet": [
+        64,
+        128
+      ],
+      "transposed": true,
+      "common_reduction": 1
+    },
+    "W034": {
+      "output": [
+        64,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Test\\BetterQuality\\Collumn03_d.tex",
+      "source_pixels": [
+        128,
+        512
+      ],
+      "authored_repeat": [
+        70.40000067138672,
+        281.60000268554734
+      ],
+      "repeat": [
+        64,
+        256
+      ],
+      "sheet": [
+        64,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W035": {
+      "output": [
+        64,
+        64
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Effects\\UnderWater\\UnderWater08\\Texture.tex",
+      "source_pixels": [
+        64,
+        64
+      ],
+      "authored_repeat": [
+        160.0,
+        160.0
+      ],
+      "repeat": [
+        64,
+        64
+      ],
+      "sheet": [
+        64,
+        64
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "W036": {
+      "output": [
+        64,
+        256
+      ],
+      "kind": "uniform source repeat",
+      "source": "Textures\\Levels\\KarnakEnterComplex\\Pillar02Vertical.tex",
+      "source_pixels": [
+        128,
+        512
+      ],
+      "authored_repeat": [
+        80.0,
+        320.0
+      ],
+      "repeat": [
+        64,
+        256
+      ],
+      "sheet": [
+        64,
+        256
+      ],
+      "transposed": false,
+      "common_reduction": 1
+    },
+    "K001": {
+      "output": [
+        128,
+        512
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/k001.png"
+    },
+    "K002": {
+      "output": [
+        128,
+        512
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/k002.png"
+    },
+    "K003": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/k003.png"
+    },
+    "K004": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/w012.png"
+    },
+    "K005": {
+      "output": [
+        128,
+        512
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/k005.png"
+    },
+    "KD00": {
+      "output": [
+        128,
+        128
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kd00.png"
+    },
+    "KD04": {
+      "output": [
+        128,
+        128
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kd04.png"
+    },
+    "KD16": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kd16.png"
+    },
+    "KD02": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kd02.png"
+    },
+    "K010": {
+      "output": [
+        256,
+        256
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/w002.png"
+    },
+    "KSWOFF": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kswoff.png"
+    },
+    "KSHOFF": {
+      "output": [
+        32,
+        64
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kshoff.png"
+    },
+    "KSWON": {
+      "output": [
+        32,
+        32
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kswon.png"
+    },
+    "KSHON": {
+      "output": [
+        32,
+        64
+      ],
+      "kind": "unchanged previously audited artwork",
+      "previous": "images/walls/kshon.png"
+    }
+  },
+  "texture_count": 52
+}

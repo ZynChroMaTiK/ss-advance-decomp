@@ -9,7 +9,7 @@ static int idle(const SsaActorAnimationRuntime *r) {
         !s->level->switches.updating && s->world->collision.map==s->level->map &&
         r->animations && r->animations->loaded==1 && s->reserved==r->reserved_count &&
         s->reserved<=100 && s->pool.active_count<=100 &&
-        s->pool.active_count==s->world->entity_count;
+        s->pool.active_count+s->scenery_count==s->world->entity_count;
 }
 static int project(const SsaActorAnimationRuntime *r,SsaActorAnimation out[100],uint16_t flags[100]) {
     SsaScriptSpawn *s=r->spawn;unsigned i,j,slot;SsaEntity *seen[100];

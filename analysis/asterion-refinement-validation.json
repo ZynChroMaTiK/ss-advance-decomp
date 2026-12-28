@@ -1,0 +1,376 @@
+{
+  "result": "pass",
+  "installed": "mods/asterion-signal.ssm",
+  "release": "0.3.0",
+  "source_sha256": "2adee8c2d65ed4c3e8019889d7c9c3f6208940d0b60401e1a62ed0fb61dda3e6",
+  "readme_only_repack_runtime_identical": true,
+  "custom_gameplay": {
+    "result": "pass",
+    "source_sha256": "751adfc01a3dab3f162c827cc823cacd378f9fda3de0a69d90bf487d1ded11e1",
+    "maps": 6,
+    "episodes": 2,
+    "malformed_packages": 21,
+    "source_cache": true,
+    "linked": true,
+    "native": [
+      "PASS custom gameplay: 13504 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS custom gameplay: 13378 checks, 6 maps, 26 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS campaign presentation: 9925 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "PASS campaign presentation: 9925 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "{\"result\":\"pass\",\"frames\":180,\"health\":82,\"entities\":23,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+    ],
+    "full_playthrough": false,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+  },
+  "presentation": {
+    "result": "pass",
+    "native": "{\"result\":\"pass\",\"frames\":3,\"health\":100,\"entities\":23,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}\nMod cache: prepared C:\\Users\\brian\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\Local\\SeriousSamAdvance\\Cache\\Mods\\asterion\\2916e58770860ac9f358afd824c6d7510415f8bd9395e8bd2e0ae4d7d1f1d2bf\\content.bin\n\nRuntime mod: asterion 0.3.0 (The Asterion Signal).\nVulkan hardware renderer: NVIDIA GeForce RTX 4060 Laptop GPU\nCustom campaign: The Asterion Signal; map 1/6 (asterion:map/arrival-court). Resume uses map-entry checkpoints.\n",
+    "malformed_packages": 12,
+    "linked": true,
+    "source_cache": true,
+    "screen_inputs": [
+      "Enter",
+      "Escape",
+      "mouse",
+      "arrows"
+    ],
+    "original_story_controller": true,
+    "music": [
+      "0x72",
+      "0x80",
+      "XM",
+      "0x79"
+    ],
+    "renderers": [
+      "Software",
+      "GBA"
+    ],
+    "browser_selection": true,
+    "per_level_netricsa": true,
+    "per_level_maps": false,
+    "browser_completion_and_return": true,
+    "maps": 6,
+    "panels": 3,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e",
+    "source_sha256": "2adee8c2d65ed4c3e8019889d7c9c3f6208940d0b60401e1a62ed0fb61dda3e6",
+    "original_campaign_playthrough": false,
+    "custom_campaign_playthrough": false
+  },
+  "vulkan": {
+    "result": "pass",
+    "checks": 8453350,
+    "draws": 30,
+    "sprite_order_cases": 18,
+    "matching_pixels": 5134975,
+    "compared_pixels": 5137174,
+    "validation_errors": 0,
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "music_100_seconds_each": [
+    {
+      "frames": 2400000,
+      "rate": 24000,
+      "peak": 11838,
+      "rms": 1683.4,
+      "clipped": 0,
+      "stereo_difference": 40.51,
+      "longest_silence_seconds": 0.7438
+    },
+    {
+      "frames": 2400000,
+      "rate": 24000,
+      "peak": 11023,
+      "rms": 1691.64,
+      "clipped": 0,
+      "stereo_difference": 36.15,
+      "longest_silence_seconds": 0.6399
+    },
+    {
+      "frames": 2400000,
+      "rate": 24000,
+      "peak": 10987,
+      "rms": 1669.65,
+      "clipped": 0,
+      "stereo_difference": 34.08,
+      "longest_silence_seconds": 0.743
+    },
+    {
+      "frames": 2400000,
+      "rate": 24000,
+      "peak": 11027,
+      "rms": 1653.7,
+      "clipped": 0,
+      "stereo_difference": 37.66,
+      "longest_silence_seconds": 0.6992
+    },
+    {
+      "frames": 2400000,
+      "rate": 24000,
+      "peak": 11576,
+      "rms": 1664.11,
+      "clipped": 0,
+      "stereo_difference": 36.92,
+      "longest_silence_seconds": 0.7208
+    },
+    {
+      "frames": 2400000,
+      "rate": 24000,
+      "peak": 11752,
+      "rms": 1700.58,
+      "clipped": 0,
+      "stereo_difference": 41.15,
+      "longest_silence_seconds": 0.699
+    }
+  ],
+  "original_music_reference": [
+    {
+      "level": 0,
+      "song": 115,
+      "tracks": [
+        {
+          "track": 0,
+          "voice": 0,
+          "tempo": 62,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 1,
+          "voice": 127,
+          "tempo": null,
+          "type": 128,
+          "duty": 0
+        },
+        {
+          "track": 2,
+          "voice": 16,
+          "tempo": null,
+          "type": 10,
+          "duty": 3
+        },
+        {
+          "track": 3,
+          "voice": 1,
+          "tempo": null,
+          "type": 11,
+          "duty": 0
+        },
+        {
+          "track": 4,
+          "voice": 127,
+          "tempo": null,
+          "type": 128,
+          "duty": 0
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "song": 116,
+      "tracks": [
+        {
+          "track": 0,
+          "voice": 127,
+          "tempo": 62,
+          "type": 128,
+          "duty": 0
+        },
+        {
+          "track": 1,
+          "voice": 9,
+          "tempo": null,
+          "type": 9,
+          "duty": 1
+        },
+        {
+          "track": 2,
+          "voice": 14,
+          "tempo": null,
+          "type": 10,
+          "duty": 1
+        },
+        {
+          "track": 3,
+          "voice": 1,
+          "tempo": null,
+          "type": 11,
+          "duty": 0
+        },
+        {
+          "track": 4,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "song": 117,
+      "tracks": [
+        {
+          "track": 0,
+          "voice": 0,
+          "tempo": 62,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 1,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 2,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 3,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 4,
+          "voice": 127,
+          "tempo": null,
+          "type": 128,
+          "duty": 0
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "song": 123,
+      "tracks": [
+        {
+          "track": 0,
+          "voice": 33,
+          "tempo": 62,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 1,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 2,
+          "voice": 14,
+          "tempo": null,
+          "type": 10,
+          "duty": 1
+        },
+        {
+          "track": 3,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 4,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "song": 124,
+      "tracks": [
+        {
+          "track": 0,
+          "voice": 0,
+          "tempo": 66,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 1,
+          "voice": 9,
+          "tempo": null,
+          "type": 9,
+          "duty": 1
+        },
+        {
+          "track": 2,
+          "voice": 14,
+          "tempo": null,
+          "type": 10,
+          "duty": 1
+        },
+        {
+          "track": 3,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 4,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "song": 134,
+      "tracks": [
+        {
+          "track": 0,
+          "voice": 0,
+          "tempo": 124,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 1,
+          "voice": 127,
+          "tempo": null,
+          "type": 128,
+          "duty": 0
+        },
+        {
+          "track": 2,
+          "voice": 30,
+          "tempo": null,
+          "type": 10,
+          "duty": 2
+        },
+        {
+          "track": 3,
+          "voice": 0,
+          "tempo": null,
+          "type": 0,
+          "duty": 0
+        },
+        {
+          "track": 4,
+          "voice": 127,
+          "tempo": null,
+          "type": 128,
+          "duty": 0
+        }
+      ]
+    }
+  ],
+  "authoring_tests": 117,
+  "props_grounded": 8,
+  "full_playthrough": false
+}

@@ -1,0 +1,63 @@
+{
+  "result": "pass",
+  "date": "2026-12-23",
+  "production_changed": [
+    "src/menu_multiplayer.inc"
+  ],
+  "builds": [
+    "main Release full build",
+    "SSA_VULKAN=OFF game, menus and frontend"
+  ],
+  "ctests": 38,
+  "native_menu_checks_per_build": 76648,
+  "presentation_checks": {
+    "main": 1136,
+    "no_vulkan": 700
+  },
+  "coop_frontend_renderer_checks": {
+    "main": 12,
+    "no_vulkan": 8
+  },
+  "preservation": {
+    "result": "pass",
+    "protected": 524,
+    "historical": 360,
+    "before": 3,
+    "mismatches": {
+      "protected": [],
+      "historical": [],
+      "before": []
+    }
+  },
+  "evidence": {
+    "checks.json": {
+      "path": "build/coop-host-layout-2026-12-23/checks.json",
+      "sha256": "8dd3913a726f02340e3ddee665a865154b03c345cf9c42a401f4c0ddf855cada"
+    },
+    "preservation.json": {
+      "path": "build/coop-host-layout-2026-12-23/preservation.json",
+      "sha256": "1d0cf5091ceeed84cba6efd5e3227ba8401d6ea550900ba97f71224f8dc9c0cf"
+    },
+    "build-main.log": {
+      "path": "build/coop-host-layout-2026-12-23/build-main.log",
+      "sha256": "8195f4b1dedd5cc987078649846e5afb0895aa55c7304574a9044f8edb950dbc"
+    },
+    "no-vulkan-build.log": {
+      "path": "build/coop-host-layout-2026-12-23/no-vulkan-build.log",
+      "sha256": "c258edef1b9d35b837724d993939446b0fe7aee4449907b938ee5a73a31b1b47"
+    },
+    "coop.png": {
+      "path": "build/coop-host-layout-2026-12-23/coop.png",
+      "sha256": "ac1975978ae5e8dcda1e786261c1443deddd54b055b70d851d2ec67269626ead"
+    },
+    "deathmatch.png": {
+      "path": "build/coop-host-layout-2026-12-23/deathmatch.png",
+      "sha256": "a2ed26a9dbfdee035f05c7e118d3bc8e0c10a070d5c94e9ec65ef325509cbe56"
+    },
+    "coop-long-name.png": {
+      "path": "build/coop-host-layout-2026-12-23/coop-long-name.png",
+      "sha256": "505baa5cd75543decdde568ec89b7d36d3a503cafa2228177824162d77276a58"
+    }
+  },
+  "scope": "Cosmetic layout only; hidden native windows and actual menu captures. No fresh campaign acceptance, FPS, physical display/LAN or full-engine sanitizer claim."
+}

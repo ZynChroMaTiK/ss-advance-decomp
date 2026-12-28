@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/player_motion.h"
 #include <limits.h>
 
@@ -28,12 +29,12 @@ int ssa_player_motion_step(SsaPlayerMotion *s,SsaEntity *entity,SsaPlayerVertica
     int push;
     uint16_t heading;
     if (!s || !entity || !vertical || !tables || !frame || !ops || !ops->horizontal ||
-        frame->player_count>4) return -1;
+        frame->player_count>SSA_MAX_PLAYERS) return -1;
     push=frame->player_count>1 && entity->player_index==frame->local_player;
     if (push) {
         if (!frame->players || frame->slot>=frame->player_count || frame->players[frame->slot]!=entity) return -1;
         for (i=0;i<frame->player_count;++i) if (!frame->players[i]) return -1;
-        s->movement.impulse=0;
+        if(!options || !options->contact_impulse || !*options->contact_impulse)s->movement.impulse=0;
         for (i=0;i<frame->player_count;++i) if (i!=frame->slot) {
             const SsaBody *other=&frame->players[i]->body;
             int32_t distance;
@@ -41,18 +42,21 @@ int ssa_player_motion_step(SsaPlayerMotion *s,SsaEntity *entity,SsaPlayerVertica
                 (int16_t)asr(sub(entity->body.x,other->x),16),
                 (int16_t)asr(sub(entity->body.y,other->y),16),&distance);
             if (distance<80) {
+                if(options && options->contact_impulse)*options->contact_impulse=0;
                 s->movement.impulse_heading=angle;
                 s->movement.impulse=asr(bits((uint32_t)sub(80,distance)<<16),2);
             }
         }
     }
     ssa_movement_controls(&s->movement,frame->ticks);
+    if(!s->movement.impulse && options && options->contact_impulse)*options->contact_impulse=0;
     ssa_movement_vector(&s->movement,tables);
     heading=s->movement.heading;
     entity->body.x=s->x; entity->body.y=s->y; entity->body.z=s->z;
     entity->body.velocity_x=s->movement.velocity_x; entity->body.velocity_y=s->movement.velocity_y;
     entity->body.velocity_z=s->velocity_z; s->facing=(uint8_t)(heading>>8);
     if (ops->horizontal(ops->context,entity)) return -1;
+    if((entity->blast_x || entity->blast_y) && ssa_world_blast_step(entity->owner,entity,frame->ticks)<0)return -1;
     vertical->flags=s->movement.flags;
     if (options && options->jump)
         (void)ssa_player_vertical_step(&entity->body,vertical,options->jump,frame->ticks,

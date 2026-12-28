@@ -1,0 +1,491 @@
+{
+  "result": "pass",
+  "classic_hud_checks_per_build": 394368,
+  "draws_per_build": 409,
+  "identical_prior_captures": 21,
+  "changed_count_captures": [
+    {
+      "name": "classic-analyzing-green-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        234,
+        9
+      ]
+    },
+    {
+      "name": "classic-analyzing-green-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        468,
+        18
+      ]
+    },
+    {
+      "name": "classic-analyzing-white-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        234,
+        9
+      ]
+    },
+    {
+      "name": "classic-analyzing-white-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        468,
+        18
+      ]
+    },
+    {
+      "name": "classic-flash-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        123,
+        30,
+        129,
+        35
+      ]
+    },
+    {
+      "name": "classic-flash-gba-6.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        123,
+        30,
+        129,
+        35
+      ]
+    },
+    {
+      "name": "classic-flash-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        246,
+        60,
+        258,
+        70
+      ]
+    },
+    {
+      "name": "classic-flash-pc-6.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        246,
+        60,
+        258,
+        70
+      ]
+    },
+    {
+      "name": "classic-inbox-center-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        123,
+        30,
+        127,
+        35
+      ]
+    },
+    {
+      "name": "classic-inbox-center-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        246,
+        60,
+        254,
+        70
+      ]
+    },
+    {
+      "name": "classic-inbox-center-wide-0.bmp",
+      "size": [
+        854,
+        480
+      ],
+      "bounds": [
+        436,
+        90,
+        448,
+        105
+      ]
+    },
+    {
+      "name": "classic-low-bars-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-low-bars-gba-6.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-low-bars-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-low-bars-pc-6.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-low-resources-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-low-resources-gba-6.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-low-resources-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-low-resources-pc-6.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-pending-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        123,
+        30,
+        129,
+        35
+      ]
+    },
+    {
+      "name": "classic-pending-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        246,
+        60,
+        258,
+        70
+      ]
+    },
+    {
+      "name": "classic-reference-4by3-0.bmp",
+      "size": [
+        640,
+        480
+      ],
+      "bounds": [
+        613,
+        11,
+        629,
+        24
+      ]
+    },
+    {
+      "name": "classic-reference-4by3-6.bmp",
+      "size": [
+        640,
+        480
+      ],
+      "bounds": [
+        613,
+        11,
+        629,
+        24
+      ]
+    },
+    {
+      "name": "classic-reference-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-reference-gba-6.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-reference-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-reference-pc-6.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-reference-wide-0.bmp",
+      "size": [
+        854,
+        480
+      ],
+      "bounds": [
+        824,
+        12,
+        842,
+        27
+      ]
+    },
+    {
+      "name": "classic-reference-wide-6.bmp",
+      "size": [
+        854,
+        480
+      ],
+      "bounds": [
+        824,
+        12,
+        842,
+        27
+      ]
+    },
+    {
+      "name": "classic-settled-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-settled-gba-6.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-settled-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-settled-pc-6.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-text-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-text-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    },
+    {
+      "name": "classic-wheel-gba-0.bmp",
+      "size": [
+        240,
+        160
+      ],
+      "bounds": [
+        230,
+        4,
+        236,
+        9
+      ]
+    },
+    {
+      "name": "classic-wheel-pc-0.bmp",
+      "size": [
+        480,
+        320
+      ],
+      "bounds": [
+        460,
+        8,
+        472,
+        18
+      ]
+    }
+  ],
+  "cross_build_identical_captures": 58,
+  "protected_changed": []
+}

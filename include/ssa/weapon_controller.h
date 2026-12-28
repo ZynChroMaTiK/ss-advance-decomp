@@ -67,6 +67,7 @@ typedef struct SsaWeaponGame {
     uint16_t flags,local_flags;
     uint8_t ticks,players,motion_index;
     uint32_t request;
+    unsigned arena_mode; /* Competitive cadence/damage also in solo practice. */
 } SsaWeaponGame;
 typedef struct SsaWeaponControllerOps {
     /* Result retains marker/fraction between attempts; target/slope replaced.

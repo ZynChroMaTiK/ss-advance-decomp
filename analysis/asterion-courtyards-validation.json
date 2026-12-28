@@ -1,0 +1,178 @@
+{
+  "result": "pass",
+  "release": "0.7.0",
+  "installed": "mods\\asterion-signal.ssm",
+  "sha256": "2c8d5aeea2ac13bd44ee6d3f15e79a9cf1ed46e08b61192d8d8fb55f907c319f",
+  "backup": "build\\asterion-courtyards-final\\previous-0.6.0.ssm",
+  "geometry": [
+    {
+      "map": 0,
+      "sectors": 71,
+      "plants": 7,
+      "planters": 7,
+      "water": 1,
+      "lava": 1,
+      "stairs": 3,
+      "floor_heights": [
+        -24,
+        -8,
+        0,
+        8,
+        32,
+        64,
+        144,
+        152,
+        160,
+        176,
+        192
+      ]
+    },
+    {
+      "map": 1,
+      "sectors": 72,
+      "plants": 7,
+      "planters": 7,
+      "water": 1,
+      "lava": 1,
+      "stairs": 3,
+      "floor_heights": [
+        0,
+        8,
+        32,
+        64,
+        128,
+        144,
+        152,
+        160,
+        168,
+        184,
+        200
+      ]
+    },
+    {
+      "map": 2,
+      "sectors": 73,
+      "plants": 7,
+      "planters": 7,
+      "water": 1,
+      "lava": 1,
+      "stairs": 3,
+      "floor_heights": [
+        0,
+        8,
+        32,
+        128,
+        144,
+        152,
+        160,
+        168,
+        184,
+        200,
+        216
+      ]
+    },
+    {
+      "map": 3,
+      "sectors": 69,
+      "plants": 7,
+      "planters": 7,
+      "water": 1,
+      "lava": 1,
+      "stairs": 3,
+      "floor_heights": [
+        -8,
+        0,
+        8,
+        32,
+        40,
+        72,
+        112,
+        144,
+        152,
+        168,
+        184
+      ]
+    },
+    {
+      "map": 4,
+      "sectors": 70,
+      "plants": 7,
+      "planters": 7,
+      "water": 1,
+      "lava": 1,
+      "stairs": 3,
+      "floor_heights": [
+        0,
+        32,
+        40,
+        72,
+        112,
+        144,
+        152,
+        160,
+        176,
+        192
+      ]
+    },
+    {
+      "map": 5,
+      "sectors": 69,
+      "plants": 7,
+      "planters": 7,
+      "water": 1,
+      "lava": 1,
+      "stairs": 3,
+      "floor_heights": [
+        0,
+        32,
+        128,
+        136,
+        144,
+        152,
+        160,
+        168,
+        176,
+        184,
+        200,
+        216
+      ]
+    }
+  ],
+  "authoring_tests": 121,
+  "architecture_authoring_tests": 4,
+  "custom_gameplay": {
+    "result": "pass",
+    "source_sha256": "2c8d5aeea2ac13bd44ee6d3f15e79a9cf1ed46e08b61192d8d8fb55f907c319f",
+    "maps": 6,
+    "episodes": 2,
+    "malformed_packages": 41,
+    "source_cache": true,
+    "linked": true,
+    "native": [
+      "PASS custom gameplay: 16478 checks, 6 maps, 43 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS custom palettes: 27448 checks; exact Egypt/Rome effects/timing, authored colors, real hurt/UMT, automap restore, six maps",
+      "PASS custom gameplay: 16232 checks, 6 maps, 43 initial enemies, prop shots, lift passengers, loadouts, skies, palettes, NETRICSA and ankh gate",
+      "PASS campaign presentation: 18592 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "PASS campaign presentation: 18595 checks; authored maps, original story controller, intro/chapter-end/ending, NETRICSA direct level reveal, malformed admission",
+      "{\"result\":\"pass\",\"frames\":180,\"health\":82,\"entities\":22,\"score\":0,\"hidden_window\":true,\"render_width\":1920,\"render_height\":1080,\"world_rays\":0,\"initial_width\":1920,\"initial_height\":1080,\"pitch\":0,\"buffered_presents\":1,\"presentation_samples\":3}"
+    ],
+    "full_playthrough": false,
+    "original_rom_sha1": "4ff48d8c18b70a5184758f1917343ae85a70858e"
+  },
+  "legacy_six_map_checks": 15262,
+  "legacy_map_preview": "analysis/modding-map-preview-validation.json",
+  "legacy_room_preview": "analysis/modding-room-preview-validation.json",
+  "original_palette_preserved": true,
+  "renderers": [
+    "Software",
+    "GBA indexed",
+    "Vulkan"
+  ],
+  "screenshots": "build/asterion-validation/water*, lava*, gallery*, stairs*",
+  "full_playthrough": false,
+  "notes": [
+    "Tree-only sprites; columns, pilasters, planters and soil tops are actual WOD sector geometry.",
+    "Fatal custom lava contact currently applies to player; original enemy controllers unchanged.",
+    "No claim of real GBA hardware compatibility for extended architecture."
+  ]
+}

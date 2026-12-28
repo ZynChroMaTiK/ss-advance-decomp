@@ -4,9 +4,11 @@ static void reflection_sky_fixture(SsaPcRenderer *r,SsaNativeGame *g)
 {
     unsigned family=ssa_texture_assets_family(g->level),pass,i,dark=1,light=1,changed=0;
     unsigned decals=g->surface_decals_enabled;size_t bytes=sizeof g->sky.pixels[0];
+    size_t upper_bytes=sizeof g->sky.upper[0];uint8_t *saved_upper=malloc(upper_bytes);
     uint8_t *saved=malloc(bytes),*ceilings=malloc(g->map.sector_count),indexed[14400],baseline[14400];
     uint32_t *rgb=malloc((size_t)r->width*r->height*4);SsaWaterRender *w=calloc(1,sizeof(*w));SsaPcRenderer *mirror=NULL;
-    CHECK(saved && ceilings && rgb && w);memcpy(saved,g->sky.pixels[family],bytes);g->surface_decals_enabled=0;
+    CHECK(saved_upper && saved && ceilings && rgb && w);memcpy(saved,g->sky.pixels[family],bytes);g->surface_decals_enabled=0;
+    memcpy(saved_upper,g->sky.upper[family],upper_bytes);
     /* This pool camera faces a solid ceiling. Expose sky without changing
      * floor geometry or water classification, so reflection is unambiguous. */
     for(i=0;i<g->map.sector_count;++i){uint8_t *sector=g->map.data+g->map.sectors+i*20;
@@ -18,6 +20,7 @@ static void reflection_sky_fixture(SsaPcRenderer *r,SsaNativeGame *g)
     CHECK(dark!=light);
     for(pass=0;pass<2;++pass){
         memset(g->sky.pixels[family],pass?(int)light:(int)dark,bytes);
+        memset(g->sky.upper[family],pass?(int)light:(int)dark,upper_bytes);
         CHECK(ssa_pc_renderer_draw(r,g)==1 && r->water.passes);
         if(!pass)memcpy(rgb,r->pixels,(size_t)r->width*r->height*4);
         else {for(i=0;i<r->width*r->height;++i)if(r->water.mask[i]>>24)changed+=rgb[i]!=r->pixels[i];CHECK(changed>20);}
@@ -30,7 +33,15 @@ static void reflection_sky_fixture(SsaPcRenderer *r,SsaNativeGame *g)
         if(!pass)memcpy(baseline,indexed,sizeof baseline);
         else {changed=0;for(i=0;i<14400;++i)if(w->mask[i]>>24)changed+=baseline[i]!=indexed[i];CHECK(changed>10);}
     }
+    /* Original/indexed reflections use only the lower sky at GBA scale,
+     * even when the native view is pitched into the upper extension. */
+    memcpy(baseline,indexed,sizeof baseline);
+    memset(g->sky.upper[family],(int)dark,upper_bytes);
+    memset(indexed,0,sizeof indexed);
+    CHECK(ssa_pc_renderer_reflect(&mirror,g,&g->pc_camera,g->render_pitch,w,NULL,indexed)==1);
+    CHECK(!memcmp(baseline,indexed,sizeof baseline));
     memcpy(g->sky.pixels[family],saved,bytes);g->surface_decals_enabled=decals;
+    memcpy(g->sky.upper[family],saved_upper,upper_bytes);free(saved_upper);
     for(i=0;i<g->map.sector_count;++i)g->map.data[g->map.sectors+i*20+11]=ceilings[i];
     CHECK(ssa_pc_renderer_draw(r,g)==1);
     ssa_pc_renderer_free(mirror);free(mirror);ssa_water_free(w);free(w);free(saved);free(ceilings);free(rgb);

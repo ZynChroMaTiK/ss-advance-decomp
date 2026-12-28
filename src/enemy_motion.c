@@ -14,6 +14,11 @@ static int valid(const SsaEnemyMotion *m) {
 }
 int ssa_enemy_face(SsaEnemyMotion *m,const SsaEntity *target,const SsaMathTables *t) {
     if (!valid(m) || !target || !t) return -1;
+    if(m->entity->owner && m->entity->owner->collision.map->wide_coordinates){
+        int64_t x=((int64_t)m->entity->body.x-target->body.x)/65536,y=((int64_t)m->entity->body.y-target->body.y)/65536;
+        while(x< -32767 || x>32767 || y< -32767 || y>32767){x/=2;y/=2;}
+        m->desired_facing=(uint8_t)(ssa_direction(t,(int16_t)x,(int16_t)y)>>8);return 0;
+    }
     m->desired_facing=(uint8_t)(ssa_direction(t,difference(m->entity->body.x,target->body.x),
                                               difference(m->entity->body.y,target->body.y))>>8);
     return 0;
@@ -29,9 +34,29 @@ int ssa_enemy_turn(SsaEnemyMotion *m,unsigned ticks,int32_t *delta) {
     *delta=d;
     return 0;
 }
+int ssa_enemy_turn_scaled(SsaEnemyMotion *m,unsigned ticks,uint32_t frame_counter,unsigned percent,int32_t *delta) {
+    if(!percent)return ssa_enemy_turn(m,ticks,delta);
+    if(!valid(m) || ticks>255 || !delta || (percent!=100 && percent!=125))return -1;
+    int d=(int)m->desired_facing-(int)m->facing;
+    if(d>128)d-=256;else if(d< -128)d+=256;
+    unsigned distance=(unsigned)(d<0?-d:d),step=ticks;
+    if(percent==125)step+=(((frame_counter-ticks)&3u)+ticks)/4;
+    if(step>distance)step=distance;
+    return ssa_enemy_turn(m,step,delta);
+}
 int ssa_enemy_distance(const SsaEntity *a,const SsaEntity *b,const SsaMathTables *t,int32_t *out) {
     int32_t x,y,ax,ay,s,c,den,num;
     if (!a || !b || !t || !out) return -1;
+    if(a->owner && a->owner->collision.map->wide_coordinates){
+        int64_t dx=((int64_t)a->body.x-b->body.x)/65536,dy=((int64_t)a->body.y-b->body.y)/65536;
+        int64_t longest=(dx<0?-dx:dx)>(dy<0?-dy:dy)?(dx<0?-dx:dx):(dy<0?-dy:dy);
+        unsigned dominant=(dx<0?-dx:dx)>(dy<0?-dy:dy);
+        if(!longest){*out=0;return 0;}
+        while(dx< -32767 || dx>32767 || dy< -32767 || dy>32767){dx/=2;dy/=2;}
+        ssa_sincos(t,ssa_direction(t,(int16_t)dx,(int16_t)dy),&s,&c);
+        den=dominant?s:c;if(den<0)den=-den;if(!den)return -1;
+        *out=(int32_t)(longest*65536/den);return 0;
+    }
     x=difference(a->body.x,b->body.x); y=difference(a->body.y,b->body.y);
     ax=x<0?-x:x; ay=y<0?-y:y;
     if (!ax && !ay) { *out=0; return 0; }
@@ -142,7 +167,8 @@ int ssa_enemy_hazards(const SsaEntity *e,int16_t *health,const SsaMapAssets *map
     off=map->sectors+(size_t)e->sector*20;
     if (map->size-off<20) return -1;
     sector=map->data+off;
-    if ((sector[10]==255 || (sector[10]==35 && g->level_counter>5)) &&
+    if (((sector[10]==255 && g->floor_policy!=2) ||
+         (sector[10]==35 && g->level_counter>5 && !g->floor_policy)) &&
         half((uint16_t)((uint32_t)e->body.z>>16))==half((uint16_t)(sector[0]|(uint16_t)sector[1]<<8)))
         *health=0;
     sample=ssa_player_hazard_sample(map,e,g);

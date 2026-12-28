@@ -1,5 +1,15 @@
 # Original player-frame wrapper
 
+PC solo-arena extension (2026-10-24): `ssa_player_frame_step_arena` uses the
+same implementation with the multiplayer respawn countdown enabled regardless
+of roster size. `SsaPlayerRuntime.arena_mode` selects it only for competitive
+play. The original entry point and structures retain their contract. This
+avoids a fictitious second player and preserves all movement/lifecycle indices.
+After the native respawn tick leaves timer59, the original double-decrement
+path restores body flag2 after30 further60Hz ticks; solo practice now matches
+2/16-player games. The regression checks the exact boundary and real hit rays
+before/after it, plus health, death count, equipment and peer checksums.
+
 `src/player_frame.c` implements the complete control flow of `08005CCC` through
 `08005E02`, including the original `08005C7C` and `08005CA4` movement-animation
 predicates. The host structures are field views, not GBA RAM overlays or a

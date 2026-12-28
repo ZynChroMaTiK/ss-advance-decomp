@@ -1,3 +1,4 @@
+#include "ssa/player_limits.h"
 #include "ssa/respawn_select.h"
 #include <limits.h>
 
@@ -31,7 +32,7 @@ int ssa_respawn_select(SsaSpawnMarker *out, const SsaSpawnMarker *markers,
     int32_t best = 0;
     unsigned j;
     if (!out || (!markers && count) || (!players && player_count) ||
-        player_count > 4 || !tables) return -1;
+        player_count > SSA_MAX_PLAYERS || !tables) return -1;
     for (i = 0; i < count; ++i) {
         int32_t nearest = 10000;
         for (j = 0; j < player_count; ++j) {

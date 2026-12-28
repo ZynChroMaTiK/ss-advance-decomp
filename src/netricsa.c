@@ -1,4 +1,5 @@
 #include "ssa/netricsa.h"
+#include "ssa/player_colors.h"
 #include "ssa/map_assets.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,6 +24,35 @@ static int decode(SsaNetricsa *s,uint32_t address,uint8_t *out,size_t bytes)
 {
     const uint8_t *p=data(s,address,4);
     return p && u32(p)>>8==bytes && ssa_lz77_decode(p,s->rom_size-(size_t)(p-s->rom),out,bytes,NULL);
+}
+static int frame_assets(const uint8_t *rom,size_t size,uint8_t tiles[3456],uint16_t palette[256])
+{
+    if(!rom || size!=0x800000 || u32(rom+0xaaf38)>>8!=3456 ||
+       !ssa_lz77_decode(rom+0xaaf38,size-0xaaf38,tiles,3456,NULL))return 0;
+    for(unsigned i=0;i<256;++i)palette[i]=(uint16_t)u16(rom+0xa8168+i*2);
+    return 1;
+}
+int ssa_netricsa_frame_box(const uint8_t *rom,size_t size,uint16_t *out,size_t pixels,
+                         unsigned x,unsigned y,unsigned columns,unsigned rows)
+{
+    uint8_t tiles[3456];uint16_t palette[256];
+    if(!out || pixels<38400 || x>=240 || y>=160 || columns<2 || rows<2 ||
+       columns>(240-x)/8 || rows>(160-y)/8 || !frame_assets(rom,size,tiles,palette))return -1;
+    palette[61]=0x1fe0; /* The active green dossier panel. */
+    for(unsigned py=0;py<rows*8;++py)for(unsigned px=0;px<columns*8;++px){
+        unsigned edge_x=px<8 || px>=(columns-1)*8,edge_y=py<8 || py>=(rows-1)*8;
+        unsigned tile=edge_y?(edge_x?23:24):(edge_x?31:32);
+        unsigned tx=px&7,ty=py&7;
+        if(px>=(columns-1)*8)tx=7-tx;
+        if(py>=(rows-1)*8)ty=7-ty;
+        unsigned color=tiles[tile*64+ty*8+tx];
+        /* Keep the interior grid phase continuous through the last row/column.
+         * Mirroring a whole edge tile drops its leading grid line. */
+        if(px && px+1<columns*8 && py && py+1<rows*8)
+            color=tiles[32*64+(py&7)*8+(px&7)];
+        if(color)out[(y+py)*240+x+px]=palette[color];
+    }
+    return 1;
 }
 static void command(SsaNetricsa *s,unsigned id){if(s->command_count<8)s->commands[s->command_count++]=id;}
 static unsigned lines(const char *p){unsigned n=1;while(*p)if(*p++==10)++n;return n;}
@@ -93,6 +123,10 @@ static int records(SsaNetricsa *s)
             if(!empty || snprintf(s->formatted[1],sizeof(s->formatted[1]),"%s\n",empty)>=(int)sizeof(s->formatted[1]))return -1;
             s->text[1]=s->formatted[1];}
     }
+    if(s->category>=3 && s->data.custom_tactical && s->data.custom_strategic){
+        s->text[0]=s->category==3?s->data.custom_strategic:s->data.custom_tactical;
+        s->text_id[0]=0;
+    }
     for(i=0;i<2;++i)if(!s->text[i])return -1;
     return 1;
 }
@@ -103,10 +137,9 @@ int ssa_netricsa_init(SsaNetricsa *out,const uint8_t *rom,size_t size,unsigned l
        snapshot->weapon_entries>0x3ffu || snapshot->enemy_entries>0xfffu || snapshot->opening_entry>22)return -1;
     s=calloc(1,sizeof(*s));if(!s)return -1;
     s->rom=rom;s->rom_size=size;s->language=language;s->data=*snapshot;s->loaded=1;
-    if(!decode(s,0x080a8368,s->tiles,sizeof(s->tiles)) || !decode(s,0x080aaf38,s->frame_tiles,sizeof(s->frame_tiles)) ||
+    if(!decode(s,0x080a8368,s->tiles,sizeof(s->tiles)) || !frame_assets(rom,size,s->frame_tiles,s->palette) ||
        !decode(s,0x080b4c20,map,sizeof(map)) || !decode(s,0x080b7a60,s->fonts,sizeof(s->fonts)))goto done;
     for(i=0;i<23;++i)if(!decode(s,u32(rom+0x44cf48+i*4),s->images[i],4096))goto done;
-    for(i=0;i<256;++i)s->palette[i]=(uint16_t)u16(rom+0xa8168+i*2);
     for(i=0;i<600;++i){s->frame_map[i]=(uint16_t)u16(map+i*2);if((s->frame_map[i]&1023)>=54)goto done;}
     s->palette[60]=0x1fe0;for(i=61;i<64;++i)s->palette[i]=0x1280;
     for(i=0;i<12;++i)count+=enemy_available(snapshot,i)!=0;
@@ -295,11 +328,12 @@ static void text_label(const SsaNetricsa *s,uint16_t *out,uint8_t *mask,const ch
                 unsigned c=s->palette[palette*16+color];
                 out[at]=(uint16_t)(((c&31)*shade/16)|((((c>>5)&31)*shade/16)<<5)|((((c>>10)&31)*shade/16)<<10));
                 if(mask)mask[at]=255;}
-        }x+=(int)w+1;
+        }x+=(int)(w==0xcd?1:w)+1;
     }
 }
 static void label(const SsaNetricsa *s,uint16_t *out,uint8_t *mask,unsigned id,int x,int y,unsigned palette)
 {text_label(s,out,mask,ssa_netricsa_text(s,id),x,y,palette,16);}
+#include "netricsa_scoreboard.inc"
 static void selectors(const SsaNetricsa *s,uint16_t *out,uint8_t *mask)
 {
     unsigned count,i,current;
@@ -357,10 +391,10 @@ int ssa_netricsa_overlay(const SsaNetricsa *s,const uint32_t *background,const u
     count=(size_t)w*h;fade=(0xf00-(unsigned)s->fade_volume)*255/0xf00;
     if(!with_hud)with_hud=background;
     for(i=0;i<count;++i){unsigned c=background[i],hud=with_hud[i];
-        unsigned luma=(77*((c>>16)&255)+150*((c>>8)&255)+29*(c&255)+128)>>8;
-        unsigned r=((((hud>>16)&255)*(255-fade))+(luma*18/100)*fade+127)/255;
-        unsigned g=((((hud>>8)&255)*(255-fade))+(luma*48/100)*fade+127)/255;
-        unsigned b=(((hud&255)*(255-fade))+(luma*25/100)*fade+127)/255;
+        unsigned green=ssa_ui_green(c,1);
+        unsigned r=((((hud>>16)&255)*(255-fade))+((green>>16)&255)*fade+127)/255;
+        unsigned g=((((hud>>8)&255)*(255-fade))+((green>>8)&255)*fade+127)/255;
+        unsigned b=(((hud&255)*(255-fade))+(green&255)*fade+127)/255;
         out[i]=(r<<16)|(g<<8)|b;
     }
     if((uint64_t)w*160<=(uint64_t)h*240){width=w;height=(unsigned)((uint64_t)w*160/240);if(!height)height=1;}

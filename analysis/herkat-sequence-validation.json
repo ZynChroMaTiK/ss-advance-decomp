@@ -1,0 +1,71 @@
+{
+  "method_verified": true,
+  "forward_routes": [
+    "8 -> 69 -> 74",
+    "8 -> 70 -> 74"
+  ],
+  "sector73_required": false,
+  "barrier_must_be_raised": true,
+  "first_sector74_visit_closes_attempt": true,
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "hidden_gameplay": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_hidden_gameplay_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+          ]
+        }
+      },
+      "tracker_assertions": 9978,
+      "hidden_gameplay_assertions": 105877,
+      "executable_sha256": "076a0790bf023addc2e5bb557704d0a397f01df229b1f66defc115dba122075e"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "hidden_gameplay": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_hidden_gameplay_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip"
+          ]
+        }
+      },
+      "tracker_assertions": 9978,
+      "hidden_gameplay_assertions": 105877,
+      "executable_sha256": "cbcfb8a56bf8bbb8ddb1e729bf675c337b331f63bef48832d6031899d3a2e9cb"
+    }
+  },
+  "tracker_sanitizers": {
+    "before": {
+      "returncode": 1,
+      "output": "achievements line 222: HAS(a,SSA_ACH_BARRIER)==(mode!=SSA_ACH_DEATHMATCH && variant<3)\n"
+    },
+    "after": {
+      "returncode": 0,
+      "output": "PASS achievements: 9978 checks; 20 awards, five hidden events, exact par boundaries, exclusions, counters, merge and both profile versions\n"
+    }
+  },
+  "movement_cases_per_build": 42,
+  "production_files": [
+    "src/achievements.c",
+    "include/ssa/achievements.h"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://github.com/sirjuddington/SLADE.git",
+  "tag": "3.2.12",
+  "commit": "e54dfb3bb86c4e641133594ebf7a6b53eb981ce3",
+  "variant": "SLADE SSA",
+  "variant_version": "0.1.0-dev",
+  "vcpkg_url": "https://github.com/microsoft/vcpkg.git",
+  "vcpkg_commit": "62159a45e18f3a9ac0548628dcaf74fcb60c6ff9",
+  "patch": "editors/slade-ssa/slade-ssa.patch",
+  "overlay": "editors/slade-ssa/overlay"
+}

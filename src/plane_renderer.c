@@ -1,6 +1,7 @@
 #include "ssa/plane_renderer.h"
 #include "ssa/raster_fill.h"
 #include <string.h>
+#include "sky_extensions.inc"
 
 _Static_assert(sizeof(SsaPlane)==252,"original plane size");
 static int pool_valid(const SsaPlanePool *p)
@@ -54,10 +55,17 @@ SsaPlane *ssa_plane_check(SsaPlanePool *p,SsaPlane *plane,int32_t left,int32_t r
 int ssa_sky_assets_load(SsaSkyAssets *out,const void *data,size_t size)
 {
     const uint8_t *rom=(const uint8_t *)data;
+    size_t i,pos=0;
     if(!out || !rom || out->loaded || size<0x46DC5Cu ||
        SSA_SKY_SAMPLE_BYTES>size-0x46DC5Cu)return -1;
     memcpy(out->pixels[0],rom+0x46285Cu,SSA_SKY_SAMPLE_BYTES);
     memcpy(out->pixels[1],rom+0x46DC5Cu,SSA_SKY_SAMPLE_BYTES);
+    for(i=0;i<sizeof sky_upper_rle;i+=2){unsigned n=sky_upper_rle[i];
+        while(n--){unsigned family=(unsigned)(pos/(640*60)),at=(unsigned)(pos%(640*60));
+            out->upper[family][at/640*768+at%640]=sky_upper_rle[i+1];++pos;}}
+    for(i=0;i<2;++i){unsigned y;for(y=0;y<60;++y)
+        memcpy(out->upper[i]+y*768+640,out->upper[i]+y*768,128);
+        out->upper_enabled[i]=1;}
     out->loaded=1;return 1;
 }
 static int span(SsaPlaneRenderer *r,const SsaSkyAssets *sky,unsigned level,

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Legacy SSA original wall texture source manifest v1",
+  "description": "Single-family preview source. The compiler additionally validates owned material references, exact original dimensions/palette, paths and the pinned ROM.",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "version", "id", "title", "release", "dependencies", "requiredCapabilities", "assets", "overrides", "editor"],
+  "properties": {
+    "format": {"const": "ssa.mod"}, "version": {"type": "integer", "const": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}$", "not": {"const": "base"}},
+    "title": {"type": "string"}, "release": {"type": "string"},
+    "dependencies": {"type": "array", "maxItems": 0},
+    "requiredCapabilities": {"type": "array", "maxItems": 0},
+    "assets": {"type": "object", "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"type": "string", "minLength": 1}},
+    "overrides": {
+      "type": "object", "minProperties": 1,
+      "oneOf": [
+        {"propertyNames": {"pattern": "^base:material/egypt/(0[0-9]{2}|100)$"}},
+        {"propertyNames": {"pattern": "^base:material/rome/(0[0-9]{2}|1[01][0-9]|120)$"}}
+      ],
+      "additionalProperties": {"$ref": "#/$defs/id"}
+    },
+    "editor": {"type": "object", "required": ["palette"], "properties": {"palette": {"$ref": "#/$defs/id"}, "family": {"$ref": "#/$defs/id"}}}
+  },
+  "$defs": {"id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}:[a-z0-9_-]+(?:/[a-z0-9_-]+)*$"}}
+}

@@ -1,0 +1,31 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry17 partial: frozen shared-world construction; 17 of18 delivered",
+  "native": "PASS frozen co-op entry: 44 canonical observer/map views, exact player slots/loadouts, owned world, Original/Software/Vulkan, unchanged single-player entry/tick, spawn/construction rollback, invalid input and tick/carry/checkpoint/exit/reload isolation",
+  "renderers": [
+    "Original",
+    "Software",
+    "Vulkan"
+  ],
+  "profiles": [
+    "BSP",
+    "convex-cells",
+    "wide convex-cells"
+  ],
+  "player_counts": [
+    2,
+    4,
+    16
+  ],
+  "maps_per_profile": 2,
+  "observer_views": 44,
+  "source_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_coop_entry_check.exe": "6a6513a0e8d8711dff4b4a8000826c0028c1f5b23f9be3d97dd05a2ab388eee6",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Private tick-zero entry only. All ordinary ticks, carry/checkpoint and live reload reject. No shared simulation, combat/progression/death/retry, co-op transport, editor/launch controls, playable session or showcase."
+}

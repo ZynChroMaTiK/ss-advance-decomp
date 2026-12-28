@@ -1,0 +1,280 @@
+{
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-menu-background-2026-12-27\\native-windows\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        },
+        "native_netricsa": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_netricsa_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517089,
+        "achievement_frontend": 10341990,
+        "native_netricsa": 20944
+      },
+      "executable_sha256": "32ccaf1766acbd82125440b9a0c35095703cbc0e516ded74908ef5f8422f829c"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-menu-background-2026-12-27\\native-vulkan-disabled\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--no-vulkan"
+          ]
+        },
+        "native_netricsa": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_netricsa_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517089,
+        "achievement_frontend": 5521217,
+        "native_netricsa": 20944
+      },
+      "executable_sha256": "682acfbfa9d7c4bef10fabf994e70aa3ab5842052fad3165fa4ad2a5182a959e"
+    }
+  },
+  "production_files": [
+    "src/menu.c",
+    "src/menu_achievements.inc",
+    "include/ssa/menu.h",
+    "platform/win32/game.c",
+    "platform/win32/game_achievements.inc"
+  ],
+  "scroll_pixels": 64,
+  "scroll_period_ticks_at_60hz": 8,
+  "duration_ms": 3500,
+  "per_frame_allocation": false,
+  "extra_readback": false,
+  "sanitizers": {
+    "overlay": {
+      "returncode": 0,
+      "output": "PASS overlay bins: 22397839 checks, 200 deterministic random frames and capacity/input guards\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1713743 checks, 0 captures, 20 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "images": {
+    "cross_build_exact": 127,
+    "prior_menu_foreground_exact": 65,
+    "prior_scoreboards_exact": 15,
+    "prior_outside_notification_exact": 30,
+    "animation_pairs": [
+      {
+        "capture": "gameplay-0-0-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-0-0-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-0-1-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-0-1-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-0-2-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-0-2-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-0-3-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-0-3-639x359.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-0-4-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-0-4-639x359.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-0-5-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-0-5-639x359.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-0-6-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-0-6-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-0-7-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-0-7-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-0-8-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-0-8-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-1-0-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-1-1-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-1-2-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-1-3-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-1-4-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-1-5-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-1-6-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-1-7-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-1-8-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-0-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-0-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-2-1-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-1-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-2-2-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-2-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-2-3-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-2-3-639x359.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-2-4-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-2-4-639x359.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-2-5-240x160.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-2-5-639x359.ppm",
+        "changed_pixels": 0
+      },
+      {
+        "capture": "gameplay-2-6-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-6-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-2-7-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-7-639x359.ppm",
+        "changed_pixels": 14120
+      },
+      {
+        "capture": "gameplay-2-8-240x160.ppm",
+        "changed_pixels": 2930
+      },
+      {
+        "capture": "gameplay-2-8-639x359.ppm",
+        "changed_pixels": 14120
+      }
+    ],
+    "root_profiles_unchanged": 6
+  }
+}

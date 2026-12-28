@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-05",
+  "result": "pass",
+  "malformed_packages": 18,
+  "maximum_64_tracks_and_events": true,
+  "native": "actual event ticks, one-shot selection, priority, pause, completion and retry",
+  "threaded_frontend": "predecoded event tracks, playback, silence, resume, pause, retry and release",
+  "installed_mods_changed": false
+}

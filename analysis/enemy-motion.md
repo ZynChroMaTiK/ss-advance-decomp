@@ -1,7 +1,9 @@
 # Native enemy motion and environmental damage
 
-`src/enemy_motion.c` recovers five original helper entry points. These are
-behavioral ports, not newly exact-matched functions or a complete enemy AI.
+`src/enemy_motion.c` recovers five original helper entry points as portable
+behavioral implementations. Facing, distance and environmental damage have exact C
+replacements for the original GBA build; this module alone is not a complete
+enemy AI.
 
 | Address | Native operation |
 | --- | --- |
@@ -60,6 +62,42 @@ health. No routine implements animation, sounds, combat, target selection or
 enemy dispatch.
 
 ## Validation
+
+### Exact C recovery (2026-10-23)
+
+`recovered/enemy_facing.c` matches `0800456C` (40 bytes / 20 instructions),
+and `recovered/enemy_distance.c` matches `080045C4` (38 bytes / 19 instructions)
+through the actual decomp.wtf `compile_and_diff` engine. Both candidates matched
+on their first manual compile. Computing both coordinate differences before
+shifting them reproduces the original compiler's load/subtract scheduling.
+Facing writes the angle's upper byte to entity offset `+40`; distance passes
+a stack output to the original table-based helper. Neither replaces its math
+with floating-point angle or square-root calculations.
+
+The portable implementation and gameplay behavior are unchanged. The complete
+enemy-motion differential suite below was rerun successfully. Export/rebuild
+evidence and source hashes are in `enemy-motion-matching-validation.json`.
+
+Follow-up recovery (2026-10-23): `recovered/enemy_floor_damage.c` matches
+`0800354C` (92 bytes / 46 instructions) through decomp.wtf. Loading the map
+pointer before the sector and computing its byte offset before loading the
+sector table reproduces original instruction scheduling. The hazard sampler's
+linkable name is `sub_08003464`; the disassembly's `_08003464` alias is not
+recognized by the matching linker. The full native suite below passes again;
+see `enemy-floor-matching-validation.json` for rebuild and source evidence.
+
+The turning candidate in `recovered/enemy_turn.c` remains **nonmatching**.
+A bounded manual pass reached score450 (92.2%); initial register allocation,
+one addition's operand order and an extra LR save/restore differ. Its claim was
+released with notes. This is excluded from exact totals and the exported C.
+
+### Native behavior
+
+The typed walking candidate `recovered/enemy_walk.c` remains nonmatching
+(score656 /89.9%). Its first tick-scaled multiplication uses fewer register
+copies than the original, shifting subsequent code and literal-pool offsets.
+The real three-argument movement-call contract is retained. Its claim was
+released with notes; it is excluded from exact totals and exported C.
 
 Run `.venv-linux/bin/python tests/test_enemy_motion_rom.py` in Ubuntu/WSL.
 The native test library uses strict C11 warnings and UBSan with immediate

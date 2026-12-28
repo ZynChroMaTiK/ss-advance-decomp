@@ -30,6 +30,7 @@ int main(int argc,char **argv)
     CHECK(s->count==3 && s->sprites[1].radius>s->sprites[0].radius && s->sprites[0].radius>s->sprites[2].radius);
     CHECK(s->indices[0]==0 && s->indices[1]==1 && s->indices[2]==2 && s->indices[3]==-1);
     CHECK(s->sprites[0].pixels[0]==0 && s->sprites[0].pixels[16*8+4]!=0);
+    for(i=0;i<SSA_SHADOW_WIDTH*SSA_SHADOW_HEIGHT;++i)CHECK(s->sprites[0].pixels[i]<=3);
     CHECK(s->sprites[1].radius==68); /* Preserve the requested 25% enlargement. */
     ground_radius=s->sprites[0].radius;ground_strength=s->sprites[0].strength;
     e[0].body.z+=128*65536;
@@ -64,13 +65,17 @@ int main(int argc,char **argv)
     CHECK(ssa_native_game_draw(g)==1); /* Original queue composition with sprite underlays. */
     /* At the exact spawn camera the Colt's floor is below the GBA viewport.
      * Lower this render-only camera so both subject and oval are visible. */
-    {SsaRenderCamera view=g->render_view.camera;uint8_t subject[14400]={0};unsigned pass;
+    {SsaRenderCamera view=g->render_view.camera;uint8_t subject[14400]={0};unsigned pass,background;
         view.z-=32*65536;
         CHECK(ssa_sprite_shadows_prepare(s,&g->map,&g->actor_assets,g->sources,g->spawn.pool.active_count,
             &g->players[0].entity,&g->surface_decals,g->shadow_colors[0])==1);
-        for(pass=0;pass<3;++pass){const uint8_t *pixels;
+        for(background=0;background<3;++background)for(pass=0;pass<3;++pass){const uint8_t *pixels;
             CHECK(ssa_world_scene_clear(&g->world_scene,0)==1);
             CHECK(ssa_world_scene_draw(&g->world_scene,&view,g->frame_game.counter,view.heading)==1);
+            /* Two different patterned destinations ensure the indexed path
+             * uses the actual framebuffer, never the sector floor color. */
+            if(background)for(i=0;i<14400;++i)
+                g->world_scene.framebuffer[SSA_SCENE_FRAME_PREFIX+i]=(uint8_t)((i/5+background*73)%256);
             if(pass)CHECK(ssa_sprite_shadows_reference(s,&g->actor_scene,&view,g->frame_game.flags,
                 g->sources,g->spawn.pool.active_count,g->source_z_offsets)==1);
             else CHECK(ssa_actor_scene_draw_offsets(&g->actor_scene,&view,g->frame_game.flags,
@@ -81,7 +86,9 @@ int main(int argc,char **argv)
                 for(i=0;i<q->draw_count;++i){SsaActorRecord *a=&q->actors[q->draw_order[i]];
                     CHECK(ssa_actor_raster_draw(&g->actor_assets,&q->projections[a->projection],
                         q->clip_words+a->clip_offset,SSA_ACTOR_CLIP_WORDS-a->clip_offset,subject,sizeof subject)==1);}}
-            else if(pass==1){for(i=0;i<14400;++i){gba_changed+=fb[i]!=pixels[i];if(subject[i])CHECK(subject[i]==pixels[i]);}
+            else if(pass==1){for(i=0;i<14400;++i){gba_changed+=fb[i]!=pixels[i];if(subject[i])CHECK(subject[i]==pixels[i]);
+                    else CHECK(pixels[i]==fb[i] || pixels[i]==g->shadow_colors[1][fb[i]] ||
+                        pixels[i]==g->shadow_colors[2][fb[i]] || pixels[i]==g->shadow_colors[3][fb[i]]);}
                 CHECK(gba_changed>0);memcpy(fb,pixels,sizeof fb);}
             else CHECK(!memcmp(fb,pixels,sizeof fb));
         }

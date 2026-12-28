@@ -1,0 +1,30 @@
+{
+  "result": "pass",
+  "date": "2026-11-08",
+  "status": "entry16 delivered: custom multiplayer arenas; 17 of 18 retained entries complete",
+  "menu": "PASS arena selector keyboard/pointer, paging, disabled-owner filtering, original selection, bounded drawing and fixed custom-map control",
+  "native": "Arena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer0: 180 synchronized simulation ticks, frags 0/0/0/0\nArena peer1: 180 synchronized simulation ticks, frags 0/0/0/0\nPASS arena selection: actual menus/discovery, source-package agreement, capacity/changed-file rejection, cancel/rejoin after deleted content, two 180-tick matches, Original/Vulkan, explicit original return, disabled/rescan blocking, original/custom campaign retirement, no arena reload",
+  "network_matches": 2,
+  "active_ticks_per_match": 180,
+  "renderers": [
+    "Original",
+    "Vulkan"
+  ],
+  "source_and_installed_host_files_preserved": true,
+  "profile_and_multiplayer_sentinels_preserved": true,
+  "backend_files": 55,
+  "backend_distributions_identical": true,
+  "executable_sha256": {
+    "build\\native-windows\\Release\\ssa_arena_selection_win32_check.exe": "fbb5630706dfbc7ff9ce701d425c650efb8c0d769a355ee6b8955dfe38562311",
+    "build\\native-windows\\Release\\ssa_arena_selection_menu_check.exe": "16304a66c6e1ec485eddc8b0488965d4083b53f3a8b496485347859e52cf801b",
+    "build\\native-windows\\Release\\ssa_native_game.exe": "9db8f7637ac5a6aea8111b48e0f26e8bab6303b5be38fd5f47d74c3ef9e8524e"
+  },
+  "limitations": "Hidden local UDP integration, not a manual LAN/Internet playthrough. Arena-only source discovery and single-arena runtime packages; no co-op, live arena reload, saves or showcase.",
+  "regression_evidence_sha256": {
+    "analysis\\arena-package-validation.json": "ff53c96651e7ed921f45d4abcbb3fcd9347680b49e7ab2d5964a2716312db7a1",
+    "analysis\\arena-discovery-validation.json": "545b45f698908a203dfc3d6c1b86282b4ecbf9784c740ab8e969034e149c5c94",
+    "analysis\\multiplayer-content-validation.json": "b1c975901b90230cd070907154d231411c49e7810257bfdb619b76cfe887f23e",
+    "analysis\\mod-browser-validation.json": "5cd1057fa3220e4acb3eb6ea14105e4c9f7bcb7b389c1ec1076ea4414a3048a6"
+  },
+  "original_menu_regression": "PASS multiplayer menu: navigation, text entry, mouse colors, bounds, lobby actions and saved profile validation"
+}

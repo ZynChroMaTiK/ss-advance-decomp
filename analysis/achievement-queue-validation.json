@@ -1,0 +1,141 @@
+{
+  "production_files": [
+    "include/ssa/achievement_queue.h",
+    "platform/win32/game.c",
+    "platform/win32/game_achievements.inc"
+  ],
+  "test_files": [
+    "tests/test_achievements.c",
+    "tests/test_achievement_frontend_win32.c"
+  ],
+  "toast_duration_ms": 3500,
+  "capacity": 20,
+  "builds": {
+    "native-windows": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-queue-2026-12-27\\native-windows\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517096,
+        "achievement_frontend": 10345611,
+        "achievements": 14713,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "32742d118b4125fd073c5d35d1dc33135f4dc57d7a644137bbe2f56fd15f13da"
+    },
+    "native-vulkan-disabled": {
+      "checks": {
+        "achievement_menu": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-queue-2026-12-27\\native-vulkan-disabled\\captures"
+          ]
+        },
+        "achievement_frontend": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "--no-vulkan"
+          ]
+        },
+        "achievements": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+          ]
+        },
+        "achievement_storage": {
+          "returncode": 0,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_storage_check.exe"
+          ]
+        }
+      },
+      "assertions": {
+        "achievement_menu": 4517096,
+        "achievement_frontend": 5524838,
+        "achievements": 14713,
+        "achievement_storage": 58
+      },
+      "executable_sha256": "3ffabd9628230c7644a8a533a03dc49c5e002c8d0af87dc44366a3a460b176e1"
+    }
+  },
+  "captures": {
+    "native-windows": {
+      "prior_count": 163,
+      "exact_matches": 163
+    },
+    "native-vulkan-disabled": {
+      "prior_count": 127,
+      "exact_matches": 127
+    },
+    "cross_build_exact": 127
+  },
+  "profiles_unchanged": {
+    "achievements.dat": "353e65cd179e64ace3d8c95f04801d60cca248e5807e7cc6e17d22bf9c1f9202",
+    "controls.dat": "b990baffe80b329cd6658b35080d1cb63e46afc227da9381ac0992ba44a08259",
+    "multiplayer.dat": "4dbd330d12a86b095e58e8fb946b44532ccc11c7f10d8ce7e3a8dfbbd171600e",
+    "save.dat": "2743477de16dd284313f40d8acaf828575753efbe4faf945fd32cbff8f239e1c",
+    "scores.dat": "a8f6cc0be1fbba086afc5725d953df481a89ad7190c347b5d1c9bff89d0054ce",
+    "settings.dat": "6fac31b2f25eb89668f20761242b3121b429f04d86167228f1b994689f28a2c8"
+  },
+  "unchanged_sources": [
+    "src/achievements.c",
+    "src/achievement_icons.inc",
+    "src/menu_achievements.inc",
+    "include/ssa/achievements.h"
+  ],
+  "component_sanitizers": {
+    "achievements": {
+      "returncode": 0,
+      "output": "PASS achievements: 14713 checks; FIFO notification queue, 20 awards, five hidden events, exact par boundaries, exclusions, counters, merge and three profile versions\n"
+    },
+    "menu": {
+      "returncode": 0,
+      "output": "PASS achievement menus: 1713750 checks, 0 captures, 20 shared icons, five identical hidden placeholders, navigation and margins\n"
+    }
+  },
+  "after_sha256": {
+    "include/ssa/achievement_queue.h": "31a1f2efba5fdb3dad089b5631a72c03b20d5111755f83b509bc413e87c7bcf9",
+    "platform/win32/game.c": "eda9acbf8004e7e7f6fb4d8164ad8470f5d0a8c3f80c48e6f446f0705cce5a5b",
+    "platform/win32/game_achievements.inc": "fa5edfb06ccbe3aec9d923dadea351f860e31ba275e48a1310d3195f006538d7",
+    "tests/test_achievements.c": "74f288ff5a805e56bd61c2a5b78b9fbbd5c1707bfd40e274ba42a1f655ecd51a",
+    "tests/test_achievement_frontend_win32.c": "57382a7a8f2018ecf39b66028aec228d1b4c2b1896bb5cc3b6cd03af87033c85",
+    "src/achievements.c": "26cfbe10bf25c628188efb451c1530fc91ee34fd8a2e84f48fe29c692b53a1cb",
+    "src/achievement_icons.inc": "be7d12949f530f88cf54908c14712a66800ceceb07736b42fc5dd9d8f86faed7",
+    "src/menu_achievements.inc": "baaf737196d9283549969ce055caaee4b346710433ffbeaa61720f8a43477f74",
+    "include/ssa/achievements.h": "1c0e0458eb7fdc8a3d9cc68c742bbc196bba1f9bb5d469476a84869515d4aa64",
+    "AGENTS.md": "2eec99502c053e275dc7844b30e1be198d9f8f1c457634fb867a32f941aceb5b",
+    "build/native-windows/Release/ssa_native_game.exe": "32742d118b4125fd073c5d35d1dc33135f4dc57d7a644137bbe2f56fd15f13da",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "3ffabd9628230c7644a8a533a03dc49c5e002c8d0af87dc44366a3a460b176e1"
+  }
+}

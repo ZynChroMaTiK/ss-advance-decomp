@@ -1,11 +1,12 @@
 #include "ssa/actor_raster.h"
+#include "ssa/sprite_fade.h"
 
 static int32_t signed32(uint32_t x) { return x<=0x7fffffffu?(int32_t)x:-(int32_t)(~x)-1; }
 static int32_t asr(uint32_t x,unsigned n) {
     return signed32((x>>n)|((x&0x80000000u)?~(UINT32_MAX>>n):0u));
 }
 static int raster(const SsaActorAssets *a,const SsaActorProjection *p,
-    const int16_t *clips,size_t clip_count,uint8_t *fb,size_t fb_size,uint16_t *depth,uint16_t value) {
+    const int16_t *clips,size_t clip_count,uint8_t *fb,size_t fb_size,uint16_t *depth,uint16_t value,unsigned fade) {
     const SsaActorImage *im;uint32_t dx,dy,fx=0,fy=0,scale,yscale;
     int y,h,pass,col;
     if(!a||!p||!a->loaded||(!fb && !depth)||fb_size<14400||p->clipped_width<0||p->left<0||
@@ -44,7 +45,7 @@ static int raster(const SsaActorAssets *a,const SsaActorProjection *p,
                 if(sy>=im->height)return -1;
                 if(!pass)continue;
                 pixel=im->pixels[(size_t)sx*im->height+sy];
-                if(pixel){size_t at=(size_t)row*120+(unsigned)p->left+(unsigned)col;
+                if(pixel && ssa_sprite_fade_visible(fade,(unsigned)p->left+col,(unsigned)row)){size_t at=(size_t)row*120+(unsigned)p->left+(unsigned)col;
                     if(fb)fb[at]=pixel;
                     if(depth)depth[at]=value;}
             }
@@ -53,6 +54,11 @@ static int raster(const SsaActorAssets *a,const SsaActorProjection *p,
     return 1;
 }
 int ssa_actor_raster_draw(const SsaActorAssets *a,const SsaActorProjection *p,
-    const int16_t *clips,size_t count,uint8_t *fb,size_t size){return raster(a,p,clips,count,fb,size,NULL,0);}
+    const int16_t *clips,size_t count,uint8_t *fb,size_t size){return raster(a,p,clips,count,fb,size,NULL,0,0);}
 int ssa_actor_raster_depth(const SsaActorAssets *a,const SsaActorProjection *p,
-    const int16_t *clips,size_t count,uint16_t *depth,size_t size,uint16_t value){return raster(a,p,clips,count,NULL,size,depth,value);}
+    const int16_t *clips,size_t count,uint16_t *depth,size_t size,uint16_t value){return raster(a,p,clips,count,NULL,size,depth,value,0);}
+
+int ssa_actor_raster_draw_fade(const SsaActorAssets *a,const SsaActorProjection *p,
+    const int16_t *clips,size_t count,uint8_t *fb,size_t size,unsigned fade){return raster(a,p,clips,count,fb,size,NULL,0,fade);}
+int ssa_actor_raster_depth_fade(const SsaActorAssets *a,const SsaActorProjection *p,
+    const int16_t *clips,size_t count,uint16_t *depth,size_t size,uint16_t value,unsigned fade){return raster(a,p,clips,count,NULL,size,depth,value,fade);}

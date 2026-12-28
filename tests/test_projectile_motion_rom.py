@@ -1,6 +1,6 @@
 """Whole 10A20 with original trig/multiply; collision/effect boundaries controlled."""
 from pathlib import Path
-import ast, ctypes as C, hashlib, json, random, struct, subprocess
+import ast, ctypes as C, hashlib, json, random, re, struct, subprocess
 from unicorn import Uc, UC_ARCH_ARM, UC_MODE_THUMB, UC_HOOK_CODE
 from unicorn.arm_const import UC_ARM_REG_R0, UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_SP, UC_ARM_REG_LR, UC_ARM_REG_PC
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,7 +15,9 @@ class Projectile(C.Structure):
  _fields_=[('entity',EP),('source',EP),('speed',C.c_int32),('health',C.c_int16)]+[(n,C.c_uint16) for n in ('timer','parameter34','animation')]+[(n,C.c_uint8) for n in ('state','facing','owner','weapon','animation_done','animation_period')]+[('updating',C.c_uint)]
 PP=C.POINTER(Projectile)
 class Game(C.Structure):
- _fields_=[('players',EP*4),('headings',C.c_uint16*4),('credit',C.c_uint32),('hit_weapon',C.c_uint32),('ticks',C.c_uint8),('player_count',C.c_uint8)]
+ # Native ABI capacity differs from the four slots exercised by the ROM.
+ capacity=int(re.search(r'SSA_MAX_PLAYERS\s*=\s*(\d+)',(ROOT/'include/ssa/player_limits.h').read_text())[1])
+ _fields_=[('players',EP*capacity),('headings',C.c_uint16*capacity),('credit',C.c_uint32),('hit_weapon',C.c_uint32),('ticks',C.c_uint8),('player_count',C.c_uint8)]
 MOVE=C.CFUNCTYPE(C.c_int,C.c_void_p,PP,C.c_int32,C.c_int32)
 SIMPLE=C.CFUNCTYPE(C.c_int,C.c_void_p,PP)
 BLOCK=C.CFUNCTYPE(C.c_int,C.c_void_p,PP,C.POINTER(EP))

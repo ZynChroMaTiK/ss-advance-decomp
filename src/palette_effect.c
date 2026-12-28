@@ -47,3 +47,44 @@ int ssa_palette_effect_step(SsaPaletteEffect *p,uint32_t *request,uint16_t local
     if(!count)colors[0]=0;
     memcpy(p->colors,colors,sizeof(colors));p->counter=counter;*request=next;return 1;
 }
+
+static unsigned color_distance(unsigned a,unsigned b){
+    int r=(int)(a&31)-(int)(b&31),g=(int)((a>>5)&31)-(int)((b>>5)&31),bl=(int)((a>>10)&31)-(int)((b>>10)&31);
+    return (unsigned)(r*r+g*g+bl*bl);
+}
+int ssa_palette_effect_custom_init(SsaCustomPaletteEffect *out,SsaPaletteEffect *visible,
+    const uint8_t *rom,size_t size,const uint16_t base[256]){
+    SsaCustomPaletteEffect c={0};SsaPaletteEffect family[2];unsigned i,j,k,best_family=0,score[2]={0,0};
+    if(!out || !visible || !base || ssa_palette_effect_init(&family[0],rom,size,0)<0 ||
+       ssa_palette_effect_init(&family[1],rom,size,6)<0)return -1;
+    for(i=0;i<256;++i){if(base[i]>32767)return -1;
+        for(k=0;k<2;++k)score[k]+=color_distance(base[i],family[k].colors[i]);}
+    if(score[1]<score[0])best_family=1;
+    c.original=family[best_family];memcpy(c.base,base,sizeof(c.base));memcpy(c.reference,c.original.colors,sizeof(c.reference));
+    for(i=0;i<256;++i){unsigned best=color_distance(base[i],c.reference[i]);c.index[i]=(uint8_t)i;
+        /* Prefer the same index for exact colors, including duplicate/sentinel
+         * entries whose authored effect colors can differ in the ROM. */
+        for(j=0;best && j<255;++j){unsigned distance=color_distance(base[i],c.reference[j]);
+            if(distance<best){best=distance;c.index[i]=(uint8_t)j;}}
+    }
+    *out=c;*visible=c.original;memcpy(visible->colors,c.base,sizeof(c.base));return 1;
+}
+int ssa_palette_effect_custom_step(SsaCustomPaletteEffect *c,SsaPaletteEffect *visible,uint32_t *request,uint16_t flags){
+    SsaPaletteEffect next;uint32_t r,count;uint16_t colors[256];unsigned i,shift;
+    if(!c || !visible || !request || !c->original.rom)return -1;
+    next=c->original;next.counter=visible->counter;r=*request;count=r&0x1fffffff;
+    if(ssa_palette_effect_step(&next,&r,flags)<0)return -1;
+    memcpy(colors,visible->colors,sizeof(colors));
+    if(flags&8 || count>1){
+        for(i=0;i<256;++i){unsigned color=0,index=c->index[i];
+            for(shift=0;shift<15;shift+=5){int value=(int)((c->base[i]>>shift)&31)+
+                (int)((next.colors[index]>>shift)&31)-(int)((c->reference[index]>>shift)&31);
+                if(value<0)value=0;
+                if(value>31)value=31;
+                color|=(unsigned)value<<shift;}
+            colors[i]=(uint16_t)color;
+        }
+    }else if(count==1)memcpy(colors,c->base,sizeof(colors));
+    if(!count)colors[0]=0;
+    c->original=next;visible->counter=next.counter;memcpy(visible->colors,colors,sizeof(colors));*request=r;return 1;
+}

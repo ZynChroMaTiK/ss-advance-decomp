@@ -1,0 +1,57 @@
+{
+  "result": "pass",
+  "tests": [
+    "test_asset_cache",
+    "test_material_layers",
+    "test_source_mod",
+    "test_runtime_mod",
+    "test_original_import",
+    "test_architecture",
+    "test_convex_profile",
+    "test_map_compiler",
+    "test_authoring.ProjectTests.test_every_asset_template_registers_and_has_schema"
+  ],
+  "log": "build/modding-focused-tests.log",
+  "timestamp_utc": "2026-11-05T12:38:24Z",
+  "python_tests": 61,
+  "native_build": "passed",
+  "slade_build": "passed",
+  "native_reports": [
+    "material-animation-validation.json",
+    "combined-mod-validation.json",
+    "decorative-sprites-validation.json",
+    "modding-editor-validation.json"
+  ],
+  "initial_full_suite": {
+    "tests": 179,
+    "failures": 6,
+    "followup": "Updated stale sky/wide-map expectations and optional material schema assertions; all affected modules are included in the passing 61-test follow-up. Full suite was not repeated."
+  },
+  "roadmap": {
+    "completed": [
+      1,
+      2,
+      11,
+      12
+    ],
+    "partial": [
+      14,
+      15
+    ],
+    "unimplemented": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      13,
+      16,
+      17,
+      18
+    ]
+  },
+  "compiler_digest": "560b5239a076895a6f22388f66d7cd108c8b5144f13bf20574cad35db65b2b77"
+}

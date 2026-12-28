@@ -1,0 +1,12 @@
+GIMP Palette
+Name: Serious Sam Advance Achievement Icons
+Columns: 8
+# Exact existing eight-color palette
+ 16   8   8	Color 0
+ 65  32  16	Color 1
+131  74  32	Color 2
+230 164  49	Color 3
+255 238 180	Color 4
+131 139 139	Color 5
+131  32  16	Color 6
+238  49  32	Color 7

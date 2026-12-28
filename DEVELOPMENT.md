@@ -5,6 +5,68 @@ For the current download, European ROM requirement, controls and setup, start wi
 [the player README](README.md). Older counts and limitations below describe the
 work at the time; they are not a current release checklist.
 
+[Configurable controls](analysis/controls-config-2026-12-26.md) documents the shared
+keyboard/mouse/controller mapper, SDL2 controller-only backend, local preferences,
+virtual device tests, and future Vita integration boundary.
+
+[Original campaign co-op](analysis/coop-original-2026-12-24.md) enables all twelve
+ROM levels through Host > Co-op > Map > Serious Sam Advance. It retains original
+maps and scripts, admits 1..16 canonical starts, and uses the existing host rules,
+checked progression, respawn and retry. This supersedes older notes marking the
+base campaign unavailable; custom campaign formats remain unchanged.
+
+[Host-owned co-op lobbies](analysis/coop-lobby-2026-12-23.md) puts Deathmatch
+and Co-op after Multiplayer > Host. Guests use the common Join page, inherit
+the host's campaign and Friendly fire setting, and receive slots automatically.
+The host explicitly starts a complete roster with matching local campaign files.
+The new lobby domain hands its existing UDP connection to the checked owner;
+legacy admission, gameplay protocols and team voting remain intact.
+
+[Screen effects and pause](analysis/screen-effects-2026-12-22.md) removes the
+PC fade presentation limit and Vulkan RGB round trip, and lets Esc/P finish active
+gameplay fades before opening pause. Both legacy renderers remain intact. Fresh
+rendering, input, exact-pixel, real-clock and campaign checks pass; native fade
+benchmarks and their limits are recorded in the report.
+
+[Co-op chained audit refresh](analysis/coop-audit-2026-12-22.md) closes the stale
+transitive audit in an isolated workspace. All six campaign teams complete in
+3,182 ticks with the original assertions. Two component fixtures now explicitly
+provide the durable targets their checks require; production code was unchanged
+at that milestone. Its sealed evidence remains preserved. The current-source
+guard intentionally rejects subsequent production changes, including screen effects.
+
+[Legacy route acceptance](analysis/route-acceptance-2026-12-20.md) fixes the test
+bot's inaccessible-pickup loop and registers quiet/audio/PC/profile completion
+in CTest. Its fresh Windows/Linux evidence preserves the earlier reports; the
+co-op audit was subsequently refreshed separately as linked above.
+
+[Retryable Windows audio cleanup](analysis/audio-cleanup-2026-12-20.md) documents
+waveOut/MIDI failure ownership, silent launcher transitions and the retained
+legacy route diagnostic. Run `python scripts/verify-audio-cleanup.py` after the
+documented builds; its rendering gates write fresh evidence and preserve older
+reports.
+
+For mod decoder security checks, run `python3 scripts/fuzz-modding.py --cases 5000`
+on Linux/WSL with GCC and ASan/UBSan. It generates synthetic inputs without a ROM
+and retains exact reproducers and coverage-guided corpora. See
+[scope, replay commands and CI configuration](analysis/mod-decoder-fuzzing.md).
+
+The [mod content format design](analysis/modding-formats.md) records the planned
+campaign/asset system, indexed PNG profile, single-palette constraints and tracker
+music choice. It is a design contract, not implemented mod-loading support.
+The [authoring toolkit design](analysis/modding-toolkit.md) covers existing
+editors, SLADE map/resource integration, asset creation and build/preview tools.
+The [SLADE SSA development variant](editors/slade-ssa/README.md) implements the
+initial editor workspace, indexed image saves, authoring validation and source
+packaging. Build with `scripts/build-slade-ssa.ps1`; run its checks with
+`scripts/test-slade-ssa.ps1`. [Runtime package delivery](analysis/modding-runtime-packages.md)
+now exports `.ssamod` and loads it through `--mod` for compiled static campaigns
+and original Egypt/Rome wall replacements. [Static sprite objects](analysis/modding-static-sprites.md)
+now support decorative or cylindrical movement collision in custom maps and
+campaigns. [Masked portal fences](analysis/modding-masked-portals.md) add
+transparent middle textures and optional movement blocking. Run
+`python scripts/test-static-objects.py` and `python scripts/test-masked-portals.py`. Further asset consumers remain pending.
+
 **Windows x64 prerelease: [download v0.8.0-beta.1](https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.1).**
 Extract the ZIP to a writable folder, put your own ROM at `orig/SSA.gba`, and run
 `play-native.cmd`. The package includes the native executable; no build tools are
@@ -741,6 +803,38 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-windows.ps1 -T
 
 Output is `build/native-windows/Release/`, including the playable
 `ssa_native_game.exe`, static libraries, diagnostic viewer and validation tools.
+
+Vulkan gameplay supports interpolated presentation above the 60 Hz simulation
+rate. Use `--vulkan --resolution auto --vsync off` for an unlocked native-client
+resolution run, or keep VSync enabled through the graphics settings. `--vsync`
+overrides the setting for that launch. See
+[the rendering audit](analysis/render-continuation-2026-12-19.md) for measured
+performance, remaining expensive effects and the verification command.
+
+Eligible Vulkan views now keep final composition on the GPU; see
+[GPU composition validation](analysis/gpu-composition-2026-12-20.md). Original
+and Software remain selectable and work in a build with `SSA_VULKAN=OFF`.
+Offscreen callers keep CPU output by default. A caller explicitly enabling
+`SsaPcRenderer.device_present` must call `ssa_pc_renderer_readback` before
+reading its CPU pixels; that opt-in does not supply current CPU depth/statistics.
+
+[GPU water and godrays](analysis/gpu-effects-2026-12-20.md) extend device views on
+capable Vulkan hardware. Reflection coverage and RGB remain on-device; only the
+plane-bounds table is read back. `scripts/verify-gpu-effects.py` runs the current
+effects checks and both earlier rendering gates in fresh evidence directories.
+
+[Deferred Vulkan synchronization](analysis/gpu-pipeline-2026-12-20.md) allows
+detached CPU scene preparation while the preceding device view is pending.
+Shared GPU buffers are joined before reuse; presentation owns a separate command
+pool and fence. Explicit capture stays synchronous. Use `ssa_vulkan_flush` for
+completion-sensitive diagnostics, including the end of timed intervals, and
+`python scripts/verify-gpu-effects.py --pipeline` for the latest paired gate.
+
+[Pause/menu presentation](analysis/menu-presentation-2026-12-20.md) keeps the
+window's Vulkan presenter for CPU-composed screens after Vulkan gameplay,
+including notices and renderer changes. Legacy scene rasterization stays intact.
+Run `python scripts/verify-gpu-effects.py --menu` for the transition regression
+and the rendering gates with separate evidence.
 
 ## Source and evidence
 

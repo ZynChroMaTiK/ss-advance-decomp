@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-26",
+  "result": "pass",
+  "active_achievements": 20,
+  "hidden_ids": [
+    33,
+    34,
+    35,
+    36,
+    37
+  ],
+  "locations": {
+    "barrier": "Temple Of Herkat Lower, map1, sector73, floor lift6; raised128, exit north into74",
+    "softlock": "Slave Compound, map3, lip66 beside switch566, fall into47"
+  },
+  "boss_policy": {
+    "current_classic_revision": 11,
+    "immune_previous_revision": 10,
+    "original_immune": true,
+    "original_package": "SSACOR13",
+    "custom_package": "SSACSP15",
+    "health_multiplier": 2,
+    "health_cap": 32767,
+    "repeat_hits_stack": false,
+    "credit": "local canonical shooter",
+    "effect_ends_on_lethal_hit": true,
+    "old_wire_layouts_preserved": true
+  },
+  "builds": {
+    "native-windows": "pass",
+    "native-vulkan-disabled": "pass"
+  },
+  "native": {
+    "achievement_rules_per_build": 4348,
+    "storage_per_build": 47,
+    "menu_per_build": 3902593,
+    "frontend_main": 124485,
+    "frontend_no_vulkan": 86073,
+    "native_menu_per_build": 77018,
+    "hidden_gameplay_per_build": 95218,
+    "boss_scenarios_per_build": 90,
+    "boss_ticks_per_build": 47520,
+    "real_jump_routes_per_build": 6,
+    "walking_negative_routes_per_build": 6,
+    "shotgun_regressions_per_build": 41996,
+    "enemy_balance_main": 4378425
+  },
+  "co_op_frontend": {
+    "result": "pass",
+    "renderer_checks": 84,
+    "resident_checks": 140,
+    "borrowed_world_checks": 686,
+    "loaded_campaign_ticks": 120,
+    "legacy_revision_matching": "pass",
+    "solo_lobbies": "pass",
+    "original_campaign_exits": "controlled fixture, pass"
+  },
+  "sanitizers": {
+    "asan": true,
+    "ubsan": true,
+    "leaks": true,
+    "tracker_checks": 4348,
+    "menu_checks": 1406463,
+    "classic_contact_checks": 392,
+    "legacy_projectile_component_checks": 37132,
+    "scope": "Component suites only; legacy projectile checkpoint preceded the final Classic hurt-state eligibility refinement. Final Classic contact suite covers that refinement."
+  },
+  "images": {
+    "cross_build_images": 67,
+    "cross_build_mismatches": [],
+    "retained_toasts": 15,
+    "retained_detail_icons": 30,
+    "identical_hidden_details": 5
+  },
+  "protected_files": 527,
+  "protected_changed": [],
+  "historical_sealed_files": 2192,
+  "limitations": [
+    "No full CTest run",
+    "No full campaign playthrough or physical input/display/LAN/listening claim",
+    "No full-engine sanitizer or new FPS claim"
+  ],
+  "diagnostics_preserved": [
+    "Initial frontend type/link diagnostics",
+    "Old boss package rejected; regenerated fresh authored fixtures without touching old packages",
+    "Exact BSP boundary at y448 corrected",
+    "Fixture boss-phase precondition corrected",
+    "Boss effect cleanup after lethal hit",
+    "Initial unknown-bit profile test updated to new ID limit",
+    "Existing missing-field-initializer warning kept as warning in projectile component harness",
+    "Missing movement source filename in standalone contact harness corrected"
+  ]
+}

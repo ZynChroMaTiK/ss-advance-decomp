@@ -26,17 +26,15 @@ static void reset(void *context){
     s->cursor=32;
 }
 static void control(void *context,unsigned track,const SsaAudioTrack *t){
-    SsaSoundFont *s=context;float mod=0,volume=t->volume/127.0f,pan=t->pan/127.0f;
-    if(t->mod_depth && !t->lfo_wait){int p=(int)t->lfo_phase;
-        mod=(p<64?p:p<192?128-p:p-256)*(float)t->mod_depth/4096.0f;}
-    if(t->mod_type==1)volume*=1+mod;
-    if(t->mod_type==2)pan+=mod;
+    SsaSoundFont *s=context;float volume=t->volume/127.0f,pan=t->pan/127.0f;
+    if(t->mod_type==1)volume*=1+t->modulation/128.0f;
+    if(t->mod_type==2)pan+=t->modulation/254.0f;
     if(volume<0)volume=0;
     if(pan<0)pan=0;
     if(pan>1)pan=1;
     tsf_channel_set_volume(s->font,(int)track,volume);
     tsf_channel_set_pan(s->font,(int)track,pan);
-    tsf_channel_set_tuning(s->font,(int)track,t->bend*(float)t->bend_range/64.0f+t->tune/64.0f+(t->mod_type==0?mod:0));
+    tsf_channel_set_tuning(s->font,(int)track,(float)ssa_audio_track_pitch(t));
 }
 static void release(void *context,unsigned track){
     SsaSoundFont *s=context;

@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-06",
+  "result": "pass",
+  "installed_tracks": 26,
+  "balance_target": "Original instrument RMS proportions; geometric mean Original/SoundFont overall RMS through shared stereo limiter",
+  "max_track_target_error_db": 0.05317046720839577,
+  "max_instrument_target_error_db": 0.022554150109241555,
+  "clipped_samples": 0,
+  "preserved": [
+    "normalized wave shapes",
+    "duty cycles",
+    "tuning and octave revert",
+    "volume envelopes",
+    "note patterns",
+    "timing"
+  ],
+  "continuity": "Exact 64-sample comparison after 24000 uninterrupted frames while switching Original/SoundFont/XM; ROM sequencer state and start count unchanged at every switch",
+  "worker_timing": [
+    {
+      "case": "idle",
+      "effects": 0,
+      "seconds": 3.005345,
+      "played_frames": 144261,
+      "speed_ratio": 1.000031,
+      "recycled": 181,
+      "errors": 0,
+      "result": "pass"
+    },
+    {
+      "case": "assisted",
+      "effects": 0,
+      "seconds": 3.005941,
+      "played_frames": 144293,
+      "speed_ratio": 1.000054,
+      "recycled": 180,
+      "errors": 0,
+      "result": "pass"
+    },
+    {
+      "case": "idle",
+      "effects": 1,
+      "seconds": 3.007236,
+      "played_frames": 144355,
+      "speed_ratio": 1.000053,
+      "recycled": 181,
+      "errors": 0,
+      "result": "pass"
+    }
+  ],
+  "bank_validation": [
+    "SSAXMD01 legacy",
+    "SSAXMD02 gain",
+    "invalid repeat",
+    "invalid gain",
+    "malformed final module",
+    "missing bank",
+    "disabled reload",
+    "reset",
+    "mod/custom priority",
+    "pause",
+    "SFX"
+  ],
+  "original_music_regression": "pass",
+  "frontend_regression_checks": 1961,
+  "game_build": "pass",
+  "protected_files_unchanged": 10,
+  "backup": "build/xm-style-backups/20261106-091328-y0jldcqj",
+  "full_playthrough": false,
+  "tracks": [
+    {
+      "song": 110,
+      "rms": 7126.59552,
+      "peak": 32760,
+      "gain": 3.7696380615234375,
+      "error_db": -0.010646427944928745
+    },
+    {
+      "song": 111,
+      "rms": 8192.60132,
+      "peak": 32760,
+      "gain": 3.61297607421875,
+      "error_db": -0.028127983761478507
+    },
+    {
+      "song": 112,
+      "rms": 2679.04411,
+      "peak": 18974,
+      "gain": 3.3889617919921875,
+      "error_db": -2.2937257944155707e-05
+    },
+    {
+      "song": 113,
+      "rms": 8361.84016,
+      "peak": 32760,
+      "gain": 3.9325714111328125,
+      "error_db": -0.01126037399770816
+    },
+    {
+      "song": 114,
+      "rms": 4981.04811,
+      "peak": 29751,
+      "gain": 3.8074188232421875,
+      "error_db": -7.4129859305802875e-06
+    },
+    {
+      "song": 115,
+      "rms": 4503.78627,
+      "peak": 27539,
+      "gain": 3.5663909912109375,
+      "error_db": -2.5777243716864896e-08
+    },
+    {
+      "song": 116,
+      "rms": 4433.24595,
+      "peak": 27510,
+      "gain": 3.9255523681640625,
+      "error_db": -2.9638894470735954e-05
+    },
+    {
+      "song": 117,
+      "rms": 6848.05897,
+      "peak": 32760,
+      "gain": 3.8920440673828125,
+      "error_db": -0.02047336925703497
+    },
+    {
+      "song": 118,
+      "rms": 4958.15688,
+      "peak": 32760,
+      "gain": 3.865386962890625,
+      "error_db": -0.0014159240769190391
+    },
+    {
+      "song": 119,
+      "rms": 5043.21006,
+      "peak": 32760,
+      "gain": 4.0,
+      "error_db": -0.03598496628651617
+    },
+    {
+      "song": 120,
+      "rms": 6722.97025,
+      "peak": 32760,
+      "gain": 3.7923736572265625,
+      "error_db": -0.0029431886803090402
+    },
+    {
+      "song": 121,
+      "rms": 5026.09505,
+      "peak": 27292,
+      "gain": 3.45037841796875,
+      "error_db": -2.2736654098109186e-05
+    },
+    {
+      "song": 122,
+      "rms": 3983.92304,
+      "peak": 24887,
+      "gain": 3.781158447265625,
+      "error_db": -6.435404963207435e-06
+    },
+    {
+      "song": 123,
+      "rms": 4522.27876,
+      "peak": 32760,
+      "gain": 4.0,
+      "error_db": -0.05317046720839577
+    },
+    {
+      "song": 124,
+      "rms": 4627.80079,
+      "peak": 26348,
+      "gain": 3.74847412109375,
+      "error_db": -2.6027948625889172e-05
+    },
+    {
+      "song": 125,
+      "rms": 3281.5325,
+      "peak": 25243,
+      "gain": 3.68304443359375,
+      "error_db": -3.5846613523589e-05
+    },
+    {
+      "song": 126,
+      "rms": 4405.32509,
+      "peak": 29883,
+      "gain": 3.4927520751953125,
+      "error_db": -6.910528718818257e-06
+    },
+    {
+      "song": 127,
+      "rms": 5642.20545,
+      "peak": 32760,
+      "gain": 3.72308349609375,
+      "error_db": -0.006342714833281744
+    },
+    {
+      "song": 128,
+      "rms": 5098.9774,
+      "peak": 32760,
+      "gain": 3.9794464111328125,
+      "error_db": -0.013812193492459757
+    },
+    {
+      "song": 129,
+      "rms": 6271.79395,
+      "peak": 25174,
+      "gain": 3.8963165283203125,
+      "error_db": -3.1767736110327284e-05
+    },
+    {
+      "song": 130,
+      "rms": 6439.34792,
+      "peak": 30013,
+      "gain": 3.7168121337890625,
+      "error_db": -2.7162664204996737e-05
+    },
+    {
+      "song": 131,
+      "rms": 5898.93758,
+      "peak": 26983,
+      "gain": 3.8881378173828125,
+      "error_db": -3.172999985693392e-05
+    },
+    {
+      "song": 132,
+      "rms": 3757.3144,
+      "peak": 17523,
+      "gain": 3.44677734375,
+      "error_db": -3.9966233666564914e-06
+    },
+    {
+      "song": 133,
+      "rms": 4633.93596,
+      "peak": 28208,
+      "gain": 3.851531982421875,
+      "error_db": -1.87753104900258e-05
+    },
+    {
+      "song": 134,
+      "rms": 4444.65923,
+      "peak": 27726,
+      "gain": 3.8023529052734375,
+      "error_db": -3.3076102192782034e-05
+    },
+    {
+      "song": 135,
+      "rms": 4325.01399,
+      "peak": 30535,
+      "gain": 3.7725982666015625,
+      "error_db": -1.8458490970809417e-05
+    }
+  ]
+}
