@@ -14,6 +14,11 @@ $('graphics-zoom').value='fit';
 const doc={getElementById:$,createElement:tag=>new Element(tag)};
 let links=[];
 const gallery=createGraphicsView(data,doc,hash=>links.push(hash));
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function settleSearch() {
+ for(let attempt=0;$('graphics-grid').attrs['aria-busy']==='true'&&attempt<100;++attempt)await wait(5);
+ assert.notEqual($('graphics-grid').attrs['aria-busy'],'true','search finishes');
+}
 const follow=hash=>{const parts=hash.slice(1).split('/');gallery.open(parts[1]||'',{palette:parts[2]==='rome'?1:0})};
 gallery.open();
 for(const id of ['graphics-group','graphics-view','graphics-back-group','graphics-collection','graphics-detail-category','graphics-back-pictures','graphics-next-page','graphics-previous-page','graphics-page'])assert(!elements.has(id),'group labels, back button and pagination are removed');
@@ -75,9 +80,44 @@ assert($('graphics-detail').hidden,'changing categories clears an excluded previ
 assert($('graphics-palette-label').hidden,'palette control is hidden when it cannot change the pictures');
 assert.equal(links.at(-1),graphicsUrl('',1),'excluded selection is removed from URL');
 $('graphics-search').value='no-such-graphic-ever';$('graphics-search').oninput();
+await settleSearch();
 assert.equal($('graphics-grid').children.length,0);
 assert($('graphics-next-image').disabled);assert.match($('graphics-count').textContent,/No pictures/);
 $('graphics-clear').onclick();assert.equal($('graphics-category').value,'all');assert($('graphics-search').focused);
+assert.equal($('graphics-grid').children[0],singleCard,'clearing filters reuses the original thumbnail');
+
+// Rapid typing only commits the final query. Clearing, changing category and
+// opening a direct link must not be undone by an earlier scheduled search.
+for(const query of ['k','kami','shotgun']) {
+ $('graphics-search').value=query;$('graphics-search').oninput();
+}
+await settleSearch();
+assert.equal($('graphics-grid').children.length,uniqueGraphics(filterGraphics(data.entries,'shotgun')).length);
+$('graphics-search').value='not-in-the-catalog';$('graphics-search').oninput();
+$('graphics-clear').onclick();await wait(75);
+assert.equal($('graphics-grid').children.length,uniqueGraphics(data.entries,1).length,'Clear cancels queued searches');
+$('graphics-search').value='colt';$('graphics-search').oninput();
+$('graphics-category').value='weapons';$('graphics-category').onchange();await wait(75);
+assert.equal($('graphics-grid').children.length,uniqueGraphics(filterGraphics(data.entries,'colt','weapons'),1).length);
+$('graphics-search').value='not-in-the-catalog';$('graphics-search').oninput();
+gallery.open(actor.id);await wait(75);
+assert.equal($('graphics-preview').src,actor.images[0].path,'a direct link cancels stale filtering');
+assert(!$('graphics-detail').hidden);
+$('graphics-clear').onclick();
+const beforeComposition=$('graphics-grid').children;
+$('graphics-search').oncompositionstart();
+$('graphics-search').value='shotgun';$('graphics-search').oninput({isComposing:true});await wait(75);
+assert.equal($('graphics-grid').children,beforeComposition,'IME composition does not filter partial text');
+$('graphics-search').oncompositionend();await settleSearch();
+assert.equal($('graphics-grid').children.length,uniqueGraphics(filterGraphics(data.entries,'shotgun')).length);
+$('graphics-clear').onclick();
+assert.equal($('graphics-grid').children[0],singleCard,'typing and composition keep cached thumbnails');
+$('graphics-search').value='shotgun';$('graphics-search').oninput();
+gallery.setActive(false);doc.title='Features';await wait(75);
+assert.equal(doc.title,'Features','pending search cannot replace the title after leaving the gallery');
+gallery.setActive(true);gallery.open();
+assert.equal($('graphics-grid').children.length,uniqueGraphics(filterGraphics(data.entries,'shotgun')).length,'returning to the gallery applies the latest input');
+$('graphics-clear').onclick();
 gallery.open(actor.id);
 const actorButton=$('graphics-grid').children.find(b=>b.attrs['aria-pressed']==='true');
 actorButton.onclick();follow(links.at(-1));

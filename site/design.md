@@ -10,7 +10,9 @@ The palette comes from the existing site: dark green `#101611`, raised surface `
 
 ## Composition
 
-The outer container is centred and capped at 1440px. Desktop gutters are 48px, with 24px and 16px mobile steps. The homepage leads with the product name, a short description and download action, followed by the complete gameplay capture. Feature links are wide rows. Release information is grouped separately.
+Reading pages use a centred 1440px container. The levels, graphics and field-guide tools use the full window width. Desktop gutters are 48px, with 24px and 16px mobile steps. The fixed appbar spans the window, with its contents aligned to the active page's container. Its measured height reserves space above the page and offsets sticky controls and anchor targets. These widths follow the user's 28 December 2026 revision.
+
+The homepage leads with the product name, a short description and download action, followed by the complete gameplay capture. Feature links are wide rows. Release information is grouped separately. Use direct headings and short descriptions; omit repeated subtitles, generic encouragement and instructions already obvious from control labels.
 
 The features and download routes use the same identity with readable paragraphs and clear section divisions. The graphics gallery and map viewer retain their established controls, selections and application state. Application controls use the body face rather than display lettering.
 

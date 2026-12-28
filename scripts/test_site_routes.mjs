@@ -24,7 +24,7 @@ const events={};globalThis.window={addEventListener:(name,fn)=>events[name]=fn};
 const catalog=JSON.parse(readFileSync(new URL('../site/data/catalog.json',import.meta.url)));
 let loads=[],active=false,resolveViewer;const viewer={setActive:v=>active=v,load:async(n,e)=>loads.push([n,e.level])};
 let resolveWiki,openedWiki=[];
-let resolveGraphics,openedGraphics=[];
+let resolveGraphics,openedGraphics=[],graphicsActive=false;
 const app=createApp(catalog,()=>new Promise(resolve=>resolveViewer=resolve),()=>new Promise(resolve=>resolveWiki=resolve),()=>new Promise(resolve=>resolveGraphics=resolve));
 assert.equal(selects[0].children.length,16);assert.equal(pages[0].hidden,false);
 // A late viewer initialization must not reactivate a hidden page.
@@ -43,7 +43,7 @@ location.hash='#wiki/weapon-pistol';await app.render();assert.equal(pages[4].hid
 location.hash='#wiki';await app.render();assert.equal(openedWiki.at(-1),'field-guide');assert.equal(links[4].attrs['aria-current'],'page');
 assert.equal(pages[4].heading.focused,true,'route change moves focus into the new page');
 location.hash='#graphics/actor-063-001';const pendingGraphics=app.render();location.hash='#project';await app.render();
-resolveGraphics({open:(id,options)=>openedGraphics.push({id,options})});await pendingGraphics;assert.equal(openedGraphics.length,0);
+resolveGraphics({open:(id,options)=>openedGraphics.push({id,options}),setActive:active=>graphicsActive=active});await pendingGraphics;assert.equal(openedGraphics.length,0);
 location.hash='#graphics/actor-063-001';await app.render();assert.equal(pages[5].hidden,false);assert.equal(active,false);
 assert.equal(openedGraphics.at(-1).id,'actor-063-001');assert(openedGraphics.at(-1).options.focus);
 location.hash='#graphics/actor-063-001/rome';const paletteRender=app.render();assert(elements.get('graphics-status').hidden,'loaded gallery selections must not flash a loading message and shift the page');await paletteRender;assert.equal(openedGraphics.at(-1).options.palette,1);
@@ -51,6 +51,7 @@ assert.equal(openedGraphics.at(-1).options.focus,false,'palette links retain sel
 assert.equal(links[5].attrs['aria-current'],'page');assert(elements.get('graphics-status').hidden);
 location.hash='#graphics';await app.render();assert.equal(openedGraphics.at(-1).id,'');
 location.hash='#wiki';await app.render();
+assert.equal(graphicsActive,false,'leaving the gallery cancels pending search work');
 let prevented=false;elements.get('skip-content').onclick({preventDefault:()=>prevented=true});assert(prevented);assert.equal(location.hash,'#wiki');assert.equal(elements.get('main').focused,true,'skip must not route back home');
 const missing=createApp([],()=>Promise.reject(Error('must not load viewer without catalog')),async()=>({open:id=>openedWiki.push(id)}));
 await missing.catalogFailed();location.hash='#features';await missing.render();assert.equal(pages[1].hidden,false);

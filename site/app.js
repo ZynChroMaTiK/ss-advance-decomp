@@ -2,7 +2,7 @@ export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js
   const $ = id => document.getElementById(id);
   let level = 0, route = 'project', viewer, viewerPromise, revision = 0;
   let wikiPromise, catalogError = '', renderedRoute, renderedWikiId;
-  let graphicsPromise, renderedGraphicId;
+  let graphicsPromise, graphicsView, renderedGraphicId;
   const supportedLevels = Number($('project').dataset.nativeCampaignLevels);
   function focusContent(element) {
     element.tabIndex = -1;
@@ -33,6 +33,7 @@ export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js
     if (route === 'levels' && Number.isInteger(n) && n >= 1 && n <= (catalog.length || 16)) level = n - 1;
     if (route === 'levels') history.replaceState(null, '', levelUrl());
     document.querySelectorAll('.page').forEach(p => p.hidden = p.id !== route);
+    graphicsView?.setActive?.(route === 'graphics');
     if (renderedRoute !== undefined && renderedRoute !== route) focusContent($(route).querySelector('h1'));
     renderedRoute = route;
     document.querySelectorAll('[data-route]').forEach(a => {
@@ -72,6 +73,7 @@ export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js
       try {
         graphicsPromise ??= loadGraphics();
         const gallery = await graphicsPromise;
+        graphicsView = gallery;
         if (ticket !== revision) return;
         const id = parts[1] || '';
         gallery.open(id, {focus:!!id && renderedGraphicId !== id, palette:parts[2] === 'rome' ? 1 : 0});
@@ -113,6 +115,21 @@ export function createApp(catalog = [], loadViewer = () => import('./viewer3d.js
 }
 
 if (typeof document !== 'undefined') {
+  // Reserve the actual appbar height, including wrapped navigation and font
+  // resizing. The map also fills the remaining viewport below its own heading.
+  if (typeof ResizeObserver !== 'undefined') {
+    const sizes = new Map([
+      [document.querySelector('.site-header'), '--appbar-height'],
+      [document.querySelector('.tool-heading'), '--level-heading-height']
+    ]);
+    const observer = new ResizeObserver(entries => {
+      for (const {target} of entries) {
+        const height = target.getBoundingClientRect().height;
+        if (height) document.documentElement.style.setProperty(sizes.get(target), `${height}px`);
+      }
+    });
+    for (const element of sizes.keys()) if (element) observer.observe(element);
+  }
   // Navigation and the field guide must work even when map data is unavailable.
   const app = createApp();
   try {
