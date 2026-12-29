@@ -17,5 +17,4 @@ The original campaign without source mods does not need Python.
 
 Changed source is prepared at launch; unchanged content reuses the cache.
 Keep save.dat.mods when updating: it holds custom progress, toggles and load order.
-Keep backups of your editable projects. No example mods, optional graphics packs
-or standalone mod editor are included in this release.
+Keep backups of your editable projects.
