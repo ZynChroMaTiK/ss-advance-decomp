@@ -8,6 +8,7 @@
 #include "ssa/controls.h"
 #include "ssa/achievements.h"
 #include "ssa/ui_overlay.h"
+#include "ssa/level_progress.h"
 enum { SSA_MENU_UP=1,SSA_MENU_DOWN=2,SSA_MENU_CONFIRM=4,SSA_MENU_BACK=8,
        SSA_MENU_START=16,SSA_MENU_LEFT=32,SSA_MENU_RIGHT=64 };
 enum { SSA_MENU_LANGUAGE=10,SSA_MENU_TITLE=11,SSA_MENU_MAIN=0,
@@ -32,6 +33,7 @@ typedef struct SsaMenu {
     SsaModBrowser *mods; /* Frontend-owned catalogue; never part of simulation. */
     unsigned mod_changed,custom_campaign,custom_level,custom_start;
     unsigned custom_difficulty,mental_unlocked;
+    const SsaLevelProgress *level_progress; /* Frontend-owned completion records. */
     int mod_move; /* Mods: move selected source earlier/later in load order. */
     SsaModLoadingProgress mod_loading;
     SsaMultiplayerConfig multiplayer;

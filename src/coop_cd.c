@@ -1,11 +1,13 @@
 #include "native_player_access.h"
 #include "coop_internal.h"
 #include "enemy_hostile_internal.h"
+#include "enemy_prion_internal.h"
 #include "combat_runtime_internal.h"
 
 int ssa_coop_prion_policy_valid(const SsaNativeGame *g){
     if(g->entities.combat!=&g->combat || g->entities.fast_converted!=1 || g->entities.nearest_converted!=1 ||
-       g->actor_runtime.fast_converted!=1 || g->combat.prion_balance!=1 || g->projectiles.ballistic_player_prion!=1)return 0;
+       g->actor_runtime.fast_converted!=1 || g->actor_runtime.fast_boss_prion!=ssa_balance_boss_prion_active(g->damage.alternate_balance) ||
+       g->combat.prion_balance!=1 || g->projectiles.ballistic_player_prion!=1)return 0;
     for(unsigned i=0;i<g->player_count;++i){const SsaPlayerGameplay *p=ssa_native_player_gameplay_const(g,i);
         if(g->entities.players[i]!=p || !p->runtime || p->runtime!=g->combat.players[i] || p->runtime->player!=&g->players[i])return 0;}
     for(unsigned slot=0;slot<100;++slot)if(g->spawn.pool.occupied[slot]){
@@ -17,7 +19,8 @@ int ssa_coop_prion_policy_valid(const SsaNativeGame *g){
 }
 int ssa_coop_conversion_valid(const SsaNativeGame *g,const SsaScriptActor *a){
     if(!(a->entity.body.flags&0x400))return !a->parameter34 && !a->parameter36;
-    return g->coop_prion_controls && a->activation.state && a->parameter34==30 && a->parameter36<=30;
+    unsigned period=ssa_balance_prion_drain_period(g->damage.alternate_balance,a->entity.type);
+    return g->coop_prion_controls && a->activation.state && a->parameter34==period && a->parameter36<=period;
 }
 
 /* Private traversal owns these controllers in stable game storage. It never
@@ -98,8 +101,8 @@ int ssa_coop_enemies_tick(SsaNativeGame *g){
         if(!p && !g->coop_prion_controls && a->activation.state!=corpse)continue;
         if(!p)p=&g->players[0]; /* Corpse lifecycle does not target a player. */
         SsaEnemyCdFrame frame={1,g->enemy_speeds[a->entity.type-0xcd],g->frame_game.counter+1,0,g->custom.architecture?2:1,0,0};
-        unsigned repeats=g->coop_prion_controls && a->entity.type<=0xd6 && (a->entity.body.flags&0x400) &&
-            !(a->entity.body.flags&0x20) && a->activation.health>0?2:1;
+        unsigned repeats=g->coop_prion_controls &&
+            ssa_enemy_prion_fast(a,ssa_balance_boss_prion_active(g->damage.alternate_balance))?2:1;
         for(unsigned pass=0;pass<repeats;++pass){
             SsaEntity *chosen=&p->entity;
             if(g->coop_prion_controls && a->activation.health>0 &&

@@ -55,9 +55,11 @@ static void original_flow_difficulty(App **a,unsigned start,unsigned capacity,un
 }
 static void original_flow(App **a,unsigned start,unsigned capacity,unsigned ff){original_flow_difficulty(a,start,capacity,ff,0,start==0?0:start==6?1:2);}
 static void difficulty_progression(App **a){
-    for(unsigned j=0;j<2;++j)CHECK(!a[j]->profile.enabled);
+    for(unsigned j=0;j<2;++j){CHECK(!a[j]->profile.enabled);memset(&a[j]->level_progress,0,sizeof a[j]->level_progress);}
     original_flow(a,11,2,0);
-    for(unsigned j=0;j<2;++j)CHECK(!ssa_serious_unlocked(&a[j]->serious_progress,ssa_advance_progress_key,12));
+    for(unsigned j=0;j<2;++j){CHECK(!ssa_serious_unlocked(&a[j]->serious_progress,ssa_advance_progress_key,12));
+        const SsaLevelRecord *r=ssa_level_progress_find(&a[j]->level_progress,ssa_advance_progress_key,12);
+        CHECK(ssa_level_progress_best(r,11,0)==3 && !ssa_level_progress_best(r,11,1) && !ssa_level_progress_best(r,0,0));}
     for(unsigned difficulty=0;difficulty<6;++difficulty){
         if(difficulty==SSA_DIFFICULTY_MENTAL){
             /* Host earned the full unlock through the preceding real frontend
@@ -67,10 +69,15 @@ static void difficulty_progression(App **a){
         }
         original_flow_difficulty(a,0,2,difficulty&1,SSA_ENEMY_BALANCE_SE1,difficulty);
         for(unsigned j=0;j<2;++j){unsigned want=difficulty==SSA_DIFFICULTY_SERIOUS || (difficulty==SSA_DIFFICULTY_MENTAL && !j);
-            CHECK(ssa_serious_unlocked(&a[j]->serious_progress,ssa_advance_progress_key,12)==want);}
+            CHECK(ssa_serious_unlocked(&a[j]->serious_progress,ssa_advance_progress_key,12)==want);
+            const SsaLevelRecord *r=ssa_level_progress_find(&a[j]->level_progress,ssa_advance_progress_key,12);
+            for(unsigned level=0;level<12;++level)CHECK(ssa_level_progress_best(r,level,1)==difficulty+1);
+            CHECK(ssa_level_progress_best(r,11,0)==3 && !ssa_level_progress_best(r,0,0));}
     }
     for(unsigned j=0;j<2;++j)memset(&a[j]->serious_progress,0,sizeof a[j]->serious_progress);
     original_flow_difficulty(a,0,2,0,0,2);
-    for(unsigned j=0;j<2;++j)CHECK(ssa_serious_unlocked(&a[j]->serious_progress,ssa_advance_progress_key,12));
+    for(unsigned j=0;j<2;++j){CHECK(ssa_serious_unlocked(&a[j]->serious_progress,ssa_advance_progress_key,12));
+        const SsaLevelRecord *r=ssa_level_progress_find(&a[j]->level_progress,ssa_advance_progress_key,12);
+        for(unsigned level=0;level<12;++level)CHECK(ssa_level_progress_best(r,level,0)==3 && ssa_level_progress_best(r,level,1)==6);}
     puts("PASS difficulty progression: all six policies, full Original/Alternate Serious unlock, partial-campaign rejection and locked Mental guest; controlled exit scripts, not input-only playthroughs");
 }

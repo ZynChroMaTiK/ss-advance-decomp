@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-29",
+  "result": "pass",
+  "boss_drain": {
+    "current_classic_revision": 13,
+    "controller_period": 599,
+    "initial_countdown": 599,
+    "controller_steps_per_hp": 600,
+    "controller_steps_per_simulation_tick": 2,
+    "simulation_hz": 60,
+    "active_seconds_per_hp": 5,
+    "normal_enemy_period_unchanged": 30,
+    "old_revision_12_period_unchanged": 30,
+    "old_revision_11_no_boss_drain_preserved": true,
+    "hurt_and_pause_behavior_unchanged": true
+  },
+  "compatibility": {
+    "current_custom": "SSACSP17",
+    "current_original_without_rescue": "SSACOR18",
+    "old_custom_16_original_17_still_revision_12": true,
+    "rescue_descriptors": "SSACOR14/15/16 retain explicit revision byte; current launches use 13",
+    "updated_peers_required_for_current_policy": true,
+    "layouts_unchanged": true
+  },
+  "builds": {
+    "native-windows": {
+      "game_sha256": "29fdb7527f2e95264748c3aaa3ef880b1ae0ad99a14a6f136ec41b18a9a58afb",
+      "tests": {
+        "boss_prion": {
+          "code": 0,
+          "seconds": 2.62,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_boss_prion_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+          ],
+          "last_line": "PASS boss Prion: 31536 checks, 36 cases, 36 enemies damaged, 18 drain deaths; both bosses/all difficulties/solo/both co-op observers, health bars and all live death states"
+        },
+        "hidden_gameplay": {
+          "code": 0,
+          "seconds": 20.98,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_hidden_gameplay_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+          ],
+          "last_line": "PASS hidden gameplay: 224531 checks; real jumps, both bosses, all difficulties, solo/co-op, local credit and legacy immunity"
+        },
+        "native_prion_targeting": {
+          "code": 0,
+          "seconds": 0.79,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_native_prion_targeting_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ],
+          "last_line": "{\"result\":\"pass\",\"checks\":8951,\"converted_types\":10,\"frames\":716,\"target_selections\":80,\"melee_hits\":40,\"ranged_shots\":14,\"unconverted_cases\":114,\"no_target_cases\":20,\"boss_targets\":1,\"damage_cases\":270,\"range_holds\":6,\"chase_cases\":10,\"health_cases\":50}"
+        },
+        "enemy_balance": {
+          "code": 0,
+          "seconds": 26.28,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_enemy_balance_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-2.zip"
+          ],
+          "last_line": "PASS alternate enemy balance: 4378425 checks; legacy/new descriptors, real hitscan cadence/damage, both bosses/phases/deaths,6 difficulties, observer agreement, host isolation and lifecycle"
+        },
+        "coop_prion": {
+          "code": 0,
+          "seconds": 12.51,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_prion_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-prion\\prion-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-prion\\prion-4.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\projectile-sprite-collision-2026-12-23\\fixtures-prion\\prion-16.zip"
+          ],
+          "last_line": "PASS co-op prion: 44 observer/map cases, 31680 single-player baseline steps, 176 shots, 308 guards, 88 conversions, 22 empty cases, 44 teammate contacts, 3 live retries, 6 cancellations, 3 repeated conversions, 3 melee cases, 3 cleanups, 3 full pools, 3 simultaneous cases, 3 cannon contacts"
+        },
+        "coop_frontend": {
+          "code": 0,
+          "seconds": 149.32,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+            "52943",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\boss-prion-drain-2026-12-29\\native-windows\\coop.bmp"
+          ],
+          "last_line": "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+        }
+      }
+    },
+    "native-vulkan-disabled": {
+      "game_sha256": "4c9bc7e44a11e2fcbe19bd4eb1f9491c22fbaa95b34da37a3faff886ba7dc19d",
+      "tests": {
+        "boss_prion": {
+          "code": 0,
+          "seconds": 2.6,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_boss_prion_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+          ],
+          "last_line": "PASS boss Prion: 31536 checks, 36 cases, 36 enemies damaged, 18 drain deaths; both bosses/all difficulties/solo/both co-op observers, health bars and all live death states"
+        },
+        "hidden_gameplay": {
+          "code": 0,
+          "seconds": 17.85,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_hidden_gameplay_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-14.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\hidden-achievements-2026-12-26\\boss-15.zip"
+          ],
+          "last_line": "PASS hidden gameplay: 224531 checks; real jumps, both bosses, all difficulties, solo/co-op, local credit and legacy immunity"
+        },
+        "native_prion_targeting": {
+          "code": 0,
+          "seconds": 0.55,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_native_prion_targeting_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba"
+          ],
+          "last_line": "{\"result\":\"pass\",\"checks\":8951,\"converted_types\":10,\"frames\":716,\"target_selections\":80,\"melee_hits\":40,\"ranged_shots\":14,\"unconverted_cases\":114,\"no_target_cases\":20,\"boss_targets\":1,\"damage_cases\":270,\"range_holds\":6,\"chase_cases\":10,\"health_cases\":50}"
+        },
+        "enemy_balance": {
+          "code": 0,
+          "seconds": 22.09,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_enemy_balance_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\lifecycle\\lifecycle-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\cd\\cd-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-14-2.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\player-access-2026-12-25\\fixtures\\boss\\boss-15-2.zip"
+          ],
+          "last_line": "PASS alternate enemy balance: 4378425 checks; legacy/new descriptors, real hitscan cadence/damage, both bosses/phases/deaths,6 difficulties, observer agreement, host isolation and lifecycle"
+        },
+        "coop_frontend": {
+          "code": 0,
+          "seconds": 145.48,
+          "command": [
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_coop_frontend_check.exe",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+            "62731",
+            "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\boss-prion-drain-2026-12-29\\native-vulkan-disabled\\coop.bmp"
+          ],
+          "last_line": "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+        }
+      }
+    }
+  },
+  "boss_prion_checks_per_build": 31536,
+  "boss_cases_per_build": 36,
+  "hidden_gameplay_checks_per_build": 224531,
+  "hidden_boss_cases_per_build": 162,
+  "native_prion_targeting_checks_per_build": 8951,
+  "enemy_balance_checks_per_build": 4378425,
+  "sanitizers": {
+    "code": 0,
+    "command": [
+      "/mnt/c/SeriousEngine/Coding/ss-advance-decomp/build/boss-prion-drain-2026-12-29/boss-prion-asan",
+      "orig/SSA.gba",
+      "build/hidden-achievements-2026-12-26/boss-14.zip",
+      "build/hidden-achievements-2026-12-26/boss-15.zip"
+    ],
+    "scope": "Bounded native boss Prion integration test; not full engine coverage"
+  },
+  "protected_inputs_unchanged": {
+    "achievements.dat": "55f4afc8a5ca108abc76a120e00791f0df34f23558bf6fb5bd6d5bbfee9937a8",
+    "controls.dat": "b990baffe80b329cd6658b35080d1cb63e46afc227da9381ac0992ba44a08259",
+    "multiplayer.dat": "6bf3cba7ff507420cc7bd2188636f2a32e9fcd2368148c232ed2e63636d1415b",
+    "save.dat": "3b9e3ed1312fada70ba3f315d27b7b09e9be8f38bdaf59aaa348d76beb3f0540",
+    "scores.dat": "3c0683cee3b2860d42c6e28ec3a87aaa3c41240524759003dcfb4dbbc2080d40",
+    "settings.dat": "9c9f3fff670e67cfcd60a8110fdbd9bbab8f6a5758e176285f2ebecb8a856295",
+    "save.dat.mods": "ee4c8149c304738a608c597606d77f864f8b71a012d83273ca726052a84083e5",
+    "save.dat.serious": "eaf82b5d239714f68e501940aad6022216b6e3364c93b4788b357aafade429df",
+    "orig\\SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "analysis\\boss-prion-validation.json": "b9136a35f1dac3a9916c3b9bd3cc802dc87446bfa15d74ffd698db27e7afa906",
+    "analysis\\boss-prion-2026-12-28.md": "c5fca266b4c78e6ce9f0626a6cebaba66bb677e227a068ec4c073a9c2af916f0"
+  },
+  "source_sha256": {
+    "include/ssa/enemy_balance.h": "d6a23bafd91d27bd4eea325b60e7ac77dbd011c7f5d3062cb6f1492e3d11afec",
+    "src/projectile_runtime.c": "6a8b942fb3124eae9bb0fff0d880ab868b5c5e970a5b88ef96f7fdb48fd0246b",
+    "src/coop_cd.c": "89be2f03a730afb6d6140ab81ebb0bcd9eb75a49f35d8f9507e6ded5565b1515",
+    "src/coop_preview.c": "0bcbe795a91e10e7ee604e9be30bedd8664f3d0fbf893854c23bbe57e04097fd",
+    "src/coop_catalog_package.inc": "1b82ecafc0c7a9285606cb24f8d0d24cd1e5ba0ddcd64574dfe0a8126ddf4088",
+    "src/coop_original_package.inc": "e6e545df0b62ad3d3c4da3a54b6bc5233933ca460bb8e317fde71b27a5ec9cba",
+    "platform/win32/game_coop_catalog.inc": "b920d4b0b45e9ac710c6caa5faf0ea455626c5d0b39115b4b6b6b6e84f60d570",
+    "tests/test_boss_prion.c": "16ada364694075bdb2c310030dc3d824978bfe1bcb97b42ad01b36e12b7284b5",
+    "tests/test_hidden_gameplay.c": "1435d4814bc861b1d9480cbe17b7fdf2cc37107918bbb0bda92deddbceb5d287",
+    "tests/test_coop_frontend.c": "bfe3266bcf59a476570bdd4e8b6daffb9805f5e077963bc896d89b29d57c95f2",
+    "README.md": "c695ed9ce8e92b6a3caa1f2dcac858c97d0d3565d5797f38f1eb6c024ecc4251"
+  },
+  "evidence": "build/boss-prion-drain-2026-12-29",
+  "limitations": [
+    "Controlled native fixtures and scripted co-op frontend; no manual campaign or physical input/display claim.",
+    "Bounded native ASan/UBSan/leak coverage only; no full-engine or FPS claim.",
+    "No-Vulkan checks run directly; its BUILD_TESTING is off."
+  ]
+}

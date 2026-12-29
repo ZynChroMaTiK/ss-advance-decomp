@@ -355,10 +355,12 @@ static int gba_cursor(SsaNativeGame *g,SsaWeaponObject *object)
 static void hud_state(SsaNativeGame *g)
 {
     SsaInventory *i=&g->players[g->local_player].inventory;unsigned slot;
-    g->hud.boss_present=0;g->hud.boss_health=0;
+    g->hud.boss_present=0;g->hud.boss_health=0;g->hud.boss_max_health=3000;
     if(g->spawn.game.boss)for(slot=0;slot<100;++slot)
         if(g->spawn.actors[slot].owned && &g->spawn.actors[slot].entity==g->spawn.game.boss){
-            g->hud.boss_present=1;g->hud.boss_health=g->spawn.actors[slot].activation.health;break;}
+            g->hud.boss_present=1;g->hud.boss_health=g->spawn.actors[slot].activation.health;
+            if(g->spawn.actors[slot].entity.body.flags&0x400)g->hud.boss_max_health=6000;
+            break;}
     g->hud.local_flags=g->players[g->local_player].motion.movement.flags;
     g->hud.current_weapon=g->gameplay.weapon.requested;g->hud.weapon_action=g->gameplay.weapon.current;
     g->hud.weapon_flags=g->gameplay.weapon.flags;g->hud.aim_marker=g->weapon.controller.aim.marker;

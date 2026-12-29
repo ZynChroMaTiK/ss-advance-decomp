@@ -2,6 +2,7 @@
 #define SSA_PROFILE_WIN32_H
 #include "ssa/profile.h"
 #include "ssa/difficulty_progress.h"
+#include "ssa/level_progress.h"
 #include "ssa/settings.h"
 #include "ssa/scores.h"
 #include "ssa/controls.h"
@@ -16,6 +17,8 @@ typedef struct SsaWin32Profile {
  * error and use defaults in memory; no file is changed merely by loading it. */
 int ssa_win32_serious_open(const SsaWin32Profile *,SsaSeriousProgress *);
 int ssa_win32_serious_store(const SsaWin32Profile *,SsaSeriousProgress *,const uint8_t key[32],unsigned levels,unsigned level,unsigned clear);
+int ssa_win32_level_progress_open(const SsaWin32Profile *,SsaLevelProgress *);
+int ssa_win32_level_progress_store(const SsaWin32Profile *,SsaLevelProgress *,const uint8_t key[32],unsigned levels,unsigned level,unsigned revision,unsigned difficulty,unsigned clear);
 int ssa_win32_profile_open(SsaWin32Profile *,const wchar_t *,unsigned enabled);
 /* Serialize concurrent writers, reload the latest file, apply only this event,
  * then flush and atomically replace it. Clear does not merge old progress. */

@@ -462,7 +462,10 @@ static int freeze(void *context,SsaProjectile *p,SsaEntity *target) {
     SsaProjectile *f=NULL;unsigned i;int result;
     for(i=0;i<100;++i) if(target==&s->actors[i].entity && s->actors[i].owned) break;
     if(i==100 || !registered(r,target)) return -1;
-    s->actors[i].parameter34=30;s->actors[i].script.flags=target->body.flags;
+    s->actors[i].parameter34=(uint16_t)ssa_balance_prion_drain_period(r->combat->damage->alternate_balance,target->type);
+    /* Bosses wait a full interval before their first point of drain. */
+    if(s->actors[i].parameter34!=30)s->actors[i].parameter36=s->actors[i].parameter34;
+    s->actors[i].script.flags=target->body.flags;
     if(r->combat->prion_balance && s->actors[i].activation.health>0) {
         int health=s->actors[i].activation.health;
         s->actors[i].activation.health=(int16_t)(health>INT16_MAX/2?INT16_MAX:health*2);

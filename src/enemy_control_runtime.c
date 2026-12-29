@@ -213,7 +213,7 @@ static int run(void *ctx,SsaCombatScope *scope) {
     if(a->entity.type>=0xd7){
         SsaEnemyBossOps boss_ops={&ops,boss_create,boss_commit,c};
         r->bosses[c->slot].animation_index=a->animation_frame;
-        result=ssa_enemy_boss_step(&r->bosses[c->slot],&r->game,&r->boss_rules,
+        result=(ssa_balance_boss_prion_active(r->combat->damage->alternate_balance)?ssa_enemy_boss_prion_step:ssa_enemy_boss_step)(&r->bosses[c->slot],&r->game,&r->boss_rules,
             s->level->script.alive,sizeof(s->level->script.alive),r->math,c->frame->ticks,&boss_ops);
     }else if(a->entity.type>=0xcf && a->entity.type<=0xd2)
         result=ssa_enemy_basic_step(v,&r->game,r->math,c->frame->ticks,speed,&ops);

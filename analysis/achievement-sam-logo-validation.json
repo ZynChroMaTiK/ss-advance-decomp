@@ -1,0 +1,92 @@
+{
+  "result": "pass",
+  "achievement": {
+    "number": 1,
+    "id": 2,
+    "name": "Sam I Am",
+    "icon": "assets/achievements/icons/01-i-see-dead-people.png",
+    "native_size": [
+      16,
+      16
+    ],
+    "interior": [
+      14,
+      14
+    ]
+  },
+  "art": "Spiked red/yellow sunburst and black bomb with ivory eyebrows, eyes and grin, based on the supplied reference",
+  "title_requirement_and_progress_unchanged": true,
+  "palette_frame_and_drawing_unchanged": true,
+  "other_icons_unchanged": 21,
+  "source_pngs_match_native": 22,
+  "protected_files_unchanged": 13,
+  "cross_build_captures_exact": 83,
+  "prior_captures_unchanged": 69,
+  "changed_captures": [
+    "animation-0.ppm",
+    "animation-1.ppm",
+    "animation-2.ppm",
+    "animation-3.ppm",
+    "animation-4.ppm",
+    "animation-5.ppm",
+    "animation-6.ppm",
+    "animation-7.ppm",
+    "locked-0.ppm",
+    "locked-2.ppm",
+    "locked-detail-2.ppm",
+    "toast-2.ppm",
+    "unlocked-2.ppm",
+    "unlocked-detail-2.ppm"
+  ],
+  "tests": {
+    "native-windows": {
+      "ssa_achievements_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+        ],
+        "seconds": 0.019,
+        "result": "PASS achievements: 17810 checks; FIFO notification queue, 22 awards, personal campaign kills, retired boss and session awards, eight hidden events, exact par boundaries, exclusions, counters, merge and four profile versions"
+      },
+      "ssa_achievement_menu_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-sam-logo-2026-12-29\\native-windows\\captures"
+        ],
+        "seconds": 0.341,
+        "result": "PASS achievement menus: 5043994 checks, 83 captures, 22 shared icons, eight identical hidden placeholders, navigation and margins"
+      }
+    },
+    "native-vulkan-disabled": {
+      "ssa_achievements_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+        ],
+        "seconds": 0.016,
+        "result": "PASS achievements: 17810 checks; FIFO notification queue, 22 awards, personal campaign kills, retired boss and session awards, eight hidden events, exact par boundaries, exclusions, counters, merge and four profile versions"
+      },
+      "ssa_achievement_menu_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-sam-logo-2026-12-29\\native-vulkan-disabled\\captures"
+        ],
+        "seconds": 0.243,
+        "result": "PASS achievement menus: 5043994 checks, 83 captures, 22 shared icons, eight identical hidden placeholders, navigation and margins"
+      }
+    }
+  },
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "a6c98e55399b09874a64f9632ea850ddaed925cc5316ad2c97451b62b3908e2c",
+    "native-windows/ssa_achievement_menu_check.exe": "d49cac48109f9a13ebffad00c75216c5a57b3bb7db58f6d04dc5f1b3d648e7ad",
+    "native-vulkan-disabled/ssa_native_game.exe": "6432abe617dec859c38208201c493695ea711530dce544d5eb027ff48b85adda",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "d54e5917829f3b8fefb227354573cf174bd0c3ed9ec9f00904970d8ca43cfa6c"
+  },
+  "imagegen_mode": "built-in edit",
+  "prompts": "build/achievement-sam-logo-2026-12-29/imagegen-prompts.json",
+  "scope": "Artwork only; no gameplay, save layout, renderer scheduling, audio or settings change. No physical display, full campaign, sanitizer or FPS claim."
+}

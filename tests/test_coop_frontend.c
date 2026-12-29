@@ -511,6 +511,15 @@ static void catalog_balance_revisions(App *app){
         {uint8_t tuned[32];
             CHECK(ssa_coop_preview_launch_revision(p,map,rules,d,SSA_ENEMY_BALANCE_SE1_TUNED_OLD,tuned,NULL,NULL)==1 && memcmp(tuned,modern,32));
             CHECK(coop_catalog_candidate(p,map*COOP_CATALOG_LAUNCHES+COOP_CATALOG_OLD_TUNED+d*16+rules-16,candidate,NULL,NULL)==1 && !memcmp(candidate,tuned,32));}
+        {uint8_t slow_prion[32];
+            CHECK(ssa_coop_preview_launch_revision(p,map,rules,d,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD,slow_prion,NULL,NULL)==1 && memcmp(slow_prion,modern,32));
+            CHECK(coop_catalog_candidate(p,map*COOP_CATALOG_LAUNCHES+COOP_CATALOG_OLD_SLOW_PRION+d*16+rules-16,candidate,NULL,NULL)==1 && !memcmp(candidate,slow_prion,32));}
+        {uint8_t active_prion[32];
+            CHECK(ssa_coop_preview_launch_revision(p,map,rules,d,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD,active_prion,NULL,NULL)==1 && memcmp(active_prion,modern,32));
+            CHECK(coop_catalog_candidate(p,map*COOP_CATALOG_LAUNCHES+COOP_CATALOG_OLD_ACTIVE_PRION+d*16+rules-16,candidate,NULL,NULL)==1 && !memcmp(candidate,active_prion,32));}
+        {uint8_t prion[32];
+            CHECK(ssa_coop_preview_launch_revision(p,map,rules,d,SSA_ENEMY_BALANCE_SE1_PRION_OLD,prion,NULL,NULL)==1 && memcmp(prion,modern,32));
+            CHECK(coop_catalog_candidate(p,map*COOP_CATALOG_LAUNCHES+COOP_CATALOG_OLD_PRION+d*16+rules-16,candidate,NULL,NULL)==1 && !memcmp(candidate,prion,32));}
         if(d<3)CHECK(coop_catalog_candidate(p,map*COOP_CATALOG_LAUNCHES+COOP_CATALOG_CURRENT_LAUNCHES+d*16+rules-16,candidate,NULL,NULL)==1 && !memcmp(candidate,legacy,32));
         CHECK(!p->balance_revision);
     }

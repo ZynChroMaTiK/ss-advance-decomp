@@ -143,6 +143,7 @@ typedef struct App {
     unsigned achievement_scroll_start,achievement_scroll_drawn;
     unsigned achievements_ready,achievement_generation;
     SsaSeriousProgress serious_progress;
+    SsaLevelProgress level_progress;
     unsigned balance_difficulty,serious_disqualified;
     SsaWin32Scores scores;
     SsaSettings settings;
@@ -206,6 +207,10 @@ static int browser_music(App *);
 static void browser_clear(App *);
 static void serious_menu_refresh(App *);
 static void serious_complete(App *a,const uint8_t key[32],unsigned count,unsigned level,unsigned revision,unsigned difficulty){
+    if((revision==SSA_ENEMY_BALANCE_ORIGINAL || ssa_balance_classic(revision)) &&
+       !ssa_win32_level_progress_store(&a->profile,&a->level_progress,key,count,level,revision,difficulty,0)){
+        a->menu_notice="Could not save level difficulty progress.";a->menu_notice_ticks=300;}
+    if(a->menu)a->menu->level_progress=&a->level_progress;
     if(!ssa_serious_difficulty(revision,difficulty))return;
     if(!ssa_win32_serious_store(&a->profile,&a->serious_progress,key,count,level,0)){
         a->menu_notice="Could not save Serious campaign progress.";a->menu_notice_ticks=300;}
@@ -612,7 +617,9 @@ static void save_change(App *a,unsigned action,unsigned value)
     if(action==SSA_SAVE_COMPLETE && (a->browser_session || a->browser_modified))return;
     int ok=ssa_win32_profile_store(&a->profile,action,value);
     if(action==SSA_SAVE_CLEAR && !achievement_clear(a))ok=0;
-    if(action==SSA_SAVE_CLEAR){if(!ssa_win32_serious_store(&a->profile,&a->serious_progress,NULL,0,0,1))ok=0;serious_menu_refresh(a);browser_clear(a);ssa_multiplayer_defaults(&a->multiplayer);if(a->menu)a->menu->multiplayer=a->multiplayer;if(!multiplayer_write(a))ok=0;}
+    if(action==SSA_SAVE_CLEAR){if(!ssa_win32_serious_store(&a->profile,&a->serious_progress,NULL,0,0,1))ok=0;
+        if(!ssa_win32_level_progress_store(&a->profile,&a->level_progress,NULL,0,0,0,0,1))ok=0;
+        serious_menu_refresh(a);browser_clear(a);ssa_multiplayer_defaults(&a->multiplayer);if(a->menu)a->menu->multiplayer=a->multiplayer;if(!multiplayer_write(a))ok=0;}
     if(action==SSA_SAVE_CLEAR && ssa_scores_valid(&a->scores.data)){
         if(!ssa_win32_scores_store(&a->scores,1,0,NULL))ok=0;
         if(a->menu)a->menu->scores=a->scores.data;
@@ -1940,6 +1947,8 @@ int wmain(int argc,wchar_t **argv)
     }
     if(!ssa_win32_serious_open(&a.profile,&a.serious_progress)){
         a.menu_notice="Serious campaign progress could not be loaded.";a.menu_notice_ticks=300;}
+    if(!ssa_win32_level_progress_open(&a.profile,&a.level_progress)){
+        a.menu_notice="Level difficulty progress could not be loaded.";a.menu_notice_ticks=300;}
     {wchar_t achievements_path[32768];
         if(save_path){if(swprintf(achievements_path,32768,L"%ls.achievements",save_path)<0)goto done;}
         else wcscpy_s(achievements_path,32768,L"achievements.dat");

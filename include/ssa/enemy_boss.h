@@ -9,6 +9,7 @@ typedef struct SsaEnemyBossRules {
 typedef struct SsaEnemyBoss {
     SsaEnemyControl *control;
     uint8_t animation_index, summon_cycles; /* original +5C, +52 */
+    uint8_t prion_wait; /* Extra volleys while an already-summoned group lives. */
 } SsaEnemyBoss;
 typedef struct SsaEnemyBossOps {
     const SsaEnemyControlOps *control;
@@ -26,5 +27,8 @@ int ssa_enemy_boss_rules_load(SsaEnemyBossRules *,const uint8_t *,size_t);
  * 0 updated, 1 destruction requested, -1 invalid/effect failure. Prefix effects
  * persist on failure; callers must consume destroy_requested on all exits. */
 int ssa_enemy_boss_step(SsaEnemyBoss *,SsaEnemyControlGame *,const SsaEnemyBossRules *,
+    const uint8_t *alive,size_t alive_count,const SsaMathTables *,unsigned ticks,const SsaEnemyBossOps *);
+/* Current Classic infected-boss policy; the recovered entry above stays exact. */
+int ssa_enemy_boss_prion_step(SsaEnemyBoss *,SsaEnemyControlGame *,const SsaEnemyBossRules *,
     const uint8_t *alive,size_t alive_count,const SsaMathTables *,unsigned ticks,const SsaEnemyBossOps *);
 #endif

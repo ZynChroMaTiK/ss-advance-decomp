@@ -3,6 +3,7 @@
 #include "ssa/entity_timer.h"
 #include <string.h>
 #include "enemy_hostile_internal.h"
+#include "enemy_prion_internal.h"
 #include "combat_runtime_internal.h"
 
 static int idle(const SsaEntityRuntime *r) {
@@ -108,8 +109,8 @@ static int cd_presentation(void *context,const SsaEnemyCd *cd,SsaEnemyCdEvent ev
 static int handler(void *context,SsaEntityDispatch *dispatch,uint32_t entry,unsigned slot) {
     Call *c=context;SsaEntityRuntime *r=c->r;SsaScriptSpawn *s=r->combat->spawn;
     SsaEntity *e=r->entities[slot];int result=-1;unsigned i,pass;
-    unsigned repeats=r->fast_converted && c->frame->enemies.ticks && e->type>=0xcd && e->type<=0xd6 &&
-        (e->body.flags&0x400) && !(e->body.flags&0x20) && s->actors[slot].activation.health>0?2u:1u;
+    unsigned repeats=r->fast_converted && c->frame->enemies.ticks &&
+        ssa_enemy_prion_fast(&s->actors[slot],ssa_balance_boss_prion_active(r->combat->damage->alternate_balance))?2u:1u;
     if(dispatch!=&r->dispatch || e->owner!=s->world || !s->pool.occupied[slot]) return -1;
     r->combat->damage->source=e;r->combat->damage->source_owner=NULL;
     if(c->ops->before && c->ops->before(c->ops->context,r,entry,slot)<0) return -1;

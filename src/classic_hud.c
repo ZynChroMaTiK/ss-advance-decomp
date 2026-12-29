@@ -519,10 +519,10 @@ int ssa_classic_hud_draw(const SsaSpriteAssets *a,const SsaWeaponAnimations *ani
                 rules->ammo_capacity[slot] && amount*4<rules->ammo_capacity[slot]?red_colors:NULL,x,142,out)!=1)return -1;
         }
     }
-    if(state->boss_present && state->boss_health>0){unsigned percent=(unsigned)state->boss_health/30;
+    if(state->boss_present && state->boss_health>0){unsigned percent=ssa_hud_boss_percent(state);
         plate(background,91,26,59,10);
         IMAGE(64,91,26);bar_icon(a,out,91,26,color,1);
-        fill(out,101,29,(percent>100?100:percent)*47/100,4,color);}
+        fill(out,101,29,(percent>100?100:percent)*47/100,4,ssa_hud_boss_low(state)?red_colors[color]:color);}
 #undef IMAGE
 #undef NUMBER
     return 1;

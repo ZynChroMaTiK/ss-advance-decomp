@@ -65,6 +65,11 @@ static void mod_sort_arrow(uint16_t *out,int x,int y,unsigned down,unsigned sele
 }
 static int mod_draw(SsaMenu *m,uint16_t *out,size_t pixels){
     unsigned p=m->draw_page,n=mod_rows_page(m,p),first=list_first(m,n),i;
+    const SsaLevelRecord *record=NULL;
+    if(p==SSA_MENU_CUSTOM_LEVELS && m->mods && m->custom_campaign<m->mods->campaign_count){
+        const SsaBrowserCampaign *c=&m->mods->campaigns[m->custom_campaign];
+        record=ssa_level_progress_find(m->level_progress,c->identity,c->count);
+    }
     const char *title=p==SSA_MENU_ARENAS?"Arena selection":p==SSA_MENU_MODS_LOADING?"Loading mods":p==SSA_MENU_MODS?"Mods":p==SSA_MENU_CUSTOM_CAMPAIGNS?"Custom campaigns":
         m->mods && m->custom_campaign<m->mods->campaign_count?m->mods->campaigns[m->custom_campaign].title:"Campaign";
     char text[64];
@@ -95,11 +100,16 @@ static int mod_draw(SsaMenu *m,uint16_t *out,size_t pixels){
         else if(p==SSA_MENU_MODS)name=m->mods->mods[i].title;
         else if(p==SSA_MENU_CUSTOM_CAMPAIGNS)name=m->mods->campaigns[mod_campaign_index(m,i)].title;
         else{SsaBrowserCampaign *c=&m->mods->campaigns[m->custom_campaign];name=c->levels[i];locked=i && !(c->completed&(1u<<(i-1)));}
-        m->canvas.glyph_count=0;
-        menu_text(m,name,24,y,1,m->selection==i?3:4,p==SSA_MENU_MODS?160:192);
+        if(p==SSA_MENU_CUSTOM_LEVELS){
+            unsigned best=ssa_level_progress_best(record,i,m->settings.alternate_balance!=0);
+            if(level_progress_row(m,out,pixels,name,best,y,m->selection==i,locked)!=1)return -1;
+        }else{
+            m->canvas.glyph_count=0;
+            menu_text(m,name,24,y,1,m->selection==i?3:4,p==SSA_MENU_MODS?160:192);
+            if(p==SSA_MENU_MODS){snprintf(text,sizeof text,"%u",i+1);(void)ssa_map_view_text_line(&m->canvas,text,8,y,1,4);}
+            if(menu_overlay(m,out,pixels,locked || (p==SSA_MENU_MODS && !m->mods->mods[i].available))!=1)return -1;
+        }
         menu_focus(out,16,y,m->selection==i);
-        if(p==SSA_MENU_MODS){snprintf(text,sizeof text,"%u",i+1);(void)ssa_map_view_text_line(&m->canvas,text,8,y,1,4);}
-        if(menu_overlay(m,out,pixels,locked || (p==SSA_MENU_MODS && !m->mods->mods[i].available))!=1)return -1;
         if(p==SSA_MENU_ARENAS)checkbox(out,8,y,m->net_arena_choice==mod_arena_choice(m,i),m->selection==i,0);
         if(locked){static const uint8_t lock[7]={14,10,10,31,27,27,31};unsigned u,v;
             for(v=0;v<7;++v)for(u=0;u<5;++u)if(lock[v]&(1u<<(4-u)))out[(y+v)*240+8+u]=0x4210;}

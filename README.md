@@ -25,7 +25,7 @@ won’t work. The download doesn’t include a ROM.
 The download is ready to run once you add your ROM. Extra SoundFont music is
 optional; you can stick with the original music. If you’re updating, keep
 `save.dat`, `settings.dat`, `scores.dat`, `controls.dat`, `multiplayer.dat`,
-`achievements.dat`, `save.dat.mods` and `save.dat.serious` if present, along with
+`achievements.dat`, `save.dat.mods`, `save.dat.serious` and `save.dat.difficulty` if present, along with
 your mods and optional music. Back up the old folder before updating; older
 settings migrate when loaded.
 
@@ -275,7 +275,12 @@ until unlocked. Campaign milestones, deathmatch results, weapon challenges and
 secret discoveries have their own mode requirements. Eligible enemy-kill totals
 count your own co-op kills. **I Am Speed** requires all twelve original levels
 with bonus time left on Normal or higher; qualifying levels are saved across runs.
-Classic gameplay also permits Prion boss infection; Original keeps boss immunity.
+Classic gameplay also permits Prion boss infection. Infected bosses gain double
+their current health once, run their AI and animations twice as fast, and fight
+nearby enemies while their summoned groups remain alive. Their Prion drain is
+30 HP per second: a full infected boss loses about 1% of its bar every two seconds.
+They can still be killed normally. Original gameplay keeps boss immunity.
+The Classic HUD turns the boss bar's fill red below 25% health.
 
 Progress saves automatically in `achievements.dat`. Notifications appear one at
 a time in menus and gameplay; **Achievement popups** in Extras can disable them
@@ -317,6 +322,12 @@ have both Colts, press **2** again to switch between one and two guns.
 Beating a level unlocks the next one in **Select Level**. New Game keeps your
 unlocks. Passwords start you with the original weapons, ammo and difficulty for
 that level. The game saves your unlocks and settings, but not your place halfway through a level.
+Select Level shows each level's highest completed difficulty on the right, with
+separate records for Original and Classic gameplay. Singleplayer and co-op
+completions count, including custom campaigns. A dash means no difficulty was
+recorded; older saves retain known Mental completions, but other past results
+cannot be recovered. These records are saved in `save.dat.difficulty` and reset
+by Clear Data.
 Finishing the campaign or quitting a run through Pause
 offers name entry if your score qualifies. Type up to twelve characters and
 press Enter to save it. Dying consumes a life and automatically retries the level

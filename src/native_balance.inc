@@ -3,6 +3,7 @@ int ssa_native_game_balance(SsaNativeGame *g,unsigned revision,unsigned difficul
     if(!g || revision>SSA_ENEMY_BALANCE_SE1 || difficulty>=ssa_balance_count(revision) || fresh>1)return -1;
     if(g->arena_mode)revision=0;
     g->damage.alternate_balance=revision;g->damage.balance_difficulty=difficulty;
+    g->actor_runtime.fast_boss_prion=ssa_balance_boss_prion_active(revision);
     if(!ssa_balance_blast(revision)){
         for(unsigned i=0;i<g->player_count;++i)g->players[i].entity.blast_x=g->players[i].entity.blast_y=0;
         for(unsigned i=0;i<100;++i)g->spawn.actors[i].entity.blast_x=g->spawn.actors[i].entity.blast_y=0;

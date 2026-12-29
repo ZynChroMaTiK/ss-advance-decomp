@@ -47,10 +47,14 @@ int wmain(int argc,wchar_t **argv){
  VERIFY(ssa_menu_step(menu,SSA_MENU_CONFIRM)==1);VERIFY(ssa_menu_step(menu,SSA_MENU_UP)==1);
  VERIFY(ssa_menu_step(menu,SSA_MENU_CONFIRM)==1 && menu->clear_requested);
  save_change(a,SSA_SAVE_CLEAR,0);VERIFY(!a->profile.last_error);
+ VERIFY(!a->level_progress.count);
  VERIFY(ssa_win32_profile_open(b,argv[2],1) && !b->data.language && !b->data.completed);
  VERIFY(ssa_win32_profile_store(&a->profile,SSA_SAVE_LANGUAGE,1));
  profile_bot=a;VERIFY(profile_normal_input_run(1,bot_args)==0);a->game=NULL;
  VERIFY(a->completion_recorded && a->profile.data.completed==1 && a->profile.data.language==1);
+ {static SsaLevelProgress reopened;VERIFY(ssa_win32_level_progress_open(&a->profile,&reopened));
+  const SsaLevelRecord *r=ssa_level_progress_find(&reopened,ssa_advance_progress_key,12);
+  VERIFY(ssa_level_progress_best(r,0,0)==2 && !ssa_level_progress_best(r,0,1));}
  VERIFY(ssa_win32_profile_open(b,argv[2],1) && b->data.completed==1 && b->data.language==1);
  VERIFY(ssa_profile_unlocked(&b->data,1)==1 && ssa_profile_unlocked(&b->data,2)==0);
  free(menu);free(a->rom);free(a);free(b);

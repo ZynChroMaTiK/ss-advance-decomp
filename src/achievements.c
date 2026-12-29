@@ -3,7 +3,7 @@
 #include <string.h>
 #include <limits.h>
 static const SsaAchievementDefinition definitions[SSA_ACH_COUNT]={
-    {"I See Dead People","Defeat 1,000 enemies.","Singleplayer / Co-op",SSA_ACH_THOUSAND,1000,SSA_ACH_KILLS,0,0},
+    {"Sam I Am","Defeat 1,000 enemies.","Singleplayer / Co-op",SSA_ACH_THOUSAND,1000,SSA_ACH_KILLS,0,0},
     {"Gotta Kill 'Em All","Defeat all 12 enemy types, including both bosses.","Singleplayer / Co-op",SSA_ACH_BESTIARY,12,-3,0,0xfff},
     {"Walk Like an Egyptian","Complete all six levels of the Egypt chapter.","Base campaign / Co-op",SSA_ACH_EGYPT,6,-2,0,0x03f},
     {"Are You Not Entertained?","Complete all six levels of the Rome chapter.","Base campaign / Co-op",SSA_ACH_ROME,6,-2,0,0xfc0},

@@ -59,7 +59,7 @@ static void boss_case(const SsaCoopPreview *base,const uint8_t *rom,size_t rn,un
         if(!infected && (boss->entity.body.flags&0x400)){
             infected=1;infected_health=boss->activation.health;
             CHECK(ssa_balance_boss_prion(rev) && before>0 && infected_health==(before>16383?32767:before*2));
-            CHECK(boss->parameter34==30 && overlays(g)==1 && g->projectiles.boss_infections[shooter]==1);
+            CHECK(boss->parameter34==ssa_balance_prion_drain_period(rev,boss->entity.type) && overlays(g)==1 && g->projectiles.boss_infections[shooter]==1);
         }
         if(infected){CHECK(g->projectiles.boss_infections[shooter]==1 && overlays(g)==1);
             CHECK(boss->activation.health<=infected_health && boss->activation.health>0);}
@@ -147,12 +147,15 @@ static void jumps(const uint8_t *rom,size_t rn){
         ssa_native_game_free(g);free(g);
     }
 }
-int main(int argc,char **argv){
+#ifndef SSA_HIDDEN_GAMEPLAY_MAIN
+#define SSA_HIDDEN_GAMEPLAY_MAIN main
+#endif
+int SSA_HIDDEN_GAMEPLAY_MAIN(int argc,char **argv){
     CHECK(argc==4);contact_rules();size_t rn,n;uint8_t *rom=read_file(argv[1],&rn);jumps(rom,rn);
     for(unsigned file=2;file<4;++file){uint8_t *data=read_file(argv[file],&n);SsaCoopPreview *base=calloc(1,sizeof *base);
         CHECK(base && ssa_coop_preview_load(base,data,n)==1);
-        const unsigned revisions[]={0,SSA_ENEMY_BALANCE_SE1_TUNED_OLD,SSA_ENEMY_BALANCE_SE1};
-        for(unsigned r=0;r<3;++r)for(unsigned d=0;d<ssa_balance_count(revisions[r]);++d){
+        const unsigned revisions[]={0,SSA_ENEMY_BALANCE_SE1_TUNED_OLD,SSA_ENEMY_BALANCE_SE1_PRION_OLD,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD,SSA_ENEMY_BALANCE_SE1};
+        for(unsigned r=0;r<6;++r)for(unsigned d=0;d<ssa_balance_count(revisions[r]);++d){
             boss_case(base,rom,rn,revisions[r],d,1,0);
             for(unsigned observer=0;observer<2;++observer)boss_case(base,rom,rn,revisions[r],d,0,observer);
         }

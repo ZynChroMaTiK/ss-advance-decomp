@@ -111,7 +111,8 @@ static void actors(CoopDigestWriter *w,const SsaNativeGame *g){
             H(cd->controller.drain_period);H(cd->controller.drain_countdown);H(cd->controller.animation_done);H(cd->controller.destroy_requested);}
         H(g->enemies.active[i]);if(g->enemies.active[i]){const SsaEnemyControl *v=&g->enemies.controllers[i];if(v->updating)w->failed=1;
             navigation(w,g,&g->enemies.navigation[i],&g->enemies.crowd[i]);H(v->drain_period);H(v->drain_countdown);
-            H(v->animation_done);H(v->destroy_requested);H(v->bob_direction);H(g->enemies.bosses[i].animation_index);H(g->enemies.bosses[i].summon_cycles);}
+            H(v->animation_done);H(v->destroy_requested);H(v->bob_direction);H(g->enemies.bosses[i].animation_index);H(g->enemies.bosses[i].summon_cycles);
+            if(ssa_balance_boss_prion_active(g->damage.alternate_balance))H(g->enemies.bosses[i].prion_wait);}
     }
 }
 static void world(CoopDigestWriter *w,const SsaNativeGame *g){

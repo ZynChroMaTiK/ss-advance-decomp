@@ -1,0 +1,212 @@
+{
+  "date": "2026-12-28",
+  "result": "pass",
+  "evidence": "build\\level-difficulty-menu-2026-12-28",
+  "main_checks": [
+    {
+      "name": "level-progress",
+      "exit": 0,
+      "seconds": 0.02
+    },
+    {
+      "name": "level-menu",
+      "exit": 0,
+      "seconds": 0.08
+    },
+    {
+      "name": "profile-io",
+      "exit": 0,
+      "seconds": 0.64
+    },
+    {
+      "name": "native-menu",
+      "exit": 0,
+      "seconds": 2.44
+    },
+    {
+      "name": "list-navigation",
+      "exit": 0,
+      "seconds": 0.35
+    },
+    {
+      "name": "profile-menu",
+      "exit": 0,
+      "seconds": 0.31
+    },
+    {
+      "name": "solo-completion",
+      "exit": 0,
+      "seconds": 2.68
+    },
+    {
+      "name": "frontend",
+      "exit": 0,
+      "seconds": 1.93
+    },
+    {
+      "name": "coop-frontend",
+      "exit": 0,
+      "seconds": 143.94
+    }
+  ],
+  "no_vulkan_initial_checks": [
+    {
+      "name": "level-progress",
+      "exit": 0,
+      "seconds": 0.33
+    },
+    {
+      "name": "level-menu",
+      "exit": 0,
+      "seconds": 0.1
+    },
+    {
+      "name": "profile-io",
+      "exit": 0,
+      "seconds": 0.51
+    },
+    {
+      "name": "native-menu",
+      "exit": 0,
+      "seconds": 2.21
+    },
+    {
+      "name": "list-navigation",
+      "exit": 0,
+      "seconds": 0.32
+    },
+    {
+      "name": "profile-menu",
+      "exit": 0,
+      "seconds": 0.36
+    },
+    {
+      "name": "solo-completion",
+      "exit": 0,
+      "seconds": 2.66
+    },
+    {
+      "name": "frontend",
+      "exit": 1,
+      "seconds": 0.07
+    }
+  ],
+  "no_vulkan_frontend_corrected": {
+    "exit": 0,
+    "checks": 6601025,
+    "log": "no-vulkan/frontend-final.log"
+  },
+  "coop_all_difficulties": {
+    "exit": 0,
+    "seconds": 154.51,
+    "args": [
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_coop_frontend_check.exe",
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-16-0.zip",
+      "53284",
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\level-difficulty-menu-2026-12-28\\coop-difficulty\\coop.bmp",
+      "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\coop-lobby-2026-12-23\\final-checks-04\\network-2-1.zip",
+      "difficulty-progression"
+    ]
+  },
+  "capture_comparison": {
+    "menus": {
+      "main": 14,
+      "no_vulkan": 14,
+      "common": 14,
+      "mismatches": []
+    },
+    "frontend": {
+      "main": 138,
+      "no_vulkan": 86,
+      "common": 86,
+      "mismatches": []
+    }
+  },
+  "component_sanitizer": {
+    "checks": 1881,
+    "result": "pass on unchanged retry",
+    "initial_log": "sanitizer.log",
+    "retry_log": "sanitizer-retry.log"
+  },
+  "protected_files_checked": 11,
+  "protected_files_changed_before_final_tests": [
+    "achievements.dat",
+    "save.dat",
+    "save.dat.serious",
+    "scores.dat"
+  ],
+  "current_protected_hashes": {
+    "achievements.dat": "55f4afc8a5ca108abc76a120e00791f0df34f23558bf6fb5bd6d5bbfee9937a8",
+    "controls.dat": "b990baffe80b329cd6658b35080d1cb63e46afc227da9381ac0992ba44a08259",
+    "multiplayer.dat": "6bf3cba7ff507420cc7bd2188636f2a32e9fcd2368148c232ed2e63636d1415b",
+    "save.dat": "3b9e3ed1312fada70ba3f315d27b7b09e9be8f38bdaf59aaa348d76beb3f0540",
+    "save.dat.mods": "ee4c8149c304738a608c597606d77f864f8b71a012d83273ca726052a84083e5",
+    "save.dat.serious": "eaf82b5d239714f68e501940aad6022216b6e3364c93b4788b357aafade429df",
+    "scores.dat": "3c0683cee3b2860d42c6e28ec3a87aaa3c41240524759003dcfb4dbbc2080d40",
+    "settings.dat": "9c9f3fff670e67cfcd60a8110fdbd9bbab8f6a5758e176285f2ebecb8a856295",
+    "orig/SSA.gba": "f3eafb3cb3a7e19d4a0daad87a6d60e9250b2a4e1075779aca8af1b1e3981258",
+    "soundfonts/SC-55.sf2": "ae2e56711dc40835d3f97d975d80eadb2abdc76dc9da8b055f7a3c18dab20974",
+    "music/xm/111.xm": "5e02589a5cf1c28b51435e12914880aea29b25e734ec57a2f83e9130eea63fba"
+  },
+  "changed_files": [
+    ".gitignore",
+    "CMakeLists.txt",
+    "include/ssa/menu.h",
+    "src/menu.c",
+    "src/menu_mods.inc",
+    "platform/win32/profile_win32.c",
+    "platform/win32/profile_win32.h",
+    "platform/win32/game.c",
+    "platform/win32/game_mod_browser.inc",
+    "tests/test_profile_io_win32.c",
+    "tests/test_achievement_frontend_win32.c",
+    "tests/coop_frontend_original.inc",
+    "README.md",
+    "tests/test_profile.c",
+    "tests/test_profile_win32.c",
+    "include/ssa/level_progress.h",
+    "platform/win32/level_progress_win32.inc",
+    "src/menu_level_progress.inc",
+    "tests/test_level_progress.c",
+    "tests/test_menu_level_progress.c"
+  ],
+  "after_hashes": {
+    ".gitignore": "02aed03cf749ca0676e94bd21bcb5046343385c72141df4fd7fffeda66d804c3",
+    "CMakeLists.txt": "45ef9353a4cf600bd4e382ddacd9ecf1e3b0ae7d8c9e33eec936c32306ad1526",
+    "include/ssa/menu.h": "2632e8d86601743d7357c9e4385d1e8675c61c709d8f477c481e6108fcd38b4d",
+    "src/menu.c": "9a587641d94f1a04c61a8107a39a6728d9450008e7892cf35d2fc23d43a164a7",
+    "src/menu_mods.inc": "a4d12c0391c7708a6c8d386be4b284a340f5c6abeccedda20807004a57d9873e",
+    "platform/win32/profile_win32.c": "31147f156a1259089aa659d63eee366f180af3c016ef879c0c96af71f3f599b3",
+    "platform/win32/profile_win32.h": "c86fa29d78e9f8b29fee10672feee678a9d2d1d49c25daeed2db2a50315c2a56",
+    "platform/win32/game.c": "0ccddd0989f95789c191241e06c40b054be1ffaf25619c08f84249edc66c10ad",
+    "platform/win32/game_mod_browser.inc": "6a6de46ff21f70e882623b80a7d3b769a3f7111b737ecdf0405afbe05e6688ef",
+    "tests/test_profile_io_win32.c": "1fde465ad61094213c90531b3473830b629475c7e3de2d12666c85f5982aeb3e",
+    "tests/test_achievement_frontend_win32.c": "521e12cbeb1e38a4efbee367f05b005fb20703e7cd91ba93de9f41ff6eba2205",
+    "tests/coop_frontend_original.inc": "f7acfe3227c62d226bded137b24c23f53cd477d57156118295da00e825184688",
+    "README.md": "aa317396c151fa1b05b485c6bb152755a4d2dd9756d50a1188cc311cb342ab38",
+    "tests/test_profile.c": "b2eb3740b6b17d0a49ed942b4ac96b06202d1584a89c3e0c173c7029c89e3f24",
+    "tests/test_profile_win32.c": "8f7c9a8292b3576dd5e9afc6813189de000cde89c6e5e1239a0b10022130a7d7",
+    "include/ssa/level_progress.h": "ee8caed65cb980b83e636a11e47d7e5504230599490497c3954e317a9953820e",
+    "platform/win32/level_progress_win32.inc": "03964ac42d19d01c477f877bb54463fac7c7fec3e418614bd4f3602ef8afd4d8",
+    "src/menu_level_progress.inc": "38f0fab07e76bbce89b791789c6da4320a46836087889128ff3840f00381690b",
+    "tests/test_level_progress.c": "fcd797d067604ea28ca15d553c7a7bbcbc85c08eba87c722f42e0e46d31c255a",
+    "tests/test_menu_level_progress.c": "4b18e7173ee342a55258fd4d4a00eeaee31fe173a28d78999c0cc3ea472f110d",
+    "build/native-windows/Release/ssa_native_game.exe": "565ea8c91e59a101f2fe520b9ac9c0400267caa1032311654e494a8a9a68190f",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "984fae103c8857342eff433618c22f2619dcca3de1bf567b1098976553c54e57"
+  },
+  "diagnostics": [
+    "Initial profile-menu fixture still expected the former six-row list and visible locked base levels. Updated its current-layout/unlock expectations and the new row alignment; retained failure.",
+    "Initial no-Vulkan frontend invocation used no-vulkan instead of --no-vulkan. Corrected the runner argument; unchanged binary passed.",
+    "Initial Linux ASan launch emitted repeated DEADLYSIGNAL and hung. Only that test process was terminated. The unchanged binary passed on retry with ASan, UBSan and leak detection; cause not established.",
+    "Four root progress/score files changed while the user game was running, before the final checks. No restoration or manual edits were made.",
+    "The before copy of tests/test_profile_win32.c came from the published release source, not a pre-edit byte snapshot of the root file."
+  ],
+  "limitations": [
+    "No full CTest run",
+    "No manual full-campaign or physical-input/display acceptance",
+    "No LAN or FPS claim",
+    "Only the level-progress component was sanitizer-tested"
+  ]
+}

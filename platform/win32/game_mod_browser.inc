@@ -420,7 +420,8 @@ static int browser_retry(App *a){
     next->game.life_game.continue_flag=next->gameplay.life_game.continue_flag=(uint8_t)lives;a->serious_disqualified=0;return 1;
 }
 static void serious_menu_refresh(App *a){
-    if(a->menu)a->menu->mental_unlocked=ssa_serious_unlocked(&a->serious_progress,ssa_advance_progress_key,12);
+    if(a->menu){a->menu->mental_unlocked=ssa_serious_unlocked(&a->serious_progress,ssa_advance_progress_key,12);
+        a->menu->level_progress=&a->level_progress;}
     ModLibrary *b=a->mod_library;
     if(b)for(unsigned i=0;i<b->view.campaign_count;++i){SsaBrowserCampaign *c=&b->view.campaigns[i];
         c->mental_unlocked=ssa_serious_unlocked(&a->serious_progress,c->identity,c->count);}

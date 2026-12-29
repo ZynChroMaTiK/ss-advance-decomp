@@ -1,0 +1,77 @@
+{
+  "result": "pass",
+  "achievement": "Sam I Am",
+  "id": 2,
+  "edited_pixels_imported": 69,
+  "source_pngs_byte_identical": 22,
+  "source_pngs_match_native": 22,
+  "other_embedded_icons_unchanged": 21,
+  "protected_files_unchanged": 13,
+  "cross_build_captures_exact": 83,
+  "prior_captures_unchanged": 69,
+  "changed_captures": [
+    "animation-0.ppm",
+    "animation-1.ppm",
+    "animation-2.ppm",
+    "animation-3.ppm",
+    "animation-4.ppm",
+    "animation-5.ppm",
+    "animation-6.ppm",
+    "animation-7.ppm",
+    "locked-0.ppm",
+    "locked-2.ppm",
+    "locked-detail-2.ppm",
+    "toast-2.ppm",
+    "unlocked-2.ppm",
+    "unlocked-detail-2.ppm"
+  ],
+  "tests": {
+    "native-windows": {
+      "ssa_achievements_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievements_check.exe"
+        ],
+        "seconds": 0.013,
+        "result": "PASS achievements: 17810 checks; FIFO notification queue, 22 awards, personal campaign kills, retired boss and session awards, eight hidden events, exact par boundaries, exclusions, counters, merge and four profile versions"
+      },
+      "ssa_achievement_menu_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-windows\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-sam-user-icon-2026-12-29\\native-windows\\captures"
+        ],
+        "seconds": 0.327,
+        "result": "PASS achievement menus: 5043994 checks, 83 captures, 22 shared icons, eight identical hidden placeholders, navigation and margins"
+      }
+    },
+    "native-vulkan-disabled": {
+      "ssa_achievements_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievements_check.exe"
+        ],
+        "seconds": 0.014,
+        "result": "PASS achievements: 17810 checks; FIFO notification queue, 22 awards, personal campaign kills, retired boss and session awards, eight hidden events, exact par boundaries, exclusions, counters, merge and four profile versions"
+      },
+      "ssa_achievement_menu_check": {
+        "returncode": 0,
+        "command": [
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\native-vulkan-disabled\\Release\\ssa_achievement_menu_check.exe",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\orig\\SSA.gba",
+          "C:\\SeriousEngine\\Coding\\ss-advance-decomp\\build\\achievement-sam-user-icon-2026-12-29\\native-vulkan-disabled\\captures"
+        ],
+        "seconds": 0.31,
+        "result": "PASS achievement menus: 5043994 checks, 83 captures, 22 shared icons, eight identical hidden placeholders, navigation and margins"
+      }
+    }
+  },
+  "binaries": {
+    "native-windows/ssa_native_game.exe": "edd484b1534e514ab90d6289ee3f76174ffb8cc082b10eb17716f0942507435d",
+    "native-windows/ssa_achievement_menu_check.exe": "a64e751a36dd0258905910d3625ccef4cae92fd6929f7c0f0b6103e376f923d3",
+    "native-vulkan-disabled/ssa_native_game.exe": "4a8ab8d956d7f9ae98d4cfb1a36f9db66425c7b10aeef1e621134af44cd696cb",
+    "native-vulkan-disabled/ssa_achievement_menu_check.exe": "a64e751a36dd0258905910d3625ccef4cae92fd6929f7c0f0b6103e376f923d3"
+  },
+  "scope": "Exact import of user-authored pixels. No image generation, resizing, recoloring or source-PNG edits. No gameplay, save layout, renderer scheduling, audio or settings changes."
+}

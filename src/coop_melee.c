@@ -22,7 +22,8 @@ int ssa_coop_melee_valid(const SsaNativeGame *g,unsigned slot){
        v->updating || n->updating || a->activation.updating || a->activation.state>corpse)return 0;
     if(type>=0xd7 && ((!ssa_balance_boss_prion(g->damage.alternate_balance) &&
        ((a->entity.body.flags&0x400) || a->parameter34 || a->parameter36)) ||
-       a->activation.boss_ticks>5 || r->bosses[slot].summon_cycles>1 ||
+       a->activation.boss_ticks>5 || r->bosses[slot].summon_cycles>1 || r->bosses[slot].prion_wait>1 ||
+       (r->bosses[slot].prion_wait && (!ssa_balance_boss_prion_active(g->damage.alternate_balance) || !(a->entity.body.flags&0x400))) ||
        (r->active[slot] && r->bosses[slot].control!=v)))return 0;
     if(!a->owned)return g->custom.activated[i] && !g->spawn.pool.occupied[slot] &&
         !r->active[slot] && v->destroy_requested;

@@ -31,7 +31,17 @@ typedef struct SsaHudSpriteState {
     uint16_t ammo_x[3],ammo_image[3],score_x[8],score_image[8],time_x[5],time_image[5];
     uint8_t glyph_widths[128];
     unsigned glyphs_loaded;
+    unsigned boss_max_health; /* Zero retains the original 3000-health scale. */
 } SsaHudSpriteState;
+static inline int ssa_hud_boss_percent(const SsaHudSpriteState *s){
+    return (int)s->boss_health*100/(int)(s->boss_max_health?s->boss_max_health:3000);
+}
+/* Serious Engine1 Common/HUD.cpp: low alert is strictly below25%, using
+ * actual/max health rather than the rounded percentage used for geometry. */
+static inline unsigned ssa_hud_boss_low(const SsaHudSpriteState *s){
+    return s->boss_present && s->boss_health>0 &&
+        (unsigned)s->boss_health*4u<(s->boss_max_health?s->boss_max_health:3000u);
+}
 /* Copies glyph widths at0844BC0C without resetting gameplay/scratch fields. */
 int ssa_hud_glyphs_load(SsaHudSpriteState *,const void *rom,size_t size);
 /* Whole F0B8(type4),E700(5),E7A4(6),F1C0(7),F27C(8),ECF8(9),F344(C),

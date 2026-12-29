@@ -1,5 +1,5 @@
 number,name,id,symbol,secret,file,sheet_column,sheet_row,previous_number
-1,I See Dead People,2,SSA_ACH_THOUSAND,False,01-i-see-dead-people.png,0,0,1
+1,Sam I Am,2,SSA_ACH_THOUSAND,False,01-i-see-dead-people.png,0,0,1
 2,Gotta Kill 'Em All,3,SSA_ACH_BESTIARY,False,02-gotta-kill-em-all.png,1,0,2
 3,Walk Like an Egyptian,28,SSA_ACH_EGYPT,False,03-walk-like-an-egyptian.png,2,0,3
 4,Are You Not Entertained?,29,SSA_ACH_ROME,False,04-are-you-not-entertained.png,3,0,4

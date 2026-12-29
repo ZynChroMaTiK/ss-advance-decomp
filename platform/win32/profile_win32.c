@@ -5,6 +5,7 @@
 #include <string.h>
 #include "profile_win32.h"
 #include "difficulty_progress_win32.inc"
+#include "level_progress_win32.inc"
 int ssa_win32_settings_read(SsaSettings *s,const wchar_t *path){
  uint8_t b[SSA_SETTINGS_BYTES+1];DWORD n;HANDLE f;
  if(!s || !path)return 0;

@@ -1,9 +1,10 @@
 #include "ssa/actor_animation_runtime.h"
+#include "enemy_prion_internal.h"
 #include <string.h>
 
 static int idle(const SsaActorAnimationRuntime *r) {
     const SsaScriptSpawn *s=r?r->spawn:NULL;
-    return r && r->fast_converted<=1 && !r->updating && s && !s->updating && s->world && s->level &&
+    return r && r->fast_converted<=1 && r->fast_boss_prion<=1 && !r->updating && s && !s->updating && s->world && s->level &&
         s->level->map && s->world->cells && s->world->sectors && !s->world->query_active &&
         !s->level->updating && !s->level->script.updating && !s->level->movers.updating &&
         !s->level->switches.updating && s->world->collision.map==s->level->map &&
@@ -55,8 +56,7 @@ int ssa_actor_animation_runtime_step(SsaActorAnimationRuntime *r,unsigned ticks)
     result=ssa_actor_animation_pool_step(states,flags,&s->pool,r->animations,ticks);
     if(result>0 && r->fast_converted && ticks)for(i=0;i<s->pool.active_count;++i){
         SsaScriptActor *a;slot=s->pool.active_slots[i];a=&s->actors[slot];
-        if(a->owned && a->entity.type>=0xcd && a->entity.type<=0xd6 &&
-           (flags[slot]&0x400) && !(flags[slot]&0x20) && a->activation.health>0 &&
+        if(ssa_enemy_prion_fast(a,r->fast_boss_prion) &&
            ssa_actor_animation_step(&states[slot],r->animations,flags[slot],ticks)<0){result=-1;break;}
     }
     if(result>0)for(i=0;i<s->pool.active_count;++i) {

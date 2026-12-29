@@ -25,6 +25,8 @@ static void clear_data(const App *source){
     a.settings=(SsaSettings)SSA_SETTINGS_DEFAULT;a.achievements_ready=1;a.menu=calloc(1,sizeof *a.menu);CHECK(a.menu);
     CHECK(ssa_menu_init(a.menu,source->rom,source->rom_size,0)==1);a.menu->achievements=&a.achievement_store.data;
     a.menu->fading=a.menu->fade_volume=0;a.menu->offset=0;
+    CHECK(ssa_level_progress_complete(&a.level_progress,ssa_advance_progress_key,12,3,0,2)==1);
+    CHECK(ssa_level_progress_complete(&a.level_progress,ssa_advance_progress_key,12,5,SSA_ENEMY_BALANCE_SE1,5)==1);
     a.achievement_store.data.unlocked=ssa_achievement_mask()|(UINT64_C(1)<<SSA_ACH_PARTY_ONE);
     for(unsigned i=0;i<SSA_ACH_COUNTERS;++i)a.achievement_store.data.counters[i]=1000;
     a.achievement_store.data.base_levels=a.achievement_store.data.par_levels=a.achievement_store.data.mental_levels=0xfff;
@@ -45,6 +47,7 @@ static void clear_data(const App *source){
     CHECK(ssa_menu_step(a.menu,SSA_MENU_CONFIRM)==1 && ssa_menu_step(a.menu,SSA_MENU_UP)==1);
     CHECK(ssa_menu_step(a.menu,SSA_MENU_CONFIRM)==1 && a.menu->clear_requested);
     save_change(&a,SSA_SAVE_CLEAR,0);
+    CHECK(!a.level_progress.count && a.menu->level_progress==&a.level_progress);
     CHECK(!memcmp(&a.achievement_store.data,&empty,sizeof empty) && !memcmp(&a.achievement_store.committed,&empty,sizeof empty));
     CHECK(!memcmp(&a.achievement_tracker,&empty_tracker,sizeof empty_tracker));
     CHECK(!a.achievement_queue.count && !a.achievement_queue.seen && !a.achievement_toast_until && !achievement_layer_at(&a,NULL,101));

@@ -784,6 +784,32 @@ static void crosshair_checks(const uint8_t *rom,const char *directory)
     CHECK(ssa_native_game_classic_crosshair(g,pixels,&top)==0);
     ssa_pc_renderer_free(&pc);ssa_native_game_free(g);free(g);
 }
+static void boss_alert_colors(SsaNativeGame *g,const char *directory,unsigned level)
+{
+    SsaHudSpriteState saved=g->hud;uint8_t high[38400],low[38400];
+    for(unsigned maximum=3000;maximum<=6000;maximum+=3000){
+        g->hud.boss_present=1;g->hud.boss_max_health=maximum;
+        g->hud.boss_health=(int16_t)(maximum/4);
+        CHECK(!ssa_hud_boss_low(&g->hud) && ssa_native_game_classic_hud(g,high,sizeof high)==1);
+        unsigned color=g->sprite_assets.palette[high[29*240+101]];
+        CHECK(((color>>5)&31)>(color&31));
+        ++g->hud.boss_health;CHECK(!ssa_hud_boss_low(&g->hud));
+        g->hud.boss_health-=2;
+        CHECK(ssa_hud_boss_low(&g->hud) && ssa_native_game_classic_hud(g,low,sizeof low)==1);
+        color=g->sprite_assets.palette[low[29*240+101]];
+        CHECK((color&31)>((color>>5)&31) && (color&31)>((color>>10)&31));
+        CHECK(outside_equal(high,low,101,29,47,4));
+        if(directory){uint32_t pixels[38400];char name[64];
+            for(unsigned phase=0;phase<2;++phase){const uint8_t *canvas=phase?low:high;
+                for(unsigned i=0;i<38400;++i)pixels[i]=canvas[i]?hud_color(g,canvas[i]):0x202020;
+                snprintf(name,sizeof name,"boss-%u-%s",maximum,phase?"low":"quarter");
+                screenshot(directory,name,level,pixels,240,160);}}
+        g->hud.boss_health=0;CHECK(!ssa_hud_boss_low(&g->hud));
+        g->hud.boss_health=-1;CHECK(!ssa_hud_boss_low(&g->hud));
+        g->hud.boss_health=1;g->hud.boss_present=0;CHECK(!ssa_hud_boss_low(&g->hud));
+    }
+    g->hud=saved;
+}
 int main(int argc,char **argv)
 {
     SsaNativeGame *g=calloc(1,sizeof(*g)),*copy=malloc(sizeof(*copy));SsaPcRenderer pc={0};
@@ -942,6 +968,11 @@ int main(int argc,char **argv)
             screenshot(argv[2],"ammo-panel",level,g->rgb888,240,160);}
         memcpy(old,canvas,sizeof old);g->hud.boss_present=1;g->hud.boss_health=1500;
         CHECK(ssa_native_game_classic_hud(g,canvas,sizeof canvas)==1 && memcmp(canvas,old,sizeof old));
+        {static uint8_t half[38400];memcpy(half,canvas,sizeof half);
+            g->hud.boss_health=3000;g->hud.boss_max_health=6000;
+            CHECK(ssa_native_game_classic_hud(g,canvas,sizeof canvas)==1 && !memcmp(canvas,half,sizeof half));
+            g->hud.boss_max_health=0;g->hud.boss_health=1500;}
+        boss_alert_colors(g,argc>2?argv[2]:NULL,level);
         CHECK(canvas[3*240+91]); /* Tall middle step of the high-score podium. */
         g->hud.boss_health=3000;
         CHECK(ssa_native_game_classic_hud(g,canvas,sizeof canvas)==1);

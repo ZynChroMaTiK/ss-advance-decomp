@@ -249,10 +249,10 @@ unsigned ssa_menu_pointer(SsaMenu *m,int x,int y,unsigned click)
     case SSA_MENU_LEVEL_SELECT:
         count=level_rows(m);list_position(m,count,list_first(m,count));
         if(list_bar_pointer(m,count,x,y,click))return 0;
-        for(i=m->level_scroll;i<count && i<m->level_scroll+LIST_ROWS;++i){const char *s=ssa_menu_level_name(m,unlocked_level(m->completed_levels,12,i));
-            if(!s)return 0;
-            {unsigned w=ssa_map_view_text_width(&m->canvas,s,1);int left=120-(int)(w/2),row=LIST_TOP+(int)(i-m->level_scroll)*SELECT_SPACING;
-             if(x>=left-3 && x<left+(int)w+3 && y>=row && y<row+16){m->selection=i;return click?SSA_MENU_CONFIRM:0;}}
+        if(x<16 || x>=224)return 0;
+        for(i=m->level_scroll;i<count && i<m->level_scroll+LIST_ROWS;++i){
+            int row=LIST_TOP+(int)(i-m->level_scroll)*SELECT_SPACING;
+            if(y>=row && y<row+16){m->selection=i;return click?SSA_MENU_CONFIRM:0;}
         }
         return 0;
     case SSA_MENU_LANGUAGE:count=3;top=64;for(i=0;i<count;++i)indices[i]=237+i;break;
@@ -299,6 +299,7 @@ static unsigned menu_background_pixel(const SsaMenu *m,unsigned x,unsigned y,uns
     return c;
 }
 #include "menu_widgets.inc"
+#include "menu_level_progress.inc"
 #include "menu_multiplayer.inc"
 #include "menu_mods.inc"
 #include "menu_controls.inc"
@@ -909,14 +910,18 @@ int ssa_menu_draw(SsaMenu *m,uint16_t *out,size_t pixels)
     }
     if(m->draw_page==SSA_MENU_LEVEL_SELECT){
         unsigned n=level_rows(m),first=list_first(m,n);
+        const SsaLevelRecord *record=ssa_level_progress_find(m->level_progress,ssa_advance_progress_key,12);
         for(i=first;i<n && i<first+LIST_ROWS;++i){
-            const char *name=ssa_menu_level_name(m,unlocked_level(m->completed_levels,12,i));unsigned top=LIST_TOP+(i-first)*SELECT_SPACING;
-            if(!name)return -1;
+            unsigned level=unlocked_level(m->completed_levels,12,i),top=LIST_TOP+(i-first)*SELECT_SPACING;
+            const char *name=ssa_menu_level_name(m,level);
+            unsigned best=ssa_level_progress_best(record,level,m->settings.alternate_balance!=0);
+            /* V4 achievements already contain exact base-campaign Mental
+             * completions. Generic completion/Serious masks cannot identify a
+             * mode and deliberately provide no inferred difficulty. */
+            if(m->settings.alternate_balance && m->achievements && (m->achievements->mental_levels&(1u<<level)))best=6;
             /* Seven localized rows plus header/status can exceed the original
              *128-glyph OAM budget. Overlay each row as a separate font batch. */
-            m->canvas.glyph_count=0;
-            (void)ssa_map_view_text_centered(&m->canvas,name,(int)top,1,m->selection==i?3:4,0);
-            if(ssa_map_view_overlay(&m->canvas,out,pixels)!=1)return -1;
+            if(level_progress_row(m,out,pixels,name,best,(int)top,m->selection==i,0)!=1)return -1;
         }
         list_bar_draw(m,n,out);
     }

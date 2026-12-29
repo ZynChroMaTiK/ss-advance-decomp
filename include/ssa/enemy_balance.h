@@ -4,8 +4,19 @@
 #include <limits.h>
 /* Runtime revisions are distinct from the saved on/off preference. Existing
  * co-op descriptors retain their revisions; new launches select the current policy. */
-enum {SSA_ENEMY_BALANCE_ORIGINAL=0,SSA_ENEMY_BALANCE_LEGACY=1,SSA_ENEMY_BALANCE_SE1_OLD=2,SSA_ENEMY_BALANCE_SE1_BLAST_OLD=3,SSA_ENEMY_BALANCE_SE1_SIZE_OLD=4,SSA_ENEMY_BALANCE_SE1_CHAIN_OLD=5,SSA_ENEMY_BALANCE_SE1_WEREBULL_OLD=6,SSA_ENEMY_BALANCE_SE1_IMPACT_OLD=7,SSA_ENEMY_BALANCE_SE1_SHOTGUN_OLD=8,SSA_ENEMY_BALANCE_SE1_STATIONARY_OLD=9,SSA_ENEMY_BALANCE_SE1_TUNED_OLD=10,SSA_ENEMY_BALANCE_SE1=11};
-static inline unsigned ssa_balance_boss_prion(unsigned revision){return revision==SSA_ENEMY_BALANCE_SE1;}
+enum {SSA_ENEMY_BALANCE_ORIGINAL=0,SSA_ENEMY_BALANCE_LEGACY=1,SSA_ENEMY_BALANCE_SE1_OLD=2,SSA_ENEMY_BALANCE_SE1_BLAST_OLD=3,SSA_ENEMY_BALANCE_SE1_SIZE_OLD=4,SSA_ENEMY_BALANCE_SE1_CHAIN_OLD=5,SSA_ENEMY_BALANCE_SE1_WEREBULL_OLD=6,SSA_ENEMY_BALANCE_SE1_IMPACT_OLD=7,SSA_ENEMY_BALANCE_SE1_SHOTGUN_OLD=8,SSA_ENEMY_BALANCE_SE1_STATIONARY_OLD=9,SSA_ENEMY_BALANCE_SE1_TUNED_OLD=10,SSA_ENEMY_BALANCE_SE1_PRION_OLD=11,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD=12,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD=13,SSA_ENEMY_BALANCE_SE1=14};
+static inline unsigned ssa_balance_boss_prion(unsigned revision){return revision>=SSA_ENEMY_BALANCE_SE1_PRION_OLD && revision<=SSA_ENEMY_BALANCE_SE1;}
+static inline unsigned ssa_balance_boss_prion_active(unsigned revision){return revision>=SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD && revision<=SSA_ENEMY_BALANCE_SE1;}
+/* Infected bosses run two controller steps per 60-Hz tick. Drain triggers
+ * below zero: period3 gives 30HP/second, or 0.5% of a full infected bar/second.
+ * Revision13 retains its five-second interval; normal enemies stay unchanged. */
+static inline unsigned ssa_balance_prion_drain_period(unsigned revision,unsigned type){
+    if(type>=0xd7 && type<=0xd8){
+        if(revision==SSA_ENEMY_BALANCE_SE1)return 3;
+        if(revision==SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD)return 599;
+    }
+    return 30;
+}
 enum {SSA_DIFFICULTY_TOURIST,SSA_DIFFICULTY_EASY,SSA_DIFFICULTY_NORMAL,SSA_DIFFICULTY_HARD,SSA_DIFFICULTY_SERIOUS,SSA_DIFFICULTY_MENTAL};
 static inline unsigned ssa_balance_classic(unsigned revision){return revision>=SSA_ENEMY_BALANCE_SE1_OLD && revision<=SSA_ENEMY_BALANCE_SE1;}
 static inline unsigned ssa_balance_blast(unsigned revision){return revision>=SSA_ENEMY_BALANCE_SE1_BLAST_OLD && revision<=SSA_ENEMY_BALANCE_SE1;}

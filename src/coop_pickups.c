@@ -1,6 +1,7 @@
 #include "native_player_access.h"
 #include "coop_internal.h"
 #include "ssa/entity_timer.h"
+#include "enemy_prion_internal.h"
 
 int ssa_coop_pickups_valid(const SsaNativeGame *g,unsigned controls){
     const SsaCustomLevel *c=&g->custom;const SsaPickupRuntime *p=&g->pickup;
@@ -52,8 +53,7 @@ int ssa_coop_pickups_tick(SsaNativeGame *g,unsigned animation){
         if(!a->owned || ssa_coop_actor_retired(g,i))continue;
         if(animation){SsaActorAnimation state={a->animation,a->animation_display_frame,a->animation_frame,a->animation_counter,a->animation_ticks,a->animation_flags};
             if(ssa_actor_animation_step(&state,&g->actor_animations,a->entity.body.flags,1)<0)return -1;
-            if(g->coop_prion_controls && a->entity.type>=0xcd && a->entity.type<=0xd6 &&
-               (a->entity.body.flags&0x400) && !(a->entity.body.flags&0x20) && a->activation.health>0 &&
+            if(g->coop_prion_controls && ssa_enemy_prion_fast(a,ssa_balance_boss_prion_active(g->damage.alternate_balance)) &&
                ssa_actor_animation_step(&state,&g->actor_animations,a->entity.body.flags,1)<0)return -1;
             a->animation_display_frame=state.frame;a->animation_frame=state.index;
             a->animation_counter=state.elapsed;a->animation_ticks=state.period;a->animation_flags=state.done;

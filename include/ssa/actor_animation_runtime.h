@@ -9,6 +9,7 @@ typedef struct SsaActorAnimationRuntime {
     SsaActorAnimation *states[SSA_ENTITY_POOL_CAPACITY];
     unsigned reserved_count, updating;
     unsigned fast_converted; /* PC: animate living CD..D6 Prion victims at2x. */
+    unsigned fast_boss_prion; /* Current Classic policy extends the same gate to bosses. */
 } SsaActorAnimationRuntime;
 /* Zero-init. Copies pointer arrays for all original reserved slots. Their
  * entities/states and loaded data stay stable until free, before spawn teardown.

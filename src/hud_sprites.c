@@ -145,7 +145,7 @@ int ssa_hud_sprite_step(SsaWeaponObject *o,SsaHudSpriteState *s)
         if(!(s->local_flags&8) && o->subtype>2)return -1;
         visibility(o,s->local_flags);if(s->local_flags&8)return 1;
         if(o->subtype==0){o->y=0xc800;a=0;
-            if(s->boss_present && s->boss_health){a=s->boss_health/30;
+            if(s->boss_present && s->boss_health){a=(int32_t)ssa_hud_boss_percent(s);
                 o->x=s->armor?0x3a00:0x3200;o->y=s->armor?0x7c00:0x8800;}
         }else if(o->subtype==1){a=s->armor;if(!a)o->y=0xc800;else{o->x=0x3200;o->y=0x8800;}}
         else{a=s->health;o->y=a?0x9400:0xc800;}

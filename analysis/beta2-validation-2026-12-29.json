@@ -1,0 +1,105 @@
+{
+  "result": "pass",
+  "date": "2026-12-29",
+  "version": "0.8.0-beta.2",
+  "base_commit": "d0f9a35b998150345be31b29b44d9fe0930f4bf6",
+  "static_windows_release": true,
+  "ctest": {
+    "passed": 55,
+    "failed": 0
+  },
+  "additional_checks": [
+    {
+      "name": "icons",
+      "exit": 0,
+      "seconds": 0.6
+    },
+    {
+      "name": "boss-prion",
+      "exit": 0,
+      "seconds": 2.01
+    },
+    {
+      "name": "boss-hud",
+      "exit": 0,
+      "seconds": 0.77
+    },
+    {
+      "name": "coop-original",
+      "exit": 0,
+      "seconds": 153.18
+    },
+    {
+      "name": "coop-frontend",
+      "exit": 0,
+      "seconds": 147.79
+    }
+  ],
+  "package_smoke": [
+    {
+      "name": "package-missing-rom",
+      "exit": 1,
+      "seconds": 0.27
+    },
+    {
+      "name": "package-renderer-0",
+      "exit": 0,
+      "seconds": 3.69
+    },
+    {
+      "name": "package-renderer-1",
+      "exit": 0,
+      "seconds": 3.56
+    },
+    {
+      "name": "package-renderer-2",
+      "exit": 0,
+      "seconds": 4.17
+    },
+    {
+      "name": "package-mod-tools",
+      "exit": 0,
+      "seconds": 0.28
+    }
+  ],
+  "archive": {
+    "archive": "ss-advance-v0.8.0-beta.2-windows-x64.zip",
+    "bytes": 1889424,
+    "sha256": "59841c6fad64d2369512c61b84d75319e0c1ff6aeb5e2e515df2a3110a57a008",
+    "static_runtime": true,
+    "dependencies": {
+      "ssa_native_game.exe": [
+        "USER32.dll",
+        "GDI32.dll",
+        "bcrypt.dll",
+        "WINMM.dll",
+        "WS2_32.dll",
+        "SDL2.dll",
+        "KERNEL32.dll"
+      ],
+      "SDL2.dll": [
+        "SETUPAPI.dll",
+        "WINMM.dll",
+        "IMM32.dll",
+        "VERSION.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "GDI32.dll",
+        "ADVAPI32.dll",
+        "SHELL32.dll",
+        "ole32.dll",
+        "OLEAUT32.dll"
+      ]
+    }
+  },
+  "package_file_count": 82,
+  "user_icon_sources_unchanged": true,
+  "user_profiles_and_rom_unchanged": 9,
+  "no_rom_saves_or_optional_audio_bundled": true,
+  "version_and_release_notes_unchanged": true,
+  "evidence": "build/beta2-silent-2026-12-29",
+  "limits": [
+    "No physical input/display or live-LAN validation.",
+    "No manual full-campaign or measured-FPS claim."
+  ]
+}
