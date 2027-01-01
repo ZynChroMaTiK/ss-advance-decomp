@@ -1,10 +1,10 @@
 # Serious Sam Advance for PC
 
 This is a fan-made Windows port of the GBA game. It keeps the original levels,
-weapons, enemies and music, with configurable keyboard, mouse and controller inputs. Beta 2 includes all
+weapons, enemies and music, with configurable keyboard, mouse and controller inputs. Beta 2.1 includes all
 twelve campaign levels, deathmatch, co-op, Classic gameplay and achievements.
 
-**[Download v0.8.0 Beta 2](https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2)**
+**[Download v0.8.0 Beta 2.1](https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2.1)**
 · [Website](https://zynchromatik.github.io/ss-advance-decomp/)
 · [Explore the maps](https://zynchromatik.github.io/ss-advance-decomp/#levels/1/3d)
 
@@ -47,7 +47,7 @@ This fingerprint is only needed if you want to check the file you have.
 - English, German and French menus.
 - Optional dual Colts and alternate double-shotgun behavior.
 
-Beta 2 includes **1–16-player UDP deathmatch and co-op**. Deathmatch supports
+Beta 2.1 includes **1–16-player UDP deathmatch and co-op**. Deathmatch supports
 the four original competitive maps and custom arenas; co-op supports the
 original campaign and loaded custom campaigns.
 There are still bugs and differences from the GBA game to work through.
@@ -77,8 +77,11 @@ weapons and ammo. Original campaign respawns find a safe spot near the death
 location or a living teammate, avoiding a return to a sealed entrance room.
 Custom campaigns keep their authored respawn positions. On a team wipe
 or map exit, **Enter** accepts the team
-decision and **N** declines. Every player must agree. **Esc** opens a leave
-prompt during play. Leaving ends the session for everyone.
+decision and **N** declines. Every player must agree. **Esc** or **P** opens
+the local pause menu while the game continues. Leaving ends the session for everyone.
+
+The icon above each living teammate shows their equipped weapon. Hold **Tab**
+or **N** for the co-op scoreboard showing names, colors, health, armor and ping.
 
 See [original campaign co-op](analysis/coop-original-2026-12-24.md) for current
 implementation and validation details, and the

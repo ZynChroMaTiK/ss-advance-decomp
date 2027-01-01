@@ -111,12 +111,43 @@ static void photo(App *p,const wchar_t *suffix){
     CHECK(snapshot(p,path));
 }
 static unsigned renderer_checks,resident_checks;
+static void session_prompts(App *p){
+    CoopFrontend *c=&p->coop;
+    SsaCoopCheckedInfo saved=c->info;
+    unsigned playing=c->playing,dead=c->dead;
+    uint64_t progress=c->progress_at;
+    SsaMenu *menu=malloc(sizeof *menu);CHECK(menu);*menu=*p->menu;
+    for(unsigned j=0;j<7;++j){
+        c->playing=j!=0;c->info.state=j==0?SSA_CHECKED_ADMITTING:j==1?SSA_CHECKED_FATAL:
+            j<4?SSA_CHECKED_EXIT:j==4?SSA_CHECKED_COMPLETE:SSA_CHECKED_INPUT;
+        c->info.voted=j==3;c->info.current.map=j==3?p->menu->coop.maps-1:0;
+        c->info.rejected=j==2;c->progress_at=GetTickCount64();c->dead=j==5;
+        c->error=j==6?"Peer timed out. Check address and port.":NULL;
+        CHECK(window_status(p)==1 && !memcmp(menu,p->menu,sizeof *menu));
+        const SsaUiOverlay *layer=&p->status_layer;
+        unsigned opaque=0,white=0,green=0;
+        for(unsigned at=0;at<38400;++at){
+            unsigned pixel=layer->pixels[at];
+            opaque+=!!(pixel&0x1000000);white+=(pixel&0xffffff)==0xffffff;
+            green+=((pixel>>8)&255)>128 && ((pixel>>16)&255)<64;
+        }
+        CHECK(opaque==224*(j==5?32:80) && (white || green));
+        if(arguments[5]){
+            wchar_t path[32768];BITMAPINFO info=p->bitmap;
+            info.bmiHeader.biWidth=240;info.bmiHeader.biHeight=-160;
+            _snwprintf(path,32768,L"%s.prompt-%u.bmp",arguments[5],j);
+            CHECK(snapshot_surface(path,&info,layer->pixels));
+        }
+    }
+    free(menu);c->error=NULL;c->info=saved;c->playing=playing;c->dead=dead;c->progress_at=progress;
+}
 static int renderer_matrix(void *context,SsaNativeGame *world){
     App *p=context;SsaSettings saved=p->settings;uint32_t tick=world->frame_game.counter;
     unsigned balance=world->damage.alternate_balance;
     unsigned appearance=p->coop.colors[0];
     p->coop.launch_fade=0;
     if(!renderer_checks){
+        session_prompts(p);
         unsigned state=p->coop.info.state,playing=p->coop.playing,scores=p->coop.score_keys;
         p->coop.playing=1;p->coop.info.state=SSA_CHECKED_INPUT;
         SendMessageW(p->window,WM_KEYDOWN,VK_TAB,0);CHECK(p->coop.score_keys&1);
@@ -201,7 +232,8 @@ static int renderer_matrix(void *context,SsaNativeGame *world){
                 else p->coop.confirm_leave=1;
                 SsaVulkanTiming before=ssa_vulkan_timing(p->vulkan);CHECK(present(p,dc));
                 SsaVulkanTiming after=ssa_vulkan_timing(p->vulkan);
-                CHECK(after.materialize_bytes==before.materialize_bytes+count*4 && after.present_upload_bytes>before.present_upload_bytes);
+                if(overlay==3)CHECK(after.materialize_bytes==before.materialize_bytes && after.present_upload_bytes==before.present_upload_bytes);
+                else CHECK(after.materialize_bytes==before.materialize_bytes+count*4 && after.present_upload_bytes>before.present_upload_bytes);
                 CHECK(ssa_native_game_arena_checksum(world)==checksum);
                 p->coop.dead=dead;p->coop.silent=silent;p->coop.confirm_leave=leave;p->coop.progress_at=progress;
             }
@@ -223,19 +255,40 @@ static int renderer_matrix(void *context,SsaNativeGame *world){
         }
         if(renderer_checks<6 && arguments[5]){wchar_t path[32768];
             _snwprintf(path,32768,L"%s.board-e%u-r%u.bmp",arguments[5],effects,r);CHECK(snapshot(p,path));}
-        p->coop.score_keys=0;p->coop.confirm_leave=1;if(p->coop.pause)p->coop.pause->loaded=0;
-        CHECK(coop_draw(p,world) && p->frame_source==DISPLAY_SCREEN && p->coop.pause && !p->coop.pause->game);
+        p->coop.score_keys=0;
+        CHECK(coop_draw(p,world) && display_readback(p));
+        size_t count=(size_t)p->bitmap.bmiHeader.biWidth*(unsigned)-p->bitmap.bmiHeader.biHeight;
+        uint32_t *background=malloc(count*4),*expected=malloc(count*4);CHECK(background && expected);
+        memcpy(background,display_pixels(p),count*4);
+        p->coop.confirm_leave=1;if(p->coop.pause)p->coop.pause->loaded=0;
+        CHECK(coop_draw(p,world) && p->frame_source==(r==SSA_RENDER_GBA?DISPLAY_NATIVE:DISPLAY_PC) &&
+              p->coop.pause && !p->coop.pause->game);
         CHECK(p->coop.pause->classic==(world->hud_style==SSA_HUD_CLASSIC));
         p->coop.pause->game=world;
         for(unsigned frame=0;frame<60;++frame)CHECK(ssa_intermission_step(p->coop.pause,0,0,1)==1);
-        p->coop.pause->game=NULL;CHECK(coop_draw(p,world) && !p->coop.pause->game);
-        CHECK(p->coop.pause->hud.game_flags&0x200);
-        const uint32_t *background=r==SSA_RENDER_GBA?p->game->rgb888:p->renderer.pixels;unsigned glyphs=0;
-        for(size_t at=0;at<(size_t)p->screen_width*p->screen_height;++at){uint32_t c=background[at];
-            uint32_t dim=((((c>>16)&255)/2)<<16)|((((c>>8)&255)/2)<<8)|((c&255)/2);
-            glyphs+=p->screen_pixels[at]!=dim;
+        p->coop.pause->game=NULL;
+        unsigned saved_smoke=p->smoke_presentation;
+        if(r==SSA_RENDER_VULKAN)p->smoke_presentation=1;
+        SsaVulkanTiming timing={0};
+        if(r==SSA_RENDER_VULKAN)timing=ssa_vulkan_timing(p->vulkan);
+        CHECK(coop_draw(p,world) && !p->coop.pause->game && !p->renderer.overlay);
+        if(r==SSA_RENDER_VULKAN){
+            HDC dc=GetDC(p->window);CHECK(dc && p->renderer.device_frame==SSA_PC_FRAME_DEVICE && present(p,dc));
+            SsaVulkanTiming after=ssa_vulkan_timing(p->vulkan);
+            CHECK(after.materialize_bytes==timing.materialize_bytes && after.present_upload_bytes==timing.present_upload_bytes);
+            CHECK(after.resident_frames==timing.resident_frames+1);
+            ReleaseDC(p->window,dc);++resident_checks;
         }
-        CHECK(glyphs>20);
+        p->smoke_presentation=saved_smoke;
+        CHECK(p->coop.pause->hud.game_flags&0x200);
+        CHECK(count==(size_t)p->screen_width*p->screen_height && display_readback(p));
+        p->coop.pause->game=world;
+        CHECK(ssa_intermission_overlay(p->coop.pause,background,p->screen_width,p->screen_height,expected)==1);
+        p->coop.pause->game=NULL;
+        CHECK(!memcmp(expected,display_pixels(p),count*4));
+        unsigned glyphs=0;
+        for(size_t at=0;at<count;++at)glyphs+=expected[at]!=((background[at]>>1)&0x7f7f7fu);
+        CHECK(glyphs>20);free(background);free(expected);
         if(renderer_checks<6 && arguments[5]){wchar_t path[32768];
             _snwprintf(path,32768,L"%s.pause-e%u-r%u.bmp",arguments[5],effects,r);CHECK(snapshot(p,path));}
         p->coop.confirm_leave=0;p->coop.pause->loaded=0;

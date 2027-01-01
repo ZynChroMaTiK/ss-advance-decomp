@@ -74,5 +74,10 @@ rendered:
     a->bitmap.bmiHeader.biWidth=(LONG)w;a->bitmap.bmiHeader.biHeight=-(LONG)h;
     a->frame_source=DISPLAY_PC;
     }
+    /* Pause hit testing follows the completed live viewport after a resize. */
+    if((a->arena && a->screen_active) || a->coop.confirm_leave){
+        a->screen_width=(unsigned)a->bitmap.bmiHeader.biWidth;
+        a->screen_height=(unsigned)-a->bitmap.bmiHeader.biHeight;
+    }
     return 1;
 }

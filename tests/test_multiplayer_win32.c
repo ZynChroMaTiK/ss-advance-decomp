@@ -79,7 +79,7 @@ static void scoreboard_bench(App *a,App *other,HDC dc){
              * during timing; never advance either simulation or extend deadlines. */
             CHECK(ssa_arena_poll(a->arena,GetTickCount64())>=0 && ssa_arena_poll(other->arena,GetTickCount64())>=0);
             a->arena_score_keys=cpu?0:1;CHECK(render(a));
-            if(cpu){CHECK(ssa_pc_renderer_readback(&a->renderer)==1);ssa_ui_overlay_draw(&a->scoreboard,a->renderer.pixels,1920,1080);}
+            if(cpu){CHECK(ssa_pc_renderer_readback(&a->renderer)==1);ssa_ui_overlay_draw(&a->scoreboard.layer,a->renderer.pixels,1920,1080);}
             CHECK(present(a,dc));
         }
         ssa_vulkan_flush(a->vulkan);CHECK(QueryPerformanceCounter(&end));SsaVulkanTiming after=ssa_vulkan_timing(a->vulkan);
@@ -325,13 +325,22 @@ int main(int argc,char **argv){App *a[2];WNDCLASSEXW wc={0};uint8_t *rom=malloc(
     for(t=0;t<(a[0]->vulkan?4u:3u);++t){const uint32_t *live;uint32_t *expected;size_t count;
         a[0]->original_renderer=t==1;a[0]->settings.renderer=t==1?SSA_RENDER_GBA:t==3?SSA_RENDER_VULKAN:SSA_RENDER_SOFTWARE;
         a[0]->smoke_presentation=t==3;
-        a[0]->render_width=t>=2?600:360;a[0]->render_height=t>=2?400:240;CHECK(render(a[0]));
+        a[0]->render_width=t>=2?600:360;a[0]->render_height=t>=2?400:240;
+        SceneRenderRequest request=scene_request(a[0],a[0]->game,a[0]->presentation_alpha);
+        CHECK(render_scene(a[0],&request) && display_readback(a[0]));
         CHECK(a[0]->screen_width==(t==1?240:t>=2?600:360));
         if(t==3)CHECK(a[0]->renderer.hardware && a[0]->settings.renderer==SSA_RENDER_VULKAN);
         live=t==1?a[0]->game->rgb888:a[0]->renderer.pixels;count=(size_t)a[0]->screen_width*a[0]->screen_height;
         expected=malloc(count*sizeof(*expected));CHECK(expected);
         CHECK(ssa_intermission_overlay(a[0]->intermission,live,a[0]->screen_width,a[0]->screen_height,expected)==1);
-        CHECK(!memcmp(expected,display_pixels(a[0]),count*sizeof(*expected)));free(expected);
+        if(t==3){
+            HDC dc=GetDC(a[0]->window);SsaVulkanTiming before=ssa_vulkan_timing(a[0]->vulkan);
+            CHECK(dc && render(a[0]) && a[0]->renderer.device_frame==SSA_PC_FRAME_DEVICE && present(a[0],dc));
+            SsaVulkanTiming after=ssa_vulkan_timing(a[0]->vulkan);
+            CHECK(after.materialize_bytes==before.materialize_bytes && after.present_upload_bytes==before.present_upload_bytes);
+            CHECK(after.resident_frames==before.resident_frames+1);ReleaseDC(a[0]->window,dc);
+        }else CHECK(render(a[0]));
+        CHECK(display_readback(a[0]) && !memcmp(expected,display_pixels(a[0]),count*sizeof(*expected)));free(expected);
     }
     a[0]->smoke_presentation=0;photo(a[0],L"build/net-check/multiplayer-pause.bmp");
     pause_key(a[0],VK_ESCAPE);CHECK(multiplayer_tick(a[0])>=0 && !a[0]->screen_active && a[0]->arena);

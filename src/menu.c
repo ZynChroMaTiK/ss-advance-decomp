@@ -304,6 +304,35 @@ static unsigned menu_background_pixel(const SsaMenu *m,unsigned x,unsigned y,uns
 #include "menu_mods.inc"
 #include "menu_controls.inc"
 #include "menu_achievements.inc"
+int ssa_menu_status_layer(SsaMenu *m,const char *title,const char *detail,const char *hint,SsaUiOverlay *out){
+    if(!m || !m->canvas.loaded || !detail || !out)return -1;
+    unsigned top=title?40:128,rows=title?10:4;
+    uint16_t layer[38400];
+    for(unsigned y=top;y<top+rows*8;++y)for(unsigned x=8;x<232;++x)
+        layer[y*240+x]=m->canvas.palette[menu_background_pixel(m,x,y,m->scroll,1)];
+    if(ssa_netricsa_frame_box(m->canvas.rom,m->canvas.rom_size,layer,38400,8,top,28,rows)!=1)return -1;
+    SsaMapGlyph saved[128];unsigned count=m->canvas.glyph_count;
+    memcpy(saved,m->canvas.glyphs,sizeof saved);m->canvas.glyph_count=0;
+    if(title){
+        unsigned compact=ssa_map_view_text_width(&m->canvas,title,0)>208;
+        menu_center(m,title,48,compact,3);
+        const char *second=strchr(detail,'\n');
+        if(second){
+            char first[96];snprintf(first,sizeof first,"%.*s",(int)(second-detail),detail);
+            menu_center(m,first,72,1,4);menu_center(m,second+1,80,1,4);
+        }else menu_center(m,detail,72,1,4);
+        if(hint)menu_notice(m,hint,96,2);
+    }else menu_notice(m,detail,136,2);
+    int result=ssa_map_view_overlay(&m->canvas,layer,38400);
+    memcpy(m->canvas.glyphs,saved,sizeof saved);m->canvas.glyph_count=count;
+    if(result!=1)return -1;
+    memset(out,0,sizeof *out);
+    for(unsigned y=top;y<top+rows*8;++y)for(unsigned x=8;x<232;++x){
+        unsigned at=y*240+x,c=layer[at];
+        out->pixels[at]=0x1000000u|((c&31)*255/31<<16)|(((c>>5)&31)*255/31<<8)|((c>>10)&31)*255/31;
+    }
+    return 1;
+}
 int ssa_menu_scroll(SsaMenu *m,int rows){
     unsigned n;
     if(!m || !m->canvas.loaded || m->leaving || m->draw_page!=m->page)return 0;

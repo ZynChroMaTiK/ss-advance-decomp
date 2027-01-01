@@ -101,6 +101,51 @@ static int overlay(SsaNetricsa *s)
     CHECK(s->done && s->fade_volume==0xf00);
     free(back);free(hud);free(first);free(second);return 0;
 }
+static int scoreboard_cache(SsaNetricsa *s,uint8_t *rom){
+    SsaScoreboardCache *cache=calloc(1,sizeof *cache);
+    SsaUiOverlay *fresh=malloc(sizeof *fresh);
+    SsaNetricsaScore rows[SSA_MAX_PLAYERS]={0};
+    CHECK(cache && fresh);
+    for(unsigned i=0;i<SSA_MAX_PLAYERS;++i){
+        rows[i].player=i;rows[i].color=i;rows[i].health=100;
+        snprintf(rows[i].name,sizeof rows[i].name,"PLAYER %u",i);
+    }
+    unsigned count=16,local=1,winner=0,coop=0;
+    for(unsigned step=0;step<18;++step){
+        switch(step){
+        case 1: rows[5].kills=3;break;
+        case 2: rows[5].deaths=1;break;
+        case 3: rows[2].color=16;break;
+        case 4: rows[1].name[0]='A';break;
+        case 5: rows[3].ping_valid=1;break;
+        case 6: rows[3].ping_ms=54;break;
+        case 7: local=2;break;
+        case 8: winner=6;break;
+        case 9: winner=0;coop=1;break;
+        case 10: rows[4].health=0;break;
+        case 11: rows[1].armor=75;break;
+        case 12: count=5;break;
+        case 13: for(unsigned i=0;i<sizeof s->fonts;++i)s->fonts[i]^=0x11;break;
+        case 14: for(unsigned i=0;i<256;++i)s->palette[i]^=0x7fff;break;
+        case 15: rom[0x44c264+'P']^=1;break;
+        case 16: rom[0xb7ea8+2*rom[0x44c264+'P']]^=1;break;
+        case 17:
+            rom[0xb7ea8+2*rom[0x44c264+'P']]^=1;rom[0x44c264+'P']^=1;
+            for(unsigned i=0;i<sizeof s->fonts;++i)s->fonts[i]^=0x11;
+            for(unsigned i=0;i<256;++i)s->palette[i]^=0x7fff;
+            break;
+        }
+        CHECK(ssa_netricsa_scoreboard_layer(s,rows,count,local,winner,coop,fresh)==1);
+        for(unsigned pass=0;pass<2;++pass){
+            const SsaUiOverlay *layer=ssa_netricsa_scoreboard_cached(cache,s,rows,count,local,winner,coop);
+            CHECK(layer && !memcmp(layer,fresh,sizeof *fresh));
+        }
+    }
+    CHECK(!ssa_netricsa_scoreboard_cached(cache,s,rows,SSA_MAX_PLAYERS+1,0,0,0));
+    memset(rows[0].name,'X',sizeof rows[0].name);
+    CHECK(!ssa_netricsa_scoreboard_cached(cache,s,rows,count,local,winner,coop));
+    free(cache);free(fresh);return 0;
+}
 int main(int argc,char **argv){
     uint8_t *rom=malloc(0x800000),row[1152];uint16_t pixels[38400];SsaNetricsa *s=calloc(1,sizeof(*s));
     SsaNetricsaData d={0};FILE *f;unsigned language,level,i,j,frames=0,runs=0;
@@ -114,6 +159,7 @@ int main(int argc,char **argv){
     for(language=0;language<3;++language)for(level=0;level<12;++level){
         memset(s,0,sizeof(*s));d.level=level;
         CHECK(ssa_netricsa_init(s,rom,0x800000,language,&d)==1);
+        if(!language && !level)CHECK(scoreboard_cache(s,rom)==0);
         CHECK(s->category==4 && s->focus==1 && s->image==22 && s->has_enemies);
         CHECK(!memcmp(&s->data,&d,sizeof(d)));
         for(i=0;i<61;++i){CHECK(ssa_netricsa_step(s,i>15?SSA_NET_SCROLL_DOWN:0)==1);++frames;}

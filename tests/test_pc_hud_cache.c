@@ -10,7 +10,7 @@ static void *checked_calloc(size_t n,size_t size){return fail_allocation?NULL:ca
 #undef malloc
 #undef calloc
 #define CHECK(x) do{++checks;if(!(x)){fprintf(stderr,"HUD cache line %d: %s\n",__LINE__,#x);exit(1);}}while(0)
-static uint16_t a[38400],b[38400],expanded[38400],palette[256],black[256],white[256];
+static uint16_t a[38400],b[38400],pixels[38400],expanded[38400],palette[256],black[256],white[256];
 static uint8_t tiles[32768],world[14400],covered[38400];
 static SsaSpriteOam oam;
 static SsaDisplayRegisters registers;
@@ -35,7 +35,9 @@ static void compose(int health,int armor)
     prepare(health,armor);
     CHECK(ssa_display_compose_gameplay(&registers,world,sizeof world,black,palette,&oam,tiles,sizeof tiles,a,38400,(int16_t)health,(int16_t)armor)==1);
     CHECK(ssa_display_compose_gameplay(&registers,world,sizeof world,white,palette,&oam,tiles,sizeof tiles,b,38400,(int16_t)health,(int16_t)armor)==1);
-    verify(pc_hud_cache_store(cache,0,&oam,a,b));
+    CHECK(ssa_display_compose_objects(&registers,palette,&oam,tiles,sizeof tiles,pixels,38400,1,(int16_t)health,(int16_t)armor)==1);
+    for(unsigned i=0;i<38400;++i)CHECK(pixels[i]==(a[i]==b[i]?a[i]:SSA_DISPLAY_TRANSPARENT));
+    verify(pc_hud_cache_store(cache,0,&oam,pixels));
     const SsaPcHudLayer *hit=pc_hud_cache_find(cache,0,&oam);CHECK(hit);verify(hit);
 }
 int main(void)
@@ -48,6 +50,8 @@ int main(void)
     for(unsigned i=0;i<128;++i)oam.entries[i].attribute0=0x200;
     oam.loaded=1;oam.count=1;oam.entries[0].attribute0=0x2000;oam.entries[0].attribute1=0xc000;
     for(unsigned i=0;i<sizeof tiles;++i)tiles[i]=(uint8_t)(i%9?139+i%5:0);
+    tiles[1]=1;tiles[2]=2;palette[1]=0x8000;palette[2]=0xffff;
+    compose(100,0);CHECK(pixels[0]==SSA_DISPLAY_TRANSPARENT && pixels[1]==0 && pixels[2]==32767);
     compose(100,0);compose(40,50);compose(150,100);
     oam.entries[0].attribute0|=128;compose(40,50); /* Gameplay health/armor ramps. */
     oam.entries[0].attribute0=0x2300|250;oam.entries[0].attribute1=0x8000|500;
@@ -58,7 +62,7 @@ int main(void)
 
     /* Metadata and hidden entries are part of validation even outside count. */
     oam.entries[0].attribute0=0x2000;oam.entries[0].attribute1=0;compose(100,0);
-    CHECK(pc_hud_cache_store(cache,6,&oam,a,b));
+    CHECK(pc_hud_cache_store(cache,6,&oam,pixels));
     for(size_t i=0;i<sizeof oam;++i){unsigned char *bytes=(unsigned char *)&oam;bytes[i]^=1;
         CHECK(!pc_hud_cache_find(cache,0,&oam));CHECK(!pc_hud_cache_find(cache,6,&oam));bytes[i]^=1;
         CHECK(pc_hud_cache_find(cache,0,&oam));}
@@ -78,14 +82,14 @@ int main(void)
          * exhaustive key test need not re-rasterize identical art per byte. */
         cache->layers[0].valid=cache->layers[6].valid=1;
     }
-    prepare(99,0);CHECK(!pc_hud_cache_find(cache,0,&oam));CHECK(pc_hud_cache_store(cache,0,&oam,a,b));
+    prepare(99,0);CHECK(!pc_hud_cache_find(cache,0,&oam));CHECK(pc_hud_cache_store(cache,0,&oam,pixels));
     prepare(99,1);CHECK(!pc_hud_cache_find(cache,0,&oam));
     /* Maximum fragmentation, allocation failure and a subsequent retry. */
-    for(unsigned i=0;i<38400;++i)a[i]=b[i]=(uint16_t)(i&1);
-    fail_allocation=1;CHECK(!pc_hud_cache_store(cache,0,&oam,a,b));CHECK(!pc_hud_cache_find(cache,0,&oam));
-    fail_allocation=0;verify(pc_hud_cache_store(cache,0,&oam,a,b));CHECK(cache->layers[0].count==38400);
-    for(unsigned i=0;i<38400;++i){a[i]=0;b[i]=32767;}
-    verify(pc_hud_cache_store(cache,0,&oam,a,b));CHECK(cache->layers[0].count==0);
+    for(unsigned i=0;i<38400;++i)pixels[i]=a[i]=b[i]=(uint16_t)(i&1);
+    fail_allocation=1;CHECK(!pc_hud_cache_store(cache,0,&oam,pixels));CHECK(!pc_hud_cache_find(cache,0,&oam));
+    fail_allocation=0;verify(pc_hud_cache_store(cache,0,&oam,pixels));CHECK(cache->layers[0].count==38400);
+    for(unsigned i=0;i<38400;++i){a[i]=0;b[i]=32767;pixels[i]=SSA_DISPLAY_TRANSPARENT;}
+    verify(pc_hud_cache_store(cache,0,&oam,pixels));CHECK(cache->layers[0].count==0);
     pc_hud_cache_free(cache);pc_hud_cache_free(NULL);
     printf("PC HUD cache: %u checks passed (exact masks/runs, input changes, allocation failures).\n",checks);return 0;
 }

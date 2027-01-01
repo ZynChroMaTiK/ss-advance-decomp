@@ -15,7 +15,7 @@ typedef struct SsaActorSource {
     const SsaEntity *entity;
     uint16_t animation,frame,flags;
     uint8_t facing,owner;
-    uint16_t overhead_animation,overhead_frame; /* Optional PC arena pickup badge;0 disables. */
+    uint16_t overhead_animation,overhead_frame; /* Optional multiplayer pickup badge, 0 disables. */
     uint8_t render_only; /* Detached, noninteractive corpse; sector visibility still applies. */
     uint8_t half_size; /* Render-only badge scale; ordinary actors stay unchanged. */
     uint8_t fade; /* Presentation coverage only;0 opaque,255 hidden. */

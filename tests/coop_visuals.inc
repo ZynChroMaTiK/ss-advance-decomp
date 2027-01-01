@@ -7,6 +7,81 @@
 #define CHECK(x) do{if(!(x)){fprintf(stderr,"visual line %d: %s\n",__LINE__,#x);exit(1);}}while(0)
 static unsigned visual_ticks,visual_frames,visual_pixels[3],visual_teams,visual_slots;
 static unsigned visual_hud_cases;
+static const SsaActorSource *visual_player(const SsaNativeGame *g,unsigned slot){
+    for(unsigned i=0;i<g->spawn.pool.active_count;++i)
+        if(g->sources[i].entity==&g->players[slot].entity)return &g->sources[i];
+    return NULL;
+}
+static void visual_badges(const SsaNativeGame *g){
+    static const unsigned pickups[]={0,SSA_ACTOR_CHAINSAW_BADGE,32,33,34,37,35,41,39,40,38};
+    for(unsigned slot=0;slot<g->player_count;++slot){
+        const SsaActorSource *s=visual_player(g,slot);
+        const SsaPlayerSpawn *p=&g->players[slot];
+        SsaActorSource badge;SsaEntity body;
+        CHECK(s && s->owner==g->player_colors[slot]);
+        if(slot==g->local_player || p->inventory.health<=0 || (p->motion.movement.flags&0x10)){
+            CHECK(!s->overhead_animation && !ssa_actor_overhead(s,&badge,&body));
+            continue;
+        }
+        unsigned weapon=g->remote_gameplay[slot].weapon.current;
+        CHECK(weapon>=1 && weapon<=10 && s->overhead_animation==pickups[weapon]);
+        CHECK(ssa_actor_overhead(s,&badge,&body)==1 && badge.half_size &&
+              body.body.z==p->entity.body.z+p->entity.body.height+24*65536 &&
+              ssa_actor_assets_image(&g->actor_assets,badge.animation,badge.frame+1));
+    }
+}
+/* Observer 0 faces teammate 1. Change only the equipped weapon, leaving the
+ * pending selection untouched. Zero provides the same scene without an icon. */
+static void visual_weapon_icons(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRenderer *vk){
+    SsaWeaponControl *w=&g->remote_gameplay[1].weapon;
+    SsaPlayerSpawn *p=&g->players[1];
+    uint32_t saved=w->current,game=state(g),plain[3]={0};
+    int16_t health=p->inventory.health;
+    CHECK(!g->local_player && g->player_count==2 && health>0);
+    for(unsigned weapon=0;weapon<=10;++weapon){
+        w->current=weapon;
+        CHECK(ssa_native_game_draw(g)==1);
+        if(weapon)visual_badges(g);
+        else CHECK(visual_player(g,1) && !visual_player(g,1)->overhead_animation);
+        for(unsigned mode=0;mode<3;++mode){
+            uint32_t h=2166136261u;
+            if(!mode)bytes(&h,g->rgb555,sizeof g->rgb555);
+            else{
+                r->hardware=mode==2?ssa_vulkan_backend(vk):NULL;
+                CHECK(ssa_pc_renderer_draw(r,g)==1);
+                bytes(&h,r->pixels,r->width*r->height*sizeof *r->pixels);r->hardware=NULL;
+            }
+            if(!weapon)plain[mode]=h;
+            else CHECK(h!=plain[mode]);
+        }
+    }
+    w->current=saved;p->inventory.health=0;
+    CHECK(ssa_native_game_prepare_view(g)==1);visual_badges(g);
+    p->inventory.health=health;
+    CHECK(ssa_native_game_prepare_view(g)==1);visual_badges(g);
+    CHECK(state(g)==game);
+}
+/* Exercise the actual 32-projection collector even on a sector-tree fixture.
+ * Fifteen visible players leave two spare slots for pickup icons. */
+static void visual_crowd(const SsaNativeGame *g){
+    SsaWorldVisibility v={0};SsaActorQueue q={0};SsaRenderCamera camera={0};
+    SsaActorProjector projector={&g->actor_assets,&g->math,&camera,&q};
+    SsaEntity bodies[15],*head=NULL;SsaActorSource sources[15];SsaWorld world={0};
+    SsaMapAssets map=g->map;uint16_t visited=1;
+    map.sector_count=1;world.collision.map=&map;world.sectors=&head;world.entity_count=15;
+    v.map=&map;v.sector_visited=&visited;v.sector_words=1;v.head=v.tail=UINT16_MAX;
+    camera.cosine=65536;camera.z=80*65536;
+    for(unsigned i=0;i<15;++i){
+        sources[i]=*visual_player(g,i+1);bodies[i]=*sources[i].entity;
+        bodies[i].body.x=((int)i-7)*32*65536;bodies[i].body.y=512*65536;bodies[i].body.z=0;
+        bodies[i].sector=0;bodies[i].owner=&world;bodies[i].sector_next=head;head=&bodies[i];
+        sources[i].entity=head;
+    }
+    CHECK(ssa_actor_queue_begin(&q,&v)==1 && ssa_actor_collect(&projector,&world,sources,15)==1);
+    CHECK(q.projection_count==32);
+    for(unsigned i=0;i<30;i+=2)CHECK(q.projections[i].animation==sources[14-i/2].animation);
+    CHECK(q.projections[30].animation==sources[14].overhead_animation);
+}
 static void visual_original_hud(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRenderer *vk){
     uint32_t gameplay=state(g);SsaWeaponObject weapon=g->weapon.object;
     SsaInventory inventory=g->players[g->local_player].inventory;
@@ -20,6 +95,7 @@ static void visual_original_hud(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRende
     unsigned first=g->original_hud_oam[0].count;
     SsaSpriteOam stats=g->original_hud_oam[3];
     g->player.pose.third_person=1;CHECK(ssa_native_game_prepare_view(g)==1);
+    visual_badges(g);
     CHECK(g->original_hud_oam[0].count<first && g->original_hud_oam[3].count==stats.count);
     g->player.pose.third_person=0;
     for(unsigned mode=0;mode<3;++mode){
@@ -47,6 +123,7 @@ static void visual_draw(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRenderer *vk,
     for(unsigned pass=0;pass<2;++pass){
         g->coop_visuals.count=pass?count:0;
         CHECK(ssa_native_game_draw(g)==1);
+        visual_badges(g);
         if(check_weapon && !g->oam.count)fprintf(stderr,"weapon slot %u tick%u hp%d type%u flags%x owner%u anim%u frame%u index%u x%d y%d third%u\n",
             g->local_player,g->frame_game.counter,g->hud.health,weapon.type,weapon.flags,weapon.owner,weapon.animation,weapon.frame,weapon.frame_index,weapon.x,weapon.y,g->player.pose.third_person);
         if(check_weapon)CHECK(g->oam.count && g->hud.health==g->players[g->local_player].inventory.health);
@@ -111,6 +188,8 @@ static void visual_team(SsaCoopConnectionConfig cfg,unsigned count,SsaPcRenderer
                     CHECK(!g->coop_weapon_controls && !g->coop_weapon_attacks && g->weapon.object.y==0xa000);
                     visual_draw(g,r,vk,1);
                     visual_original_hud(g,r,vk);
+                    if(!i && count==2 && !cfg.friendly_fire)visual_weapon_icons(g,r,vk);
+                    if(!i && count==16 && !cfg.friendly_fire)visual_crowd(g);
                 }
                 if(mask&~seen[i]){
                     unsigned muzzle=(mask&~seen[i])&((1u<<11)|(1u<<12));

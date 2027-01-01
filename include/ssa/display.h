@@ -36,6 +36,13 @@ int ssa_display_compose_gameplay(const SsaDisplayRegisters *,const uint8_t *worl
     const uint16_t background_palette[256],const uint16_t object_palette[256],
     const SsaSpriteOam *,const uint8_t *object_tiles,size_t tile_size,
     uint16_t *output,size_t output_pixels,int16_t health,int16_t armor);
+/* OBJ layer over a transparent backdrop. Visible RGB555 includes black (0).
+ * Only uncovered pixels carry bit 15. Gameplay enables the same scanline
+ * ramps as compose_gameplay. Validation and priority rules are shared. */
+enum { SSA_DISPLAY_TRANSPARENT=0x8000 };
+int ssa_display_compose_objects(const SsaDisplayRegisters *,const uint16_t object_palette[256],
+    const SsaSpriteOam *,const uint8_t *object_tiles,size_t tile_size,
+    uint16_t *output,size_t output_pixels,unsigned gameplay,int16_t health,int16_t armor);
 /* Host convenience, RGB555 ->0x00RRGGBB with five-bit channel replication.
  * Distinct buffers, at least38400 elements each.1/-1; no partial output. */
 int ssa_display_rgb888(const uint16_t *,size_t,uint32_t *,size_t);

@@ -165,16 +165,43 @@ static int classic_layer(SsaIntermission *s,uint16_t *layer){
     }
     return ssa_map_view_overlay(&s->text,layer,38400);
 }
+static int intermission_glyphs(SsaIntermission *s,uint16_t *layer){
+    if(s->classic)return classic_layer(s,layer);
+    SsaDisplayRegisters registers;
+    if(!s->game || ssa_display_registers_default(&registers)<0)return -1;
+    return ssa_display_compose_objects(&registers,s->game->sprite_assets.palette,&s->oam,
+        s->cache.tiles,sizeof(s->cache.tiles),layer,38400,0,0,0);
+}
+/* Original intermission art treats black as transparent. Classic marks
+ * opaque outlines with bit 15, so only strip that bit on original screens. */
+static unsigned glyph_color(const SsaIntermission *s,uint16_t c){return s->classic?c:c&0x7fffu;}
+static uint32_t intermission_color(const SsaIntermission *s,unsigned c,unsigned sy){
+    unsigned r=(c&31)*255/31,g=((c>>5)&31)*255/31,b=((c>>10)&31)*255/31;
+    /* Retain the glyph outline and make the selected row's fill white. */
+    unsigned first=PAUSE_TOP+16u+16u*(s->pause.selection&1u);
+    if(!s->classic && !s->completion && sy>=first && sy<first+16 && g>=r/2)b=g=r;
+    return (r<<16)|(g<<8)|b;
+}
+const SsaUiOverlay *ssa_intermission_pause_layer(SsaIntermission *s){
+    if(!s || !s->loaded || s->completion)return NULL;
+    SsaUiOverlay *out=&s->pause_layer;
+    if(out->tint && s->layer_frame==s->frame && s->layer_selection==s->pause.selection)return out;
+    uint16_t layer[38400];
+    if(intermission_glyphs(s,layer)<0)return NULL;
+    for(unsigned i=0;i<38400;++i){
+        unsigned c=glyph_color(s,layer[i]);
+        out->pixels[i]=c?0x1000000u|intermission_color(s,c,i/240):0;
+    }
+    out->tint=SSA_UI_DIM;s->layer_frame=s->frame;s->layer_selection=s->pause.selection;
+    return out;
+}
 int ssa_intermission_overlay(SsaIntermission *s,const uint32_t *back,unsigned w,unsigned h,uint32_t *out){
-    uint8_t world[14400]={0};uint16_t palette[256]={0},layer[38400];SsaDisplayRegisters registers;
+    uint16_t layer[38400];
     int left,top,width,height;unsigned x,y,alpha,shade;size_t i;
     if(!s || !s->loaded || !back || !out || !w || !h || w>INT32_MAX || h>INT32_MAX ||
        (uint64_t)w*h>SIZE_MAX/sizeof(*out) ||
        !ssa_ui_viewport((int)w,(int)h,240,160,&left,&top,&width,&height))return -1;
-    if(s->classic){if(classic_layer(s,layer)<0)return -1;}
-    else if(ssa_display_registers_default(&registers)<0 ||
-       ssa_display_compose(&registers,world,sizeof(world),palette,s->game->sprite_assets.palette,&s->oam,
-        s->cache.tiles,sizeof(s->cache.tiles),layer,38400)<0)return -1;
+    if(intermission_glyphs(s,layer)<0)return -1;
     alpha=s->completion?(s->tally.blend&31):16;if(alpha>16)alpha=16;
     /* Completion already uses the ROM's dark grayscale palette. A second
      * half-brightness pass would crush its remaining detail. Pause stays dim. */
@@ -182,11 +209,9 @@ int ssa_intermission_overlay(SsaIntermission *s,const uint32_t *back,unsigned w,
     for(i=0;i<(size_t)w*h;++i){unsigned c=back[i];
         out[i]=((((c>>16)&255)*shade/32)<<16)|((((c>>8)&255)*shade/32)<<8)|((c&255)*shade/32);}
     for(y=0;y<(unsigned)height;++y)for(x=0;x<(unsigned)width;++x){
-        unsigned sy=(unsigned)((uint64_t)y*160/(unsigned)height),sx=(unsigned)((uint64_t)x*240/(unsigned)width),c=layer[sy*240+sx];
-        if(c){unsigned r=(c&31)*255/31,g=((c>>5)&31)*255/31,b=((c>>10)&31)*255/31;
-            /* Retain the glyph outline; make the selected row's fill white. */
-            if(!s->classic && !s->completion && sy>=PAUSE_TOP+16u+16u*(s->pause.selection&1u) && sy<PAUSE_TOP+32u+16u*(s->pause.selection&1u) && g>=r/2)
-                b=g=r;
+        unsigned sy=(unsigned)((uint64_t)y*160/(unsigned)height),sx=(unsigned)((uint64_t)x*240/(unsigned)width);
+        unsigned c=glyph_color(s,layer[sy*240+sx]);
+        if(c){unsigned rgb=intermission_color(s,c,sy),r=rgb>>16,g=(rgb>>8)&255,b=rgb&255;
             size_t at=(size_t)(top+(int)y)*w+left+x;unsigned bg=out[at];
             r=(r*alpha+((bg>>16)&255)*(16-alpha))/16;
             g=(g*alpha+((bg>>8)&255)*(16-alpha))/16;b=(b*alpha+(bg&255)*(16-alpha))/16;

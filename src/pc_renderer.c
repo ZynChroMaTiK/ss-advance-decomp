@@ -36,9 +36,18 @@ static unsigned classic_region(unsigned x,unsigned y,unsigned ammo_left,int inbo
     if(y>=126 && y<136)return CLASSIC_PICKUP;
     return CLASSIC_CENTER;
 }
+static int draw_hud_run(SsaPcRenderer *r,const SsaPcHudRun *run,double ox,double oy,double scale)
+{
+    int first=edge(oy+run->y*scale,r->height),last=edge(oy+(run->y+1)*scale,r->height);
+    int l=edge(ox+run->x*scale,r->width),h=edge(ox+run->end*scale,r->width);
+    uint32_t color=rgb(run->color);
+    if(r->device_frame==SSA_PC_FRAME_COMPOSING)return device_rect(r,l,first,h,last,color,0);
+    for(int yy=first;yy<last;++yy)for(int xx=l;xx<h;++xx)r->pixels[(size_t)yy*r->width+(unsigned)xx]=color;
+    return 1;
+}
 static int hud(SsaPcRenderer *r,const SsaNativeGame *g)
 {
-    uint8_t zero[14400]={0};uint16_t black[256]={0},white[256],a[38400],b[38400];unsigned i,x,y;
+    uint16_t pixels[38400];unsigned i,x,y;
     double scale=r->width/240.0<r->height/160.0?r->width/240.0:r->height/160.0;
     double left=(r->width-240*scale)/2,top=(r->height-160*scale)/2;
     unsigned pass,groups=g->hud_style==SSA_HUD_ORIGINAL && !g->hud_suppressed && g->oam.count?6:1;
@@ -50,7 +59,6 @@ static int hud(SsaPcRenderer *r,const SsaNativeGame *g)
      * path's scheduling intact; cache CPU-composed HUDs only. */
     SsaPcHudCache *cache=r->device_frame==SSA_PC_FRAME_COMPOSING?NULL:pc_hud_cache_prepare(&r->hud_cache,&g->registers,g->sprite_assets.palette,
         g->cache.tiles,sizeof(g->cache.tiles),g->players[g->local_player].inventory.health,g->players[g->local_player].inventory.stat_c4);
-    for(i=0;i<256;++i)white[i]=32767;
     for(pass=0;pass<groups+separate;++pass){
     unsigned weapon=separate && !pass,group=weapon?0:pass-separate;
     const SsaSpriteOam *o=weapon?&g->pc_weapon_oam:groups==6?&g->original_hud_oam[group]:&g->oam;
@@ -66,29 +74,21 @@ static int hud(SsaPcRenderer *r,const SsaNativeGame *g)
     if(group==3 || group==5)oy=top*2;
     const SsaPcHudLayer *cached=pc_hud_cache_find(cache,pass,o);
     if(!cached){
-    if(ssa_display_compose_gameplay(&g->registers,zero,sizeof(zero),black,g->sprite_assets.palette,o,g->cache.tiles,sizeof(g->cache.tiles),a,38400,g->players[g->local_player].inventory.health,g->players[g->local_player].inventory.stat_c4)<0 ||
-       ssa_display_compose_gameplay(&g->registers,zero,sizeof(zero),white,g->sprite_assets.palette,o,g->cache.tiles,sizeof(g->cache.tiles),b,38400,g->players[g->local_player].inventory.health,g->players[g->local_player].inventory.stat_c4)<0)return -1;
-    cached=pc_hud_cache_store(cache,pass,o,a,b);
+        if(ssa_display_compose_objects(&g->registers,g->sprite_assets.palette,o,g->cache.tiles,
+           sizeof g->cache.tiles,pixels,38400,1,g->players[g->local_player].inventory.health,
+           g->players[g->local_player].inventory.stat_c4)<0)return -1;
+        cached=pc_hud_cache_store(cache,pass,o,pixels);
     }
     if(cached){
-        for(i=0;i<cached->count;++i){const SsaPcHudRun *run=&cached->runs[i];int xx,yy;
-            int first=edge(oy+run->y*scale,r->height),last=edge(oy+(run->y+1)*scale,r->height);
-            int l=edge(ox+run->x*scale,r->width),h=edge(ox+run->end*scale,r->width);uint32_t color=rgb(run->color);
-            if(r->device_frame==SSA_PC_FRAME_COMPOSING){if(device_rect(r,l,first,h,last,color,0)<0)return -1;}
-            else for(yy=first;yy<last;++yy)for(xx=l;xx<h;++xx)r->pixels[(size_t)yy*r->width+(unsigned)xx]=color;
-        }
+        for(i=0;i<cached->count;++i)if(draw_hud_run(r,&cached->runs[i],ox,oy,scale)<0)return -1;
         continue;
     }
-    /* Expand only opaque native HUD runs, instead of testing and converting
-     * every world pixel. Pixel-center coverage matches the old sampler. */
-    for(y=0;y<160;++y){int yy,first=edge(oy+y*scale,r->height),last=edge(oy+(y+1)*scale,r->height);
-        for(x=0;x<240;){unsigned at=y*240+x,end=x+1;int xx,l,h;uint32_t color;
-            if(a[at]!=b[at]){++x;continue;}
-            while(end<240 && a[y*240+end]==a[at] && a[y*240+end]==b[y*240+end])++end;
-            l=edge(ox+x*scale,r->width);h=edge(ox+end*scale,r->width);color=rgb(a[at]);
-            if(r->device_frame==SSA_PC_FRAME_COMPOSING){if(device_rect(r,l,first,h,last,color,0)<0)return -1;}
-            else for(yy=first;yy<last;++yy)for(xx=l;xx<h;++xx)r->pixels[(size_t)yy*r->width+(unsigned)xx]=color;
-            x=end;}}}
+    for(y=0;y<160;++y){
+        SsaPcHudRun run;x=0;
+        while((x=pc_hud_next_run(pixels+y*240,x,y,&run))!=0)
+            if(draw_hud_run(r,&run,ox,oy,scale)<0)return -1;
+    }
+    }
     /* Classic backings sit above the world/weapon layer and below the indexed
      * HUD art. Blend at the actual output resolution; no world resampling. */
     if((g->hud_style==SSA_HUD_CLASSIC || g->arena_mode) && !g->hud_suppressed){uint8_t canvas[38400],background[38400];
@@ -145,16 +145,17 @@ static int hud(SsaPcRenderer *r,const SsaNativeGame *g)
 static int frame_overlay(SsaPcRenderer *r){
     const SsaUiOverlay *o=r->overlay;if(!o)return 1;
     if(r->device_frame!=SSA_PC_FRAME_COMPOSING){ssa_ui_overlay_draw(o,r->pixels,r->width,r->height);return 1;}
-    unsigned w,h,left,top;ssa_ui_overlay_bounds(r->width,r->height,&w,&h,&left,&top);
+    SsaUiEdges edges;ssa_ui_overlay_edges(&edges,r->width,r->height);
     SsaUiTintRect boxes[5];unsigned count=ssa_ui_overlay_tints(o,r->width,r->height,boxes);
     for(unsigned i=0;i<count;++i){const SsaUiTintRect *b=&boxes[i];
-        if(device_rect(r,b->left,b->top,b->right,b->bottom,b->style,258)<0)return -1;}
+        /* Black at alpha 128 gives (channel*127+127)/255 == channel/2
+         * for all 8-bit values, matching the original pause shading. */
+        unsigned dim=b->style==SSA_UI_DIM;
+        if(device_rect(r,b->left,b->top,b->right,b->bottom,dim?0:b->style,dim?2+128:258)<0)return -1;}
     for(unsigned y=0;y<160;++y)for(unsigned x=0;x<240;){
         uint32_t c=o->pixels[y*240+x];unsigned end=x+1;
         while(end<240 && o->pixels[y*240+end]==c)++end;
-        unsigned x1=left+(unsigned)(((uint64_t)x*w+239)/240),x2=left+(unsigned)(((uint64_t)end*w+239)/240);
-        unsigned y1=top+(unsigned)(((uint64_t)y*h+159)/160),y2=top+(unsigned)(((uint64_t)(y+1)*h+159)/160);
-        if((c&0x1000000) && x1<x2 && y1<y2 && device_rect(r,x1,y1,x2,y2,c&0xffffff,0)<0)return -1;
+        if((c&0x1000000) && device_rect(r,edges.x[x],edges.y[y],edges.x[end],edges.y[y+1],c&0xffffff,0)<0)return -1;
         x=end;
     }
     return 1;

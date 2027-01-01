@@ -117,6 +117,7 @@ int ssa_actor_project(SsaActorProjector *p,const SsaActorSource *s,int fixed){
 }
 static int collect_offsets(SsaActorProjector *p,const SsaWorld *world,const SsaActorSource *sources,size_t count,const int32_t *z_offsets,int screen_mirror,int screen_x,int screen_y){
     size_t i,j,steps=0;unsigned sector;int rc=1;const SsaWorldVisibility *v;
+    SsaActorSource badges[SSA_MAX_PLAYERS];SsaEntity badge_bodies[SSA_MAX_PLAYERS];unsigned pending=0;
     if(count>SSA_ACTOR_SOURCE_LIMIT||!valid(p)||!world||world->query_active||!world->collision.map||!world->sectors||(!sources&&count))return -1;
     v=p->queue->visibility;if(!v||v->updating||v->map!=world->collision.map||!v->sector_visited||v->sector_words<((size_t)v->map->sector_count+15)/16)return -1;
     for(i=0;i<count;++i){if(!sources[i].entity)return -1;for(j=0;j<i;++j)if(sources[i].entity==sources[j].entity)return -1;}
@@ -132,10 +133,14 @@ static int collect_offsets(SsaActorProjector *p,const SsaWorld *world,const SsaA
                 display=*e;display.body.z=z<INT32_MIN?INT32_MIN:z>INT32_MAX?INT32_MAX:(int32_t)z;view.entity=&display;}
             rc=project(p,&view,(view.flags&0x2000)!=0,screen_mirror,screen_x,screen_y);if(rc<0)goto done;
             if((view.flags&16) && view.owner!=SSA_PLAYER_SHIRTLESS){second=view;second.animation=(uint16_t)(ssa_player_overlay(second.animation,second.owner));rc=project(p,&second,0,0,0,0);if(rc<0)goto done;}
-            {SsaEntity badge_body;
-                if(ssa_actor_overhead(&view,&second,&badge_body)){
-                    rc=project(p,&second,0,0,0,0);if(rc<0)goto done;}}
+            if(view.overhead_animation && pending<SSA_MAX_PLAYERS &&
+               ssa_actor_overhead(&view,&badges[pending],&badge_bodies[pending]))++pending;
         }
+    }
+    /* The original queue has only 32 projections. Reserve space for the
+     * actual players, shirts and enemies before spending any on icons. */
+    for(i=0;i<pending && p->queue->projection_count<SSA_ACTOR_QUEUE_LIMIT;++i){
+        rc=project(p,&badges[i],0,0,0,0);if(rc<0)goto done;
     }
     /* Detached bodies retain original sector visibility and wall clipping,
      * while live bodies retain priority within the original32-projection budget. */

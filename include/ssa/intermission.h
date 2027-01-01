@@ -3,6 +3,7 @@
 #include "ssa/native_completion.h"
 #include "ssa/pause.h"
 #include "ssa/map_view.h"
+#include "ssa/ui_overlay.h"
 /* Stable presentation owner; borrows the game's assets/math. Free or
  * reset before destroying that game. No gameplay fields are changed here. */
 typedef struct SsaIntermission {
@@ -21,6 +22,8 @@ typedef struct SsaIntermission {
     SsaMapView text;
     unsigned classic;
     uint16_t background_palette[256]; /* Completion's original final grayscale BG palette; OBJ stays colored. */
+    SsaUiOverlay pause_layer;
+    unsigned layer_frame,layer_selection;
 } SsaIntermission;
 int ssa_intermission_init(SsaIntermission *,const SsaNativeGame *,unsigned language,unsigned completion);
 /* Pause input uses packed edges; completion uses held bit1 and pressed bit1.
@@ -35,6 +38,8 @@ int ssa_intermission_step(SsaIntermission *,uint32_t held,uint32_t pressed,unsig
  * PC/reference frame (live for multiplayer). Completion captures must render
  * with background_palette and no gameplay HUD. Preserves resolution; draw never advances time. */
 int ssa_intermission_overlay(SsaIntermission *,const uint32_t *,unsigned width,unsigned height,uint32_t *);
+/* Live multiplayer pause, reused between UI ticks. No world pointer in the layer. */
+const SsaUiOverlay *ssa_intermission_pause_layer(SsaIntermission *);
 /* Native240x160 pointer cells; selection changes only on real enabled rows.
  * Returns packed confirm edge on click,0 otherwise. */
 uint32_t ssa_intermission_pointer(SsaIntermission *,int x,int y,unsigned click);

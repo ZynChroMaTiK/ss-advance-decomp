@@ -1,4 +1,4 @@
-Mods in Serious Sam Advance Beta 2
+Mods in Serious Sam Advance Beta 2.1
 
 Put supported mod archives or editable project folders directly under mods.
 An editable folder has mod.json at its root. Avoid an extra enclosing folder

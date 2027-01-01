@@ -18,6 +18,17 @@ int ssa_netricsa_frame_box(const uint8_t *rom,size_t size,uint16_t *out,size_t p
 /* Co-op uses canonical roster order and health/armor. Winner0 is a live list. */
 int ssa_netricsa_scoreboard_layer(const struct SsaNetricsa *,const SsaNetricsaScore *,unsigned count,
     unsigned local,unsigned winner,unsigned coop,SsaUiOverlay *);
+/* One zero-initialized frontend cache, independent of the borrowed world.
+ * Own the complete text inputs so in-place graphics changes are visible. */
+typedef struct SsaScoreboardCache {
+    SsaUiOverlay layer;
+    SsaNetricsaScore rows[SSA_MAX_PLAYERS];
+    unsigned count,local,winner,coop;
+    uint8_t fonts[4032],glyphs[256],metrics[126*2];
+    uint16_t palette[256];
+} SsaScoreboardCache;
+const SsaUiOverlay *ssa_netricsa_scoreboard_cached(SsaScoreboardCache *,const struct SsaNetricsa *,
+    const SsaNetricsaScore *,unsigned count,unsigned local,unsigned winner,unsigned coop);
 /* Live, non-pausing scoreboard; rows are sorted by kills, deaths, then ID.
  * Uses the dossier fonts and green-tinted backdrop, in all renderers. */
 int ssa_netricsa_scoreboard(const struct SsaNetricsa *,const SsaNetricsaScore *,unsigned count,

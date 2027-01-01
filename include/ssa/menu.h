@@ -136,4 +136,7 @@ const char *ssa_menu_password(const SsaMenu *,unsigned index);
 /* Original localized campaign names only (0..11); no multiplayer maps. */
 const char *ssa_menu_level_name(SsaMenu *,unsigned level);
 int ssa_menu_draw(SsaMenu *,uint16_t *,size_t pixels);
+/* A centered session dialog, or a compact two-line notice when title is NULL.
+ * Uses the active menu graphics without changing the menu's current page. */
+int ssa_menu_status_layer(SsaMenu *,const char *title,const char *detail,const char *hint,SsaUiOverlay *);
 #endif

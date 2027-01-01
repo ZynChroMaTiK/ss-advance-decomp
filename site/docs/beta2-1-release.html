@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serious Sam Advance v0.8.0 Beta 2.1 — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"><link rel="stylesheet" href="../accessibility.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><div class="site-header-inner"><a aria-label="Serious Sam Advance home" class="brand" href="../index.html#project"><img alt="Serious Sam Advance" height="48" src="../assets/theme/logo.png" width="144"/></a><nav aria-label="Primary"><a data-route="project" href="../index.html#project">Home</a><a data-route="features" href="../index.html#features">Features</a><a data-route="levels" href="../index.html#levels/1/3d">Levels</a><a data-route="graphics" href="../index.html#graphics">Graphics</a><a data-route="development" href="../index.html#development">Download</a></nav><a class="repo-link" href="https://github.com/ZynChroMaTiK/ss-advance-decomp" rel="noopener" target="_blank">GitHub</a></div></header><main id="reference" class="reference" tabindex="-1"><p class="reference-tools"><a href="beta2-1-release.md" download>Download text ↓</a></p><p class="reference-note">Need help getting started? Try the <a href="README.html">player guide</a>. These notes include older work; the <a href="../#features">game overview</a> explains what’s ready now.</p><h1 id="serious-sam-advance-v080-beta-21">Serious Sam Advance v0.8.0 Beta 2.1</h1>
+<p>Beta 2.1 improves multiplayer pause rendering, restores the Original HUD in
+co-op, and adds two secret achievements. It also fixes double shotgun aim and
+how buried Hermit Crabuloids react to rockets.</p>
+<h2 id="download-and-play">Download and play</h2>
+<p><strong>You need your own European Serious Sam Advance ROM.</strong> The download contains
+the native Windows x64 port and does not include a ROM.</p>
+<ol>
+<li>Download and extract <code>ss-advance-v0.8.0-beta.2.1-windows-x64.zip</code> into a writable folder.</li>
+<li>Put your European ROM in the <code>orig</code> folder and name it <code>SSA.gba</code>.</li>
+<li>Run <code>play-native.cmd</code>.</li>
+</ol>
+<p>The supported ROM has SHA-1 <code>4ff48d8c18b70a5184758f1917343ae85a70858e</code>.
+The ZIP includes the SDL2 controller runtime. The original campaign needs no
+compiler, emulator or separate music files.</p>
+<p><strong>Updating from Beta 2?</strong> Back up your current folder first. Keep these files
+if present, along with your ROM, installed mods and optional music.</p>
+<ul>
+<li><code>save.dat</code>, <code>save.dat.difficulty</code>, <code>save.dat.serious</code> and <code>save.dat.mods</code></li>
+<li><code>settings.dat</code>, <code>controls.dat</code> and <code>multiplayer.dat</code></li>
+<li><code>scores.dat</code> and <code>achievements.dat</code></li>
+</ul>
+<h2 id="changes-since-beta-2">Changes since Beta 2</h2>
+<h3 id="multiplayer">Multiplayer</h3>
+<ul>
+<li>Co-op now shows each living teammate's equipped weapon above them, as in
+deathmatch. Your own icon stays hidden in third-person view.</li>
+<li>The Original HUD displays your own weapon, ammo and stats in co-op.</li>
+<li>Connection prompts, team votes, respawn messages and session errors use the
+original GBA fonts and menu artwork.</li>
+<li>Opening the local pause menu keeps the live scene rendering in both modes.
+Vulkan keeps the frame on the GPU. <strong>You remain vulnerable while paused.</strong></li>
+<li>HUD sprites take a single drawing pass. The scoreboard reuses its text
+until the displayed data or artwork changes. Software rendering also spends
+less time applying the scoreboard tint.</li>
+</ul>
+<h3 id="combat-and-achievements">Combat and achievements</h3>
+<ul>
+<li>In Original weapons mode, the double shotgun fires straight down the
+crosshair across GBA, Software and Vulkan. Enhanced weapons retain their
+pellet spread.</li>
+<li>In Classic gameplay, rocket splash forces surviving buried Hermit
+Crabuloids to surface. Lethal hits now start their death animation.</li>
+<li>Two new secret achievements bring the total to <strong>24</strong>, including <strong>10
+hidden awards</strong>. Check progress in <strong>Options → Extras → Achievements</strong>.</li>
+</ul>
+<h2 id="playing-together">Playing together</h2>
+<p>All players should use <strong>Beta 2.1</strong>, the same ROM version and matching enabled
+mods. Each player supplies their own files. Host or join from <strong>Multiplayer</strong>
+using the host's IPv4 address and UDP port. The default port is 25600.</p>
+<p>Hold <strong>Tab</strong> or <strong>N</strong> for the scoreboard. Use <strong>Esc</strong> or <strong>P</strong> to open the local
+pause menu. In co-op, press <strong>R</strong> to request a respawn. Press <strong>Enter</strong> to
+accept a team decision or <strong>N</strong> to decline. Joining in progress and host
+migration are unavailable. A player leaving ends the session.</p>
+<h2 id="mods-and-support">Mods and support</h2>
+<p>Put supported <code>.gro</code> archives or editable mod folders in <code>mods</code> and enable
+them in <strong>Options → Mods</strong>. Source mods need Python 3.10 or newer on PATH or
+an interpreter selected with <code>SSA_PYTHON</code>. The runtime compiler and schemas
+are included. No mod packs or external sound banks are bundled.</p>
+<p>This is an unofficial beta. Performance varies by scene, resolution, renderer
+and hardware. When reporting a problem, include the map, renderer, HUD style,
+game mode and any enabled mods.</p>
+<p><a href="https://zynchromatik.github.io/ss-advance-decomp/docs/README.html">Player guide</a>
+· <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/issues">Report a bug</a>
+· <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/tree/v0.8.0-beta.2.1">Source for Beta 2.1</a></p>
+</main><script type="module" src="../appbar.js"></script></body></html>

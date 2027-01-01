@@ -25,41 +25,43 @@ int ssa_display_registers_default(SsaDisplayRegisters *r)
     if(!r)return -1;
     *r=(SsaDisplayRegisters){0x1441,0x6085,128,0,0,192,0,0,0,0};return 1;
 }
-static int validate(const SsaDisplayRegisters *r,const SsaSpriteOam *o)
+typedef struct DisplaySprite {
+    const SsaSpriteOamEntry *entry;
+    unsigned w,h,bw,bh;
+} DisplaySprite;
+static int prepare(const SsaDisplayRegisters *r,const SsaSpriteOam *o,DisplaySprite sprites[128],unsigned *count)
 {
-    unsigned i,y,budget=(r->dispcnt&32)?954:1210;
+    unsigned budget=(r->dispcnt&32)?954:1210,cost[160]={0};
+    *count=0;
     if((r->dispcnt&~32u)!=0x1441 || (r->bg2cnt!=0x6085 && r->bg2cnt!=0x6089) ||
        (r->bldcnt&0xc0))return -2;
     if(r->x < -134217728 || r->x>134217727 || r->y < -134217728 || r->y>134217727)return -1;
     if(!o)return 1;
     if(o->loaded!=1 || o->updating || o->count>128 || o->affine_count>32)return -1;
-    for(i=0;i<128;++i) {
+    /* Read every slot, including those beyond count. Keep OAM order and
+     * reference the original array for matrices stored in hidden slots. */
+    for(unsigned i=0;i<128;++i) {
         const SsaSpriteOamEntry *p=&o->entries[i];
         if(hidden(p))continue;
         if((p->attribute0>>14)==3 || (p->attribute0&0xc00)==0xc00)return -1;
         if(!(p->attribute0&0x2000) || (p->attribute0&0xc00) ||
            ((p->attribute0&0x1000) && (r->mosaic&0xff00)))return -2;
-    }
-    /* Conservative bound includes the complete128-entry scan, offscreen X,
-     * and un-clipped affine boxes. Never pretend an overloaded line is exact. */
-    for(y=0;y<160;++y) {
-        unsigned cost=256;
-        for(i=0;i<128;++i) {
-            const SsaSpriteOamEntry *p=&o->entries[i];unsigned w,h,affine;
-            if(hidden(p))continue;
-            dimensions(p,&w,&h);affine=(p->attribute0>>8)&1;
-            if(affine && (p->attribute0&0x200)){w*=2;h*=2;}
-            if(((y-(p->attribute0&255))&255)>=h)continue;
-            cost+=affine?10+2*w:w;
+        unsigned w,h,affine=p->attribute0&0x100,doubled=affine && (p->attribute0&0x200);
+        dimensions(p,&w,&h);
+        unsigned bw=w<<doubled,bh=h<<doubled,charge=affine?10+2*bw:bw;
+        sprites[(*count)++]=(DisplaySprite){p,w,h,bw,bh};
+        /* Charge the full box, even offscreen X. Y wraps at 256. */
+        for(unsigned dy=0;dy<bh;++dy){
+            unsigned y=(p->attribute0+dy)&255;
+            if(y<160)cost[y]+=charge;
         }
-        if(cost>budget)return -2;
     }
+    /* The conservative budget includes all 128 slot reads on every line. */
+    for(unsigned y=0;y<160;++y)if(256+cost[y]>budget)return -2;
     return 1;
 }
-static int compose(const SsaDisplayRegisters *r,const uint8_t *world,size_t world_size,
-    const uint16_t bg[256],const uint16_t obj[256],const SsaSpriteOam *o,
-    const uint8_t *tiles,size_t tile_size,uint16_t *out,size_t output_pixels,
-    int gameplay,int16_t health,int16_t armor)
+static uint16_t object_color(const uint16_t obj[256],unsigned n,unsigned y,
+    unsigned gameplay,int16_t health,int16_t armor)
 {
     /* 0750C/0787C replace OBJ139..143 at VCOUNT130 and142. These are
      * the four original five-color ramps at0844A804..0844A82B. */
@@ -68,21 +70,31 @@ static int compose(const SsaDisplayRegisters *r,const uint8_t *world,size_t worl
         {0x0120,0x01a0,0x0a22,0x1685,0x2709},
         {0x0009,0x000d,0x1051,0x14b4,0x2538},
         {0x000c,0x0430,0x1475,0x1cfa,0x2d7f}};
-    unsigned x,y,i;int result;
-    if(!r || !world || world_size<14400 || !bg || !obj || !out || output_pixels<38400 ||
+    if(gameplay && n>=139 && n<=143)
+        return ramps[y>=142?(health>100?3:2):(y>=130 && armor?1:0)][n-139];
+    return obj[n]&0x7fff;
+}
+static int compose(const SsaDisplayRegisters *r,const uint8_t *world,size_t world_size,
+    const uint16_t bg[256],const uint16_t obj[256],const SsaSpriteOam *o,
+    const uint8_t *tiles,size_t tile_size,uint16_t *out,size_t output_pixels,
+    unsigned gameplay,int16_t health,int16_t armor,unsigned objects_only)
+{
+    DisplaySprite sprites[128];unsigned count,x,y,i;int result;
+    if(!r || !obj || !out || output_pixels<38400 || gameplay>1 ||
        (o && (!tiles || tile_size<32768)))return -1;
-    if(overlaps(out,76800,r,sizeof(*r)) || overlaps(out,76800,world,14400) ||
-       overlaps(out,76800,bg,512) || overlaps(out,76800,obj,512) ||
+    if(!objects_only && (!world || world_size<14400 || !bg ||
+       overlaps(out,76800,world,14400) || overlaps(out,76800,bg,512)))return -1;
+    if(overlaps(out,76800,r,sizeof(*r)) || overlaps(out,76800,obj,512) ||
        (o && (overlaps(out,76800,o,sizeof(*o)) || overlaps(out,76800,tiles,32768))))return -1;
-    result=validate(r,o);if(result<0)return result;
+    result=prepare(r,o,sprites,&count);if(result<0)return result;
     for(y=0;y<160;++y) {
         uint8_t indices[240]={0},priorities[240]={0};
-        if(o)for(i=0;i<128;++i) {
-            const SsaSpriteOamEntry *p=&o->entries[i];unsigned w,h,bw,bh,dy,dx,affine,priority;
-            if(hidden(p))continue;
-            dimensions(p,&w,&h);bw=w;bh=h;affine=(p->attribute0>>8)&1;priority=(p->attribute2>>10)&3;
-            if(affine && (p->attribute0&0x200)){bw*=2;bh*=2;}
-            dy=(y-(p->attribute0&255))&255;if(dy>=bh)continue;
+        for(i=0;i<count;++i) {
+            const DisplaySprite *s=&sprites[i];
+            const SsaSpriteOamEntry *p=s->entry;
+            unsigned dy=(y-(p->attribute0&255))&255;if(dy>=s->bh)continue;
+            unsigned w=s->w,h=s->h,bw=s->bw,bh=s->bh,dx;
+            unsigned affine=p->attribute0&0x100,priority=(p->attribute2>>10)&3;
             for(dx=0;dx<bw;++dx) {
                 unsigned screen=(dx+(p->attribute1&511))&511,offset;int sx,sy;uint8_t color;
                 if(screen>=240 || (indices[screen] && priority>=priorities[screen]))continue;
@@ -108,18 +120,18 @@ static int compose(const SsaDisplayRegisters *r,const uint8_t *world,size_t worl
                 if(color)indices[screen]=color;
             }
         }
+        if(objects_only){
+            for(x=0;x<240;++x)out[y*240+x]=indices[x]?
+                object_color(obj,indices[x],y,gameplay,health,armor):SSA_DISPLAY_TRANSPARENT;
+            continue;
+        }
         for(x=0;x<240;++x) {
             int64_t fx=(int64_t)r->x+(int64_t)r->pa*x+(int64_t)r->pb*y;
             int64_t fy=(int64_t)r->y+(int64_t)r->pc*x+(int64_t)r->pd*y;
             unsigned sx=(unsigned)((uint64_t)fx>>8)&255,sy=(unsigned)((uint64_t)fy>>8)&255;
             uint8_t index=(sx<120 && sy<120)?world[sy*120+sx]:0;
-            uint16_t color=bg[index];
-            if(indices[x] && (!index || priorities[x]<=(r->bg2cnt&3))){
-                unsigned n=indices[x];color=obj[n];
-                if(gameplay && n>=139 && n<=143)
-                    color=ramps[y>=142?(health>100?3:2):(y>=130 && armor?1:0)][n-139];
-            }
-            out[y*240+x]=(uint16_t)(color&0x7fff);
+            out[y*240+x]=(indices[x] && (!index || priorities[x]<=(r->bg2cnt&3)))?
+                object_color(obj,indices[x],y,gameplay,health,armor):(uint16_t)(bg[index]&0x7fff);
         }
     }
     return 1;
@@ -127,12 +139,16 @@ static int compose(const SsaDisplayRegisters *r,const uint8_t *world,size_t worl
 int ssa_display_compose(const SsaDisplayRegisters *r,const uint8_t *world,size_t world_size,
     const uint16_t bg[256],const uint16_t obj[256],const SsaSpriteOam *o,
     const uint8_t *tiles,size_t tile_size,uint16_t *out,size_t output_pixels)
-{return compose(r,world,world_size,bg,obj,o,tiles,tile_size,out,output_pixels,0,0,0);}
+{return compose(r,world,world_size,bg,obj,o,tiles,tile_size,out,output_pixels,0,0,0,0);}
 int ssa_display_compose_gameplay(const SsaDisplayRegisters *r,const uint8_t *world,size_t world_size,
     const uint16_t bg[256],const uint16_t obj[256],const SsaSpriteOam *o,
     const uint8_t *tiles,size_t tile_size,uint16_t *out,size_t output_pixels,
     int16_t health,int16_t armor)
-{return compose(r,world,world_size,bg,obj,o,tiles,tile_size,out,output_pixels,1,health,armor);}
+{return compose(r,world,world_size,bg,obj,o,tiles,tile_size,out,output_pixels,1,health,armor,0);}
+int ssa_display_compose_objects(const SsaDisplayRegisters *r,const uint16_t obj[256],const SsaSpriteOam *o,
+    const uint8_t *tiles,size_t tile_size,uint16_t *out,size_t output_pixels,
+    unsigned gameplay,int16_t health,int16_t armor)
+{return compose(r,NULL,0,NULL,obj,o,tiles,tile_size,out,output_pixels,gameplay,health,armor,1);}
 int ssa_display_rgb888(const uint16_t *in,size_t count,uint32_t *out,size_t capacity)
 {
     unsigned i;

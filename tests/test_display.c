@@ -16,7 +16,19 @@ static int compose(void)
 static void reject(int expected)
 {
     memcpy(before,output,sizeof(before));CHECK(compose()==expected);
+    CHECK(ssa_display_compose_objects(&r,assets.palette,&o,tiles,sizeof tiles,output,38400,0,0,0)==expected);
     CHECK(!memcmp(before,output,sizeof(before)));++guards;
+}
+static void check_objects(void)
+{
+    static uint8_t empty[14400];
+    static uint16_t palette[256],black[38400],white[38400],objects[38400];
+    memset(palette,0,sizeof palette);
+    CHECK(ssa_display_compose(&r,empty,sizeof empty,palette,assets.palette,&o,tiles,sizeof tiles,black,38400)==1);
+    memset(palette,255,sizeof palette);
+    CHECK(ssa_display_compose(&r,empty,sizeof empty,palette,assets.palette,&o,tiles,sizeof tiles,white,38400)==1);
+    CHECK(ssa_display_compose_objects(&r,assets.palette,&o,tiles,sizeof tiles,objects,38400,0,0,0)==1);
+    for(unsigned i=0;i<38400;++i)CHECK(objects[i]==(black[i]==white[i]?black[i]:SSA_DISPLAY_TRANSPARENT));
 }
 static void hide(void)
 {
@@ -46,6 +58,7 @@ int main(int argc,char **argv)
         for(n=0;n<4;++n) {
             for(j=0;j<o.count;++j)o.entries[j].attribute1=(uint16_t)((o.entries[j].attribute1&0xcfff)|(n<<12));
             CHECK(compose()==1);CHECK(ssa_display_rgb888(output,38400,rgb,38400)==1);++frames;
+            check_objects();
             for(j=0;j<38400;j+=127) {
                 unsigned red=output[j]&31,green=(output[j]>>5)&31,blue=(output[j]>>10)&31;
                 CHECK(rgb[j]==(((red*8+red/4)<<16)|((green*8+green/4)<<8)|(blue*8+blue/4)));
@@ -100,6 +113,11 @@ int main(int argc,char **argv)
     BAD(ssa_display_compose(&r,world,14400,assets.palette,assets.palette,&o,NULL,32768,output,38400));
     BAD(ssa_display_compose(&r,world,14400,assets.palette,assets.palette,&o,tiles,32767,output,38400));
     BAD(ssa_display_compose(&r,world,14400,assets.palette,assets.palette,&o,tiles,32768,output,38399));
+    BAD(ssa_display_compose_objects(&r,assets.palette,&o,tiles,32767,output,38400,0,0,0));
+    BAD(ssa_display_compose_objects(&r,assets.palette,&o,tiles,32768,output,38399,0,0,0));
+    BAD(ssa_display_compose_objects(&r,assets.palette,&o,tiles,32768,output,38400,2,0,0));
+    BAD(ssa_display_compose_objects(&r,output,&o,tiles,32768,output,38400,0,0,0));
+    BAD(ssa_display_compose_objects(&r,assets.palette,&o,(uint8_t *)output,32768,output,38400,0,0,0));
     BAD(ssa_display_compose(&r,(uint8_t *)output,14400,assets.palette,assets.palette,&o,tiles,32768,output,38400));
     BAD(ssa_display_compose(&r,world,14400,output,assets.palette,&o,tiles,32768,output,38400));
     CHECK(ssa_display_rgb888(output,38400,(uint32_t *)output,38400)==-1);++guards;

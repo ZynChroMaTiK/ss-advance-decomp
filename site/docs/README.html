@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Serious Sam Advance for PC — Advance Project</title><link rel="icon" type="image/png" href="../assets/netricsa/netricsa-22.png"><link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../reference.css"><link rel="stylesheet" href="../accessibility.css"></head><body><a class="skip" href="#reference">Skip to reference</a><header class="site-header"><div class="site-header-inner"><a aria-label="Serious Sam Advance home" class="brand" href="../index.html#project"><img alt="Serious Sam Advance" height="48" src="../assets/theme/logo.png" width="144"/></a><nav aria-label="Primary"><a data-route="project" href="../index.html#project">Home</a><a data-route="features" href="../index.html#features">Features</a><a data-route="levels" href="../index.html#levels/1/3d">Levels</a><a data-route="graphics" href="../index.html#graphics">Graphics</a><a data-route="development" href="../index.html#development">Download</a></nav><a class="repo-link" href="https://github.com/ZynChroMaTiK/ss-advance-decomp" rel="noopener" target="_blank">GitHub</a></div></header><main id="reference" class="reference" tabindex="-1"><p class="reference-tools"><a href="README.md" download>Download text ↓</a></p><p class="reference-note">Need help getting started? Try the <a href="README.html">player guide</a>. These notes include older work; the <a href="../#features">game overview</a> explains what’s ready now.</p><h1 id="serious-sam-advance-for-pc">Serious Sam Advance for PC</h1>
 <p>This is a fan-made Windows port of the GBA game. It keeps the original levels,
-weapons, enemies and music, with configurable keyboard, mouse and controller inputs. Beta 2 includes all
+weapons, enemies and music, with configurable keyboard, mouse and controller inputs. Beta 2.1 includes all
 twelve campaign levels, deathmatch, co-op, Classic gameplay and achievements.</p>
-<p><strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2">Download v0.8.0 Beta 2</a></strong>
+<p><strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/releases/tag/v0.8.0-beta.2.1">Download v0.8.0 Beta 2.1</a></strong>
 · <a href="https://zynchromatik.github.io/ss-advance-decomp/">Website</a>
 · <a href="https://zynchromatik.github.io/ss-advance-decomp/#levels/1/3d">Explore the maps</a></p>
 <p>It’s now a beta, so you’ll find bugs and unfinished bits. The game runs
@@ -20,7 +20,7 @@ won’t work. The download doesn’t include a ROM.</p>
 <p>The download is ready to run once you add your ROM. Extra SoundFont music is
 optional; you can stick with the original music. If you’re updating, keep
 <code>save.dat</code>, <code>settings.dat</code>, <code>scores.dat</code>, <code>controls.dat</code>, <code>multiplayer.dat</code>,
-<code>achievements.dat</code>, <code>save.dat.mods</code> and <code>save.dat.serious</code> if present, along with
+<code>achievements.dat</code>, <code>save.dat.mods</code>, <code>save.dat.serious</code> and <code>save.dat.difficulty</code> if present, along with
 your mods and optional music. Back up the old folder before updating; older
 settings migrate when loaded.</p>
 <p>If the game cannot load your ROM, check its region and filename. The supported
@@ -40,7 +40,7 @@ This fingerprint is only needed if you want to check the file you have.</p>
 <li>English, German and French menus.</li>
 <li>Optional dual Colts and alternate double-shotgun behavior.</li>
 </ul>
-<p>Beta 2 includes <strong>1–16-player UDP deathmatch and co-op</strong>. Deathmatch supports
+<p>Beta 2.1 includes <strong>1–16-player UDP deathmatch and co-op</strong>. Deathmatch supports
 the four original competitive maps and custom arenas; co-op supports the
 original campaign and loaded custom campaigns.
 There are still bugs and differences from the GBA game to work through.</p>
@@ -65,8 +65,10 @@ weapons and ammo. Original campaign respawns find a safe spot near the death
 location or a living teammate, avoiding a return to a sealed entrance room.
 Custom campaigns keep their authored respawn positions. On a team wipe
 or map exit, <strong>Enter</strong> accepts the team
-decision and <strong>N</strong> declines. Every player must agree. <strong>Esc</strong> opens a leave
-prompt during play. Leaving ends the session for everyone.</p>
+decision and <strong>N</strong> declines. Every player must agree. <strong>Esc</strong> or <strong>P</strong> opens
+the local pause menu while the game continues. Leaving ends the session for everyone.</p>
+<p>The icon above each living teammate shows their equipped weapon. Hold <strong>Tab</strong>
+or <strong>N</strong> for the co-op scoreboard showing names, colors, health, armor and ping.</p>
 <p>See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/coop-original-2026-12-24.md">original campaign co-op</a> for current
 implementation and validation details, and the
 <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/coop-playthrough-2026-12-24.md">co-op playthrough audit</a> for respawn and
@@ -283,13 +285,18 @@ the campaign on Serious. Difficulty affects damage, behavior and player health
 regeneration as well as enemy health. Explosions and werebull attacks apply
 horizontal knockback; shotgun knockback is limited to smaller enemies.
 Classic doubles ordinary blood-spray size while keeping chainsaw sprays unchanged.</p>
-<p><strong>Options &gt; Extras &gt; Achievements</strong> contains 22 awards and their requirements,
-progress and pixel-art icons. Eight hidden awards conceal their names and artwork
+<p><strong>Options &gt; Extras &gt; Achievements</strong> contains 24 awards and their requirements,
+progress and pixel-art icons. Ten hidden awards conceal their names and artwork
 until unlocked. Campaign milestones, deathmatch results, weapon challenges and
 secret discoveries have their own mode requirements. Eligible enemy-kill totals
 count your own co-op kills. <strong>I Am Speed</strong> requires all twelve original levels
 with bonus time left on Normal or higher; qualifying levels are saved across runs.
-Classic gameplay also permits Prion boss infection; Original keeps boss immunity.</p>
+Classic gameplay also permits Prion boss infection. Infected bosses gain double
+their current health once, run their AI and animations twice as fast, and fight
+nearby enemies while their summoned groups remain alive. Their Prion drain is
+30 HP per second: a full infected boss loses about 1% of its bar every two seconds.
+They can still be killed normally. Original gameplay keeps boss immunity.
+The Classic HUD turns the boss bar's fill red below 25% health.</p>
 <p>Progress saves automatically in <code>achievements.dat</code>. Notifications appear one at
 a time in menus and gameplay; <strong>Achievement popups</strong> in Extras can disable them
 without stopping progress. <strong>Clear Data in Settings also clears achievements.</strong>
@@ -327,6 +334,12 @@ have both Colts, press <strong>2</strong> again to switch between one and two gu
 <p>Beating a level unlocks the next one in <strong>Select Level</strong>. New Game keeps your
 unlocks. Passwords start you with the original weapons, ammo and difficulty for
 that level. The game saves your unlocks and settings, but not your place halfway through a level.
+Select Level shows each level's highest completed difficulty on the right, with
+separate records for Original and Classic gameplay. Singleplayer and co-op
+completions count, including custom campaigns. A dash means no difficulty was
+recorded; older saves retain known Mental completions, but other past results
+cannot be recovered. These records are saved in <code>save.dat.difficulty</code> and reset
+by Clear Data.
 Finishing the campaign or quitting a run through Pause
 offers name entry if your score qualifies. Type up to twelve characters and
 press Enter to save it. Dying consumes a life and automatically retries the level
@@ -380,22 +393,18 @@ for target names, mip handling, conflicts and current limits.
 Texture-only packs use this same format: choose a walls-only import in the same
 command. Existing texture mods still load automatically; <strong>Convert Legacy Texture
 Mod</strong> optionally saves them with the unified manifest.</p>
-<p>The local <strong><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/assets/heritage-graphics/README.md">Heritage Graphics pack</a></strong> is
-<code>mods/heritage-graphics.gro</code>: higher-detail artwork at the original sizes and
-palettes, covering both chapters, actors, weapons/original HUD, skies and presentation art.
-Classic HUD stays original; wall materials retain original color directions and lighting variants.
-It also replaces floor/ceiling stains and edges, water glints, ripples and shore
-waves; turn on <strong>Surface decals</strong> in Graphics to see them.
-Restart the game and enable it in <strong>Options &gt; Mods</strong>. Its PNGs are directly
-editable in SLADE SSA. Modified original runs retain the existing restriction on
-writing original campaign progress and high scores.</p>
+<p>Mod projects, their generators and editable graphics packs are kept locally.
+The repository includes the game, the SLADE SSA toolkit and the mod format
+documentation. You can build and run the game without any custom packs.
+Original campaigns with modified assets keep the existing restrictions on
+saving campaign progress and high scores.</p>
 <p><strong>New Mod</strong> offers a basic workspace or an original-asset replacement template.
 <strong>Import Original Assets</strong> adds selected artwork to an existing mod folder or
 saved <code>.gro</code>, preserving edits. Import as editing references for campaign work,
 or register replacement targets in an original-asset replacement mod.</p>
 <p>Put editable <code>.gro</code> files or plain project folders into <code>mods</code> beside the launcher.
-For example, <code>mods/karnak-advance/mod.json</code> registers the folder and
-<code>mods/karnak-advance/maps/karnak.udmf</code> holds the editable map. Keep the
+For example, <code>mods/MyCampaign/mod.json</code> registers the folder and
+<code>mods/MyCampaign/maps/first.udmf</code> holds the editable map. Keep the
 original archive outside <code>mods</code> to avoid duplicate IDs. Save directly in the
 folder and launch normally without repacking. See the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/mods/README.txt">folder guide</a>.</p>
 <p>The animated <strong>Loading mods</strong> screen prepares changed
@@ -417,28 +426,9 @@ Use <code>play-mod.cmd &quot;C:\Mods\MyCampaign&quot;</code> for a fresh isolate
 Source loading requires Python 3.10+ and a built game. Legacy <code>.ssaproj</code> and
 <code>.ssamod</code> remain readable. See the <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-source-mods.md">editable mod workflow</a>
 and <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-runtime-packages.md">supported content</a>.</p>
-<h3 id="optional-example--copper-tide">Optional example · Copper Tide</h3>
-<p>In <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/examples/copper-tide/README.md">Copper Tide</a>, work your way
-upstream through three maps to restart the river. Enable <code>copper-tide.gro</code> under
-<strong>Options → Mods</strong> and pick <strong>Single Player → Custom campaigns → Copper Tide</strong>.
-Turn left, approach the red sun on the wall and press <strong>E</strong> to unlock the gate.
-The pack also changes an original wall and selected sound and music slots.
-Enable the separate <code>dry-dock.gro</code> to play <strong>Dry Dock</strong> in competitive multiplayer.</p>
-<p>For co-op, enable the campaign on each PC; the host selects <strong>Copper Tide</strong>
-under <strong>Co-op &gt; Map</strong> and sets the player limits.
-The portable bundle is <code>build/Copper-Tide-1.0.0.zip</code>.
-The <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/examples/copper-tide/README.md">project guide</a>
-maps all 18 roadmap features to assets and editing exercises. See the
-<a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/copper-tide.md">build and test notes</a> for reproducible checks.</p>
-<h3 id="earlier-campaign">Earlier campaign</h3>
-<p><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/editors/slade-ssa/examples/asterion-signal/README.md">The Asterion Signal</a> is a
-six-map combat campaign with Egypt and Rome episodes, separate palettes and sky
-artwork, branching rooms, terraces, props, fences and XM music. It includes original
-enemies and pickups, encounter conditions, starting equipment, tactical/strategic
-NETRICSA pages, moving doors/lifts and original-style introduction/chapter/ending screens.
-Collect the final golden ankh after defeating its defenders to finish.
-Its editable pack is <code>asterion-signal.gro</code>. Enemy and pickup definitions use
-original controllers; arbitrary new AI and inventory effects are not supported.
+<p>For co-op, install the same campaign and enable the same mods in the same
+order on each PC. The host selects the campaign under <strong>Co-op &gt; Map</strong>.
+Enemy and pickup definitions use the original controllers.
 See <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-gameplay.md">gameplay authoring</a> and the
 <a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/analysis/modding-campaign-presentation.md">campaign presentation format</a>.</p>
 <h2 id="build-from-a-fresh-checkout">Building it yourself</h2>
@@ -461,7 +451,7 @@ frontend screens without running campaign playthroughs. See
 <p>The game source is in <code>src/</code>, <code>include/ssa/</code> and <code>platform/</code>. The website is in
 <code>site/</code>. Tests and research notes explain how the port compares with the original.</p>
 <ul>
-<li><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/DEVELOPMENT.md">Build setup and earlier development notes</a></li>
+<li><a href="DEVELOPMENT.html">Build setup and earlier development notes</a></li>
 <li><a href="porting.html">Current porting notes</a></li>
 <li><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/recovered/snapshot/README.md">Code recovered from the GBA game</a></li>
 <li><a href="https://github.com/ZynChroMaTiK/ss-advance-decomp/blob/main/site/README.md">Website editing guide</a></li>

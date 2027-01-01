@@ -311,41 +311,49 @@ static const char *coop_failure(const SsaCoopCheckedInfo *i){
     if(i->failure==SSA_CHECKED_NETWORK)return "Player left or connection lost.";
     return "Co-op session stopped.";
 }
-static void coop_overlay(const App *a,HDC dc,int w,int h){
+/* Transitions and errors can outlive the borrowed world. Draw these on
+ * the completed window frame using the same menu canvas as the lobby. */
+static int window_status(App *a){
     const CoopFrontend *c=&a->coop;const SsaCoopCheckedInfo *i=&c->info;
-    char message[384];
-    int compact=0;
-    if(c->error)snprintf(message,sizeof message,"%s\nEsc to return to setup",c->error);
-    else if(i->state==SSA_CHECKED_COMPLETE)strcpy(message,"Campaign complete\nEnter to return to setup");
-    else if(c->confirm_leave)return; /* Shared HUD-aware pause is already composed. */
-    else if(coop_deciding(i->state)){
-        const char *action=i->state==SSA_CHECKED_FATAL?"Team wiped. Retry this map?":
-            i->current.map+1==a->menu->coop.maps?"Finish the campaign?":"Continue to the next map?";
-        snprintf(message,sizeof message,"%s\n%s\n%s",action,
-            i->voted?"Waiting for all players...":"Enter to accept     N to decline     Esc to leave",
-            i->rejected?"Previous vote declined or load failed.":"Every player must agree.");
-    }else if(!c->playing){
-        snprintf(message,sizeof message,"%s   |   Slot %u   |   UDP %s\n%u / %u matched   |   Friendly fire %s\n%s    Esc to cancel",
-            a->menu->coop.join?"Joining":"Hosting",i->current.observer,a->menu->coop.port,
-            i->admission.matched,i->current.players,i->current.friendly_fire?"on":"off",
-            i->state==SSA_CHECKED_ADMITTING?"Waiting for players...":"Checking game state...");
-    }else{
-        compact=1;
-        if(GetTickCount64()>c->progress_at+1500)strcpy(message,"Waiting for players...    Esc to leave");
-        else if(c->score_keys)return;
-        else if(c->dead)strcpy(message,"Press R to request respawn when ready");
-        else if(c->silent)strcpy(message,"Audio unavailable");
-        else return;
+    const char *title=NULL,*detail=NULL,*hint=NULL;char text[96];
+    if(c->owner){
+        if(c->error){
+            title="Co-op stopped";detail=c->error;hint="Esc to return to setup";
+        }else if(i->state==SSA_CHECKED_COMPLETE){
+            title="Campaign complete";detail="All levels completed";hint="Enter to return to setup";
+        }else if(c->confirm_leave)return 0;
+        else if(coop_deciding(i->state)){
+            title=i->state==SSA_CHECKED_FATAL?"Retry this level?":
+                i->current.map+1==a->menu->coop.maps?"Finish campaign?":"Next level?";
+            detail=i->rejected?"Vote declined or loading failed":
+                i->state==SSA_CHECKED_FATAL?"Team wiped out":"Every player must agree";
+            hint=i->voted?"Waiting for all players...   Esc to leave":"Enter to accept   N to decline   Esc to leave";
+        }else if(!c->playing){
+            title=a->menu->coop.join?"Joining co-op":"Hosting co-op";
+            snprintf(text,sizeof text,"Slot %u   UDP port %s\nMatched %u / %u   Friendly fire %s",i->current.observer,
+                     a->menu->coop.port,i->admission.matched,i->current.players,i->current.friendly_fire?"on":"off");
+            detail=text;
+            hint=i->state==SSA_CHECKED_ADMITTING?"Waiting for players...   Esc to cancel":"Checking game state...   Esc to cancel";
+        }else if(GetTickCount64()>c->progress_at+1500)detail="Waiting for players...   Esc to leave";
+        else if(c->score_keys)return 0;
+        else if(c->dead)detail="Press R to request respawn";
+        else if(c->silent)detail="Audio unavailable";
+    }else if(a->menu_active && a->menu_notice_ticks)detail=a->menu_notice;
+    else if(a->arena && !a->menu_active && !a->screen_active){
+        SsaArenaInfo info=ssa_arena_info(a->arena);
+        if(info.state!=SSA_ARENA_RUNNING){
+            title="Waiting for players";
+            snprintf(text,sizeof text,"Players %u / %u   UDP port %u",info.connected,info.players,a->arena_port);
+            detail=text;hint="Esc for menu";
+        }
     }
-    int size=h/28;if(size>w/34)size=w/34;if(size<10)size=10;
-    HFONT font=CreateFontW(-size,0,0,0,FW_SEMIBOLD,FALSE,FALSE,FALSE,DEFAULT_CHARSET,
-        OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,CLEARTYPE_QUALITY,DEFAULT_PITCH,L"Segoe UI");
-    HGDIOBJ old=font?SelectObject(dc,font):NULL;
-    RECT panel={0,compact?0:h/2-3*size,w,compact?2*size:h/2+3*size};
-    FillRect(dc,&panel,(HBRUSH)GetStockObject(BLACK_BRUSH));
-    panel.top+=compact?size/3:size;
-    SetTextColor(dc,RGB(255,225,145));DrawTextA(dc,message,-1,&panel,DT_CENTER|DT_NOPREFIX|DT_WORDBREAK);
-    if(font){SelectObject(dc,old);DeleteObject(font);}
+    if(!detail)return 0;
+    /* Command-line arena sessions can start without visiting the main menu. */
+    if(!a->menu){
+        a->menu=calloc(1,sizeof *a->menu);if(!a->menu)return -1;
+        if(ssa_menu_init(a->menu,a->rom,a->rom_size,!a->no_music)!=1){free(a->menu);a->menu=NULL;return -1;}
+    }
+    return ssa_menu_status_layer(a->menu,title,detail,hint,&a->status_layer);
 }
 /* Only the draw callback borrows the active game. Keep the last completed
  * pixels for WM_PAINT, including after a map transition frees the old game. */
@@ -384,10 +392,10 @@ static int coop_draw(void *context,SsaNativeGame *world){
             if(c->names[i][0])snprintf(rows[i].name,sizeof rows[i].name,"%s",c->names[i]);
             else snprintf(rows[i].name,sizeof rows[i].name,"Player %u",i+1);
         }
-        if(ssa_netricsa_scoreboard_layer(a->netricsa,rows,world->player_count,world->local_player,0,1,&a->scoreboard)!=1)return 0;
-        request.overlay=&a->scoreboard;
+        request.overlay=ssa_netricsa_scoreboard_cached(&a->scoreboard,a->netricsa,rows,world->player_count,
+            world->local_player,0,1);
+        if(!request.overlay)return 0;
     }
-    if(!render_scene(a,&request))return 0;
     a->coop.dead=world->players[world->local_player].inventory.health<=0;
     if(a->coop.dead)a->wheel_remainder=0;
     if(c->confirm_leave){
@@ -406,22 +414,13 @@ static int coop_draw(void *context,SsaNativeGame *world){
         if(ok && (c->pause_pressed || now-c->pause_at>=16)){
             active=ssa_intermission_step(pause,0,c->pause_pressed,1);c->pause_pressed=0;c->pause_at=now;ok=active>=0;
         }
-        if(ok && active){
-            unsigned w=(unsigned)a->bitmap.bmiHeader.biWidth,h=(unsigned)-a->bitmap.bmiHeader.biHeight;
-            if(!a->screen_pixels || a->screen_width!=w || a->screen_height!=h){
-                uint32_t *pixels=realloc(a->screen_pixels,(size_t)w*h*sizeof *pixels);
-                if(!pixels)ok=0;else{a->screen_pixels=pixels;a->screen_width=w;a->screen_height=h;}
-            }
-            if(ok && request.view==SCENE_PC)ok=ssa_pc_renderer_readback(&a->renderer)==1;
-            if(ok)ok=ssa_intermission_overlay(pause,request.view==SCENE_PC?a->renderer.pixels:a->game->rgb888,w,h,a->screen_pixels)==1;
-            if(ok)a->frame_source=DISPLAY_SCREEN;
-        }
+        if(ok && active){request.overlay=ssa_intermission_pause_layer(pause);ok=request.overlay!=NULL;}
         pause->game=NULL; /* No borrowed world escapes the checked callback. */
         if(!ok)return 0;
         if(!active){c->confirm_leave=0;c->leave=pause->pause.input_state==5;pause->loaded=0;
             }
     }
-    return 1;
+    return render_scene(a,&request);
 }
 static int coop_service(App *a,uint64_t now){
     CoopFrontend *c=&a->coop;c->frame_now=now;
@@ -466,7 +465,7 @@ static int coop_service(App *a,uint64_t now){
     }
     if(draw){
         c->next_draw=ssa_coop_presentation_next(now,
-            !a->original_renderer && c->playing && a->captured && !c->confirm_leave && !c->error);
+            !a->original_renderer && c->playing && (a->captured || c->confirm_leave) && !c->error);
         HDC dc=GetDC(a->window);if(!dc)return 0;
         int ok=present(a,dc);ReleaseDC(a->window,dc);
         if(!ok)return 0;

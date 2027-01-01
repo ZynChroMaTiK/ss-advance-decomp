@@ -107,7 +107,8 @@ typedef struct App {
     SsaNativeCarry entry;
     SsaCampaignScreen *story;
     SsaNetricsa *netricsa;
-    SsaUiOverlay scoreboard;
+    SsaScoreboardCache scoreboard;
+    SsaUiOverlay status_layer;
     SsaStatisticsTotals statistics;
     SsaStatisticsRows statistics_rows;
     unsigned net_active,net_pressed,net_held,net_counter,net_ticks,net_test,net_checks,net_data_checks,net_music_checks;
@@ -394,7 +395,7 @@ static int session_fade(const App *a,unsigned *gain,unsigned *scale){
     if(a->arena_transition){*scale=30;*gain=ssa_transition_gain(a->arena_transition_ticks,*scale,a->arena_transition==2);return 1;}
     *gain=*scale=0;return 0;
 }
-static void coop_overlay(const App *,HDC,int,int);
+static int window_status(App *);
 static int present(App *a,HDC window_dc)
 {
     RECT rect;int w,h,ox,oy,ow,oh,n;HDC dc;
@@ -409,13 +410,10 @@ static int present(App *a,HDC window_dc)
      * original CPU pixels. Mixing a live WSI window with a GDI blit can leave
      * its last gameplay image displayed even though the menu keeps updating. */
     WindowPresenter presenter=window_presenter(a);
-    int coop_plain=!a->coop.owner || (a->coop.playing && !a->coop.error && !a->coop.confirm_leave &&
-        (a->coop.score_keys || (!a->coop.dead && !a->coop.silent)) && (a->coop.info.state==SSA_CHECKED_INPUT || a->coop.info.state==SSA_CHECKED_VERIFYING) &&
-        GetTickCount64()<=a->coop.progress_at+1500);
-    int arena_plain=!a->arena || (ssa_arena_info(a->arena).state==SSA_ARENA_RUNNING &&
-        (!a->arena_transition || device_faded));
-    if(a->settings.renderer==SSA_RENDER_VULKAN && presenter==WINDOW_VULKAN && frame.source==DISPLAY_PC && !a->screen_active &&
-       ((!a->level_revealing && !a->death_active) || device_faded) && arena_plain && coop_plain && (!a->startup_test || a->smoke_presentation) &&
+    int status=window_status(a);
+    if(status<0)return presentation_error("menu status");
+    if(a->settings.renderer==SSA_RENDER_VULKAN && presenter==WINDOW_VULKAN && frame.source==DISPLAY_PC && !status &&
+       ((!a->level_revealing && !a->death_active && !a->arena_transition && !a->coop.launch_fade) || device_faded) && (!a->startup_test || a->smoke_presentation) &&
        (!a->smoke || a->smoke_presentation) &&
        (frame.pc.state==SSA_PC_FRAME_DEVICE?ssa_vulkan_present_device(a->vulkan,a->window,&a->renderer,a->settings.vsync):
         ssa_vulkan_present(a->vulkan,a->window,pixels,(unsigned)rw,(unsigned)rh,a->settings.vsync))==1){
@@ -443,17 +441,9 @@ static int present(App *a,HDC window_dc)
     if(!ssa_ui_viewport(w,h,rw,rh,&ox,&oy,&ow,&oh))return presentation_error("viewport");
     SetStretchBltMode(dc,COLORONCOLOR);
     n=StretchDIBits(dc,ox,oy,ow,oh,0,0,rw,rh,pixels,&a->bitmap,DIB_RGB_COLORS,SRCCOPY);
-    SetBkMode(dc,TRANSPARENT);SetTextColor(dc,RGB(255,255,255));
-    if(a->coop.owner)coop_overlay(a,dc,w,h);
-    else if(a->menu_active && a->menu_notice_ticks && a->menu_notice)
-        TextOutA(dc,12,h-28,a->menu_notice,(int)strlen(a->menu_notice));
-    if(a->arena && !a->menu_active && !a->screen_active){SsaArenaInfo info=ssa_arena_info(a->arena);wchar_t text[192];RECT message={0,h/3,w,h*2/3};
-        text[0]=0;
-        if(info.state!=SSA_ARENA_RUNNING)swprintf(text,192,L"Waiting for players: %u / %u\nUDP port %u\nEsc for menu",info.connected,info.players,a->arena_port);
-        if(text[0])DrawTextW(dc,text,-1,&message,DT_CENTER|DT_WORDBREAK);
-    }
     if(n==0 || n==(int)GDI_ERROR)return presentation_error("stretch frame");
     if(!GdiFlush())return presentation_error("finish offscreen composition");
+    if(status)ssa_ui_overlay_draw(&a->status_layer,a->back_pixels,w,h);
     if(a->startup_test && a->transition_test && a->map_views==1 && a->level_revealing){
         const wchar_t *directory=_wgetenv(L"SSA_TRANSITION_CAPTURE_DIR");
         unsigned bit=a->level_fade==LEVEL_FADE_TICKS?1:a->level_fade==LEVEL_FADE_TICKS/2?2:!a->level_fade?4:0;
@@ -525,7 +515,6 @@ presented:
 #include "game_scene.inc"
 static int render(App *a)
 {
-    unsigned w,h;
     if(a->screen_active && !a->arena){
         if(ssa_intermission_overlay(a->intermission,a->screen_backdrop,a->screen_width,a->screen_height,a->screen_pixels)!=1)return 0;
         a->bitmap.bmiHeader.biWidth=(LONG)a->screen_width;a->bitmap.bmiHeader.biHeight=-(LONG)a->screen_height;
@@ -559,33 +548,20 @@ static int render(App *a)
         request.fade_gain=a->death_fade==0xf00?0:16-a->death_fade/256;
         request.fade_scale=16;request.fade_bias=15;
     }
-    if(a->arena && !a->screen_active && (a->arena_score_keys || a->arena_results)){
+    if(a->arena && a->screen_active){
+        request.overlay=ssa_intermission_pause_layer(a->intermission);
+        if(!request.overlay)return 0;
+    }else if(a->arena && (a->arena_score_keys || a->arena_results)){
         SsaNetricsaScore rows[SSA_MAX_PLAYERS]={0};
         for(unsigned i=0;i<a->arena_players;++i){rows[i].player=i;rows[i].color=ssa_arena_color(a->arena,i);
             rows[i].kills=a->game->frags[i];rows[i].deaths=a->game->deaths[i];
             rows[i].ping_valid=ssa_arena_ping(a->arena,i,&rows[i].ping_ms);
             snprintf(rows[i].name,sizeof rows[i].name,"%s",ssa_arena_name(a->arena,i));}
-        if(ssa_netricsa_scoreboard_layer(a->netricsa,rows,a->arena_players,a->arena_local,
-            a->arena_results?a->game->damage.winner:0,0,&a->scoreboard)!=1)return 0;
-        request.overlay=&a->scoreboard;
+        request.overlay=ssa_netricsa_scoreboard_cached(&a->scoreboard,a->netricsa,rows,a->arena_players,
+            a->arena_local,a->arena_results?a->game->damage.winner:0,0);
+        if(!request.overlay)return 0;
     }
     if(!render_scene(a,&request))return 0;
-    /* Pause still consumes CPU pixels. Lists compose with the scene on GPU. */
-    if(a->arena && a->screen_active &&
-       !a->original_renderer && !(a->game->players[a->game->local_player].motion.movement.flags&8) &&
-       ssa_pc_renderer_readback(&a->renderer)!=1)return 0;
-    if(a->arena && a->screen_active){
-        const uint32_t *live=a->original_renderer || (a->game->players[a->game->local_player].motion.movement.flags&8)?a->game->rgb888:a->renderer.pixels;
-        w=(unsigned)a->bitmap.bmiHeader.biWidth;h=(unsigned)-a->bitmap.bmiHeader.biHeight;
-        if(!a->screen_pixels || a->screen_width!=w || a->screen_height!=h){
-            uint32_t *pixels;
-            if(!w || !h || (uint64_t)w*h>SIZE_MAX/sizeof(*pixels))return 0;
-            pixels=realloc(a->screen_pixels,(size_t)w*h*sizeof(*pixels));if(!pixels)return 0;
-            a->screen_pixels=pixels;a->screen_width=w;a->screen_height=h;
-        }
-        if(ssa_intermission_overlay(a->intermission,live,w,h,a->screen_pixels)!=1)return 0;
-        a->frame_source=DISPLAY_SCREEN;return 1;
-    }
     if(a->death_active && !(display_source(a)==DISPLAY_PC && a->renderer.frame_fade_applied &&
        (a->renderer.device_frame==SSA_PC_FRAME_DEVICE || a->renderer.device_frame==SSA_PC_FRAME_READBACK))){
         size_t i,count=(size_t)a->bitmap.bmiHeader.biWidth*(unsigned)-a->bitmap.bmiHeader.biHeight;
@@ -1661,9 +1637,9 @@ static int run(App *a)
         }
         if(a->coop.owner)continue;
         int smooth=(!a->smoke || a->smoke_presentation) && !a->startup_test && !a->original_renderer &&
-            (a->captured || a->smoke_presentation || a->death_active || a->arena_transition) &&
+            (a->captured || a->smoke_presentation || a->death_active || a->arena_transition || (a->arena && a->screen_active)) &&
             !a->menu_active && !a->map_active && !a->story_active && !a->net_active && !a->mod_screen_active &&
-            !a->screen_active &&
+            (!a->screen_active || a->arena) &&
             !(a->game->players[a->game->local_player].motion.movement.flags&8);
         if(!QueryPerformanceCounter(&now))return 0;
         double draw_time=(double)(now.QuadPart-started.QuadPart)/(double)frequency.QuadPart;

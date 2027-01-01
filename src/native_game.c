@@ -40,7 +40,7 @@ static int select_variant_player(SsaNativeGame *,unsigned,unsigned,unsigned);
 static int alternate_sound(SsaNativeGame *g,unsigned i,unsigned id){if(g->coop_entry){ssa_coop_player_sound(g,i,id,0);return 0;}return i==g->local_player?sound(g,id):world_sound(g,id,&g->players[i].entity);}
 /* Chainsaw has no collectible pickup. Reuse its original NETRICSA artwork,
  * reduced to a pickup-sized badge in the current world's indexed palette. */
-static int arena_chainsaw_badge(SsaNativeGame *g)
+static int multiplayer_chainsaw_badge(SsaNativeGame *g)
 {
     SsaActorResource *r=&g->actor_assets.resources[SSA_ACTOR_CHAINSAW_BADGE];
     uint8_t pixels[4096],colors[256]={0};unsigned i,j,m;size_t offset;
@@ -616,11 +616,10 @@ int ssa_native_game_prepare_view(SsaNativeGame *g)
                 .frame=animation->frame,.flags=q->entity.body.flags,
                 .facing=q->motion.facing,.owner=q->entity.player_index};
             if(q->motion.movement.flags&0x10)g->sources[i].facing=g->death_facing[id];
-            /* Original body overlay family3 is the white shirt. Select only
-             * the render appearance; player0 keeps its gameplay identity. */
-            if(g->coop_visuals.enabled)g->sources[i].owner=g->player_colors[id];
-            else if(!g->arena_mode)g->sources[i].owner=3;
-            else {unsigned weapon=ssa_native_player_gameplay(g,id)->weapon.current;
+            /* Solo uses the white shirt. Both multiplayer modes share the
+             * roster appearance and the remote player's equipped pickup. */
+            if(!g->arena_mode && !g->coop_visuals.enabled)g->sources[i].owner=3;
+            else {unsigned weapon=ssa_native_player_gameplay_const(g,id)->weapon.current;
                 static const uint8_t pickups[10]={0x24,0x20,0x21,0x22,0x25,0x23,0x29,0x27,0x28,0x26};
                 g->sources[i].owner=g->player_colors[id];
                 if(id!=g->local_player && q->inventory.health>0 && !(q->motion.movement.flags&0x10) && weapon>=1 && weapon<=10){
@@ -1310,8 +1309,8 @@ static int init_players(SsaNativeGame *g,const uint8_t *rom,size_t size,unsigned
         g->sky.pixels[k][y*768+x]=g->custom.sky_pixels[y*640+x%640];}
     if(g->arena_mode){unsigned c;for(c=0;c<SSA_MAX_PLAYERS;++c){g->player_colors[c]=(uint8_t)c;
             snprintf(g->player_names[c],sizeof g->player_names[c],"Player %u",c+1);}
-        INIT(ssa_actor_assets_player_colors(&g->actor_assets,g->palette_effect.colors)==1);
-        INIT(arena_chainsaw_badge(g)==1);}
+        INIT(ssa_actor_assets_player_colors(&g->actor_assets,g->palette_effect.colors)==1);}
+    if(g->arena_mode || g->coop_entry)INIT(multiplayer_chainsaw_badge(g)==1);
     INIT(ssa_godray_palette(&g->godrays.palette,g->palette_effect.colors)==1);
     /* Rome color35 is lava; color255 is a black death pit, not an emitter.
      * Custom material tags override palette inference completely. */

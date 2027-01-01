@@ -42,6 +42,28 @@ int ssa_netricsa_scoreboard_layer(const SsaNetricsa *s,const SsaNetricsaScore *r
         out->pixels[at]=0x1000000|((c&31)*255/31<<16)|(((c>>5)&31)*255/31<<8)|((c>>10)&31)*255/31;}
     return 1;
 }
+const SsaUiOverlay *ssa_netricsa_scoreboard_cached(SsaScoreboardCache *cache,const SsaNetricsa *s,
+    const SsaNetricsaScore *rows,unsigned count,unsigned local,unsigned winner,unsigned coop)
+{
+    if(!cache || !s || !s->loaded || !s->rom || s->rom_size!=0x800000 ||
+       !rows || !count || count>SSA_MAX_PLAYERS)return NULL;
+    const uint8_t *glyphs=s->rom+0x44c264,*metrics=s->rom+0xb7ea8;
+    size_t bytes=count*sizeof *rows;
+    if(cache->count==count && cache->local==local && cache->winner==winner && cache->coop==coop &&
+       !memcmp(cache->rows,rows,bytes) && !memcmp(cache->fonts,s->fonts,sizeof cache->fonts) &&
+       !memcmp(cache->palette,s->palette,sizeof cache->palette) &&
+       !memcmp(cache->glyphs,glyphs,sizeof cache->glyphs) && !memcmp(cache->metrics,metrics,sizeof cache->metrics))
+        return &cache->layer;
+    cache->count=0;
+    if(ssa_netricsa_scoreboard_layer(s,rows,count,local,winner,coop,&cache->layer)!=1)return NULL;
+    memcpy(cache->rows,rows,bytes);
+    memcpy(cache->fonts,s->fonts,sizeof cache->fonts);
+    memcpy(cache->palette,s->palette,sizeof cache->palette);
+    memcpy(cache->glyphs,glyphs,sizeof cache->glyphs);
+    memcpy(cache->metrics,metrics,sizeof cache->metrics);
+    cache->local=local;cache->winner=winner;cache->coop=coop;cache->count=count;
+    return &cache->layer;
+}
 static int scoreboard(const SsaNetricsa *s,const SsaNetricsaScore *rows,unsigned count,
     unsigned local,unsigned winner,uint32_t *pixels,unsigned width,unsigned height){
     SsaUiOverlay layer;

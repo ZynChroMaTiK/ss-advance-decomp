@@ -51,33 +51,44 @@ static inline const SsaPcHudLayer *pc_hud_cache_find(SsaPcHudCache *cache,unsign
     SsaPcHudLayer *layer=&cache->layers[slot];
     return layer->valid && !memcmp(&layer->oam,oam,sizeof(*oam))?layer:NULL;
 }
-static inline unsigned pc_hud_runs(const uint16_t a[38400],const uint16_t b[38400],SsaPcHudRun *runs)
+/* Shared by uncached device submission, cache misses and allocation fallback. */
+static inline unsigned pc_hud_next_run(const uint16_t *row,unsigned x,unsigned y,SsaPcHudRun *run)
+{
+    while(x<240 && row[x]==SSA_DISPLAY_TRANSPARENT)++x;
+    if(x==240)return 0;
+    unsigned end=x+1;
+    while(end<240 && row[end]==row[x])++end;
+    *run=(SsaPcHudRun){row[x],(uint8_t)x,(uint8_t)end,(uint8_t)y};
+    return end;
+}
+static inline unsigned pc_hud_runs(const uint16_t pixels[38400],SsaPcHudRun *runs,unsigned capacity)
 {
     unsigned count=0;
-    for(unsigned y=0;y<160;++y)for(unsigned x=0;x<240;){
-        unsigned at=y*240+x,end=x+1;
-        if(a[at]!=b[at]){++x;continue;}
-        while(end<240 && a[y*240+end]==a[at] && a[y*240+end]==b[y*240+end])++end;
-        if(runs)runs[count]=(SsaPcHudRun){a[at],(uint8_t)x,(uint8_t)end,(uint8_t)y};
-        ++count;x=end;
+    for(unsigned y=0;y<160;++y){
+        unsigned x=0;SsaPcHudRun run;
+        while((x=pc_hud_next_run(pixels+y*240,x,y,&run))!=0){
+            if(count<capacity)runs[count]=run;
+            ++count;
+        }
     }
     return count;
 }
-/* Called only after both original compositions have succeeded. Allocation
- * failure leaves this layer invalid; the caller still has its exact a/b output
- * and renders it normally. There is no partially admitted cache entry. */
+/* Scan twice only when storage has to grow. On allocation failure the
+ * caller still owns the original pixels and can draw them directly. */
 static inline const SsaPcHudLayer *pc_hud_cache_store(SsaPcHudCache *cache,unsigned slot,
-    const SsaSpriteOam *oam,const uint16_t a[38400],const uint16_t b[38400])
+    const SsaSpriteOam *oam,const uint16_t pixels[38400])
 {
     if(!cache || slot>=7 || !cache->valid)return NULL;
-    SsaPcHudLayer *layer=&cache->layers[slot];unsigned count=pc_hud_runs(a,b,NULL);
+    SsaPcHudLayer *layer=&cache->layers[slot];
     layer->valid=0;
+    unsigned count=pc_hud_runs(pixels,layer->runs,layer->capacity);
     if(count>layer->capacity){
         SsaPcHudRun *runs=malloc((size_t)count*sizeof(*runs));
         if(!runs)return NULL;
         free(layer->runs);layer->runs=runs;layer->capacity=count;
+        pc_hud_runs(pixels,runs,count);
     }
-    layer->count=pc_hud_runs(a,b,layer->runs);
+    layer->count=count;
     memcpy(&layer->oam,oam,sizeof(*oam));layer->valid=1;return layer;
 }
 #endif

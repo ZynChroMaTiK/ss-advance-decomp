@@ -11,15 +11,15 @@ static unsigned next_random(void){random_state=random_state*1664525u+1013904223u
 static void overlay_pixels(void){
     SsaUiOverlay o={0};
     for(unsigned i=0;i<38400;++i)o.pixels[i]=(i%7)?(0x1000000|(next_random()&0xffffff)):0;
-    for(unsigned sample=0;sample<100;++sample){
+    for(unsigned sample=0;sample<150;++sample){
         unsigned width=sample==0?1920:sample==1?1:1+next_random()%401;
         unsigned height=sample==0?1080:sample==1?1:1+next_random()%601;
         size_t n=(size_t)width*height;uint32_t *a=malloc((n+2)*4),*b=malloc(n*4);CHECK(a && b);
-        a[0]=a[n+1]=0xabcdef12;o.tint=sample%2;
+        a[0]=a[n+1]=0xabcdef12;o.tint=sample<100?sample%2:SSA_UI_DIM;
         const SsaUiPanel panels[]={{0,0,0,0},{8,0,224,32},{37,41,59,77},{240,0,1,32},{0,0,UINT_MAX,160}};
         o.panel=panels[sample%5];
         if(o.tint){SsaUiTintRect boxes[5];CHECK(ssa_ui_overlay_tints(&o,width,height,boxes)==1);
-            CHECK(boxes[0].left==0 && boxes[0].top==0 && boxes[0].right==width && boxes[0].bottom==height && boxes[0].style==1);}
+            CHECK(boxes[0].left==0 && boxes[0].top==0 && boxes[0].right==width && boxes[0].bottom==height && boxes[0].style==o.tint);}
         for(size_t i=0;i<n;++i)a[i+1]=b[i]=next_random()&0xffffff;
         ssa_ui_overlay_draw(&o,a+1,width,height);
         unsigned w,h,left,top;
@@ -29,7 +29,8 @@ static void overlay_pixels(void){
             unsigned in=x>=left && x<left+w && y>=top && y<top+h;
             unsigned px=in?(x-left)*240/w:0,py=in?(y-top)*160/h:0;
             unsigned panel=in && (sample%5==1 || sample%5==2) && px>=o.panel.x && px<o.panel.x+o.panel.width && py>=o.panel.y && py<o.panel.y+o.panel.height;
-            if(panel || o.tint){unsigned l=(77*((c>>16)&255)+150*((c>>8)&255)+29*(c&255)+128)>>8;c=((l*18/100)<<16)|((l*48/100)<<8)|(l*25/100);}
+            if(o.tint==SSA_UI_DIM)c=(((c>>16)&255)/2<<16)|(((c>>8)&255)/2<<8)|(c&255)/2;
+            else if(panel || o.tint){unsigned l=(77*((c>>16)&255)+150*((c>>8)&255)+29*(c&255)+128)>>8;c=((l*18/100)<<16)|((l*48/100)<<8)|(l*25/100);}
             if(x>=left && x<left+w && y>=top && y<top+h){unsigned p=(y-top)*160/h*240+(x-left)*240/w;
                 if(o.pixels[p]&0x1000000)c=o.pixels[p]&0xffffff;}
             CHECK(a[at+1]==c);
