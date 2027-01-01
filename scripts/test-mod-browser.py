@@ -1,18 +1,19 @@
 """Exercise main-game mod loading/menus against generated local source mods."""
-import datetime,hashlib,json,os,subprocess,sys,tempfile,runpy,time
+import datetime,hashlib,json,os,subprocess,sys,tempfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'editors/slade-ssa/backend'),str(ROOT/'editors/slade-ssa/tests')]
 import ssa_tool as tool
 import prepared_cache,source_mod
 from campaign_fixtures import campaign
+from test_xm import module
 from texture_fixtures import project,ROM
 def main():
     report={'result':'running','date':datetime.date.today().isoformat()}
     try:
         with tempfile.TemporaryDirectory(prefix='mod-menu-') as temporary:
             work=Path(temporary);mods=work/'mods';mods.mkdir();source=work/'source';campaign(source)
-            melody=runpy.run_path(str(ROOT/'editors/slade-ssa/examples/modding-showcase/create.py'))['music']()
+            melody=bytes(module())
             tool.add(source,'music','main');manifest=tool.manifest(source);mid=manifest['id']+':music/main'
             obj=tool.read_json(source/manifest['assets'][mid]);obj['module']='music/example.xm'
             tool.write_atomic(source/obj['module'],melody);tool.write_atomic(source/manifest['assets'][mid],tool.dump(obj))

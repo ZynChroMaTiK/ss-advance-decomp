@@ -658,6 +658,10 @@ static struct {
 static int pattern_impact(void *context,const SsaWeaponRuntime *r,const SsaWeaponHit *hit){
     unsigned n=pattern_capture.count++;double yaw,slope,horizontal;
     CHECK(context==pattern_capture.game && n<14);
+    if(!r->alternate_shotgun){
+        CHECK(r->trace.traversal.ray.x==r->controller.source->body.x);
+        CHECK(r->trace.traversal.ray.y==r->controller.source->body.y);
+    }
     yaw=atan2((double)r->trace.traversal.ray.dx,r->trace.traversal.ray.dy);
     slope=r->trace.marker/65536.0;horizontal=1/sqrt(1+slope*slope);
     pattern_capture.ray[n][0]=sin(yaw)*horizontal;pattern_capture.ray[n][1]=cos(yaw)*horizontal;pattern_capture.ray[n][2]=slope*horizontal;
@@ -669,18 +673,32 @@ static void shotgun_pattern(const uint8_t *rom){
         {-6.84,.86},{-1.72,.86},{1.72,.86},{6.84,.86},
         {-5.14,-.86},{0,-.86},{5.14,-.86},
         {-6.84,-2.58},{-1.72,-2.58},{1.72,-2.58},{6.84,-2.58}};
-    static const int pitches[6]={0,5440,-5440,14500,0,0};unsigned mode;
+    static const int pitches[6]={0,5440,-5440,14500,0,0};
+    /* Exercise the PC shot with and without vertical aim. Fractional body
+     * headings expose a leftward bias even when all three traces coincide. */
+    static const struct {unsigned renderer,manual;int pitch;} original[]={
+        {SSA_RENDER_VULKAN,1,0},{SSA_RENDER_VULKAN,1,5440},{SSA_RENDER_VULKAN,0,0},
+        {SSA_RENDER_SOFTWARE,1,-5440},{SSA_RENDER_SOFTWARE,0,0},{SSA_RENDER_GBA,0,0}};
+    unsigned mode;
     const double pi=3.14159265358979323846;
-    for(mode=0;mode<8;++mode){
+    for(mode=0;mode<6+sizeof original/sizeof *original;++mode){
         unsigned enabled=mode<6,i,slot;SsaScriptActor *target;int32_t sy,cy;uint16_t yaw;
         SsaNativeGame *g=start(rom,enabled);uint32_t before_hits,before_shots;double pitch;
         g->players[0].inventory.weapons|=4;g->players[0].inventory.ammo[2]=100;
         CHECK(ssa_native_game_select_weapon(g,3)==1);
         for(i=0;i<100 && (g->gameplay.weapon.current!=3 || g->weapon.object.y!=0x5000);++i)tick(g);
         CHECK(i<100 && g->weapon.alternate_shotgun==enabled);
-        yaw=(uint16_t)(g->players[0].motion.movement.heading+mode*8192);
+        yaw=(uint16_t)(g->players[0].motion.movement.heading+mode*8192+(enabled?0:223));
         g->players[0].motion.movement.heading=yaw;g->players[0].motion.facing=(uint8_t)(yaw>>8);
-        g->vertical_aim=1;g->gba_view=mode>=4;g->player.free_aim=mode<4;g->player.pitch=mode<6?pitches[mode]:0;
+        if(enabled){
+            g->vertical_aim=1;g->gba_view=mode>=4;g->player.free_aim=mode<4;g->player.pitch=pitches[mode];
+        }else{
+            SsaSettings settings=SSA_SETTINGS_DEFAULT;
+            settings.renderer=original[mode-6].renderer;settings.vertical_aim=original[mode-6].manual;
+            settings.hud_style=SSA_HUD_CLASSIC;
+            CHECK(ssa_native_game_apply_settings(g,&settings)==1);
+            g->player.free_aim=settings.vertical_aim;g->player.pitch=original[mode-6].pitch;
+        }
         g->damage.difficulty=1;
         CHECK(ssa_entity_pool_allocate(&g->spawn.pool,&slot)==1);target=&g->spawn.actors[slot];
         CHECK(!target->owned);memset(target,0,sizeof(*target));target->owned=1;
@@ -711,7 +729,19 @@ static void shotgun_pattern(const uint8_t *rom){
                 CHECK(acos(dot)*180/pi<.08);++pellets_checked;
             }
             if(!mode){CHECK(target->activation.health==130);CHECK(g->weapon.hits[2]==before_hits+14);}
-        }else{CHECK(target->activation.health==160);CHECK(g->weapon.hits[2]==before_hits+3);}
+        }else{
+            double angle=yaw*2*pi/65536;
+            pitch=g->player.free_aim?g->player.pitch*2*pi/65536:atan(g->weapon.controller.aim_slope/65536.0);
+            for(i=0;i<3;++i){
+                double *ray=pattern_capture.ray[i];
+                double dot=ray[0]*sin(angle)*cos(pitch)+ray[1]*cos(angle)*cos(pitch)+ray[2]*sin(pitch);
+                CHECK(dot>cos(.08*pi/180));
+            }
+            CHECK(target->activation.health==160);CHECK(g->weapon.hits[2]==before_hits+3);
+            CHECK(ssa_native_game_prepare_view(g)==1);
+            CHECK(g->camera_trace.traversal.ray.dx==g->weapon.trace.traversal.ray.dx &&
+                  g->camera_trace.traversal.ray.dy==g->weapon.trace.traversal.ray.dy);
+        }
         g->weapon_ops.impact=pattern_capture.impact;++shotgun_cases;dispose(g);
     }
 }

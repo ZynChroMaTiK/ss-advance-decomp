@@ -1,6 +1,8 @@
 #ifndef SSA_ENEMY_RANGED_H
 #define SSA_ENEMY_RANGED_H
 #include "ssa/enemy_control.h"
+/* D5 has distinct burrowing (3), hidden (4) and emerging (5) states. */
+enum {SSA_CRAB_HIDDEN=4};
 /* Whole CE135C4, D3 13FA4, D4 141E8, D5 13DB0 and D6 13780.
  * The name groups this recovery, not the enemy attack category: CE is melee
  * and D5 burrows. Shared control/game/event contracts are in enemy_control.h.
@@ -12,5 +14,9 @@
  * a DESTROY request storage must stay stable until return, including errors.
  */
 int ssa_enemy_ranged_step(SsaEnemyControl *,SsaEnemyControlGame *,
+    const SsaMathTables *,unsigned ticks,int32_t speed,const SsaEnemyControlOps *);
+/* Classic D5 only. During live states the otherwise unused attack timer
+ * holds the remaining time above ground after player rocket splash. */
+int ssa_enemy_crab_step(SsaEnemyControl *,SsaEnemyControlGame *,
     const SsaMathTables *,unsigned ticks,int32_t speed,const SsaEnemyControlOps *);
 #endif

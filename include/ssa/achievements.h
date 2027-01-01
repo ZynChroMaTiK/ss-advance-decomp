@@ -24,7 +24,8 @@ enum {SSA_ACH_THOUSAND=2,
       SSA_ACH_BARRIER=33,SSA_ACH_SOFTLOCK=34,SSA_ACH_BOSS_PRION=35,SSA_ACH_XM=36,SSA_ACH_BLANK=37,
       SSA_ACH_PRION_KILL=38,SSA_ACH_CHAINSAW_BOSS=39,SSA_ACH_CANNON_GUNRILLAS=40,
       SSA_ACH_TOMMY_WINDOW=41,SSA_ACH_SHIRTLESS=42,SSA_ACH_WASTE_TIME=43,
-      SSA_ACH_ID_LIMIT=44,SSA_ACH_COUNT=22,SSA_ACH_BYTES=64};
+      SSA_ACH_WEREBULL_PRION=44,SSA_ACH_ROCKET_CRAB=45,
+      SSA_ACH_ID_LIMIT=46,SSA_ACH_COUNT=24,SSA_ACH_BYTES=64};
 typedef struct SsaAchievements {
     uint64_t unlocked;
     uint32_t counters[SSA_ACH_COUNTERS];
@@ -48,13 +49,13 @@ typedef struct SsaAchievementSample {
     uint32_t elapsed,par_seconds; /* Full map time in 60 Hz ticks, original target. */
     unsigned mode,map,players,base_campaign,complete,won,eligible,dual,weapons;
     unsigned alive; /* Completion eligibility only; no health/armor statistic. */
-    uint32_t boss_infections; /* Successful local-shooter infections, not team totals. */
+    uint32_t boss_infections,werebull_infections; /* Successful local-shooter infections, not team totals. */
     unsigned strike_firing,strike_empty;
     int32_t x,y,z,vz; /* Local body, 16.16 coordinates; no camera/renderer dependence. */
     int sector;
     unsigned position_valid,barrier_raised;
     unsigned normal_or_higher; /* Live admitted difficulty, in either balance mode. */
-    uint32_t prion_kills,chainsaw_bosses,cannon_gunrillas,strike_kamikazes,tommygun_pickups;
+    uint32_t prion_kills,chainsaw_bosses,cannon_gunrillas,strike_kamikazes,tommygun_pickups,rocket_crabs;
     unsigned mental_difficulty,tommy_wall_open;
 } SsaAchievementSample;
 typedef struct SsaAchievementTracker {

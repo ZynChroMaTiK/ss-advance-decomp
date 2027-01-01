@@ -241,6 +241,28 @@
       "sheet_column": 3,
       "sheet_row": 3,
       "previous_number": 24
+    },
+    {
+      "number": 23,
+      "name": "Mad Cow Disease",
+      "id": 44,
+      "symbol": "SSA_ACH_WEREBULL_PRION",
+      "secret": true,
+      "file": "25-mad-cow-disease.png",
+      "sheet_column": 4,
+      "sheet_row": 3,
+      "previous_number": 25
+    },
+    {
+      "number": 24,
+      "name": "Eviction Notice",
+      "id": 45,
+      "symbol": "SSA_ACH_ROCKET_CRAB",
+      "secret": true,
+      "file": "26-shell-shocked.png",
+      "sheet_column": 5,
+      "sheet_row": 3,
+      "previous_number": 26
     }
   ],
   "palette_rgb": [

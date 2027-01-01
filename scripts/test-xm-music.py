@@ -1,17 +1,18 @@
 """Exercise authored XM through source preparation, native admission and mixing."""
 from pathlib import Path
-import hashlib, json, os, runpy, struct, subprocess, sys, tempfile
+import hashlib, json, os, struct, subprocess, sys, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'editors/slade-ssa/backend'),str(ROOT/'editors/slade-ssa/tests')]
 import ssa_tool as tool, campaign_compiler, package_resolver, runtime_mod, source_mod
 from campaign_fixtures import campaign
+from test_xm import module
 from texture_fixtures import ROM
 
 def main():
     report={'date':'2026-10-25','result':'running'}
     with tempfile.TemporaryDirectory(prefix='xm-music-',dir=ROOT/'build') as temporary:
         work=Path(temporary);root=work/'campaign';identity=campaign(root)
-        melody=runpy.run_path(str(ROOT/'editors/slade-ssa/examples/modding-showcase/create.py'))['music']()
+        melody=bytes(module())
         track=work/'example.xm';track.write_bytes(melody)
         tool.add(root,'music','main');m=tool.manifest(root);mid=m['id']+':music/main'
         definition=tool.read_json(root/m['assets'][mid]);definition['module']='music/example.xm'

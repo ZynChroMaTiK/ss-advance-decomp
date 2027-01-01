@@ -6,6 +6,39 @@
 #undef CHECK
 #define CHECK(x) do{if(!(x)){fprintf(stderr,"visual line %d: %s\n",__LINE__,#x);exit(1);}}while(0)
 static unsigned visual_ticks,visual_frames,visual_pixels[3],visual_teams,visual_slots;
+static unsigned visual_hud_cases;
+static void visual_original_hud(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRenderer *vk){
+    uint32_t gameplay=state(g);SsaWeaponObject weapon=g->weapon.object;
+    SsaInventory inventory=g->players[g->local_player].inventory;
+    unsigned style=g->hud_style,third=g->player.pose.third_person;
+    g->hud_style=SSA_HUD_ORIGINAL;g->player.pose.third_person=0;
+    /* Cache residency can settle over multiple draws without a game tick. */
+    for(unsigned n=0;n<4;++n)CHECK(ssa_native_game_draw(g)==1);
+    CHECK(g->original_hud_oam[0].count>0 && g->original_hud_oam[1].count>0 &&
+          !g->original_hud_oam[2].count && g->original_hud_oam[3].count>0 &&
+          g->original_hud_oam[4].count>0 && g->original_hud_oam[5].count>0);
+    unsigned first=g->original_hud_oam[0].count;
+    SsaSpriteOam stats=g->original_hud_oam[3];
+    g->player.pose.third_person=1;CHECK(ssa_native_game_prepare_view(g)==1);
+    CHECK(g->original_hud_oam[0].count<first && g->original_hud_oam[3].count==stats.count);
+    g->player.pose.third_person=0;
+    for(unsigned mode=0;mode<3;++mode){
+        uint32_t pixels[2];
+        for(unsigned hidden=0;hidden<2;++hidden){
+            g->hud_suppressed=hidden;CHECK(ssa_native_game_draw(g)==1);
+            uint32_t h=2166136261u;
+            if(!mode)bytes(&h,g->rgb555,sizeof g->rgb555);
+            else{r->hardware=mode==2?ssa_vulkan_backend(vk):NULL;
+                CHECK(ssa_pc_renderer_draw(r,g)==1);bytes(&h,r->pixels,r->width*r->height*sizeof *r->pixels);r->hardware=NULL;}
+            pixels[hidden]=h;
+            if(hidden)for(unsigned group=0;group<6;++group)CHECK(!g->original_hud_oam[group].count);
+        }
+        CHECK(pixels[0]!=pixels[1]);++visual_hud_cases;
+    }
+    g->hud_suppressed=0;g->hud_style=style;g->player.pose.third_person=third;
+    CHECK(state(g)==gameplay && !memcmp(&weapon,&g->weapon.object,sizeof weapon) &&
+          !memcmp(&inventory,&g->players[g->local_player].inventory,sizeof inventory));
+}
 static void visual_draw(SsaNativeGame *g,SsaPcRenderer *r,SsaVulkanRenderer *vk,unsigned check_weapon){
     uint32_t hash[2][3];unsigned count=g->coop_visuals.count;
     uint32_t gameplay=state(g);
@@ -77,6 +110,7 @@ static void visual_team(SsaCoopConnectionConfig cfg,unsigned count,SsaPcRenderer
                 if(t==36){
                     CHECK(!g->coop_weapon_controls && !g->coop_weapon_attacks && g->weapon.object.y==0xa000);
                     visual_draw(g,r,vk,1);
+                    visual_original_hud(g,r,vk);
                 }
                 if(mask&~seen[i]){
                     unsigned muzzle=(mask&~seen[i])&((1u<<11)|(1u<<12));
@@ -161,5 +195,6 @@ static int visual_gate(PathChar **argv){
     ssa_pc_renderer_free(&r);free(rom);
     printf("PASS checked visuals %u teams %u observers %u steps %u draws %u original %u software %u Vulkan differences\n",
            visual_teams,visual_slots,visual_ticks,visual_frames,visual_pixels[0],visual_pixels[1],visual_pixels[2]);
+    printf("PASS Original co-op HUD: %u renderer/observer cases, isolated stats and first-person weapon layers\n",visual_hud_cases);
     return 0;
 }

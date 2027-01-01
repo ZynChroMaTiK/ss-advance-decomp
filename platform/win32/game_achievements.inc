@@ -34,6 +34,7 @@ static void achievement_observe(App *a,const SsaNativeGame *g,unsigned mode,uint
     const SsaCombatMilestones *milestones=&g->combat.milestones[g->local_player];
     sample.prion_kills=milestones->prion_kills;sample.chainsaw_bosses=milestones->chainsaw_bosses;
     sample.cannon_gunrillas=milestones->cannon_gunrillas;sample.strike_kamikazes=milestones->strike_kamikazes;
+    sample.rocket_crabs=milestones->rocket_crabs;
     sample.tommygun_pickups=g->pickup.tommygun_pickups[g->local_player];
     sample.normal_or_higher=g->damage.difficulty>=1 && g->damage.difficulty<=2;
     memcpy(sample.kills,mode==SSA_ACH_COOP?milestones->enemy_kills:g->damage.enemy_kills,sizeof sample.kills);sample.frags=g->frags[g->local_player];
@@ -43,6 +44,7 @@ static void achievement_observe(App *a,const SsaNativeGame *g,unsigned mode,uint
     sample.complete=complete;sample.won=g->damage.winner==g->local_player+1;
     sample.eligible=!g->damage.god_mode && !a->smoke && !a->startup_test;
     sample.boss_infections=g->projectiles.boss_infections[g->local_player];
+    sample.werebull_infections=g->projectiles.werebull_infections[g->local_player];
     const SsaWeaponRuntime *weapon=ssa_native_player_weapon_const(g,g->local_player);
     const SsaWeaponControl *wp=weapon->controller.control;
     if(wp && wp->current==9){sample.strike_firing=!!(wp->flags&0x400);

@@ -479,8 +479,11 @@ static int freeze(void *context,SsaProjectile *p,SsaEntity *target) {
     result=insert_create(r,f);
 infected:
     if(result==0)s->actors[i].achievement_prion_owner=(uint8_t)(p->owner<=r->combat->player_count?p->owner:0);
-    if(result==0 && (uint16_t)(target->type-0xd7)<=1 && p->owner && p->owner<=r->combat->player_count)
-        ++r->boss_infections[p->owner-1];
+    if(result==0 && p->owner && p->owner<=r->combat->player_count){
+        if((uint16_t)(target->type-0xd7)<=1)++r->boss_infections[p->owner-1];
+        else if(target->type==0xce && s->actors[i].activation.health>0 && !(target->body.flags&0x20))
+            ++r->werebull_infections[p->owner-1];
+    }
     return result;
 }
 static int unlink_motion(void *context,SsaProjectile *p) {

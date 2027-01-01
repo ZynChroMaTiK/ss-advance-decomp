@@ -1,6 +1,7 @@
 #include "ssa/player_limits.h"
 #include "ssa/combat_runtime.h"
 #include "ssa/enemy_balance.h"
+#include "ssa/enemy_ranged.h"
 #include "combat_runtime_internal.h"
 #include <string.h>
 
@@ -38,9 +39,10 @@ static int ordered(SsaCombatRuntime *r,SsaEntity **out) {
     }
     return 0;
 }
-static int project(SsaCombatRuntime *r,SsaEntity *e,SsaCombatDamageTarget *v) {
+static int project_with_state(SsaCombatRuntime *r,SsaEntity *e,SsaCombatDamageTarget *v,unsigned *state) {
     unsigned i;
     if (!e || e->owner!=r->spawn->world) return -1;
+    if(state)*state=0;
     for (i=0;i<r->player_count;++i) {
         SsaPlayerRuntime *p=r->players[i];
         if (e==&p->player->entity) {
@@ -52,10 +54,14 @@ static int project(SsaCombatRuntime *r,SsaEntity *e,SsaCombatDamageTarget *v) {
         SsaScriptActor *a=&r->spawn->actors[i];
         if (e==&a->entity && a->owned && r->spawn->pool.occupied[i] && !(e->body.flags&0x10)) {
             *v=(SsaCombatDamageTarget){e,&a->activation.health,&a->activation.timer,NULL};
+            if(state)*state=a->activation.state;
             return 0;
         }
     }
     return -1;
+}
+static int project(SsaCombatRuntime *r,SsaEntity *e,SsaCombatDamageTarget *v) {
+    return project_with_state(r,e,v,NULL);
 }
 static void synchronize(SsaCombatRuntime *r) {
     unsigned i;
@@ -177,7 +183,7 @@ static int campaign_damage(DamageCall *c,SsaCombatDamageTarget *v,uint32_t amoun
     memcpy(shared->enemy_kills,local.enemy_kills,sizeof shared->enemy_kills);
     synchronize(r);return result;
 }
-static void killed(DamageCall *c,const SsaEntity *e,int16_t before,int16_t after){
+static void killed(DamageCall *c,const SsaEntity *e,int16_t before,int16_t after,unsigned hit_state){
     SsaCombatRuntime *r=c->runtime;
     if(!e || before<=0 || after>0 || (e->body.flags&0x10) || e->type<0xcd || e->type>0xd8)return;
     unsigned player=(unsigned)player_source(r,c->source,c->owner),prion=0,strike=0;
@@ -186,6 +192,8 @@ static void killed(DamageCall *c,const SsaEntity *e,int16_t before,int16_t after
             prion=a->achievement_prion_owner;strike=a->achievement_strike_owner;break;}}
     if(player && player<=r->player_count){SsaCombatMilestones *m=&r->milestones[player-1];
         if(c->weapon==1 && e->type>=0xd7)++m->chainsaw_bosses;
+        if(e->type==0xd5 && hit_state==SSA_CRAB_HIDDEN && c->source && c->source->type==0x65 &&
+           c->owner==&r->players[player-1]->player->entity)++m->rocket_crabs;
         if(c->source && c->source->type==0x67 && e->type==0xd6)++m->cannon_gunrillas;}
     if(prion && prion<=r->player_count && e!=c->source && e!=c->owner){
         ++r->milestones[prion-1].prion_kills;if(!player)player=prion;}
@@ -202,11 +210,13 @@ static int damage(void *context,SsaEntity *e,uint32_t amount) {
     uint16_t old_flags=g->local_flags,old_local=g->local_player;
     uint32_t old_flash=g->hurt_flash;
     int result,remote_hurt=0;
-    if (e && project(r,e,&v)) return -1;
+    /* Sample at impact, before the crab can surface or enter its death state. */
+    unsigned hit_state=0;
+    if (e && project_with_state(r,e,&v,&hit_state)) return -1;
     int16_t before=e?*v.health:0;
     if(r->coop_campaign){
         result=e?campaign_damage(c,&v,amount):0;
-        if(result>=0 && e){killed(c,e,before,*v.health);ssa_combat_stop_dying_kamikaze(r,e,*v.health);}
+        if(result>=0 && e){killed(c,e,before,*v.health,hit_state);ssa_combat_stop_dying_kamikaze(r,e,*v.health);}
         return result;
     }
     if (e==c->owner && ssa_combat_boss_projectile(r,c->source,c->owner)) return 0;
@@ -227,7 +237,7 @@ static int damage(void *context,SsaEntity *e,uint32_t amount) {
     }
     g->local_flags=r->players[g->local_player]->player->motion.movement.flags;
     result=ssa_combat_damage(g,e ? &v : NULL,amount,&ops);
-    if(result>=0 && e){killed(c,e,before,*v.health);ssa_combat_stop_dying_kamikaze(r,e,*v.health);}
+    if(result>=0 && e){killed(c,e,before,*v.health,hit_state);ssa_combat_stop_dying_kamikaze(r,e,*v.health);}
     if(remote_hurt){
         r->arena_hurt_flash[g->local_player]=g->hurt_flash;
         g->hurt_flash=old_flash;g->local_player=old_local;
@@ -301,11 +311,22 @@ static int blast_damage(void *context,SsaEntity *e,uint32_t amount){
         e->body.flags&=UINT16_C(0xfffe);
     }
     unsigned revision=r->damage->alternate_balance;
+    /* The Crabuloid's timer is free between spawn and death (no ranged
+     * cooldown). Only an accepted player rocket hit starts the wake window.
+     * Preserve the normal damage gate and the independent blast impulse. */
+    unsigned crab_rocket=e && e->type==0xd5 && !(e->body.flags&(1|0x10|0x20)) &&
+        b->radial && amount && ssa_balance_crab_rockets(revision) && !r->arena_authority &&
+        c->source && c->source==b->origin && c->source->type==0x65 && player_source(r,NULL,c->owner);
+    int16_t before=0;
+    if(crab_rocket){
+        if(project(r,e,&target)<0)return -1;
+        before=*target.health;
+    }
     if(b->radial && amount && ssa_balance_blast(revision) && !r->arena_authority &&
        e && !(e->body.flags&(1|0x20)) &&
        ((e->body.flags&0x10) || (e->type>=0xcd && e->type<=0xd6 && e->radius>0 &&
         (ssa_balance_sized_blast(revision) || e->radius<=50*65536)))){
-        if(project(r,e,&target)<0)return -1;
+        if(!target.health && project(r,e,&target)<0)return -1;
         push=*target.health>0;
         unsigned shooter=(unsigned)player_source(r,c->source,c->owner);
         if(r->coop_campaign && (e->body.flags&0x10) && shooter &&
@@ -317,6 +338,7 @@ static int blast_damage(void *context,SsaEntity *e,uint32_t amount){
     int32_t kick_x=0,kick_y=0;
     if(push && b->kick && werebull_velocity(c,e,&kick_x,&kick_y)<0)return -1;
     int result=damage(c,e,amount);
+    if(result>=0 && crab_rocket && before>0 && *target.health<before)*target.timer=SSA_CRAB_EXPOSE_TICKS;
     if(result<0 || !push)return result;
     if(ssa_combat_stop_dying_kamikaze(r,e,*target.health))return result;
     if(b->kick){

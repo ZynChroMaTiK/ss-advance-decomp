@@ -45,9 +45,8 @@ def seeds(work):
         from fence_fixtures import populate
         fence=Path(temp)/'fences';tool.init(fence,'fuzzfence');tool.new_map(fence,'first');populate(fence,tool,objects=True)
         result.append(('masked-sprites',tool.zip_bytes(map_compiler.compile_map(fence,'fuzzfence:map/first',tool))))
-    # Small, legal XM with one instrument/sample, no copyrighted music.
-    import runpy
-    xm=runpy.run_path(str(ROOT/'editors/slade-ssa/examples/modding-showcase/create.py'))['music']()
+    from test_xm import module
+    xm=bytes(module())
     palette=[i | i<<5 | i<<10 for i in range(32)]*8
     png=png_profile.encode(16,16,bytes(range(256)),palette,True)
     return result,xm,png

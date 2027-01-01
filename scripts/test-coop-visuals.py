@@ -23,6 +23,7 @@ EXPECTED = [
     'PASS 16 particle types 100 live 102 dropped 93 sound cues',
     'PASS checked visuals 6 teams 44 observers 15400 steps 870 draws '
     '37 original 37 software 37 Vulkan differences',
+    'PASS Original co-op HUD: 132 renderer/observer cases, isolated stats and first-person weapon layers',
 ]
 
 

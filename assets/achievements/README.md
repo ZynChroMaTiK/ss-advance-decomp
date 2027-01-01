@@ -1,7 +1,7 @@
 # Achievement icons
 
-Edit the 22 PNGs in `icons/`. These are the current achievement icons, including
-the eight secret icons in their revealed form. Filenames are kept stable so
+Edit the 24 PNGs in `icons/`. These are the current achievement icons, including
+the ten secret icons in their revealed form. Filenames are kept stable so
 existing edits remain associated with the same achievement. After removals, their
 numeric prefixes can differ from the current menu order; use `index.csv` or
 `manifest.json` for the current numbers. Removed artwork is kept in `retired/`.

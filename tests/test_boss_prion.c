@@ -150,10 +150,11 @@ static void hud_scale(void){
     }
 }
 static void boss_packages(const SsaCoopPreview *base){
-    SsaCoopPreview *loaded=calloc(1,sizeof *loaded);CHECK(loaded);uint8_t identities[4][32];
-    const unsigned revisions[]={SSA_ENEMY_BALANCE_SE1_PRION_OLD,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD,SSA_ENEMY_BALANCE_SE1};
-    const char *original[]={"SSACOR13","SSACOR17","SSACOR18","SSACOR19"},*custom[]={"SSACSP15","SSACSP16","SSACSP17","SSACSP18"};
-    for(unsigned i=0;i<4;++i){unsigned revision=revisions[i];
+    SsaCoopPreview *loaded=calloc(1,sizeof *loaded);CHECK(loaded);
+    const unsigned revisions[]={SSA_ENEMY_BALANCE_SE1_PRION_OLD,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD,SSA_ENEMY_BALANCE_SE1_FAST_PRION_OLD,SSA_ENEMY_BALANCE_SE1};
+    const char *original[]={"SSACOR13","SSACOR17","SSACOR18","SSACOR19","SSACOR20"},*custom[]={"SSACSP15","SSACSP16","SSACSP17","SSACSP18","SSACSP19"};
+    uint8_t identities[sizeof revisions/sizeof revisions[0]][32];
+    for(unsigned i=0;i<sizeof revisions/sizeof revisions[0];++i){unsigned revision=revisions[i];
         uint8_t *bytes=NULL,id[32];size_t size=0;
         CHECK(ssa_coop_preview_launch_revision(base,0,22,2,revision,identities[i],&bytes,&size)==1);
         CHECK(ssa_coop_preview_load(loaded,bytes,size)==1 && loaded->balance_revision==revision);
@@ -169,7 +170,7 @@ int main(int argc,char **argv){
     CHECK(argc==4);hud_scale();size_t rn,n;uint8_t *rom=read_file(argv[1],&rn);
     for(unsigned revision=0;revision<=SSA_ENEMY_BALANCE_SE1;++revision)
         for(unsigned type=0xcd;type<=0xd8;++type)
-            CHECK(ssa_balance_prion_drain_period(revision,type)==(type>=0xd7 && revision==14?3u:type>=0xd7 && revision==13?599u:30u));
+            CHECK(ssa_balance_prion_drain_period(revision,type)==(type>=0xd7 && revision>=14?3u:type>=0xd7 && revision==13?599u:30u));
     uint8_t *original=NULL;size_t original_size=0;SsaCoopPreview base_original={0};
     CHECK(ssa_coop_preview_original(rom,rn,2,&original,&original_size,NULL)==1);
     CHECK(ssa_coop_preview_load(&base_original,original,original_size)==1);

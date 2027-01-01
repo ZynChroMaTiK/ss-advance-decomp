@@ -217,6 +217,8 @@ static int run(void *ctx,SsaCombatScope *scope) {
             s->level->script.alive,sizeof(s->level->script.alive),r->math,c->frame->ticks,&boss_ops);
     }else if(a->entity.type>=0xcf && a->entity.type<=0xd2)
         result=ssa_enemy_basic_step(v,&r->game,r->math,c->frame->ticks,speed,&ops);
+    else if(a->entity.type==0xd5 && ssa_balance_crab_rockets(r->combat->damage->alternate_balance))
+        result=ssa_enemy_crab_step(v,&r->game,r->math,c->frame->ticks,speed,&ops);
     else result=ssa_enemy_ranged_step(v,&r->game,r->math,c->frame->ticks,speed,&ops);
     r->game.attack_period[kind]=period;
     r->game.turn_percent=saved_turn;r->game.frame_counter=saved_counter;

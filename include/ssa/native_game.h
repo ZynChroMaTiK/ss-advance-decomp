@@ -72,6 +72,7 @@ typedef struct SsaCoopParticle {
 } SsaCoopParticle;
 typedef struct SsaCoopVisuals {
     SsaCoopParticle particles[SSA_ACTOR_EFFECT_LIMIT];
+    SsaWeaponObject hud_template[74]; /* Immutable Original HUD, no gameplay slots. */
     unsigned enabled,count,dropped,notice_ticks;
     uint32_t flash;
 } SsaCoopVisuals;

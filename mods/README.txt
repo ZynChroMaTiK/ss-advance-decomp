@@ -1,15 +1,16 @@
 Editing a mod as a plain folder
 
 Put each project directly under mods with mod.json at the project root.
-Karnak Advance is installed this way. From the repository root, open
-  mods\karnak-advance\mod.json                         Mod manifest
-  mods\karnak-advance\maps\karnak.udmf                 Editable map
-  mods\karnak-advance\definitions\map\karnak.map.json  Map settings
-  mods\karnak-advance\images\                         Indexed artwork
+For example, a project named MyMod can contain these files.
+
+  mods\MyMod\mod.json                         Mod manifest
+  mods\MyMod\maps\first.udmf                  Editable map
+  mods\MyMod\definitions\map\first.map.json   Map settings
+  mods\MyMod\images\                          Indexed artwork
 
 Save directly in the folder. The game reads the files on the next launch.
-No packing or exporting is needed. For a separate test session run
-  .\play-mod.cmd "mods\karnak-advance"
+For a separate test session run
+  .\play-mod.cmd "mods\MyMod"
 
 To start a new folder, use SSA > New Mod > Basic workspace in SLADE SSA.
 Add a playable campaign, arena or replacements and validate the project.
@@ -18,7 +19,6 @@ To unpack an existing GRO, first move it outside mods. For example, run
 
 Use a new destination folder. Keep only one installed copy of each mod ID.
 Avoid an extra enclosing folder such as mods\MyMod\MyMod\mod.json.
-The original Karnak archive is in mods-disabled\karnak-advance.gro.
 
 Other supported formats
 
@@ -41,17 +41,6 @@ single-player source gameplay for supported artwork edits. Restart for
 structural changes. Unchanged source reuses the cache.
 Campaign progress, toggles and load order live in save.dat.mods, separate from the cache.
 
-Installed local examples
-  karnak-advance\  Editable Karnak Advance campaign. See its README.md.
-  heritage-graphics.gro Original-size higher-detail graphics for both original
-                       chapters: walls, actors, weapons/HUD, skies and menus.
-                       Enable Heritage Graphics in Options > Mods. Includes
-                       indexed PNGs editable directly in SLADE SSA.
-                       Version 0.6.0 also replaces floor/ceiling/water decals;
-                       enable Surface decals in Graphics to see them.
-                       Removes added wall edge rims and retains
-                       original fonts, background, grid and NETRICSA frame.
-
 Create original graphics replacements with SSA > New Mod > Original asset replacements.
 It imports walls, world sprites, weapon/HUD sprites, skies, menus, fonts,
 NETRICSA and story images. Preserve original sizes, palettes and transparency.
@@ -65,12 +54,12 @@ or replacement targets. Existing images and edits are preserved. Campaign mods
 can import references and include replacements.
 
 Edit installed archives in place with the modding toolkit
-  edit-ssa.cmd "mods\heritage-graphics.gro"
+  edit-ssa.cmd "mods\MyMod.gro"
 or use SSA > Open Mod File and select any .gro here. Edit existing images/JSON
 or open embedded maps. Save the changed entry/map, then save the outer .gro.
 Restart the game to prepare changed content. No export or manual cache clearing
 is needed. Content changes start separate campaign unlocks.
 
 For folder projects, use Save Mod Archive only when you want a .gro for sharing.
-Each archive includes its guide. Keep backups before editing. These local example
-copies are ignored by Git; the original generator and source examples are retained.
+Git ignores installed mods, disabled copies and local example sources.
+Back up your projects separately before editing.

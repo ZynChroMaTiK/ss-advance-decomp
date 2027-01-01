@@ -58,6 +58,12 @@ int main(void){
     CHECK(ssa_win32_achievements_store(&a) && ssa_win32_achievements_store(&b));
     CHECK(ssa_win32_achievements_open(&c,path,1) && c.data.cannon_gunrillas==10 && c.data.mental_levels==0xfff && ((c.data.unlocked>>SSA_ACH_CANNON_GUNRILLAS)&1) && ((c.data.unlocked>>SSA_ACH_TOMMY_WINDOW)&1));
     CHECK(ssa_win32_achievements_store(&a) && ssa_win32_achievements_open(&c,path,1) && c.data.cannon_gunrillas==10);
+    a.data.unlocked|=UINT64_C(1)<<SSA_ACH_WEREBULL_PRION;
+    b.data.unlocked|=UINT64_C(1)<<SSA_ACH_ROCKET_CRAB;
+    CHECK(ssa_win32_achievements_store(&a) && ssa_win32_achievements_store(&b));
+    CHECK(ssa_win32_achievements_open(&c,path,1) && ((c.data.unlocked>>SSA_ACH_WEREBULL_PRION)&1));
+    CHECK((c.data.unlocked>>SSA_ACH_ROCKET_CRAB)&1);
+    CHECK(c.data.cannon_gunrillas==10 && c.data.mental_levels==0xfff && ((c.data.unlocked>>SSA_ACH_TOMMY_WINDOW)&1));
     /* Clear replaces both disk and pending progress, rather than unioning it. */
     CHECK(!ssa_win32_achievements_clear(NULL));
     SsaAchievements empty={0};c.data.counters[SSA_ACH_KILLS]=999;c.data.par_levels=0xfff;

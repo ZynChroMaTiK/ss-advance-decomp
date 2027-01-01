@@ -45,6 +45,9 @@ int ssa_coop_preview_launch(const SsaCoopPreview *,unsigned start_map,uint8_t id
 /* SSACSP03 binds the four host game-rule bits as well as the starting map. */
 int ssa_coop_preview_launch_rules(const SsaCoopPreview *,unsigned start_map,unsigned rules,uint8_t identity[32],uint8_t **package,size_t *size);
 /* SSACSP04/SSACOR02 bind difficulty (0..2) with the host's map and rules.
+ * Classic revision15 uses SSACSP19/SSACOR20 for Hermit Crabuloid rocket reactions.
+ * SSACSP18/SSACOR19 retain revision14 and the same boss drain. Rescue descriptors
+ * carry the revision in their existing packed field.
  * Classic revision11 uses SSACSP15/SSACOR13 (also carried by new COR14) with Classic-only boss Prion
  * infection, SE1 difficulty0..5 and
  * tuned horizontal shotgun knockback, stronger werebull hits and30HP kamikazes with

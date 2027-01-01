@@ -24,7 +24,9 @@ static const SsaAchievementDefinition definitions[SSA_ACH_COUNT]={
     {"Shooting Blanks","Fire Time Strike without a target 10 times.","All modes",SSA_ACH_BLANK,10,-5,1,0},
     {"Window Shopping","Enter the Herkat Lower window and collect the Tommygun before opening its secret wall.","Base campaign / Co-op",SSA_ACH_TOMMY_WINDOW,1,-1,1,0},
     {"Pencil Erasers","Equip shirtless Sam in multiplayer.","Multiplayer",SSA_ACH_SHIRTLESS,1,-1,1,0},
-    {"Waste of Time","Use Time Strike on a kamikaze.","Singleplayer",SSA_ACH_WASTE_TIME,1,-1,1,0}
+    {"Waste of Time","Use Time Strike on a kamikaze.","Singleplayer",SSA_ACH_WASTE_TIME,1,-1,1,0},
+    {"Mad Cow Disease","Infect a Werebull with the Prion gun.","Singleplayer / Co-op",SSA_ACH_WEREBULL_PRION,1,-1,1,0},
+    {"Eviction Notice","Evict a tenant while they're fully hidden. Keep the deposit.","Singleplayer / Co-op",SSA_ACH_ROCKET_CRAB,1,-1,1,0}
 };
 static uint32_t add(uint32_t a,uint32_t b){return UINT32_MAX-a<b?UINT32_MAX:a+b;}
 static unsigned bits(uint64_t n){unsigned count=0;for(;n;n&=n-1)++count;return count;}
@@ -124,14 +126,19 @@ uint64_t ssa_achievements_observe(SsaAchievements *a,SsaAchievementTracker *t,co
             a->cannon_gunrillas=(uint16_t)(count>UINT16_MAX?UINT16_MAX:count);
         }
         /* Co-op samples contain only this player's attributed kills. */
-        if(s->mode!=SSA_ACH_DEATHMATCH)for(unsigned i=0;i<12;++i){uint32_t n=s->kills[i]-t->previous.kills[i];
-            a->counters[SSA_ACH_KILLS]=add(a->counters[SSA_ACH_KILLS],n);
-            if(n)a->enemy_types|=(uint16_t)(1u<<i);}
-        else if(s->mode==SSA_ACH_DEATHMATCH)a->counters[SSA_ACH_FRAGS]=add(a->counters[SSA_ACH_FRAGS],s->frags>=t->previous.frags?s->frags-t->previous.frags:0);
+        if(s->mode!=SSA_ACH_DEATHMATCH){
+            if(s->rocket_crabs!=t->previous.rocket_crabs)unlock(a,SSA_ACH_ROCKET_CRAB);
+            for(unsigned i=0;i<12;++i){uint32_t n=s->kills[i]-t->previous.kills[i];
+                a->counters[SSA_ACH_KILLS]=add(a->counters[SSA_ACH_KILLS],n);
+                if(n)a->enemy_types|=(uint16_t)(1u<<i);}
+        }else a->counters[SSA_ACH_FRAGS]=add(a->counters[SSA_ACH_FRAGS],s->frags>=t->previous.frags?s->frags-t->previous.frags:0);
         if(s->alive){
             if(s->strike_firing && s->strike_empty && !t->previous.strike_firing)
                 a->time_strike_blanks=add(a->time_strike_blanks,1);
-            if(s->mode!=SSA_ACH_DEATHMATCH && s->boss_infections!=t->previous.boss_infections)unlock(a,SSA_ACH_BOSS_PRION);
+            if(s->mode!=SSA_ACH_DEATHMATCH){
+                if(s->boss_infections!=t->previous.boss_infections)unlock(a,SSA_ACH_BOSS_PRION);
+                if(s->werebull_infections!=t->previous.werebull_infections)unlock(a,SSA_ACH_WEREBULL_PRION);
+            }
         }
         if(s->dual)unlock(a,SSA_ACH_DUAL);
         if((s->weapons&1023)==1023)unlock(a,SSA_ACH_ARSENAL);

@@ -1,10 +1,11 @@
 """Exact multiplayer replacement-pack agreement and native frontend delivery gate."""
 from pathlib import Path
-import hashlib,json,os,runpy,socket,subprocess,sys,tempfile,time,zipfile
+import hashlib,json,os,socket,subprocess,sys,tempfile,time,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'editors/slade-ssa/backend'),str(ROOT/'editors/slade-ssa/tests')]
 import ssa_tool as tool,base_graphics,original_music,runtime_mod,campaign_compiler,source_mod
 from test_original_music import soundtrack
+from test_xm import module
 from test_sounds import wav
 from texture_fixtures import ROM
 from png_profile import encode
@@ -36,7 +37,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=output) as temporary:
         work=Path(temporary);root=work/'source';cid=soundtrack(root);m=tool.manifest(root)
         music_id=next(iter(m['soundtrack'].values()));obj=tool.read_json(root/m['assets'][music_id])
-        tool.write_atomic(root/obj['module'],runpy.run_path(str(ROOT/'editors/slade-ssa/examples/modding-showcase/create.py'))['music']())
+        tool.write_atomic(root/obj['module'],bytes(module()))
         m['soundtrack']={f'music/{i}':music_id for i in range(110,134)};tool.save_manifest(root,m)
         tool.add(root,'sound','shot');m=tool.manifest(root);sid=m['id']+':sound/shot'
         obj=tool.read_json(root/m['assets'][sid]);obj.update(sample='sounds/shot.wav',loop=False,spatial='mono')

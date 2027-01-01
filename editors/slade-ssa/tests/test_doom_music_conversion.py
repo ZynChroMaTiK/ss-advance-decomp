@@ -6,7 +6,10 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path[:0]=[str(ROOT/'build/doom-shareware/python'),str(ROOT/'editors/slade-ssa/backend')]
-spec=importlib.util.spec_from_file_location('doom_music',ROOT/'editors/slade-ssa/examples/doom-shareware/music.py')
+source=ROOT/'editors/slade-ssa/examples/doom-shareware/music.py'
+if not source.is_file():
+    raise unittest.SkipTest('Requires the local Doom Shareware mod sources')
+spec=importlib.util.spec_from_file_location('doom_music',source)
 music=importlib.util.module_from_spec(spec);spec.loader.exec_module(music)
 
 

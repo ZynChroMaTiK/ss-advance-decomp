@@ -21,6 +21,7 @@ typedef struct SsaProjectileRuntime {
     uint8_t *credited_kills[SSA_MAX_PLAYERS];
     /* Local achievement observations; deliberately excluded from world digests. */
     uint32_t boss_infections[SSA_MAX_PLAYERS];
+    uint32_t werebull_infections[SSA_MAX_PLAYERS];
     SsaProjectileCreator creator;
     SsaProjectileBounce bounce;
     unsigned updating;

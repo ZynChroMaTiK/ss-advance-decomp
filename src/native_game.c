@@ -291,10 +291,13 @@ static int sight_target(SsaNativeGame *g,int32_t *x,int32_t *y,int32_t *height)
     SsaEntity *source=&g->players[g->local_player].entity;SsaWeaponHit hit;
     int32_t slope=g->weapon.controller.aim_slope,z=96*65536;
     uint16_t heading=(uint16_t)((unsigned)g->players[g->local_player].motion.facing<<8);
+    if(g->player.free_aim || (g->vertical_aim && !g->gba_view && g->player.pose.third_person) ||
+       (g->gameplay.weapon.current==3 && !g->weapon.alternate_shotgun))
+        heading=g->players[g->local_player].motion.movement.heading;
     if(g->player.free_aim){int32_t sine,cosine;
         ssa_sincos(&g->math,(uint16_t)g->player.pitch,&sine,&cosine);
         slope=(int32_t)((int64_t)sine*65536/cosine);
-        heading=g->players[g->local_player].motion.movement.heading;z=g->player.camera.eye_z-source->body.z;
+        z=g->player.camera.eye_z-source->body.z;
     }
     if(ssa_weapon_hit_query_unlimited(&g->camera_trace,source,heading,z,slope,&hit,1)<0)return -1;
     g->hud_target_player=0;
@@ -478,38 +481,58 @@ static int render_event(void *p,SsaRenderView *v,SsaRenderViewEvent event,uint32
     return -1;
 }
 static int update_use_prompt(SsaNativeGame *g);
-/* Build only the observer's weapon. Cache and OAM code rewrite the supplied
- * object, so use a copy and never dispatch HUD sprites against live inventory. */
+/* Build detached observer sprites through the shared HUD/weapon compositor.
+ * Neither HUD handlers nor cache/OAM writes may touch canonical objects. */
 static int coop_weapon_view(SsaNativeGame *g){
-    SsaSpriteDispatch d={0};SsaWeaponObject weapon=g->weapon.object;
+    SsaSpriteDispatch d={0};SsaWeaponObject objects[SSA_SPRITE_CAPACITY]={0};
+    unsigned slot=g->weapon.object.slot;
     g->oam.count=0;g->pc_weapon_separate=0;
-    if(g->hud_suppressed || g->player.pose.third_person || g->players[g->local_player].inventory.health<=0 ||
-       weapon.animation==0xffff)return 1;
-    if(ssa_weapon_animation_resolve(&weapon,&g->weapon_animations)!=1)return -1;
-    if((weapon.frame&0x3fff)==0x3fff)return 1;
-    d.active_count=1;d.active[0]=0;d.objects[0]=&weapon;
-    weapon.active_index=weapon.slot=0;weapon.previous_frame=0xffff;
+    for(unsigned i=0;i<6;++i)g->original_hud_oam[i].count=0;
+    if(g->hud_suppressed)return 1;
+    if(slot>=SSA_SPRITE_CAPACITY)return -1;
+    for(unsigned i=0;i<SSA_SPRITE_CAPACITY;++i)d.objects[i]=&objects[i];
+    SsaWeaponObject *weapon=&objects[slot];*weapon=g->weapon.object;
+    weapon->active_index=0;weapon->previous_frame=0xffff;
+    if(!g->player.pose.third_person && g->players[g->local_player].inventory.health>0 && weapon->animation!=0xffff){
+        if(ssa_weapon_animation_resolve(weapon,&g->weapon_animations)!=1)return -1;
+        if((weapon->frame&0x3fff)!=0x3fff)d.active[d.active_count++]=slot;
+    }
     /* Maps without weapon pickups defer controller updates until the first
      * intent. Raise only the snapshot at the native 8px/tick entry rate.
      * Leave the actual controller and later lowering/switching poses alone. */
     if(!g->coop_weapon_controls && !(g->gameplay.weapon.flags&0x100) &&
-       weapon.y>0x5000 && weapon.y<=0xa000 && g->gameplay.weapon.current==g->gameplay.weapon.requested){
+       weapon->y>0x5000 && weapon->y<=0xa000 && g->gameplay.weapon.current==g->gameplay.weapon.requested){
         int32_t entry_y=g->frame_game.counter>=10?0x5000:0xa000-(int32_t)g->frame_game.counter*0x800;
-        if(weapon.y>entry_y)weapon.y=entry_y;
+        if(weapon->y>entry_y)weapon->y=entry_y;
     }
-    weapon.x+=g->weapon_bob_x;weapon.y+=g->weapon_bob_y;
+    if(g->hud_style==SSA_HUD_ORIGINAL){
+        SsaHudSpriteState hud=g->hud;SsaHudNotice notice=g->hud_notice;
+        hud.time=g->frame_game.counter>0x57e04?0x57e04:g->frame_game.counter;
+        hud.notice_timer=(int16_t)g->coop_visuals.notice_ticks;notice.progress=notice.count;
+        /* Original number objects run least-significant first and normally
+         * reuse the prior tick's layout. Prime this snapshot's complete text
+         * before drawing any digit; never retain that state in live gameplay. */
+        for(unsigned i=0;i<74;++i){
+            SsaWeaponObject o=g->coop_visuals.hud_template[i];
+            if((o.type==6 && o.subtype==2) || (o.type==9 && o.subtype==7) || (o.type==12 && o.subtype==4)){
+                if(ssa_hud_sprite_step(&o,&hud)!=1)return -1;
+            }else if(o.type==13 && !o.subtype && ssa_hud_notice_step(&o,&hud,&notice,&g->weapon_animations,0)!=1)return -1;
+        }
+        for(unsigned i=0;i<74;++i){
+            unsigned at=i>=slot?i+1:i;SsaWeaponObject *o=&objects[at];
+            *o=g->coop_visuals.hud_template[i];o->slot=(uint16_t)at;o->active_index=(uint16_t)d.active_count;
+            d.active[d.active_count++]=at;
+            if((o->type==13?ssa_hud_notice_step(o,&hud,&notice,&g->weapon_animations,0):
+                ssa_hud_sprite_step(o,&hud))!=1)return -1;
+            /* Co-op has respawns rather than the campaign's finite lives. */
+            if(original_hud_group(o)==2)o->flags&=~UINT32_C(1);
+            if((g->gba_view || !g->vertical_aim) && o->type==18 && (o->flags&1) && gba_cursor(g,o)<0)return -1;
+            if(ssa_weapon_animation_resolve(o,&g->weapon_animations)!=1)return -1;
+        }
+    }
     g->oam.counter=(uint16_t)g->frame_game.counter;
-    if(g->alternates.enabled){
-        SsaWeaponObject objects[84]={0};unsigned slot=g->weapon.object.slot;
-        if(slot>=84)return -1;
-        for(unsigned i=0;i<84;++i)d.objects[i]=&objects[i];
-        objects[slot]=weapon;objects[slot].slot=(uint16_t)slot;d.active[0]=(uint16_t)slot;
-        if(ssa_sprite_cache_prepare(&g->cache,&d,&g->sprite_assets,g->local_player)<0 ||
-           build_oam_weapons(g,&g->oam,&d,0,0)<0 || ssa_sprite_cache_flush(&g->cache,&g->sprite_assets)<0)return -1;
-        return 1;
-    }
     if(ssa_sprite_cache_prepare(&g->cache,&d,&g->sprite_assets,g->local_player)<0 ||
-       ssa_sprite_oam_build(&g->oam,&d,&g->sprite_assets,g->cache.entries,&g->math)<0 ||
+       ssa_native_game_build_oam(g,&g->oam,&d)<0 ||
        ssa_sprite_cache_flush(&g->cache,&g->sprite_assets)<0)return -1;
     return 1;
 }

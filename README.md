@@ -269,8 +269,8 @@ regeneration as well as enemy health. Explosions and werebull attacks apply
 horizontal knockback; shotgun knockback is limited to smaller enemies.
 Classic doubles ordinary blood-spray size while keeping chainsaw sprays unchanged.
 
-**Options > Extras > Achievements** contains 22 awards and their requirements,
-progress and pixel-art icons. Eight hidden awards conceal their names and artwork
+**Options > Extras > Achievements** contains 24 awards and their requirements,
+progress and pixel-art icons. Ten hidden awards conceal their names and artwork
 until unlocked. Campaign milestones, deathmatch results, weapon challenges and
 secret discoveries have their own mode requirements. Eligible enemy-kill totals
 count your own co-op kills. **I Am Speed** requires all twelve original levels
@@ -392,15 +392,11 @@ Texture-only packs use this same format: choose a walls-only import in the same
 command. Existing texture mods still load automatically; **Convert Legacy Texture
 Mod** optionally saves them with the unified manifest.
 
-The local **[Heritage Graphics pack](assets/heritage-graphics/README.md)** is
-`mods/heritage-graphics.gro`: higher-detail artwork at the original sizes and
-palettes, covering both chapters, actors, weapons/original HUD, skies and presentation art.
-Classic HUD stays original; wall materials retain original color directions and lighting variants.
-It also replaces floor/ceiling stains and edges, water glints, ripples and shore
-waves; turn on **Surface decals** in Graphics to see them.
-Restart the game and enable it in **Options > Mods**. Its PNGs are directly
-editable in SLADE SSA. Modified original runs retain the existing restriction on
-writing original campaign progress and high scores.
+Mod projects, their generators and editable graphics packs are kept locally.
+The repository includes the game, the SLADE SSA toolkit and the mod format
+documentation. You can build and run the game without any custom packs.
+Original campaigns with modified assets keep the existing restrictions on
+saving campaign progress and high scores.
 
 **New Mod** offers a basic workspace or an original-asset replacement template.
 **Import Original Assets** adds selected artwork to an existing mod folder or
@@ -408,8 +404,8 @@ saved `.gro`, preserving edits. Import as editing references for campaign work,
 or register replacement targets in an original-asset replacement mod.
 
 Put editable `.gro` files or plain project folders into `mods` beside the launcher.
-For example, `mods/karnak-advance/mod.json` registers the folder and
-`mods/karnak-advance/maps/karnak.udmf` holds the editable map. Keep the
+For example, `mods/MyCampaign/mod.json` registers the folder and
+`mods/MyCampaign/maps/first.udmf` holds the editable map. Keep the
 original archive outside `mods` to avoid duplicate IDs. Save directly in the
 folder and launch normally without repacking. See the [folder guide](mods/README.txt).
 
@@ -437,32 +433,9 @@ Source loading requires Python 3.10+ and a built game. Legacy `.ssaproj` and
 `.ssamod` remain readable. See the [editable mod workflow](analysis/modding-source-mods.md)
 and [supported content](analysis/modding-runtime-packages.md).
 
-### Optional example · Copper Tide
-
-In [Copper Tide](editors/slade-ssa/examples/copper-tide/README.md), work your way
-upstream through three maps to restart the river. Enable `copper-tide.gro` under
-**Options → Mods** and pick **Single Player → Custom campaigns → Copper Tide**.
-Turn left, approach the red sun on the wall and press **E** to unlock the gate.
-The pack also changes an original wall and selected sound and music slots.
-Enable the separate `dry-dock.gro` to play **Dry Dock** in competitive multiplayer.
-
-For co-op, enable the campaign on each PC; the host selects **Copper Tide**
-under **Co-op > Map** and sets the player limits.
-The portable bundle is `build/Copper-Tide-1.0.0.zip`.
-The [project guide](editors/slade-ssa/examples/copper-tide/README.md)
-maps all 18 roadmap features to assets and editing exercises. See the
-[build and test notes](analysis/copper-tide.md) for reproducible checks.
-
-### Earlier campaign
-
-[The Asterion Signal](editors/slade-ssa/examples/asterion-signal/README.md) is a
-six-map combat campaign with Egypt and Rome episodes, separate palettes and sky
-artwork, branching rooms, terraces, props, fences and XM music. It includes original
-enemies and pickups, encounter conditions, starting equipment, tactical/strategic
-NETRICSA pages, moving doors/lifts and original-style introduction/chapter/ending screens.
-Collect the final golden ankh after defeating its defenders to finish.
-Its editable pack is `asterion-signal.gro`. Enemy and pickup definitions use
-original controllers; arbitrary new AI and inventory effects are not supported.
+For co-op, install the same campaign and enable the same mods in the same
+order on each PC. The host selects the campaign under **Co-op > Map**.
+Enemy and pickup definitions use the original controllers.
 See [gameplay authoring](analysis/modding-gameplay.md) and the
 [campaign presentation format](analysis/modding-campaign-presentation.md).
 

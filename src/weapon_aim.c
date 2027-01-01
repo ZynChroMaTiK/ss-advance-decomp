@@ -1,4 +1,5 @@
 #include "ssa/weapon_aim.h"
+#include "weapon_trace_internal.h"
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
@@ -118,18 +119,23 @@ typedef struct TraceContext {
     SsaWeaponAim *aim;
     SsaRayPredicate predicate;
     void *context;
+    const SsaRay *line;
 } TraceContext;
 static int trace_cell(void *context,SsaRayTraversal *t,int32_t x,int32_t y) {
     TraceContext *c=context;
+    /* A240 nudges boundary starts by a whole unit. Its cell stepping uses
+     * local coordinates, so restore the sight line before the first test. */
+    if(c->line){t->ray=*c->line;c->line=NULL;}
     return cell(c->aim,t,x,y);
 }
 static int trace_predicate(void *context,const SsaRayIntercept *hit) {
     TraceContext *c=context;
     return c->predicate(c->context,hit);
 }
-int ssa_weapon_aim_trace(SsaWeaponAim *a,int32_t x,int32_t y,int32_t ex,int32_t ey,
-    SsaRayPredicate callback,void *context) {
-    TraceContext c={a,callback,context};
+int ssa_weapon_trace_line(SsaWeaponAim *a,int32_t x,int32_t y,int32_t ex,int32_t ey,
+    SsaRayPredicate callback,void *context,int centered) {
+    SsaRay line={x,y,sub(ex,x),sub(ey,y)};
+    TraceContext c={a,callback,context,centered?&line:NULL};
     int result;
     if (!a || !callback || !a->world || a->updating || a->world->query_active ||
         a->traversal.updating || a->walls.updating || !a->traversal.intercepts ||
@@ -140,8 +146,12 @@ int ssa_weapon_aim_trace(SsaWeaponAim *a,int32_t x,int32_t y,int32_t ex,int32_t 
     a->world->query_active=0; a->updating=0;
     return result;
 }
-int ssa_weapon_aim_query(SsaWeaponAim *a,SsaEntity *source,int32_t sx,int32_t sy,
-    int32_t z,uint16_t heading,int32_t range,int32_t *slope) {
+int ssa_weapon_aim_trace(SsaWeaponAim *a,int32_t x,int32_t y,int32_t ex,int32_t ey,
+    SsaRayPredicate callback,void *context) {
+    return ssa_weapon_trace_line(a,x,y,ex,ey,callback,context,0);
+}
+static int aim_query(SsaWeaponAim *a,SsaEntity *source,int32_t sx,int32_t sy,
+    int32_t z,uint16_t heading,int32_t range,int32_t *slope,int centered) {
     int32_t sine,cosine,x,y;
     int result;
     if (!a || !source || !slope || !a->world || !a->math || a->updating ||
@@ -155,7 +165,15 @@ int ssa_weapon_aim_query(SsaWeaponAim *a,SsaEntity *source,int32_t sx,int32_t sy
     a->end_x=add(source->body.x,mul(sine,asr16(range)));
     a->end_y=add(source->body.y,mul(cosine,asr16(range)));
     a->start_x=x; a->start_y=a->end_y;
-    result=ssa_weapon_aim_trace(a,x,y,a->end_x,a->end_y,predicate,a);
+    result=ssa_weapon_trace_line(a,x,y,a->end_x,a->end_y,predicate,a,centered);
     if (result<0) return -1;
     *slope=a->target ? a->marker : 0; return 1;
+}
+int ssa_weapon_aim_query(SsaWeaponAim *a,SsaEntity *source,int32_t sx,int32_t sy,
+    int32_t z,uint16_t heading,int32_t range,int32_t *slope) {
+    return aim_query(a,source,sx,sy,z,heading,range,slope,0);
+}
+int ssa_weapon_aim_centered(SsaWeaponAim *a,SsaEntity *source,int32_t z,
+    uint16_t heading,int32_t range,int32_t *slope) {
+    return aim_query(a,source,0,0,z,heading,range,slope,1);
 }

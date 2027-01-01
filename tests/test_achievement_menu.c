@@ -151,5 +151,5 @@ int main(int argc,char **argv){
     uint8_t header=rom[0xaaf38];rom[0xaaf38]=0;
     CHECK(ssa_netricsa_frame_box(rom,0x800000,pixels+1,38400,8,0,28,4)==-1);rom[0xaaf38]=header;
     CHECK(!memcmp(copy,pixels,sizeof pixels));free(copy);
-    free(m);free(rom);printf("PASS achievement menus: %u checks, %u captures, %u shared icons, eight identical hidden placeholders, navigation and margins\n",checks,captures,SSA_ACH_COUNT);return 0;
+    free(m);free(rom);printf("PASS achievement menus: %u checks, %u captures, %u shared icons, ten identical hidden placeholders, navigation and margins\n",checks,captures,SSA_ACH_COUNT);return 0;
 }

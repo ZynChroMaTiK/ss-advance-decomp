@@ -1,5 +1,6 @@
 #include "ssa/player_limits.h"
 #include "ssa/weapon_runtime.h"
+#include "weapon_trace_internal.h"
 #include "ssa/enemy_balance.h"
 #include "combat_runtime_internal.h"
 #include "projectile_runtime_internal.h"
@@ -157,13 +158,14 @@ static int aim(void *context,const SsaWeaponController *s,uint16_t heading,int32
     WeaponCall *c=context;SsaWeaponAim *a=&c->runtime->trace;
     SsaPlayerRuntime *player=c->runtime->player->runtime;
     int unlimited=c->runtime->unlimited_ranged && s->control->current!=1;
+    int centered=unlimited && s->control->current==3 && !c->runtime->alternate_shotgun;
     range=attack_range(c->runtime,s->control->current,range);
     if(player->free_aim){
         SsaWeaponHit hit;int32_t sine,cosine;
         ssa_sincos(player->tables,(uint16_t)player->pitch,&sine,&cosine);
         out->slope=(int32_t)((int64_t)sine*65536/cosine);
-        if((unlimited?ssa_weapon_hit_query_unlimited(a,s->source,heading,
-            player->camera.eye_z-s->source->body.z,out->slope,&hit,0):
+        if((unlimited?ssa_weapon_hit_line(a,s->source,heading,
+            player->camera.eye_z-s->source->body.z,out->slope,&hit,0,centered):
             ssa_weapon_hit_query_free(a,s->source,heading,player->camera.eye_z-s->source->body.z,
             range,out->slope,&hit))<0)return -1;
         out->target=hit.target;out->marker=hit.target?out->slope:0x69696969;
@@ -176,10 +178,11 @@ static int aim(void *context,const SsaWeaponController *s,uint16_t heading,int32
         return aim_result(c,s,out);
     }
     a->marker=out->marker;a->traversal.blocking_fraction=out->fraction;
-    if(ssa_weapon_aim_query(a,s->source,0,0,0x600000,heading,range,&out->slope)<0) return -1;
+    if((centered?ssa_weapon_aim_centered(a,s->source,0x600000,heading,range,&out->slope):
+        ssa_weapon_aim_query(a,s->source,0,0,0x600000,heading,range,&out->slope))<0)return -1;
     out->target=a->target;out->marker=a->marker;out->fraction=a->traversal.blocking_fraction;
     if(unlimited && !out->target){SsaWeaponHit hit;
-        if(ssa_weapon_hit_query_unlimited(a,s->source,heading,0x600000,0,&hit,0)<0)return -1;
+        if(ssa_weapon_hit_line(a,s->source,heading,0x600000,0,&hit,0,centered)<0)return -1;
         out->target=hit.target;out->marker=hit.target?0:0x69696969;
         /* A distant level target must not be mistaken for a close muzzle
          * obstruction. Keep original fractions for actual nearby contacts. */
@@ -221,8 +224,7 @@ static int shotgun(WeaponCall *c,const SsaWeaponController *s,const SsaWeaponEve
         ssa_sincos(r->trace.math,(uint16_t)pitch,&sine,&cosine);
         value=(int64_t)sine*65536/(cosine?cosine:1);
         slope=value>INT32_MAX?INT32_MAX:value<INT32_MIN?INT32_MIN:(int32_t)value;
-        /* Explicit rays retain full yaw and vertical offsets in GBA mode too;
-         * its original three-ray path deliberately ignores event headings. */
+        /* Enhanced rays retain full yaw and vertical offsets in GBA mode too. */
         if(ssa_weapon_hit_query_free(&r->trace,s->source,heading,z,e->args[4],slope,&hit)<0)return -1;
         if(!hit.impact && r->unlimited_ranged &&
            ssa_weapon_hit_query_unlimited(&r->trace,s->source,heading,z,slope,&hit,0)<0)return -1;
@@ -309,7 +311,14 @@ static int event(void *context,const SsaWeaponController *s,SsaWeaponEvent *e) {
         SsaWeaponHit hit;int16_t health;uint32_t amount=(uint32_t)e->args[6];
         if(s->control->current==1 && r->double_chainsaw)amount*=2;
         e->args[4]=attack_range(r,s->control->current,e->args[4]);
-        if(r->unlimited_ranged && s->control->current!=1){
+        if(r->unlimited_ranged && s->control->current==3){
+            /* Original repeats one sight line. Ignore both the controller's
+             * side headings and the last auto-aim probe. Use the same full
+             * yaw and segment lengths as the crosshair for all three hits. */
+            SsaPlayerRuntime *player=r->player->runtime;
+            int32_t z=player->free_aim?player->camera.eye_z-s->source->body.z:e->args[2];
+            if(ssa_weapon_hit_line(&r->trace,s->source,s->heading,z,e->args[5],&hit,0,1)<0)return -1;
+        }else if(r->unlimited_ranged && s->control->current!=1){
             int free_aim=r->player->runtime->free_aim;
             uint16_t heading=free_aim?(uint16_t)e->args[3]:(uint16_t)((unsigned)r->player->runtime->player->motion.facing<<8);
             int32_t z=free_aim?r->player->runtime->camera.eye_z-s->source->body.z:e->args[2];
@@ -320,7 +329,7 @@ static int event(void *context,const SsaWeaponController *s,SsaWeaponEvent *e) {
                     e->args[0],e->args[1],z,e->args[4],e->args[5],&hit))<0)return -1;
             if(!hit.impact && ssa_weapon_hit_query_unlimited(&r->trace,s->source,heading,z,e->args[5],&hit,0)<0)return -1;
         }else if(r->player->runtime->free_aim){
-            if(ssa_weapon_hit_query_free(&r->trace,s->source,(uint16_t)e->args[3],
+            if(ssa_weapon_hit_query_free(&r->trace,s->source,s->control->current==3?s->heading:(uint16_t)e->args[3],
                 r->player->runtime->camera.eye_z-s->source->body.z,e->args[4],e->args[5],&hit)<0)return -1;
         }else if(ssa_weapon_hit_query(&r->trace,s->source,r->player->runtime->player->motion.facing,
             e->args[0],e->args[1],e->args[2],e->args[4],e->args[5],&hit)<0) return -1;

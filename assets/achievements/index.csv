@@ -21,3 +21,5 @@ number,name,id,symbol,secret,file,sheet_column,sheet_row,previous_number
 20,Window Shopping,41,SSA_ACH_TOMMY_WINDOW,True,22-window-shopping.png,1,3,22
 21,Pencil Erasers,42,SSA_ACH_SHIRTLESS,True,23-pencil-erasers.png,2,3,23
 22,Waste of Time,43,SSA_ACH_WASTE_TIME,True,24-waste-of-time.png,3,3,24
+23,Mad Cow Disease,44,SSA_ACH_WEREBULL_PRION,True,25-mad-cow-disease.png,4,3,25
+24,Eviction Notice,45,SSA_ACH_ROCKET_CRAB,True,26-shell-shocked.png,5,3,26

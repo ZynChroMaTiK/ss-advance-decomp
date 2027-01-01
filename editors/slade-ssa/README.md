@@ -179,10 +179,9 @@ F5 reloads compatible art, while Ctrl+F5 explicitly restarts for structural edit
 Invalid/incompatible F5 updates preserve the running world. Unsaved SLADE buffers
 are not read. [Reload contract](../../analysis/live-mod-reload.md).
 
-For a documented starting point, generate the [modding showcase](examples/modding-showcase/README.md).
-It includes a three-map campaign, static objects and fences, linked custom-asset
-replacements, optional original walls, and a separate catalogue documenting all
-35 editor definition types with examples and runtime support status.
+The repository includes the editor and its built-in templates. Mod sources
+and archives are local files. To create an editable project from scratch, use
+the following steps.
 
 1. **SSA > New Mod > Basic workspace** creates an authoring directory with a package registry,
    shared RGB555 palette, wall material, image and generated map resources.

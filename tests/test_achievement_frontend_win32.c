@@ -189,6 +189,14 @@ static void hidden_observations(App *a){
         CHECK(!((a->achievement_store.data.unlocked>>SSA_ACH_BOSS_PRION)&1));
         ++g->frame_game.counter;++g->projectiles.boss_infections[observer];achievement_observe(a,g,SSA_ACH_COOP,55+observer,0,0);
         CHECK((a->achievement_store.data.unlocked>>SSA_ACH_BOSS_PRION)&1);
+        ++g->frame_game.counter;++g->projectiles.werebull_infections[1-observer];achievement_observe(a,g,SSA_ACH_COOP,55+observer,0,0);
+        CHECK(!((a->achievement_store.data.unlocked>>SSA_ACH_WEREBULL_PRION)&1));
+        ++g->frame_game.counter;++g->projectiles.werebull_infections[observer];achievement_observe(a,g,SSA_ACH_COOP,55+observer,0,0);
+        CHECK((a->achievement_store.data.unlocked>>SSA_ACH_WEREBULL_PRION)&1);
+        ++g->frame_game.counter;++g->combat.milestones[1-observer].rocket_crabs;achievement_observe(a,g,SSA_ACH_COOP,55+observer,0,0);
+        CHECK(!((a->achievement_store.data.unlocked>>SSA_ACH_ROCKET_CRAB)&1));
+        ++g->frame_game.counter;++g->combat.milestones[observer].rocket_crabs;achievement_observe(a,g,SSA_ACH_COOP,55+observer,0,0);
+        CHECK((a->achievement_store.data.unlocked>>SSA_ACH_ROCKET_CRAB)&1);
     }
     g->local_player=0;g->player_count=1;
     memset(&a->achievement_store.data,0,sizeof a->achievement_store.data);memset(&a->achievement_tracker,0,sizeof a->achievement_tracker);

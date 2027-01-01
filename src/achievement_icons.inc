@@ -99,6 +99,38 @@ static const char *const achievement_icons[SSA_ACH_ID_LIMIT][14]={
  "..5545454551..",
  "...55555551...",
  "...55555551..."},
+ /* Imported pixel-for-pixel from assets/achievements/icons/25-mad-cow-disease.png. */
+ [SSA_ACH_WEREBULL_PRION]={
+ "..............",
+ "4....2..2....4",
+ "45..232232..54",
+ "44.12222221.44",
+ "54452211225445",
+ ".554322223455.",
+ "221.132231.122",
+ ".21.771177.12.",
+ "..21.6226.12..",
+ "...22455522...",
+ "...45.55.54...",
+ "...55.43.55...",
+ "....13..31....",
+ "......33......"},
+ /* Imported pixel-for-pixel from assets/achievements/icons/26-shell-shocked.png. */
+ [SSA_ACH_ROCKET_CRAB]={
+ "..............",
+ ".222222222221.",
+ ".221127111121.",
+ ".214447444121.",
+ ".214444444121.",
+ ".214477744121.",
+ ".214477744121.",
+ ".214447444141.",
+ ".214444444131.",
+ ".214447444121.",
+ ".214444433121.",
+ ".214444431121.",
+ ".211111111121.",
+ ".222121221121."},
  /* Imported pixel-for-pixel from assets/achievements/icons/01-i-see-dead-people.png. */
  [SSA_ACH_THOUSAND]={
  "......77......",

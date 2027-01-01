@@ -143,8 +143,12 @@ three at-0.86/-5.14,0,+5.14; four at-2.58/-6.84,-1.72,+1.72,+6.84.
 Each pellet contributes5base damage,70if all hit the same enemy. The view-local
 pattern rotates around actual yaw/free-aim pitch or the selected GBA auto-aim
 slope, using the original math tables. Angle rounding is within one turn/65536.
-Both modes use explicit full-precision rays; the original GBA heading-override
-quirk remains only with the option Off. All pellets retain unlimited PC range,
+With Enhanced weapons off, all three Original traces follow the same full
+view heading in Vulkan, Software and GBA. Vertical aim uses the eye and pitch,
+while auto-aim retains the original firing height and selected slope. The HUD
+and shotgun use the same line even at a map grid boundary. The original
+three impact events and same-frame damage rules remain in place.
+All pellets retain unlimited PC range,
 wall/floor/ceiling stops, impact effects and the original two-shell consumption,
 single trigger statistic and firing animation/sound.
 
@@ -179,8 +183,7 @@ The original damage routine rejects repeated damage calls on an enemy in the
 same frame. The alternate blast therefore traces/impacts all14pellets, groups
 damage per entity and applies each group once through native combat. Per-pellet
 hit counts are retained. Difficulty/armor rounding and rewards apply to that
-grouped damage; no entity protection flags are cleared. Original Off behavior
-and all other weapons retain their previous paths.
+grouped damage. Entity protection flags remain intact.
 
 Validation: tests/test_alternate_weapons.py runs with ASan/UBSan/leaks; the
 Windows counterpart is scripts/test-alternate-weapons.ps1. Checks cover genuine
@@ -189,7 +192,8 @@ world pickup/removal, requested shot deadlines and six-round magazines with
 right-before-left overlapping reload duration/order,1.40second total and centered one-shot reload audio,
 per-hand re-equipping, pause, carry and disabled-policy behavior,
 paired short/rapid clicks, reload buffering, focus/pause cancellation and single-shot fallback,
-eight shotgun cases (six alternate/two original) with84pellet-direction checks
+twelve shotgun cases (six Enhanced and six Original) with 84 Enhanced pellet
+directions and 18 centered Original traces checked
 against independent floating-point camera rotation, including steep pitch and
 GBA auto-aim, plus actual70damage/14hits, shell consumption and original Off damage,
 three full-game shotgun timing cases (software/GBA chase/last shell) proving

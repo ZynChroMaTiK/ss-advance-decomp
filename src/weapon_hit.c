@@ -1,4 +1,5 @@
 #include "ssa/weapon_hit.h"
+#include "weapon_trace_internal.h"
 #include <limits.h>
 #include <string.h>
 
@@ -83,7 +84,7 @@ int ssa_weapon_hit_query(SsaWeaponAim *a,SsaEntity *source,uint8_t facing,
     return result<0 ? -1 : 1;
 }
 static int query_from(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
-    int32_t x,int32_t y,int32_t z,int32_t range,int32_t slope,SsaWeaponHit *hit,int exact) {
+    int32_t x,int32_t y,int32_t z,int32_t range,int32_t slope,SsaWeaponHit *hit,int exact,int centered) {
     int32_t sine,cosine,ex,ey;int result;HitCall call={a,hit,exact?2:1,0,0};
     if(!a || !a->world || !a->math || !source || !hit || range<=0 || a->updating ||
        a->world->query_active || a->traversal.updating || a->walls.updating)return -1;
@@ -94,22 +95,22 @@ static int query_from(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
     a->top_slope=INT32_MAX;a->bottom_slope=INT32_MIN;
     call.sector=ssa_map_sector(a->walls.map,x,y);
     memset(hit,0,sizeof(*hit));
-    result=ssa_weapon_aim_trace(a,x,y,ex,ey,predicate,&call);
+    result=ssa_weapon_trace_line(a,x,y,ex,ey,predicate,&call,centered);
     if(result>0 && !hit->impact)plane_hit(&call,65536);
     return result<0?-1:1;
 }
 int ssa_weapon_hit_query_free(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
     int32_t z,int32_t range,int32_t slope,SsaWeaponHit *hit) {
     if(!source)return -1;
-    return query_from(a,source,heading,source->body.x,source->body.y,add(source->body.z,z),range,slope,hit,0);
+    return query_from(a,source,heading,source->body.x,source->body.y,add(source->body.z,z),range,slope,hit,0,0);
 }
 int ssa_weapon_hit_query_camera(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
     int32_t z,int32_t range,int32_t slope,SsaWeaponHit *hit) {
     if(!source)return -1;
-    return query_from(a,source,heading,source->body.x,source->body.y,add(source->body.z,z),range,slope,hit,1);
+    return query_from(a,source,heading,source->body.x,source->body.y,add(source->body.z,z),range,slope,hit,1,0);
 }
-int ssa_weapon_hit_query_unlimited(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
-    int32_t z,int32_t slope,SsaWeaponHit *hit,int exact) {
+int ssa_weapon_hit_line(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
+    int32_t z,int32_t slope,SsaWeaponHit *hit,int exact,int centered) {
     int32_t sine,cosine,x,y;int64_t height;
     if(!a || !a->world || !a->math || !source || !hit || a->updating ||
        a->world->query_active || a->traversal.updating || a->walls.updating)return -1;
@@ -128,7 +129,7 @@ int ssa_weapon_hit_query_unlimited(SsaWeaponAim *a,SsaEntity *source,uint16_t he
             if(length<range)range=length;
         }
         if(range<=0)return 1;
-        if(query_from(a,source,heading,x,y,(int32_t)height,(int32_t)range,slope,hit,exact)<0)return -1;
+        if(query_from(a,source,heading,x,y,(int32_t)height,(int32_t)range,slope,hit,exact,centered)<0)return -1;
         if(hit->impact)return 1;
         if(range<512*65536)return 1;
         x=a->end_x;y=a->end_y;height+=(int64_t)range*slope/65536;
@@ -136,4 +137,10 @@ int ssa_weapon_hit_query_unlimited(SsaWeaponAim *a,SsaEntity *source,uint16_t he
            (int64_t)x>=(int64_t)a->world->origin_x+(int64_t)a->world->width*(a->walls.map->wide_coordinates?256:128)*65536 ||
            (int64_t)y>=(int64_t)a->world->origin_y+(int64_t)a->world->height*(a->walls.map->wide_coordinates?256:128)*65536)return 1;
     }
+}
+int ssa_weapon_hit_query_unlimited(SsaWeaponAim *a,SsaEntity *source,uint16_t heading,
+    int32_t z,int32_t slope,SsaWeaponHit *hit,int exact) {
+    /* Keep the chase camera independent of weapon selection. Exact sight
+     * queries always project from the true eye, including at cell edges. */
+    return ssa_weapon_hit_line(a,source,heading,z,slope,hit,exact,exact);
 }

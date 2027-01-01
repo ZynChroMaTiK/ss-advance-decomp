@@ -20,8 +20,8 @@ static int enemy_fire(void *v,SsaCombatScope *scope){FireEnemy *f=v;
     return ssa_projectile_runtime_enemy_create_scoped(&f->g->projectiles,scope,&r,f->target,1,&f->out);
 }
 static void weapon_kills(const SsaCoopPreview *base,const uint8_t *rom,size_t rn){
-    for(unsigned mode=0;mode<2;++mode)for(unsigned kind=0;kind<4;++kind){
-        const unsigned weapons[]={1,1,10,9},types[]={0xd7,0xd8,0xd6,0xcd};
+    for(unsigned mode=0;mode<2;++mode)for(unsigned kind=0;kind<6;++kind){
+        const unsigned weapons[]={1,1,10,9,6,6},types[]={0xd7,0xd8,0xd6,0xcd,0xd5,0xd6};
         SsaNativeGame *g=calloc(1,sizeof *g);CHECK(g && ssa_native_game_init_room(g,rom,rn,base->campaign.maps[0],base->campaign.map_sizes[0])==1);
         SsaSettings prefs=SSA_SETTINGS_DEFAULT;prefs.alternate_weapons=mode;
         CHECK(ssa_native_game_apply_settings(g,&prefs)==1);
@@ -40,6 +40,8 @@ static void weapon_kills(const SsaCoopPreview *base,const uint8_t *rom,size_t rn
         CHECK(a->activation.health<=0);
         CHECK(g->combat.milestones[0].chainsaw_bosses==(kind<2) && g->combat.milestones[0].cannon_gunrillas==(kind==2) && g->combat.milestones[0].strike_kamikazes==(kind==3));
         CHECK(g->combat.milestones[0].enemy_kills[types[kind]-0xcd]==1);
+        /* Even a real rocket kill on a crab above ground is ineligible. */
+        CHECK(!g->combat.milestones[0].rocket_crabs);
         /* A second hit against the same corpse must not count again. */
         SsaCombatMilestones before=g->combat.milestones[0];
         CHECK(ssa_combat_runtime_damage(&g->combat,&a->entity,&g->players[0].entity,NULL,1000,&g->combat_ops)==0);
@@ -47,9 +49,9 @@ static void weapon_kills(const SsaCoopPreview *base,const uint8_t *rom,size_t rn
         ssa_native_game_free(g);free(g);
     }
 }
-static void prion_kill(const SsaCoopPreview *base,const uint8_t *rom,size_t rn){
+static void prion_kill(const SsaCoopPreview *base,const uint8_t *rom,size_t rn,unsigned type){
     SsaNativeGame *g=calloc(1,sizeof *g);CHECK(g && ssa_native_game_init_room(g,rom,rn,base->campaign.maps[0],base->campaign.map_sizes[0])==1);
-    SsaScriptActor *a=&g->spawn.actors[g->custom.first_slot];reset_enemy(a,0xce,500);
+    SsaScriptActor *a=&g->spawn.actors[g->custom.first_slot];reset_enemy(a,type,500);
     move_actor(g,a,1536,512);place(g,0,1536,256);g->players[0].motion.facing=0;g->players[0].motion.movement.heading=0;
     g->players[0].inventory.weapons=1023;g->players[0].inventory.ammo[6]=1000;
     CHECK(ssa_native_game_select_weapon(g,7)==1);
@@ -60,6 +62,8 @@ static void prion_kill(const SsaCoopPreview *base,const uint8_t *rom,size_t rn){
         for(unsigned slot=0;slot<100;++slot)if(g->projectiles.active[slot])CHECK(ssa_projectile_runtime_step(&g->projectiles,slot,1,&g->projectile_ops)>=0);
     }
     CHECK((a->entity.body.flags&0x400) && a->achievement_prion_owner==1);
+    CHECK(g->projectiles.werebull_infections[0]==(type==0xce) && !g->projectiles.boss_infections[0]);
+    CHECK(a->activation.health>0 && !g->combat.milestones[0].prion_kills);
     /* Native enemy projectile allocation must copy proven infection ownership. */
     FireEnemy f={g,&a->entity,&g->players[0].entity,NULL,0x66};
     CHECK(ssa_combat_scope_run(&g->combat,&g->combat_ops,enemy_fire,&f)==0 && f.out);
@@ -147,6 +151,7 @@ static void personal_coop_kills(const uint8_t *package,size_t size,const uint8_t
 }
 int main(int argc,char **argv){CHECK(argc==3);size_t rn,n;uint8_t *rom=read_file(argv[1],&rn),*bytes=read_file(argv[2],&n);
     SsaCoopPreview *base=calloc(1,sizeof *base);CHECK(base && ssa_coop_preview_load(base,bytes,n)==1);
-    weapon_kills(base,rom,rn);prion_kill(base,rom,rn);time_strike_use(base,rom,rn);personal_coop_kills(bytes,n,rom,rn);
+    weapon_kills(base,rom,rn);prion_kill(base,rom,rn,0xce);prion_kill(base,rom,rn,0xcf);
+    time_strike_use(base,rom,rn);personal_coop_kills(bytes,n,rom,rn);
     ssa_coop_preview_free(base);free(base);free(bytes);free(rom);printf("PASS achievement gameplay: %u checks\n",checks);return 0;
 }

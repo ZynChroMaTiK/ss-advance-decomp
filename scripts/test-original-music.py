@@ -1,17 +1,18 @@
 """Synthetic original-XM sources, strict native admission and mixer regressions."""
 from pathlib import Path
-import json, os, runpy, struct, subprocess, sys, tempfile
+import json, os, struct, subprocess, sys, tempfile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/'editors/slade-ssa/backend'),str(ROOT/'editors/slade-ssa/tests')]
 import ssa_tool as tool, original_music, runtime_mod, source_mod
 from test_original_music import soundtrack
+from test_xm import module
 from texture_fixtures import ROM
 
 def main():
     with tempfile.TemporaryDirectory(prefix='original-xm-',dir=ROOT/'build') as temporary:
         work=Path(temporary);root=work/'source';identity=soundtrack(root);m=tool.manifest(root)
         mid=m['soundtrack']['music/111'];obj=tool.read_json(root/m['assets'][mid])
-        melody=runpy.run_path(str(ROOT/'editors/slade-ssa/examples/modding-showcase/create.py'))['music']()
+        melody=bytes(module())
         tool.write_atomic(root/obj['module'],melody)
         tool.add(root,'music','intro');m=tool.manifest(root);intro=m['id']+':music/intro'
         obj['id']=intro;obj['loop']='finish';tool.write_atomic(root/m['assets'][intro],tool.dump(obj))

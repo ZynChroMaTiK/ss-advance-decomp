@@ -1,0 +1,32 @@
+{
+  "date": "2027-01-01",
+  "result": "pass",
+  "classic_revision": 15,
+  "active_ticks_above_ground": 120,
+  "unchanged_rom_and_profiles": 7,
+  "evidence": "build/classic-crab-2027-01-01",
+  "builds": {
+    "native-windows": {
+      "game_sha256": "a99c40e5959b95b978d617c939d9043907ba6d615184d63a75a67b77cea87cd0",
+      "classic_crab": "PASS Classic crab rockets: 13614 checks",
+      "classic_blast": "PASS Classic blast: 20989 checks; old modes, all enemy sizes, lethal/live sprites, walls, FF, both observers and digest state",
+      "enemy_balance": "PASS alternate enemy balance: 4378425 checks; legacy/new descriptors, real hitscan cadence/damage, both bosses/phases/deaths,6 difficulties, observer agreement, host isolation and lifecycle",
+      "boss_prion": "PASS boss Prion: 34086 checks, 36 cases, 36 enemies damaged, 18 drain deaths; both bosses/all difficulties/solo/both co-op observers, health bars and all live death states",
+      "hidden_gameplay": "PASS hidden gameplay: 339905 checks; real jumps, both bosses, all difficulties, solo/co-op, local credit and legacy immunity",
+      "native_corpses": "{\"checks\":10086,\"result\":\"pass\"}",
+      "coop_frontend": "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return",
+      "coop_melee": "PASS co-op original melee: 88 observer/map views, 96800 single-player baseline steps, 1056 contact damage ticks, 88 corpse releases, 22 D5 hide/emerge views, 6 natural melee fatal/retry cases, mixed CD dispatch, pause/rejection and Original/Software/Vulkan"
+    },
+    "native-vulkan-disabled": {
+      "game_sha256": "395c3eb23a12dbc1448ec24de0f9cc62287f56b94f737cf7ad2cfc4c52339a25",
+      "classic_crab": "PASS Classic crab rockets: 13614 checks",
+      "classic_blast": "PASS Classic blast: 20989 checks; old modes, all enemy sizes, lethal/live sprites, walls, FF, both observers and digest state",
+      "enemy_balance": "PASS alternate enemy balance: 4378425 checks; legacy/new descriptors, real hitscan cadence/damage, both bosses/phases/deaths,6 difficulties, observer agreement, host isolation and lifecycle",
+      "boss_prion": "PASS boss Prion: 34086 checks, 36 cases, 36 enemies damaged, 18 drain deaths; both bosses/all difficulties/solo/both co-op observers, health bars and all live death states",
+      "hidden_gameplay": "PASS hidden gameplay: 339905 checks; real jumps, both bosses, all difficulties, solo/co-op, local credit and legacy immunity",
+      "native_corpses": "{\"checks\":10079,\"result\":\"pass\"}",
+      "coop_frontend": "PASS co-op launcher host mode lobby auto slots host rules content mismatch cancel leave respawn veto retry advance complete return"
+    }
+  },
+  "coverage": "Native rocket and transition tests in a generated room, co-op observers, local loopback frontend. No manual campaign or external network testing."
+}

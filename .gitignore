@@ -43,9 +43,20 @@ analysis/strings.tsv
 /save.dat.mods.tmp-*
 /save.dat.serious
 /save.dat.serious.tmp-*
+
+# Local mod projects, archives and pack-specific authoring tools.
 /mods/*
 !/mods/README.txt
-/assets/heritage-graphics/references/
+/mods-disabled/
+/editors/slade-ssa/examples/
+/assets/heritage-graphics/
+/assets/sky-extensions/heritage-*
+/assets/sky-extensions/prompts.json
+/scripts/build-heritage-graphics.py
+*.gro
+*.ssm
+*.ssaproj
+*.ssamod
 
 /controls.dat
 /controls.dat.tmp-*

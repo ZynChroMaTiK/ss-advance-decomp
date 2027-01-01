@@ -8,7 +8,7 @@
 
 /* Presentation-only combat telemetry, excluded from checked digests. */
 typedef struct SsaCombatMilestones {
-    uint32_t prion_kills,chainsaw_bosses,cannon_gunrillas,strike_kamikazes;
+    uint32_t prion_kills,chainsaw_bosses,cannon_gunrillas,strike_kamikazes,rocket_crabs;
     /* strike_kamikazes counts successful applications, without requiring a kill. */
     uint32_t enemy_kills[12]; /* Personal lethal hits, including owned Prion/Time Strike. */
 } SsaCombatMilestones;

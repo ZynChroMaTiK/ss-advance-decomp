@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "source_and_binary_sha256": {
+    "src/native_game.c": "87bc35f2d0bdd9c29021ada12e12716ff994481fc25b647de1c8d430a168d647",
+    "src/coop_visuals.inc": "07e0b0aa631bfd6a0b1c3e16349cd48ed0e7c4e5ebf7456591c383b74cfa572c",
+    "include/ssa/native_game.h": "711392b4f96ff7c769b4e064a7ffac2f8537eef43206c838548b3b7de9ac03a6",
+    "tests/coop_visuals.inc": "747d413e339378f8a80ae2bdbe5a12e33423432f8e0d4c2626a2b16b2ae82cfb",
+    "scripts/test-coop-visuals.py": "e1533781447acfb179606a34126ccfdf30b12383e4619e05e433fe57a16a0b2e",
+    "build/trailer-live-2027-01-01/coop_teammate.c": "2e73cf32ee26e581bdbdc830f59678c84fd1ce8e90a27340a7117480bbf95b70",
+    "build/trailer-live-2027-01-01/coop_teammate.exe": "047f6cdc13df1605fb49de9eaf62e0d06a8af6472876e454470a30798cc4aaf3",
+    "build/native-windows/Release/ssa_native_game.exe": "14132edbd943ee5250a89348c1333faca78fea5d8a96e2683bc92aaa28492f9c",
+    "build/native-vulkan-disabled/Release/ssa_native_game.exe": "331294ceda7eda2517dc875d53ee676a38613ee55a84968c601b28eb087f001c"
+  },
+  "visuals": {
+    "teams": 6,
+    "observers": 44,
+    "hud_renderer_cases": 132,
+    "steps": 15400,
+    "draws": 870,
+    "renderers": [
+      "GBA",
+      "Software",
+      "Vulkan"
+    ],
+    "canonical_state_preserved": true
+  },
+  "teammate": {
+    "ticks": 600,
+    "before_shots": [
+      0,
+      0
+    ],
+    "after_shots": [
+      11,
+      7
+    ],
+    "after_kills": [
+      5,
+      0
+    ],
+    "old_selection_regression": "fails as expected"
+  },
+  "scope": "Controlled native fixtures and local capture helper. No human gameplay automation, FPS benchmark, LAN or whole-campaign claim.",
+  "frontend": {
+    "native-windows": {
+      "result": "pass",
+      "renderer_checks": 84,
+      "device_resident_checks": 140,
+      "borrowed_world_checks": 686,
+      "log": "build\\coop-hud-teammate-2027-01-01\\native-windows-complete\\frontend.log"
+    },
+    "native-vulkan-disabled": {
+      "result": "pass",
+      "renderer_checks": 56,
+      "device_resident_checks": 0,
+      "borrowed_world_checks": 266,
+      "log": "build\\coop-hud-teammate-2027-01-01\\native-vulkan-disabled-complete\\frontend.log"
+    }
+  }
+}

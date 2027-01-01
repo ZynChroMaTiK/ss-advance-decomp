@@ -113,7 +113,7 @@ static int ce_loop(Call *p,SsaEnemyControlGame *g)
     return 0;
 }
 static int active(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math,
-    unsigned ticks,int32_t speed,const SsaEnemyLifecycleOps *life)
+    unsigned ticks,int32_t speed,const SsaEnemyLifecycleOps *life,unsigned stay_out)
 {
     SsaEnemyActivation *a=p->c->activation;SsaEnemyNavigation *n=p->c->navigation;
     SsaEntity *e=a->entity;unsigned type=e->type;int result;int32_t distance;
@@ -132,7 +132,7 @@ static int active(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math,
         if(n->phase==2 && half(n->distance)<=255 &&
             (uint16_t)((uint32_t)e->body.z>>16)==(uint16_t)e->body.floor)e->body.velocity_z=0x50000;
         if(ssa_enemy_distance(g->player,e,math,&distance)<0)return -1;
-        if((uint32_t)distance>767u){
+        if(!stay_out && (uint32_t)distance>767u){
             a->state=3;e->body.flags&=UINT16_C(0xfffd);
             if(animation(p,0x8a,6)<0)return -1;
         }
@@ -149,8 +149,8 @@ static int active(Call *p,SsaEnemyControlGame *g,const SsaMathTables *math,
     else{a->state=3;if(animation(p,0x8d,6)<0 || projectile(p,0x67,0x500000)<0 || sound(p,0x1b)<0)return -1;}
     return 0;
 }
-int ssa_enemy_ranged_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
-    const SsaMathTables *math,unsigned ticks,int32_t speed,const SsaEnemyControlOps *ops)
+static int ranged_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
+    const SsaMathTables *math,unsigned ticks,int32_t speed,const SsaEnemyControlOps *ops,unsigned crab_rockets)
 {
     Call p={c,ops};SsaEnemyLifecycleOps life={lifecycle,&p};SsaEnemyActivationOps init={activation,&p};
     SsaEnemyActivation *a;unsigned type,state;int result=0;int32_t distance;
@@ -160,10 +160,18 @@ int ssa_enemy_ranged_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
         !math || ticks>255 || !ops || !ops->event ||
         (c->activation->entity->owner && c->activation->entity->owner->query_active))return -1;
     a=c->activation;type=a->entity->type;state=a->state;
-    if(type!=0xce && (type<0xd3 || type>0xd6))return -1;
+    if((crab_rockets && type!=0xd5) || (type!=0xce && (type<0xd3 || type>0xd6)))return -1;
     c->updating=1;
+    unsigned stay_out=crab_rockets && state>=1 && state<=5 && a->timer;
     if(!state)result=ssa_enemy_activation_step(a,g->activation,&init,ticks);
-    else if(state==1)result=active(&p,g,math,ticks,speed,&life);
+    else if(stay_out && a->health<=0 && (a->entity->body.flags&1)){
+        /* Death takes priority over hiding, surfacing and contact damage.
+         * The regular reaction owns the animation, release and corpse timer. */
+        result=reaction(&p,g,math,ticks,&life);
+    }else if(state==1){
+        if(stay_out)a->timer=(uint16_t)(ticks>=a->timer?0:a->timer-ticks);
+        result=active(&p,g,math,ticks,speed,&life,stay_out);
+    }
     else if(state==(type==0xce?3u:type==0xd5?6u:4u))result=ssa_enemy_corpse_step(a,c->animation_done,&life,ticks);
     else if(type==0xce && state==2)result=resume(&p,10,5,1);
     else if(type==0xd3){if(state==2)result=resume(&p,0x45,6,0);else if(state==3)result=resume(&p,0x45,6,1);}
@@ -177,9 +185,13 @@ int ssa_enemy_ranged_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
     else if(type==0xd5 && state<=5){
         result=walk(&p);
         if(result>=0){
+            /* Underground there is no pain animation to clear the hit flag.
+             * Further splash must not restart or delay a running emergence. */
+            if(stay_out && state>=3)a->entity->body.flags&=UINT16_C(0xfffe);
             if(state==2)result=resume(&p,0x40,6,1);
-            else if(state==3 && c->animation_done){a->state=4;a->entity->body.flags&=UINT16_C(0xfffd);result=animation(&p,0x8b,6);}
-            else if(state==4){
+            else if(stay_out && (state==3 || state==SSA_CRAB_HIDDEN)){a->state=5;result=animation(&p,0x8c,6);}
+            else if(state==3 && c->animation_done){a->state=SSA_CRAB_HIDDEN;a->entity->body.flags&=UINT16_C(0xfffd);result=animation(&p,0x8b,6);}
+            else if(state==SSA_CRAB_HIDDEN){
                 result=ssa_enemy_distance(g->player,a->entity,math,&distance);
                 if(result>=0 && (uint32_t)distance<=511u){a->state=5;result=animation(&p,0x8c,6);}
             }else if(state==5 && c->animation_done){a->state=1;a->entity->body.flags|=2;result=animation(&p,0x40,6);}
@@ -188,3 +200,9 @@ int ssa_enemy_ranged_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
     if(result>=0 && type==0xce)result=ce_loop(&p,g);
     c->updating=0;return result<0?-1:c->destroy_requested?1:0;
 }
+int ssa_enemy_ranged_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
+    const SsaMathTables *math,unsigned ticks,int32_t speed,const SsaEnemyControlOps *ops)
+{return ranged_step(c,g,math,ticks,speed,ops,0);}
+int ssa_enemy_crab_step(SsaEnemyControl *c,SsaEnemyControlGame *g,
+    const SsaMathTables *math,unsigned ticks,int32_t speed,const SsaEnemyControlOps *ops)
+{return ranged_step(c,g,math,ticks,speed,ops,1);}

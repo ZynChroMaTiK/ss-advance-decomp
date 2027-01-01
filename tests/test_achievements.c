@@ -68,7 +68,7 @@ static void rules(void){
     CHECK(HAS(a,SSA_ACH_FIRST_FRAG) && HAS(a,SSA_ACH_FIRST_WIN) && HAS(a,SSA_ACH_TEN_WINS));
     CHECK(ssa_achievement_count(&a)==11 && a.unlocked==(ssa_achievement_mask()&((UINT64_C(1)<<SSA_ACH_BARRIER)-1)));
     CHECK(!a.counters[SSA_ACH_LEGACY_SHOTS] && !a.counters[SSA_ACH_LEGACY_DEATHS]);
-    const unsigned ids[]={2,3,28,29,6,7,8,9,14,15,32,38,39,40,33,34,35,36,37,41,42,43};
+    const unsigned ids[]={2,3,28,29,6,7,8,9,14,15,32,38,39,40,33,34,35,36,37,41,42,43,44,45};
     CHECK(sizeof ids/sizeof ids[0]==SSA_ACH_COUNT);
     for(unsigned i=0;i<SSA_ACH_COUNT;++i){const SsaAchievementDefinition *d=ssa_achievement_at(i);
         CHECK(d && d->id==ids[i] && ssa_achievement_definition(ids[i])==d && *d->name && *d->description && *d->modes);
@@ -433,7 +433,29 @@ static void hidden_events(void){
     SsaAchievements a={0};uint8_t data[64];SsaAchievementTracker t={0};SsaAchievementSample s=start(SSA_ACH_SOLO,1);
     unsigned count=0;for(unsigned row=0;row<SSA_ACH_COUNT;++row){const SsaAchievementDefinition *d=ssa_achievement_at(row);
         if(d->hidden){++count;CHECK(ssa_achievement_concealed(&a,d->id));}}
-    CHECK(count==8 && SSA_ACH_COUNT==22);
+    CHECK(count==10 && SSA_ACH_COUNT==24);
+    for(unsigned mode=0;mode<3;++mode)for(unsigned scenario=0;scenario<5;++scenario){
+        SsaAchievements profile={0},reloaded={0};SsaAchievementTracker tracker={0};
+        SsaAchievementSample sample=start(mode,1);sample.rocket_crabs=3;
+        observe(&profile,&tracker,&sample);CHECK(!profile.unlocked);
+        ++sample.tick;++sample.kills[8]; /* Other weapons give no rocket credit. */
+        observe(&profile,&tracker,&sample);CHECK(!profile.unlocked);
+        ++sample.tick;++sample.rocket_crabs;
+        if(scenario==1)sample.eligible=0;
+        if(scenario==2)++sample.generation;
+        if(scenario==3)++sample.map;
+        if(scenario==4)sample.alive=0; /* Trading lives with a rocket still counts. */
+        observe(&profile,&tracker,&sample);
+        unsigned earned=mode!=SSA_ACH_DEATHMATCH && (scenario==0 || scenario==4);
+        CHECK(HAS(profile,SSA_ACH_ROCKET_CRAB)==earned);
+        CHECK(ssa_achievement_concealed(&profile,SSA_ACH_ROCKET_CRAB)==!earned);
+        CHECK(ssa_achievement_progress(&profile,SSA_ACH_ROCKET_CRAB)==earned);
+        if(earned){
+            ++sample.tick;++sample.rocket_crabs;CHECK(!ssa_achievements_observe(&profile,&tracker,&sample));
+            CHECK(ssa_achievements_encode(&profile,data,sizeof data) && !memcmp(data,"SSACHV04",8));
+            CHECK(ssa_achievements_decode(&reloaded,data,sizeof data) && HAS(reloaded,SSA_ACH_ROCKET_CRAB));
+        }
+    }
     CHECK(ssa_achievements_event(&a,SSA_ACH_XM)==(UINT64_C(1)<<SSA_ACH_XM));
     CHECK(!ssa_achievements_event(&a,SSA_ACH_XM) && !ssa_achievement_concealed(&a,SSA_ACH_XM));
     CHECK(!ssa_achievements_event(&a,SSA_ACH_THOUSAND));
@@ -446,6 +468,23 @@ static void hidden_events(void){
         ++s.boss_infections;observe(&a,&t,&s);
         CHECK(a.time_strike_blanks==!blocked && !HAS(a,SSA_ACH_BLANK));
         CHECK(HAS(a,SSA_ACH_BOSS_PRION)==(mode!=SSA_ACH_DEATHMATCH && blocked!=3));
+        CHECK(!HAS(a,SSA_ACH_WEREBULL_PRION));
+    }
+    for(unsigned mode=0;mode<3;++mode)for(unsigned blocked=0;blocked<4;++blocked){
+        memset(&a,0,sizeof a);memset(&t,0,sizeof t);s=start(mode,1);s.werebull_infections=5;
+        observe(&a,&t,&s);CHECK(!a.unlocked);
+        ++s.tick;++s.werebull_infections;s.alive=blocked!=1;s.eligible=blocked!=2;
+        if(blocked==3)++s.generation;
+        observe(&a,&t,&s);
+        unsigned earned=mode!=SSA_ACH_DEATHMATCH && !blocked;
+        CHECK(HAS(a,SSA_ACH_WEREBULL_PRION)==earned && ssa_achievement_count(&a)==earned);
+        CHECK(ssa_achievement_concealed(&a,SSA_ACH_WEREBULL_PRION)==!earned);
+        ++s.tick;s.alive=1;observe(&a,&t,&s);CHECK(HAS(a,SSA_ACH_WEREBULL_PRION)==earned);
+        if(earned){
+            ++s.tick;++s.werebull_infections;CHECK(!ssa_achievements_observe(&a,&t,&s));
+            CHECK(ssa_achievements_encode(&a,data,sizeof data) && !memcmp(data,"SSACHV04",8));
+            CHECK(ssa_achievements_decode(&copy,data,sizeof data) && copy.unlocked==a.unlocked);
+        }
     }
     for(unsigned level=0;level<2;++level)for(unsigned deny=0;deny<8;++deny){
         memset(&a,0,sizeof a);memset(&t,0,sizeof t);s=start(deny==5?SSA_ACH_DEATHMATCH:SSA_ACH_COOP,1);
@@ -464,4 +503,4 @@ static void hidden_events(void){
 }
 
 #include "achievement_expansion_cases.inc"
-int main(void){expansion_rules();notification_queue();campaign_kills();retired_bosses();retired_session_awards();time_strike_count();slave_sequence();barrier_edges();hidden_events();rules();retired_first_kill();exclusions();chapters_and_bosses();par_times();codec();codec_versions();legacy_profile();printf("PASS achievements: %u checks; FIFO notification queue, %u awards, personal campaign kills, retired boss and session awards, eight hidden events, exact par boundaries, exclusions, counters, merge and four profile versions\n",checks,SSA_ACH_COUNT);return 0;}
+int main(void){expansion_rules();notification_queue();campaign_kills();retired_bosses();retired_session_awards();time_strike_count();slave_sequence();barrier_edges();hidden_events();rules();retired_first_kill();exclusions();chapters_and_bosses();par_times();codec();codec_versions();legacy_profile();printf("PASS achievements: %u checks; FIFO notification queue, %u awards, personal campaign kills, retired boss and session awards, ten hidden events, exact par boundaries, exclusions, counters, merge and four profile versions\n",checks,SSA_ACH_COUNT);return 0;}

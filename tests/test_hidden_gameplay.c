@@ -51,7 +51,7 @@ static void boss_case(const SsaCoopPreview *base,const uint8_t *rom,size_t rn,un
         unsigned fire=tick==80 || tick==240;
         if(solo)CHECK(ssa_pc_input_runtime_button(&g->input_runtime,1,fire)==1);
         else{cmd[shooter].weapon=tick?0:7;cmd[shooter].fire_held=cmd[shooter].fire_pressed=fire;}
-        if(tick==79 && rev==SSA_ENEMY_BALANCE_SE1 && d==0)boss->activation.health=20000;
+        if(tick==79 && rev>=SSA_ENEMY_BALANCE_SE1_FAST_PRION_OLD && d==0)boss->activation.health=20000;
         before=boss->activation.health;
         int result=solo?ssa_native_game_tick(g):ssa_coop_preview_traverse(g,tick,cmd,g->player_count);
         if(result!=1)fprintf(stderr,"boss rev%u d%u solo%u observer%u tick%u result%d line%u state%u hp%d flags%x\n",rev,d,solo,observer,tick,result,g->error_line,boss->activation.state,boss->activation.health,boss->entity.body.flags);
@@ -65,16 +65,21 @@ static void boss_case(const SsaCoopPreview *base,const uint8_t *rom,size_t rn,un
             CHECK(boss->activation.health<=infected_health && boss->activation.health>0);}
     }
     CHECK(infected==ssa_balance_boss_prion(rev));
-    for(unsigned i=0;i<g->player_count;++i)CHECK(g->projectiles.boss_infections[i]==(i==shooter && infected));
+    for(unsigned i=0;i<g->player_count;++i){
+        CHECK(g->projectiles.boss_infections[i]==(i==shooter && infected));
+        CHECK(!g->projectiles.werebull_infections[i]);
+    }
     fprintf(stdout,"boss rev%u d%u solo%u ob%u shots%u state%u armed%u inf%u hp%d\n",rev,d,solo,observer,g->weapon_game.shots[6],boss->activation.state,g->custom.boss_armed,infected,boss->activation.health);fflush(stdout);
     CHECK(g->weapon_game.shots[6]==2 && boss->activation.state>0);
     if(!solo){CHECK(ssa_coop_melee_valid(g,g->custom.first_slot) && ssa_coop_projectiles_valid(g,1));
         SsaCoopDigest before_hash,after_hash;CHECK(ssa_coop_native_digest(g,&before_hash)==1);
         static SsaCoopDigest reference;if(!observer)reference=before_hash;else CHECK(!memcmp(&reference,&before_hash,sizeof reference));
         ++g->combat.milestones[shooter].prion_kills;++g->combat.milestones[shooter].cannon_gunrillas;
+        ++g->combat.milestones[shooter].rocket_crabs;
         ++g->pickup.tommygun_pickups[shooter];g->player_colors[shooter]=16;
         ++boss->achievement_prion_owner;++boss->achievement_strike_owner;
-        ++g->projectiles.boss_infections[shooter];CHECK(ssa_coop_native_digest(g,&after_hash)==1 && !memcmp(&before_hash,&after_hash,sizeof before_hash));
+        ++g->projectiles.boss_infections[shooter];++g->projectiles.werebull_infections[shooter];
+        CHECK(ssa_coop_native_digest(g,&after_hash)==1 && !memcmp(&before_hash,&after_hash,sizeof before_hash));
     }
     if(infected){
         unsigned kind=boss->entity.type-0xcd,kill=g->damage.enemy_kills[kind];
@@ -154,8 +159,8 @@ int SSA_HIDDEN_GAMEPLAY_MAIN(int argc,char **argv){
     CHECK(argc==4);contact_rules();size_t rn,n;uint8_t *rom=read_file(argv[1],&rn);jumps(rom,rn);
     for(unsigned file=2;file<4;++file){uint8_t *data=read_file(argv[file],&n);SsaCoopPreview *base=calloc(1,sizeof *base);
         CHECK(base && ssa_coop_preview_load(base,data,n)==1);
-        const unsigned revisions[]={0,SSA_ENEMY_BALANCE_SE1_TUNED_OLD,SSA_ENEMY_BALANCE_SE1_PRION_OLD,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD,SSA_ENEMY_BALANCE_SE1};
-        for(unsigned r=0;r<6;++r)for(unsigned d=0;d<ssa_balance_count(revisions[r]);++d){
+        const unsigned revisions[]={0,SSA_ENEMY_BALANCE_SE1_TUNED_OLD,SSA_ENEMY_BALANCE_SE1_PRION_OLD,SSA_ENEMY_BALANCE_SE1_ACTIVE_PRION_OLD,SSA_ENEMY_BALANCE_SE1_SLOW_PRION_OLD,SSA_ENEMY_BALANCE_SE1_FAST_PRION_OLD,SSA_ENEMY_BALANCE_SE1};
+        for(unsigned r=0;r<sizeof revisions/sizeof revisions[0];++r)for(unsigned d=0;d<ssa_balance_count(revisions[r]);++d){
             boss_case(base,rom,rn,revisions[r],d,1,0);
             for(unsigned observer=0;observer<2;++observer)boss_case(base,rom,rn,revisions[r],d,0,observer);
         }

@@ -4,6 +4,11 @@
 #include "ssa/geometry.h"
 
 static int visuals_open(SsaNativeGame *g){
+    SsaWeaponObject objects[SSA_SPRITE_CAPACITY];SsaSpriteDispatch sprites={0};SsaSpritePool pool={0};
+    for(unsigned i=0;i<SSA_SPRITE_CAPACITY;++i)sprites.objects[i]=&objects[i];
+    if(ssa_sprite_pool_init(&pool,&sprites)!=1 ||
+       ssa_hud_sprites_create(&pool,1,0,g->level<16?g->level:0)!=74)return 0;
+    memcpy(g->coop_visuals.hud_template,objects,sizeof g->coop_visuals.hud_template);
     if(g->player_count>4 && ssa_actor_assets_player_colors(&g->actor_assets,g->palette_effect.colors)!=1)return 0;
     for(unsigned i=0;i<g->player_count;++i)g->player_colors[i]=(uint8_t)i;
     g->coop_visuals.enabled=1;
