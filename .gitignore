@@ -18,6 +18,7 @@ decomp/
 __pycache__/
 *.pyc
 build/
+/exports/
 /save.dat
 /settings.dat
 /settings.dat.tmp-*
